@@ -1,0 +1,25 @@
+{
+  "pcb_sha256": "42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8",
+  "upper_sha256": "b9760831dd0b3aa0c987498ddf8cee564613418d221e7dec29fa9a05f2a0a65c",
+  "base_sha256": "281538cc51faf7ef93ed68bff0819d0aca05d2014ea57d2eb4bb57bbc67f1d48",
+  "pcb_nominal_thickness_mm": 0.8,
+  "component_count": 183,
+  "smt_sweeps": "continuous for lift, slide and rise",
+  "pcb_j1_pose_samples": {
+    "lift": 13,
+    "slide": 9,
+    "rise": 4
+  },
+  "interference_above_1e-6_mm3": {
+    "mounted": [],
+    "lift_smt_sweep": [],
+    "slide_smt_sweep": [],
+    "rise_smt_sweep": [],
+    "closed_base": [],
+    "lift": [],
+    "slide": [],
+    "rise": []
+  },
+  "c6_to_installed_upper_mm": 1.375682,
+  "geometry_scope": "Nominal package envelopes with 0.05 mm seated allowance and a rounded connector shell."
+}

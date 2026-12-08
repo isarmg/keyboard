@@ -79,12 +79,13 @@ def drilling(footprint):
     return sorted(drilled)
 
 
-def audit(board_path, pin_map_path, source_path, placement_path=None):
+def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_is_checkpoint=False):
     board = k.LoadBoard(str(board_path))
     source = k.LoadBoard(str(source_path))
     check(board.GetCopperLayerCount() == 4, "Expected four copper layers")
     check(board.GetDesignSettings().GetBoardThickness() == k.FromMM(0.80), "Expected 0.80 mm board")
-    check(outline(board) == trimmed_outline(source), "Edge.Cuts differ outside the specified LED166 trim")
+    reference_outline = outline(source) if source_is_checkpoint else trimmed_outline(source)
+    check(outline(board) == reference_outline, "Edge.Cuts differ from the validated mechanical outline")
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
     backside_footprints = sorted(ref for ref, fp in footprints.items() if fp.GetLayer() == k.B_Cu)
     check(not backside_footprints, f"Backside component placements: {', '.join(backside_footprints)}")
@@ -182,6 +183,7 @@ def audit(board_path, pin_map_path, source_path, placement_path=None):
     return {
         "pcb_sha256": hashlib.sha256(board_path.read_bytes()).hexdigest(),
         "source_pcb_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "reference_board": "trimmed checkpoint" if source_is_checkpoint else "original matrix PCB",
         "board_thickness_mm": k.ToMM(board.GetDesignSettings().GetBoardThickness()),
         "copper_layers": board.GetCopperLayerCount(),
         "routing_items": len(list(board.GetTracks())),
@@ -198,12 +200,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=HERE / "Atelier65-F446-1k.kicad_pcb")
     parser.add_argument("--pin-map", type=Path, default=HERE / "key-pin-map.csv")
-    parser.add_argument("--source", type=Path, default=SOURCE)
+    reference = parser.add_mutually_exclusive_group()
+    reference.add_argument("--source", type=Path, default=SOURCE)
+    reference.add_argument("--checkpoint", type=Path,
+                           help="Previously trimmed PCB used to check the outline and fixed drills")
     parser.add_argument("--drc", type=Path)
     parser.add_argument("--backlight-placement", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = audit(args.board, args.pin_map, args.source, args.backlight_placement)
+    result = audit(args.board, args.pin_map, args.checkpoint or args.source, args.backlight_placement,
+                   source_is_checkpoint=args.checkpoint is not None)
     if args.drc:
         report = json.loads(args.drc.read_text(encoding="utf-8-sig"))
         result["drc_severities"] = dict(Counter(item["severity"] for item in report["violations"]))

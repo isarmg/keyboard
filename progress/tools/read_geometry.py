@@ -7,8 +7,29 @@ import pcbnew as k
 
 board_path = Path(sys.argv[1]).resolve()
 board = k.LoadBoard(str(board_path))
-sys.path.insert(0, str(board_path.parent.parent / "MECHANICAL/.step-work"))
-from pcb_components import component_dimensions
+
+
+def component_dimensions(reference, footprint):
+    """Return nominal package envelopes in millimeters for the fit audit."""
+    if "0402" in footprint:
+        return 1.10, 0.60, 0.55
+    if "0603" in footprint:
+        return 1.70, 0.95, 0.95 if reference.startswith("LED") else 0.90
+    if "0805" in footprint:
+        return 2.10, 1.40, 1.45
+    if "UFBGA" in footprint:
+        return 10.10, 10.10, 1.20
+    if "3225" in footprint:
+        return 3.30, 2.60, 0.85
+    if "SOT-23-5" in footprint:
+        return 2.95, 1.75, 1.45
+    if "SOT-363" in footprint:
+        return 2.20, 1.35, 1.10
+    if "SOT-666" in footprint:
+        return 1.70, 1.35, 0.65
+    if "TestPoint" in footprint:
+        return None
+    raise ValueError(f"No package envelope for {reference} ({footprint})")
 
 layers = [k.F_Cu, k.In1_Cu, k.In2_Cu, k.B_Cu]
 def xy(v):

@@ -1,38 +1,29 @@
 # 四层键盘改板进度
 
-**2026-12-09 已暂停。当前 PCB 还有 31 项未连接，尚不能投板。** 停工快照是 `9b54f70`，主板 SHA-256 为 `e1e5ca2297ed1306b4491ac17a779238dcf44f6867d3e0ad1627d96f9f1eefdd`。[当前 KiCad 主板](PCB/Atelier65-F446-1k.kicad_pcb) · [对应 DRC 报告](PCB/drc.json)
+当前为布线审阅版。KiCad 10.0.8 报告 **16 项未连接**，均为独立按键信号。其余错误为 0。此稿仍待完成布线才可投板。[当前主板](PCB/Atelier65-F446-1k.kicad_pcb) · [全板 DRC](PCB/drc.json)
 
-## 已完成的改动
+主板 SHA-256 为 `42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8`。
 
-- 截图中的背光开关 U5 原来与 SW6 的 1 脚焊环相贴。U5 已移到板坐标 (112.40, 25.60) mm，元件包络到该焊环的净距增至 **6.41 mm**。[摆位对照图](progress/placement-comparison.png)
-- 68 颗背光限流电阻已全部换位。按 LED 与配对电阻的封装本体及阻焊开窗外缘测量，68 组最小净距 **5.49 mm**，中位数 **9.13 mm**。LED 保留在各自的轴体灯窗内。[元件移位记录](progress/moves.json) · [逐键测量](progress/guard-repair.json)
-- 四层走线已重排，并把 136 个轴脚焊环加入独立净距检查。设计沿用 0.80 mm 四层板、68 键 GPIO 直连、每键白光 LED、Fn + L 开关和 14.9 mm 外壳。固件为 STM32F446ZEJ6 + QMK 1 kHz。[板级设计规则](PCB/Atelier65-F446-1k.kicad_dru) · [固件](FIRMWARE/README.md)
+## 本轮已验证
 
-## 停工时的连通状态
+- 停工版的 31 项未连接已降到 16 项。6 组候选引出线已接至相应按键。3.3 V、VBUS、GND、SWCLK 和第 21 键背光支路通过连通性检查。[全板 DRC](PCB/drc.json)
+- 板厚 0.80 mm，四层。校核了停工版的板框、固定孔位，以及 68 键 GPIO 和背光焊盘的网络定义。固件引脚定义与 PCB 引脚表一致，随附 BIN 的 SHA-256 与既有验证记录一致。[板级校验](PCB/verification.json) · [固件验证记录](FIRMWARE/verification.json)
+- 异网走线和过孔至轴脚焊环的最小净距为 **1.829 mm**，至轴定位孔和安装孔孔壁的最小净距分别为 **1.829 mm** 和 **2.739 mm**。68 组背光 LED 和限流电阻的最小净距为 **5.494 mm**。净距报告包括四层铺铜及逐孔结果。[净距报告](progress/current-clearance.json)
+- USB 主差分对的两条走线中心线均由 In1.Cu 地铜覆盖。连接器端保留原有换层过孔处的地铜避空，投影测量结果与停工版一致。[USB 地参考复核](progress/current-usb-reference.json)
+- 清理了已连通网络的悬空铜和重叠丝印。DRC 仍有 189 项庭院投影警告、24 项走线悬空、8 项过孔悬空及 1 项封装库比对警告。库比对警告对应 Y1 的丝印缩短。[全板 DRC](PCB/drc.json)
 
-| 未连接网络 | 项数 |
-| --- | ---: |
-| 25 条独立按键信号，各 1 项 | 25 |
-| 3.3 V 电源 `3V3` | 3 |
-| 地 `GND`、调试时钟 `SWCLK`、第 21 键背光阳极 `KEY_LED_A_21`，各 1 项 | 3 |
-| **合计** | **31** |
+## 剩余按键信号
 
-DRC 另外记录了 **247 项警告**，包括 189 项封装庭院投影重叠、39 项走线悬空、18 项过孔悬空和 1 项丝印重叠。每项的网络、坐标与对象编号见[当前板 DRC](PCB/drc.json)。
+`KEY_01`、`KEY_10`、`KEY_16`、`KEY_28`、`KEY_38`、`KEY_42`、`KEY_43`、`KEY_44`、`KEY_46`、`KEY_55`、`KEY_58`、`KEY_60`、`KEY_61`、`KEY_62`、`KEY_64`、`KEY_66`。
 
-25 条按键信号中，`KEY_30`、`KEY_41`、`KEY_45`、`KEY_48`、`KEY_56`、`KEY_59` 已生成主控端候选引出线，共 110 条线段或过孔记录。这些记录单独保存在补丁里，6 条信号仍计入上表。另 19 条尚无本轮候选引出线。[候选补丁](progress/fresh-escape.json)
+剩余信号集中在主控扇出区。候选线路曾触发轴孔净距错误或切断局部地铜。投板用 Gerber、钻孔、钢网和贴装坐标仍待布线闭合并通过全板复核后生成。
 
-## 已做的阶段检查
+## 机械审阅
 
-| 检查对象 | 所测中间版 | 结果 |
-| --- | --- | --- |
-| 四层走线及过孔到 136 个轴脚焊环 | `657e8dc0060a` | 异网铜边到焊环外缘最小 1.976 mm，到成品孔壁最小 2.352 mm |
-| 四层走线及过孔到 68 个轴定位孔、9 个安装孔 | `657e8dc0060a` | 到成品孔壁的最小净距分别为 1.837 mm、2.739 mm |
-| 贴装板与上壳的装配路径 | `c00df8616438` | 共检查 196 个包络，就位、抬升、平移、最后抬高四种状态的重叠体积均为 0 mm³ |
+已用本版 PCB 导出裸板、贴装板和整机 STEP。检查采用标称封装包络和 USB 连接器包络，覆盖贴装板抬升、平移、最后抬高、就位和底壳闭合。各检查位姿均未检出体积干涉，C6 到就位上壳的名义净距为 **1.376 mm**。整机模型中的轴体和键帽采用标称外形。[装配报告](MECHANICAL/review/assembly-check.json)
 
-上述两个中间版都有独立的 PCB 哈希。停工版及后续定稿仍需复验，尤其是后来移位的 C6 和主控周边新走线。[净距报告](progress/guard-repair.json) · [装配路径报告](progress/placement-fit.json)
+[裸板 STEP](MECHANICAL/review/Atelier65-Bare-PCB.step) · [贴装板 STEP](MECHANICAL/review/Atelier65-Populated-PCB.step) · [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step) · [顶层板图](progress/board-top.png) · [底层板图](progress/board-bottom.png)
 
-## 恢复工作的顺序
+## 停工记录
 
-1. 从当前 KiCad 主板继续，逐条核对 6 组候选引出线，完成 25 条按键信号及上表的电源、地、调试和背光连接。
-2. 清理悬空走线及过孔，复核庭院与丝印警告。重新填铜后跑全板 DRC，复测元件到焊环、LED 到电阻、各层走线及铺铜到孔边的距离，并复核 USB 差分线的地参考。
-3. 用通过电气检查的同一份 PCB 重建裸板、贴装板和整机 STEP，复查装入路径及干涉，再导出匹配的 Gerber、钻孔、钢网、贴装坐标和图片。
+停工版工程位于提交 `9b54f70`。早期位置、走线和装配报告分别对应各自的 PCB 快照。[摆位对照](progress/placement-comparison.png) · [前一轮装配报告](progress/placement-fit.json) · [停工时的引出线补丁](progress/fresh-escape.json)

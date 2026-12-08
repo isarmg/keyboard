@@ -1,0 +1,231 @@
+{
+  "pcb_sha256": "42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8",
+  "compared_with_pcb_sha256": "e1e5ca2297ed1306b4491ac17a779238dcf44f6867d3e0ad1627d96f9f1eefdd",
+  "measurements": {
+    "USB_DP": {
+      "track_centerline_mm": 6.325049,
+      "centerline_outside_in1_ground_mm": 0.0,
+      "unreferenced_centerline_segments_mm": []
+    },
+    "USB_DN": {
+      "track_centerline_mm": 6.178282,
+      "centerline_outside_in1_ground_mm": 0.0,
+      "unreferenced_centerline_segments_mm": []
+    },
+    "PORT_DP": {
+      "track_centerline_mm": 3.92802,
+      "centerline_outside_in1_ground_mm": 1.5275,
+      "unreferenced_centerline_segments_mm": [
+        {
+          "layer": 0,
+          "start_xy": [
+            135.75,
+            12.08
+          ],
+          "end_xy": [
+            135.75,
+            12.58
+          ],
+          "outside_ground_mm": 0.3055
+        },
+        {
+          "layer": 0,
+          "start_xy": [
+            134.75,
+            12.08
+          ],
+          "end_xy": [
+            134.75,
+            13.25
+          ],
+          "outside_ground_mm": 0.611
+        },
+        {
+          "layer": 2,
+          "start_xy": [
+            135.75,
+            12.58
+          ],
+          "end_xy": [
+            134.75,
+            12.58
+          ],
+          "outside_ground_mm": 0.611
+        }
+      ]
+    },
+    "PORT_DN": {
+      "track_centerline_mm": 3.53802,
+      "centerline_outside_in1_ground_mm": 1.1365,
+      "unreferenced_centerline_segments_mm": [
+        {
+          "layer": 0,
+          "start_xy": [
+            136.25,
+            12.08
+          ],
+          "end_xy": [
+            136.25,
+            13.25
+          ],
+          "outside_ground_mm": 0.4155
+        },
+        {
+          "layer": 0,
+          "start_xy": [
+            135.25,
+            12.08
+          ],
+          "end_xy": [
+            135.25,
+            12.19
+          ],
+          "outside_ground_mm": 0.11
+        },
+        {
+          "layer": 2,
+          "start_xy": [
+            135.25,
+            12.19
+          ],
+          "end_xy": [
+            136.25,
+            12.19
+          ],
+          "outside_ground_mm": 0.611
+        }
+      ]
+    }
+  },
+  "reference_layer": "In1.Cu",
+  "connector_transition_note": "PORT_DP and PORT_DN retain the existing connector transition and antipad gaps.",
+  "bga_via_drills_overlapping_own_land": [
+    [
+      "A1",
+      "KEY_21",
+      [
+        130.3,
+        27.5
+      ],
+      0.2
+    ],
+    [
+      "A10",
+      "KEY_16",
+      [
+        130.4,
+        20.47
+      ],
+      0.15
+    ],
+    [
+      "A4",
+      "KEY_57",
+      [
+        130.4,
+        25.27
+      ],
+      0.15
+    ],
+    [
+      "A6",
+      "KEY_29",
+      [
+        130.4,
+        23.67
+      ],
+      0.15
+    ],
+    [
+      "A9",
+      "KEY_18",
+      [
+        130.4,
+        21.27
+      ],
+      0.15
+    ],
+    [
+      "B1",
+      "KEY_60",
+      [
+        131.1,
+        27.5
+      ],
+      0.2
+    ],
+    [
+      "B4",
+      "KEY_58",
+      [
+        131.2,
+        25.27
+      ],
+      0.15
+    ],
+    [
+      "B5",
+      "KEY_33",
+      [
+        131.2,
+        24.47
+      ],
+      0.15
+    ],
+    [
+      "E11",
+      "KEY_03",
+      [
+        133.6,
+        19.44
+      ],
+      0.2
+    ],
+    [
+      "E12",
+      "KEY_04",
+      [
+        133.6,
+        18.8
+      ],
+      0.2
+    ],
+    [
+      "F11",
+      "KEY_05",
+      [
+        134.4,
+        19.75
+      ],
+      0.2
+    ],
+    [
+      "G1",
+      "KEY_67",
+      [
+        135.2,
+        27.67
+      ],
+      0.15
+    ],
+    [
+      "H12",
+      "KEY_09",
+      [
+        136.0,
+        18.72
+      ],
+      0.2
+    ],
+    [
+      "K12",
+      "KEY_14",
+      [
+        137.6,
+        18.87
+      ],
+      0.15
+    ]
+  ],
+  "additional_bga_via_in_pad_sites": []
+}

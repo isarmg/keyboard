@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-09T00:02:09",
+    "date": "2026-12-08T16:50:52",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -28,7 +28,7 @@
         "error",
         "warning"
     ],
-    "kicad_version": "10.0.6",
+    "kicad_version": "10.0.8",
     "schematic_parity": [],
     "source": "Atelier65-F446-1k.kicad_pcb",
     "unconnected_items": [
@@ -36,20 +36,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "填充区 'GND-USB' [GND]在 In1.Cu 上, 优先级 0",
+                    "description": "Track [KEY_58] on In1.Cu, length 0.4073 mm",
                     "pos": {
-                        "x": 4.0,
-                        "y": 4.0
+                        "x": 132.24,
+                        "y": 25.886
                     },
-                    "uuid": "865d19b4-844e-410a-8214-abf60d56dcac"
+                    "uuid": "051e0d01-1bc2-4535-9bdb-3758533db5b5"
                 },
                 {
-                    "description": "填充区 'GND-USB' [GND]在 In1.Cu 上, 优先级 0",
+                    "description": "Track [KEY_58] on In1.Cu, length 0.7128 mm",
                     "pos": {
-                        "x": 4.0,
-                        "y": 4.0
+                        "x": 130.548,
+                        "y": 32.491999
                     },
-                    "uuid": "865d19b4-844e-410a-8214-abf60d56dcac"
+                    "uuid": "eb855bc8-1979-43aa-a05c-350f2d05ed11"
                 }
             ],
             "severity": "error",
@@ -59,20 +59,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "F.Cu 上 U1 的焊盘 B7 [KEY_30]",
+                    "description": "Track [KEY_16] on In2.Cu, length 2.5500 mm",
                     "pos": {
-                        "x": 131.2,
-                        "y": 22.87
+                        "x": 129.949999,
+                        "y": 20.9
                     },
-                    "uuid": "2a749458-d8d5-409e-9de5-ee5aba2655af"
+                    "uuid": "a626fd13-2eb4-4664-a5ba-d51a05a95ec7"
                 },
                 {
-                    "description": "SW30 的PTH 焊盘 1 [KEY_30]",
+                    "description": "Track [KEY_16] on In2.Cu, length 0.0707 mm",
                     "pos": {
-                        "x": 27.2,
-                        "y": 45.0
+                        "x": 121.0,
+                        "y": 21.95
                     },
-                    "uuid": "73a3238e-68fa-48d0-a8ee-def981e59abd"
+                    "uuid": "392efc31-6613-4607-a4af-b02ee5aa0fd1"
                 }
             ],
             "severity": "error",
@@ -82,237 +82,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW9 的PTH 焊盘 1 [KEY_09]",
-                    "pos": {
-                        "x": 167.8,
-                        "y": 17.0
-                    },
-                    "uuid": "6498be5b-7ff2-4d9f-9f4f-a897b86370e4"
-                },
-                {
-                    "description": "走线 [KEY_09] (F.Cu), 长度: 0.5200 mm",
-                    "pos": {
-                        "x": 136.0,
-                        "y": 18.87
-                    },
-                    "uuid": "55a86f63-efed-4825-b168-1776dd89ba88"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.9425 mm",
-                    "pos": {
-                        "x": 122.2875,
-                        "y": 20.4
-                    },
-                    "uuid": "b9232e2e-d0c9-4011-9a2a-d207f9ba8ec9"
-                },
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.4000 mm",
-                    "pos": {
-                        "x": 125.6275,
-                        "y": 22.7
-                    },
-                    "uuid": "047f31fa-5cbb-45f0-82f7-208e76a620a7"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "F.Cu 上 C21 的焊盘 1 [3V3]",
-                    "pos": {
-                        "x": 130.6,
-                        "y": 30.53
-                    },
-                    "uuid": "8a86a400-ef82-4132-92ac-f5068b3affe7"
-                },
-                {
-                    "description": "过孔 [3V3] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 131.6,
-                        "y": 27.27
-                    },
-                    "uuid": "d14f8faa-d6a7-43c4-87ff-f08fca1a08ac"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [3V3] (In1.Cu), 长度: 0.0255 mm",
-                    "pos": {
-                        "x": 137.355,
-                        "y": 31.105
-                    },
-                    "uuid": "9d18059e-6b31-41a7-bdc5-6d02b9019bbe"
-                },
-                {
-                    "description": "F.Cu 上 C20 的焊盘 1 [3V3]",
-                    "pos": {
-                        "x": 139.32,
-                        "y": 31.3
-                    },
-                    "uuid": "366a74e5-3c92-43b8-ac1b-48e65bf0f4b3"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW59 的PTH 焊盘 1 [KEY_59]",
-                    "pos": {
-                        "x": 46.2,
-                        "y": 83.0
-                    },
-                    "uuid": "670e1103-e302-4f7b-9014-e02e1458a5cb"
-                },
-                {
-                    "description": "走线 [KEY_59] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 132.0,
-                        "y": 25.27
-                    },
-                    "uuid": "0b2e99b7-8548-4e9a-a731-85444855dc3d"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [SWCLK] (In1.Cu), 长度: 4.1241 mm",
-                    "pos": {
-                        "x": 129.68,
-                        "y": 19.44
-                    },
-                    "uuid": "ad5004d9-8bf6-4f78-9b63-7bc92d9c9fb4"
-                },
-                {
-                    "description": "走线 [SWCLK] (F.Cu), 长度: 0.1131 mm",
-                    "pos": {
-                        "x": 97.52,
-                        "y": 43.76
-                    },
-                    "uuid": "7e42f29c-238a-4d0c-9b0c-c2e0f2d9e8da"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW13 的PTH 焊盘 1 [KEY_13]",
-                    "pos": {
-                        "x": 243.8,
-                        "y": 17.0
-                    },
-                    "uuid": "071557e4-c7e7-4672-8670-43e8500e38a0"
-                },
-                {
-                    "description": "走线 [KEY_13] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 137.6,
-                        "y": 19.47
-                    },
-                    "uuid": "9dfaee59-c3db-4290-b34c-277ba49cbbe1"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [KEY_41] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 22.07
-                    },
-                    "uuid": "c5819090-17de-45ff-9630-16eba6d257f1"
-                },
-                {
-                    "description": "SW41 的PTH 焊盘 1 [KEY_41]",
-                    "pos": {
-                        "x": 236.2,
-                        "y": 45.0
-                    },
-                    "uuid": "8d6aa935-b1e0-41b0-8e07-831763acdf9d"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW48 的PTH 焊盘 1 [KEY_48]",
-                    "pos": {
-                        "x": 103.2,
-                        "y": 64.0
-                    },
-                    "uuid": "80bf081b-33f1-4a03-908b-518631a741be"
-                },
-                {
-                    "description": "走线 [KEY_48] (F.Cu), 长度: 0.3600 mm",
-                    "pos": {
-                        "x": 132.0,
-                        "y": 28.14
-                    },
-                    "uuid": "bdf017a4-c832-42fa-b787-79b275ce076b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "F.Cu 上 U1 的焊盘 K12 [KEY_14]",
-                    "pos": {
-                        "x": 137.6,
-                        "y": 18.87
-                    },
-                    "uuid": "c19f30bb-39fd-4593-885a-0bba8b47d1b1"
-                },
-                {
-                    "description": "SW14 的PTH 焊盘 1 [KEY_14]",
-                    "pos": {
-                        "x": 254.0,
-                        "y": 15.8
-                    },
-                    "uuid": "6747ab13-9626-41eb-8857-a6f917d42379"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [KEY_28] (F.Cu), 长度: 0.5600 mm",
+                    "description": "Track [KEY_28] on F.Cu, length 0.5600 mm",
                     "pos": {
                         "x": 138.8,
                         "y": 18.72
@@ -320,7 +90,7 @@
                     "uuid": "791a4398-bcd9-4f70-9091-2c5065f9162f"
                 },
                 {
-                    "description": "SW28 的PTH 焊盘 1 [KEY_28]",
+                    "description": "PTH pad 1 [KEY_28] of SW28",
                     "pos": {
                         "x": 255.2,
                         "y": 26.0
@@ -335,20 +105,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW2 的PTH 焊盘 1 [KEY_02]",
+                    "description": "Track [KEY_10] on In2.Cu, length 0.8000 mm",
                     "pos": {
-                        "x": 34.8,
-                        "y": 17.0
+                        "x": 140.08,
+                        "y": 17.04
                     },
-                    "uuid": "2309aecc-3726-46d0-904e-b06f8818ae6a"
+                    "uuid": "718ea9b8-ab68-40d6-bc39-1b6da2787c1e"
                 },
                 {
-                    "description": "走线 [KEY_02] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_10] on In2.Cu, length 4.6400 mm",
                     "pos": {
-                        "x": 132.8,
-                        "y": 19.47
+                        "x": 150.36,
+                        "y": 21.68
                     },
-                    "uuid": "07d7be25-fac2-4b45-8115-0af693053367"
+                    "uuid": "d74d8471-79fc-4662-be1d-6348b3a789fe"
                 }
             ],
             "severity": "error",
@@ -358,30 +128,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW45 的PTH 焊盘 1 [KEY_45]",
-                    "pos": {
-                        "x": 46.2,
-                        "y": 64.0
-                    },
-                    "uuid": "b637fa01-3446-418b-b136-94274ff25f6e"
-                },
-                {
-                    "description": "走线 [KEY_45] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 132.0,
-                        "y": 24.47
-                    },
-                    "uuid": "135acdb1-309a-472a-a07d-6817fac0d124"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW64 的PTH 焊盘 1 [KEY_64]",
+                    "description": "PTH pad 1 [KEY_64] of SW64",
                     "pos": {
                         "x": 217.2,
                         "y": 83.0
@@ -389,7 +136,7 @@
                     "uuid": "d496d5c8-c5c4-43c3-9552-747fe18f5028"
                 },
                 {
-                    "description": "走线 [KEY_64] (F.Cu), 长度: 0.5200 mm",
+                    "description": "Track [KEY_64] on F.Cu, length 0.5200 mm",
                     "pos": {
                         "x": 139.2,
                         "y": 26.07
@@ -404,7 +151,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW1 的PTH 焊盘 1 [KEY_01]",
+                    "description": "PTH pad 1 [KEY_01] of SW1",
                     "pos": {
                         "x": 15.8,
                         "y": 17.0
@@ -412,7 +159,7 @@
                     "uuid": "1fe48224-694c-476d-8774-eab5e59bfc67"
                 },
                 {
-                    "description": "走线 [KEY_01] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_01] on F.Cu, length 0.5657 mm",
                     "pos": {
                         "x": 131.0,
                         "y": 20.47
@@ -427,20 +174,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW52 的PTH 焊盘 1 [KEY_52]",
+                    "description": "Track [KEY_46] on F.Cu, length 0.2121 mm",
                     "pos": {
-                        "x": 179.2,
-                        "y": 64.0
+                        "x": 128.4,
+                        "y": 26.25
                     },
-                    "uuid": "895bda51-c160-4eec-a052-12e0f495371d"
+                    "uuid": "f580fcbf-1bac-401f-a1dc-17e952eb3cda"
                 },
                 {
-                    "description": "F.Cu 上 U1 的焊盘 L3 [KEY_52]",
+                    "description": "Track [KEY_46] on F.Cu, length 5.9397 mm",
                     "pos": {
-                        "x": 138.4,
-                        "y": 26.07
+                        "x": 117.4066,
+                        "y": 32.1
                     },
-                    "uuid": "7c28122c-c6c3-4256-9ad9-dc7c1b9babeb"
+                    "uuid": "9d892b49-cbfa-4468-95e5-9d96d52e1bb6"
                 }
             ],
             "severity": "error",
@@ -450,53 +197,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW47 的PTH 焊盘 1 [KEY_47]",
-                    "pos": {
-                        "x": 84.2,
-                        "y": 64.0
-                    },
-                    "uuid": "6fcaaca1-5453-42d8-b5ef-78a6fa6600c7"
-                },
-                {
-                    "description": "走线 [KEY_47] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 129.84,
-                        "y": 26.88
-                    },
-                    "uuid": "e097b45b-7a06-41b7-9357-3fc490771f2e"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW57 的PTH 焊盘 1 [KEY_57]",
-                    "pos": {
-                        "x": 17.0,
-                        "y": 84.2
-                    },
-                    "uuid": "109cea51-9bd4-43e8-ac05-2ff070bef143"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 A4 [KEY_57]",
-                    "pos": {
-                        "x": 130.4,
-                        "y": 25.27
-                    },
-                    "uuid": "3c63f568-b680-49c6-bc89-95107976ba6f"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [KEY_43] (F.Cu), 长度: 0.5200 mm",
+                    "description": "Track [KEY_43] on F.Cu, length 0.5200 mm",
                     "pos": {
                         "x": 130.4,
                         "y": 24.47
@@ -504,7 +205,7 @@
                     "uuid": "8b3b856a-43d2-417a-802d-0713216fef1d"
                 },
                 {
-                    "description": "SW43 的PTH 焊盘 1 [KEY_43]",
+                    "description": "PTH pad 1 [KEY_43] of SW43",
                     "pos": {
                         "x": 15.8,
                         "y": 74.0
@@ -519,66 +220,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW29 的PTH 焊盘 1 [KEY_29]",
-                    "pos": {
-                        "x": 15.8,
-                        "y": 55.0
-                    },
-                    "uuid": "3abea07f-8188-47dc-a2ca-6106dc4654d5"
-                },
-                {
-                    "description": "F.Cu 上 U1 的焊盘 A6 [KEY_29]",
-                    "pos": {
-                        "x": 130.4,
-                        "y": 23.67
-                    },
-                    "uuid": "4b97a33f-3cef-42c5-a5e8-b53a78201eb7"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "走线 [KEY_60] (F.Cu), 长度: 0.0943 mm",
-                    "pos": {
-                        "x": 131.199999,
-                        "y": 28.19
-                    },
-                    "uuid": "b0bcd8a9-5780-4a90-9f53-09e69ebb19fc"
-                },
-                {
-                    "description": "SW60 的PTH 焊盘 1 [KEY_60]",
+                    "description": "PTH pad 1 [KEY_60] of SW60",
                     "pos": {
                         "x": 65.2,
                         "y": 83.0
                     },
                     "uuid": "66de2327-7128-4767-8535-554591766907"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW22 的PTH 焊盘 1 [KEY_22]",
-                    "pos": {
-                        "x": 140.0,
-                        "y": 34.8
-                    },
-                    "uuid": "fa3da683-6172-4e47-9e20-b69b65ef1856"
                 },
                 {
-                    "description": "走线 [KEY_22] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_60] on F.Cu, length 0.0943 mm",
                     "pos": {
-                        "x": 136.8,
-                        "y": 27.07
+                        "x": 131.199999,
+                        "y": 28.19
                     },
-                    "uuid": "ade40595-abb9-4e7b-a696-3b55c78abb01"
+                    "uuid": "b0bcd8a9-5780-4a90-9f53-09e69ebb19fc"
                 }
             ],
             "severity": "error",
@@ -588,7 +243,53 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW62 的PTH 焊盘 1 [KEY_62]",
+                    "description": "Track [KEY_44] on B.Cu, length 0.0894 mm",
+                    "pos": {
+                        "x": 119.0,
+                        "y": 25.4
+                    },
+                    "uuid": "0e5c9a6e-2ab0-47b4-9255-39e50ed16b87"
+                },
+                {
+                    "description": "Track [KEY_44] on B.Cu, length 1.4142 mm",
+                    "pos": {
+                        "x": 130.699999,
+                        "y": 24.4
+                    },
+                    "uuid": "a8b1a35b-0f48-4ade-ac2e-da37a229ce6b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [KEY_61] on F.Cu, length 0.7200 mm",
+                    "pos": {
+                        "x": 134.0,
+                        "y": 27.47
+                    },
+                    "uuid": "e36f294a-8b9b-4916-8f60-1470d4b9df5f"
+                },
+                {
+                    "description": "Track [KEY_61] on In2.Cu, length 16.9600 mm",
+                    "pos": {
+                        "x": 133.1364,
+                        "y": 51.0564
+                    },
+                    "uuid": "afb482f4-384d-4298-9bc4-2d9e2a7aeead"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [KEY_62] of SW62",
                     "pos": {
                         "x": 179.2,
                         "y": 83.0
@@ -596,7 +297,7 @@
                     "uuid": "65bb22c9-c799-4719-a704-fc7185a1c00f"
                 },
                 {
-                    "description": "走线 [KEY_62] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_62] on F.Cu, length 0.5657 mm",
                     "pos": {
                         "x": 137.6,
                         "y": 27.07
@@ -611,7 +312,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [KEY_66] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_66] on F.Cu, length 0.5657 mm",
                     "pos": {
                         "x": 138.6,
                         "y": 24.47
@@ -619,7 +320,7 @@
                     "uuid": "d8c639e6-440d-46a0-9364-a172bf71a2db"
                 },
                 {
-                    "description": "SW66 的PTH 焊盘 1 [KEY_66]",
+                    "description": "PTH pad 1 [KEY_66] of SW66",
                     "pos": {
                         "x": 255.2,
                         "y": 83.0
@@ -634,7 +335,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [KEY_38] (F.Cu), 长度: 0.5657 mm",
+                    "description": "Track [KEY_38] on F.Cu, length 0.5657 mm",
                     "pos": {
                         "x": 138.6,
                         "y": 23.67
@@ -642,7 +343,7 @@
                     "uuid": "4692c18f-a3c4-474e-b8ed-1ae4200f3cd3"
                 },
                 {
-                    "description": "SW38 的PTH 焊盘 1 [KEY_38]",
+                    "description": "PTH pad 1 [KEY_38] of SW38",
                     "pos": {
                         "x": 179.2,
                         "y": 45.0
@@ -657,30 +358,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "走线 [KEY_56] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 22.87
-                    },
-                    "uuid": "4a154e71-9f45-4489-9bbc-ff9071c527f1"
-                },
-                {
-                    "description": "SW56 的PTH 焊盘 1 [KEY_56]",
-                    "pos": {
-                        "x": 255.2,
-                        "y": 64.0
-                    },
-                    "uuid": "28bf5895-488f-47c2-a7da-2fe3b0633c27"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "SW55 的PTH 焊盘 1 [KEY_55]",
+                    "description": "PTH pad 1 [KEY_55] of SW55",
                     "pos": {
                         "x": 236.2,
                         "y": 64.0
@@ -688,7 +366,7 @@
                     "uuid": "eb9bc31b-5cde-4d81-bc19-165f4e5b341d"
                 },
                 {
-                    "description": "走线 [KEY_55] (F.Cu), 长度: 0.5200 mm",
+                    "description": "Track [KEY_55] on F.Cu, length 0.5200 mm",
                     "pos": {
                         "x": 139.2,
                         "y": 23.67
@@ -703,7 +381,7 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "SW42 的PTH 焊盘 1 [KEY_42]",
+                    "description": "PTH pad 1 [KEY_42] of SW42",
                     "pos": {
                         "x": 255.2,
                         "y": 45.0
@@ -711,7 +389,7 @@
                     "uuid": "f75008be-88f4-44df-bdc9-cd7a820a4b43"
                 },
                 {
-                    "description": "走线 [KEY_42] (F.Cu), 长度: 0.1600 mm",
+                    "description": "Track [KEY_42] on F.Cu, length 0.1600 mm",
                     "pos": {
                         "x": 139.76,
                         "y": 21.28
@@ -721,892 +399,29 @@
             ],
             "severity": "error",
             "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "F.Cu 上 LED121 的焊盘 2 [KEY_LED_A_21]",
-                    "pos": {
-                        "x": 125.2125,
-                        "y": 26.13
-                    },
-                    "uuid": "64590436-d5c8-405b-96de-2432c8ea5ec1"
-                },
-                {
-                    "description": "F.Cu 上 R121 的焊盘 1 [KEY_LED_A_21]",
-                    "pos": {
-                        "x": 130.2,
-                        "y": 36.49
-                    },
-                    "uuid": "093af9e3-476e-4525-afce-2a0194dcf959"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
         }
     ],
     "violations": [
         {
-            "description": "Track has unconnected end",
+            "description": "Footprint 'Crystal_SMD_3225-4Pin_3.2x2.5mm' does not match copy in library 'Crystal'",
             "items": [
                 {
-                    "description": "走线 [GND] (F.Cu), 长度: 1.5500 mm",
+                    "description": "Footprint Y1",
                     "pos": {
-                        "x": 145.7875,
-                        "y": 25.97
+                        "x": 133.9,
+                        "y": 30.12
                     },
-                    "uuid": "633fde91-8492-45d2-af2f-ae5173171f14"
+                    "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 }
             ],
             "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [GND] (F.Cu), 长度: 1.3435 mm",
-                    "pos": {
-                        "x": 130.449999,
-                        "y": 16.35
-                    },
-                    "uuid": "c1f06d7c-f391-480d-8ef6-1d409723e123"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [GND] (In2.Cu), 长度: 0.3032 mm",
-                    "pos": {
-                        "x": 127.3,
-                        "y": 20.68
-                    },
-                    "uuid": "f54ff3f4-72c8-41e6-8018-d3feb6761293"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_49] (In2.Cu), 长度: 0.5378 mm",
-                    "pos": {
-                        "x": 134.8,
-                        "y": 27.28
-                    },
-                    "uuid": "440942f5-9724-4b94-b06b-13e86992d92d"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_30] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 131.55355,
-                        "y": 23.22355
-                    },
-                    "uuid": "7b73cc46-d6c0-4060-9a76-91f3cf076000"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_09] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 136.0,
-                        "y": 18.72
-                    },
-                    "uuid": "de342565-5823-4a9e-840b-857297f13f7a"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.2121 mm",
-                    "pos": {
-                        "x": 142.2,
-                        "y": 22.1
-                    },
-                    "uuid": "3779208b-4c96-4ece-bc7f-0ea9744c8f26"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.3000 mm",
-                    "pos": {
-                        "x": 127.45,
-                        "y": 21.7
-                    },
-                    "uuid": "692d7a69-7786-46f1-8adc-5ed98a2235c5"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.9425 mm",
-                    "pos": {
-                        "x": 122.2875,
-                        "y": 20.4
-                    },
-                    "uuid": "b9232e2e-d0c9-4011-9a2a-d207f9ba8ec9"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (F.Cu), 长度: 0.3536 mm",
-                    "pos": {
-                        "x": 140.95,
-                        "y": 20.55
-                    },
-                    "uuid": "dbefe4df-19c4-4c2c-a1a1-dfe0410f2272"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (B.Cu), 长度: 0.2828 mm",
-                    "pos": {
-                        "x": 128.199999,
-                        "y": 20.7
-                    },
-                    "uuid": "fb963f4c-c4a2-425c-ba4f-138871979e10"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [3V3] (In1.Cu), 长度: 0.0255 mm",
-                    "pos": {
-                        "x": 137.355,
-                        "y": 31.105
-                    },
-                    "uuid": "9d18059e-6b31-41a7-bdc5-6d02b9019bbe"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [BOOT0] (F.Cu), 长度: 1.4849 mm",
-                    "pos": {
-                        "x": 124.05,
-                        "y": 23.7
-                    },
-                    "uuid": "1a9f138e-f5db-4177-81f4-64b0f5d9e474"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_59] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 131.6,
-                        "y": 25.67
-                    },
-                    "uuid": "714bb162-4dc7-409e-a073-caedaed3636f"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [SWCLK] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 97.52,
-                        "y": 43.76
-                    },
-                    "uuid": "b22e7061-8f1e-4e36-8bb4-bb472e42bcc8"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [SWCLK] (In1.Cu), 长度: 4.1241 mm",
-                    "pos": {
-                        "x": 129.68,
-                        "y": 19.44
-                    },
-                    "uuid": "ad5004d9-8bf6-4f78-9b63-7bc92d9c9fb4"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_13] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 138.0,
-                        "y": 19.28
-                    },
-                    "uuid": "e9044765-cc82-4487-ba32-ebc652fd7f87"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_41] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 22.07
-                    },
-                    "uuid": "c5819090-17de-45ff-9630-16eba6d257f1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_48] (F.Cu), 长度: 0.3600 mm",
-                    "pos": {
-                        "x": 132.0,
-                        "y": 28.14
-                    },
-                    "uuid": "bdf017a4-c832-42fa-b787-79b275ce076b"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [VBUS] (F.Cu), 长度: 0.0500 mm",
-                    "pos": {
-                        "x": 113.5,
-                        "y": 15.2
-                    },
-                    "uuid": "14fc9726-99aa-4216-a356-c309ff1a6403"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_14] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 137.6,
-                        "y": 18.87
-                    },
-                    "uuid": "8e564d7d-5ca1-46f1-888d-b3209f8d33cc"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_28] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 138.8,
-                        "y": 19.28
-                    },
-                    "uuid": "19c4f78d-5670-4965-b72e-405177cc37b5"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_02] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 132.8,
-                        "y": 19.47
-                    },
-                    "uuid": "07d7be25-fac2-4b45-8115-0af693053367"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [CAPS_LED] (B.Cu), 长度: 0.4525 mm",
-                    "pos": {
-                        "x": 130.08,
-                        "y": 27.92
-                    },
-                    "uuid": "22cb120d-53a0-4ab7-806a-855a79687e13"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_37] (In2.Cu), 长度: 0.4000 mm",
-                    "pos": {
-                        "x": 140.3,
-                        "y": 30.3
-                    },
-                    "uuid": "3727b933-44a0-4675-b30a-c5403998ed9d"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_45] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 131.6,
-                        "y": 24.87
-                    },
-                    "uuid": "d982eed1-dcd1-4bc7-a541-406c9220ac18"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_10] (In2.Cu), 长度: 0.1131 mm",
-                    "pos": {
-                        "x": 140.88,
-                        "y": 17.04
-                    },
-                    "uuid": "770592e5-afb6-4aff-9fd4-6a308e8d47e0"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_04] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 129.669999,
-                        "y": 18.015
-                    },
-                    "uuid": "ef0e086b-eccc-41b6-82a4-dcbd0f29cb67"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_04] (In1.Cu), 长度: 1.5200 mm",
-                    "pos": {
-                        "x": 132.44,
-                        "y": 19.52
-                    },
-                    "uuid": "28095432-3409-47f2-bcfc-2893f2c212e2"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_04] (In1.Cu), 长度: 0.0791 mm",
-                    "pos": {
-                        "x": 130.074999,
-                        "y": 18.015
-                    },
-                    "uuid": "479f4e14-0498-4227-a5d7-8bef294fab33"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_40] (In1.Cu), 长度: 0.1000 mm",
-                    "pos": {
-                        "x": 141.9,
-                        "y": 24.5
-                    },
-                    "uuid": "50a46b18-64f1-433e-ac04-f4ff2f0d50fe"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_64] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 139.68,
-                        "y": 26.08
-                    },
-                    "uuid": "12e2538f-a706-4cea-a77f-1b34ba354cfc"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [NRST] (In1.Cu), 长度: 2.4800 mm",
-                    "pos": {
-                        "x": 136.64,
-                        "y": 30.48
-                    },
-                    "uuid": "e0cbc41d-edb2-4b11-ad0d-dd1b1fdd01c6"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [NRST] (In2.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 108.32,
-                        "y": 43.84
-                    },
-                    "uuid": "d58eff14-01e9-4ae3-9a4e-6df96b31949b"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_01] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 131.0,
-                        "y": 20.47
-                    },
-                    "uuid": "04280c81-6da9-4199-9714-1bc3aa8f6179"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_51] (In1.Cu), 长度: 0.3340 mm",
-                    "pos": {
-                        "x": 139.2,
-                        "y": 30.0
-                    },
-                    "uuid": "d597d7d7-c97a-4529-9d50-ce46e3078ac7"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_52] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 138.0,
-                        "y": 26.47
-                    },
-                    "uuid": "445a5022-a8e3-4691-ad70-6120d93ba42c"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_33] (In2.Cu), 长度: 0.1800 mm",
-                    "pos": {
-                        "x": 138.9,
-                        "y": 31.6
-                    },
-                    "uuid": "58a23f66-2dfe-425e-8928-0a0a80a56393"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_47] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 130.7,
-                        "y": 27.1
-                    },
-                    "uuid": "c998fe62-747d-4eb4-88a3-bd0a0c1e077d"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_57] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 130.4,
-                        "y": 25.27
-                    },
-                    "uuid": "3bac3616-520c-429c-9581-e23a1a096cbd"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_43] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 130.08,
-                        "y": 24.48
-                    },
-                    "uuid": "d670a977-61b0-442b-bec5-feb19cb0872f"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_29] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 130.4,
-                        "y": 23.67
-                    },
-                    "uuid": "43bab871-e4e3-4e34-8877-99ea06ba5e08"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_31] (F.Cu), 长度: 4.0000 mm",
-                    "pos": {
-                        "x": 128.72,
-                        "y": 24.0
-                    },
-                    "uuid": "8eb7433e-b6cf-4024-b43a-b119493eed11"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [SWDIO] (F.Cu), 长度: 0.4800 mm",
-                    "pos": {
-                        "x": 129.44,
-                        "y": 18.96
-                    },
-                    "uuid": "899a4123-eab3-4c3d-a94d-ce3571233bb9"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [SWDIO] (F.Cu), 长度: 0.2400 mm",
-                    "pos": {
-                        "x": 127.52,
-                        "y": 20.56
-                    },
-                    "uuid": "e86c9f60-fc8f-4f32-87d9-2629fa8b12e0"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_60] (F.Cu), 长度: 0.0943 mm",
-                    "pos": {
-                        "x": 131.199999,
-                        "y": 28.19
-                    },
-                    "uuid": "b0bcd8a9-5780-4a90-9f53-09e69ebb19fc"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_60] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 131.1,
-                        "y": 27.5
-                    },
-                    "uuid": "9fb3eff1-9cf9-46b7-894a-57061a4de78a"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_15] (B.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 127.1,
-                        "y": 23.2
-                    },
-                    "uuid": "40147c08-c75a-4846-ae03-410ab8fb9853"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_05] (In2.Cu), 长度: 0.0707 mm",
-                    "pos": {
-                        "x": 129.6,
-                        "y": 19.65
-                    },
-                    "uuid": "1d15d984-6d20-443e-8e86-f61327bbd3eb"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_06] (F.Cu), 长度: 1.8738 mm",
-                    "pos": {
-                        "x": 137.625,
-                        "y": 17.0
-                    },
-                    "uuid": "b5202542-ad39-4ca4-8e21-7271eca07357"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_22] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 136.8,
-                        "y": 27.07
-                    },
-                    "uuid": "ade40595-abb9-4e7b-a696-3b55c78abb01"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_62] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 137.6,
-                        "y": 27.07
-                    },
-                    "uuid": "6cfce10b-4ebc-46a9-bbf9-aa2214e1950c"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_66] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 24.47
-                    },
-                    "uuid": "d8c639e6-440d-46a0-9364-a172bf71a2db"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_38] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 23.67
-                    },
-                    "uuid": "4692c18f-a3c4-474e-b8ed-1ae4200f3cd3"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "走线 [KEY_56] (F.Cu), 长度: 0.5657 mm",
-                    "pos": {
-                        "x": 138.6,
-                        "y": 22.87
-                    },
-                    "uuid": "4a154e71-9f45-4489-9bbc-ff9071c527f1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_55] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 139.52,
-                        "y": 23.68
-                    },
-                    "uuid": "9c9f40e5-213b-4f71-a058-106293de08d5"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "过孔 [KEY_42] (F.Cu - B.Cu)",
-                    "pos": {
-                        "x": 139.92,
-                        "y": 21.28
-                    },
-                    "uuid": "aea9f2f2-d978-40a1-a3c7-bb04cd5dcde7"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
+            "type": "lib_footprint_mismatch"
         },
         {
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED168",
+                    "description": "Footprint LED168",
                     "pos": {
                         "x": 168.93,
                         "y": 88.0
@@ -1614,7 +429,7 @@
                     "uuid": "0090e430-1035-44d6-900d-5b3ac2113695"
                 },
                 {
-                    "description": "封装 SW68",
+                    "description": "Footprint SW68",
                     "pos": {
                         "x": 164.0,
                         "y": 88.0
@@ -1629,7 +444,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED151",
+                    "description": "Footprint LED151",
                     "pos": {
                         "x": 168.93,
                         "y": 69.0
@@ -1637,7 +452,7 @@
                     "uuid": "024e27c5-dcc3-429d-abdd-d9c816879843"
                 },
                 {
-                    "description": "封装 SW51",
+                    "description": "Footprint SW51",
                     "pos": {
                         "x": 164.0,
                         "y": 69.0
@@ -1652,7 +467,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 Y1",
+                    "description": "Footprint Y1",
                     "pos": {
                         "x": 133.9,
                         "y": 30.12
@@ -1660,7 +475,7 @@
                     "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 },
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -1675,7 +490,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 Y1",
+                    "description": "Footprint Y1",
                     "pos": {
                         "x": 133.9,
                         "y": 30.12
@@ -1683,7 +498,7 @@
                     "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 },
                 {
-                    "description": "封装 C28",
+                    "description": "Footprint C28",
                     "pos": {
                         "x": 136.85,
                         "y": 30.0
@@ -1698,7 +513,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 Y1",
+                    "description": "Footprint Y1",
                     "pos": {
                         "x": 133.9,
                         "y": 30.12
@@ -1706,7 +521,7 @@
                     "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 },
                 {
-                    "description": "封装 C27",
+                    "description": "Footprint C27",
                     "pos": {
                         "x": 131.5,
                         "y": 32.25
@@ -1721,7 +536,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 Y1",
+                    "description": "Footprint Y1",
                     "pos": {
                         "x": 133.9,
                         "y": 30.12
@@ -1729,7 +544,7 @@
                     "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -1744,7 +559,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW24",
+                    "description": "Footprint SW24",
                     "pos": {
                         "x": 183.0,
                         "y": 31.0
@@ -1752,7 +567,7 @@
                     "uuid": "0321c770-2d11-4002-ab16-953e8cca55dd"
                 },
                 {
-                    "description": "封装 R124",
+                    "description": "Footprint R124",
                     "pos": {
                         "x": 178.65,
                         "y": 36.1
@@ -1767,7 +582,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW24",
+                    "description": "Footprint SW24",
                     "pos": {
                         "x": 183.0,
                         "y": 31.0
@@ -1775,7 +590,7 @@
                     "uuid": "0321c770-2d11-4002-ab16-953e8cca55dd"
                 },
                 {
-                    "description": "封装 LED124",
+                    "description": "Footprint LED124",
                     "pos": {
                         "x": 187.93,
                         "y": 31.0
@@ -1790,7 +605,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED147",
+                    "description": "Footprint LED147",
                     "pos": {
                         "x": 92.93,
                         "y": 69.0
@@ -1798,7 +613,7 @@
                     "uuid": "049b7902-5125-48d1-9083-ad3afe18bbac"
                 },
                 {
-                    "description": "封装 SW47",
+                    "description": "Footprint SW47",
                     "pos": {
                         "x": 88.0,
                         "y": 69.0
@@ -1813,7 +628,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C4",
+                    "description": "Footprint C4",
                     "pos": {
                         "x": 143.8,
                         "y": 24.5
@@ -1821,7 +636,7 @@
                     "uuid": "075ebe97-e3cb-45f6-b3ca-ac5c750495c0"
                 },
                 {
-                    "description": "封装 C18",
+                    "description": "Footprint C18",
                     "pos": {
                         "x": 141.8,
                         "y": 23.4
@@ -1836,7 +651,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C4",
+                    "description": "Footprint C4",
                     "pos": {
                         "x": 143.8,
                         "y": 24.5
@@ -1844,7 +659,7 @@
                     "uuid": "075ebe97-e3cb-45f6-b3ca-ac5c750495c0"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -1859,7 +674,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW49",
+                    "description": "Footprint SW49",
                     "pos": {
                         "x": 126.0,
                         "y": 69.0
@@ -1867,7 +682,7 @@
                     "uuid": "096528b1-2000-488a-bab3-9dc9370b80d8"
                 },
                 {
-                    "description": "封装 LED149",
+                    "description": "Footprint LED149",
                     "pos": {
                         "x": 130.93,
                         "y": 69.0
@@ -1882,7 +697,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW49",
+                    "description": "Footprint SW49",
                     "pos": {
                         "x": 126.0,
                         "y": 69.0
@@ -1890,7 +705,7 @@
                     "uuid": "096528b1-2000-488a-bab3-9dc9370b80d8"
                 },
                 {
-                    "description": "封装 R149",
+                    "description": "Footprint R149",
                     "pos": {
                         "x": 121.65,
                         "y": 74.1
@@ -1905,7 +720,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED108",
+                    "description": "Footprint LED108",
                     "pos": {
                         "x": 139.77,
                         "y": 13.7
@@ -1913,7 +728,7 @@
                     "uuid": "0b751469-db4c-44cf-82b6-7868bb447150"
                 },
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -1928,7 +743,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R132",
+                    "description": "Footprint R132",
                     "pos": {
                         "x": 64.65,
                         "y": 55.1
@@ -1936,7 +751,7 @@
                     "uuid": "0c8bb031-cbcf-4327-8349-ded0d3792771"
                 },
                 {
-                    "description": "封装 SW32",
+                    "description": "Footprint SW32",
                     "pos": {
                         "x": 69.0,
                         "y": 50.0
@@ -1951,7 +766,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED114",
+                    "description": "Footprint LED114",
                     "pos": {
                         "x": 259.0,
                         "y": 7.07
@@ -1959,7 +774,7 @@
                     "uuid": "0e88db33-bc09-4a97-ac00-cb3b033a5400"
                 },
                 {
-                    "description": "封装 SW14",
+                    "description": "Footprint SW14",
                     "pos": {
                         "x": 259.0,
                         "y": 12.0
@@ -1974,7 +789,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R161",
+                    "description": "Footprint R161",
                     "pos": {
                         "x": 102.65,
                         "y": 93.1
@@ -1982,7 +797,7 @@
                     "uuid": "0eecb748-58db-4041-8219-10c1f8097fd2"
                 },
                 {
-                    "description": "封装 SW61",
+                    "description": "Footprint SW61",
                     "pos": {
                         "x": 107.0,
                         "y": 88.0
@@ -1997,7 +812,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED112",
+                    "description": "Footprint LED112",
                     "pos": {
                         "x": 216.07,
                         "y": 12.0
@@ -2005,7 +820,7 @@
                     "uuid": "0fc838f5-d712-4daa-9100-40c7805ff25e"
                 },
                 {
-                    "description": "封装 SW12",
+                    "description": "Footprint SW12",
                     "pos": {
                         "x": 221.0,
                         "y": 12.0
@@ -2020,7 +835,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED153",
+                    "description": "Footprint LED153",
                     "pos": {
                         "x": 206.93,
                         "y": 69.0
@@ -2028,7 +843,7 @@
                     "uuid": "0fdf62f5-e363-4b75-aaca-2e950bbbf08c"
                 },
                 {
-                    "description": "封装 SW53",
+                    "description": "Footprint SW53",
                     "pos": {
                         "x": 202.0,
                         "y": 69.0
@@ -2043,7 +858,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW35",
+                    "description": "Footprint SW35",
                     "pos": {
                         "x": 126.0,
                         "y": 50.0
@@ -2051,7 +866,7 @@
                     "uuid": "103525dd-a820-4895-8dac-ba79769f56c6"
                 },
                 {
-                    "description": "封装 LED135",
+                    "description": "Footprint LED135",
                     "pos": {
                         "x": 130.93,
                         "y": 50.0
@@ -2066,7 +881,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW35",
+                    "description": "Footprint SW35",
                     "pos": {
                         "x": 126.0,
                         "y": 50.0
@@ -2074,7 +889,7 @@
                     "uuid": "103525dd-a820-4895-8dac-ba79769f56c6"
                 },
                 {
-                    "description": "封装 R135",
+                    "description": "Footprint R135",
                     "pos": {
                         "x": 121.65,
                         "y": 55.1
@@ -2089,7 +904,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C8",
+                    "description": "Footprint C8",
                     "pos": {
                         "x": 139.7,
                         "y": 29.0
@@ -2097,7 +912,7 @@
                     "uuid": "11afb004-6157-4aac-ad6a-cb7e79a9def9"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -2112,7 +927,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C8",
+                    "description": "Footprint C8",
                     "pos": {
                         "x": 139.7,
                         "y": 29.0
@@ -2120,7 +935,7 @@
                     "uuid": "11afb004-6157-4aac-ad6a-cb7e79a9def9"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -2135,7 +950,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R138",
+                    "description": "Footprint R138",
                     "pos": {
                         "x": 178.65,
                         "y": 55.1
@@ -2143,7 +958,7 @@
                     "uuid": "11da08f5-5c0d-46ca-946b-83490d9fcdaa"
                 },
                 {
-                    "description": "封装 SW38",
+                    "description": "Footprint SW38",
                     "pos": {
                         "x": 183.0,
                         "y": 50.0
@@ -2158,7 +973,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW67",
+                    "description": "Footprint SW67",
                     "pos": {
                         "x": 145.0,
                         "y": 88.0
@@ -2166,7 +981,7 @@
                     "uuid": "11e30ce5-ea1d-43c6-9ae5-9e4f4065de5f"
                 },
                 {
-                    "description": "封装 R167",
+                    "description": "Footprint R167",
                     "pos": {
                         "x": 140.65,
                         "y": 93.1
@@ -2181,7 +996,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW67",
+                    "description": "Footprint SW67",
                     "pos": {
                         "x": 145.0,
                         "y": 88.0
@@ -2189,7 +1004,7 @@
                     "uuid": "11e30ce5-ea1d-43c6-9ae5-9e4f4065de5f"
                 },
                 {
-                    "description": "封装 LED167",
+                    "description": "Footprint LED167",
                     "pos": {
                         "x": 149.93,
                         "y": 88.0
@@ -2204,7 +1019,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R122",
+                    "description": "Footprint R122",
                     "pos": {
                         "x": 150.1,
                         "y": 35.2
@@ -2212,7 +1027,7 @@
                     "uuid": "13006768-60de-413b-960c-67d095e4cc49"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -2227,7 +1042,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R151",
+                    "description": "Footprint R151",
                     "pos": {
                         "x": 159.65,
                         "y": 74.1
@@ -2235,7 +1050,7 @@
                     "uuid": "1319fcab-b931-4df6-aa09-91a54cc8258b"
                 },
                 {
-                    "description": "封装 SW51",
+                    "description": "Footprint SW51",
                     "pos": {
                         "x": 164.0,
                         "y": 69.0
@@ -2250,7 +1065,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW30",
+                    "description": "Footprint SW30",
                     "pos": {
                         "x": 31.0,
                         "y": 50.0
@@ -2258,7 +1073,7 @@
                     "uuid": "1349679b-e44a-496f-a8c6-4e09fd6e2114"
                 },
                 {
-                    "description": "封装 LED130",
+                    "description": "Footprint LED130",
                     "pos": {
                         "x": 35.93,
                         "y": 50.0
@@ -2273,7 +1088,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW30",
+                    "description": "Footprint SW30",
                     "pos": {
                         "x": 31.0,
                         "y": 50.0
@@ -2281,7 +1096,7 @@
                     "uuid": "1349679b-e44a-496f-a8c6-4e09fd6e2114"
                 },
                 {
-                    "description": "封装 R130",
+                    "description": "Footprint R130",
                     "pos": {
                         "x": 26.65,
                         "y": 55.1
@@ -2296,7 +1111,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R141",
+                    "description": "Footprint R141",
                     "pos": {
                         "x": 235.65,
                         "y": 55.1
@@ -2304,7 +1119,7 @@
                     "uuid": "13699556-5069-4c0d-985e-a267b17d1ac1"
                 },
                 {
-                    "description": "封装 SW41",
+                    "description": "Footprint SW41",
                     "pos": {
                         "x": 240.0,
                         "y": 50.0
@@ -2319,7 +1134,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R1",
+                    "description": "Footprint R1",
                     "pos": {
                         "x": 131.0,
                         "y": 16.35
@@ -2327,7 +1142,7 @@
                     "uuid": "13889337-b9e3-46a3-b712-b116884f3095"
                 },
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -2342,7 +1157,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW9",
+                    "description": "Footprint SW9",
                     "pos": {
                         "x": 164.0,
                         "y": 12.0
@@ -2350,7 +1165,7 @@
                     "uuid": "14b2a839-2504-484e-8f62-059aa1e98beb"
                 },
                 {
-                    "description": "封装 R109",
+                    "description": "Footprint R109",
                     "pos": {
                         "x": 168.65,
                         "y": 7.2
@@ -2365,7 +1180,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW9",
+                    "description": "Footprint SW9",
                     "pos": {
                         "x": 164.0,
                         "y": 12.0
@@ -2373,7 +1188,7 @@
                     "uuid": "14b2a839-2504-484e-8f62-059aa1e98beb"
                 },
                 {
-                    "description": "封装 LED109",
+                    "description": "Footprint LED109",
                     "pos": {
                         "x": 159.07,
                         "y": 12.0
@@ -2388,7 +1203,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED143",
+                    "description": "Footprint LED143",
                     "pos": {
                         "x": 7.07,
                         "y": 69.0
@@ -2396,7 +1211,7 @@
                     "uuid": "1527cf87-8b22-40e8-8eed-1bbd22b9da6f"
                 },
                 {
-                    "description": "封装 SW43",
+                    "description": "Footprint SW43",
                     "pos": {
                         "x": 12.0,
                         "y": 69.0
@@ -2411,7 +1226,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R129",
+                    "description": "Footprint R129",
                     "pos": {
                         "x": 16.65,
                         "y": 45.2
@@ -2419,7 +1234,7 @@
                     "uuid": "15aace77-aa15-4131-bb13-1d7d5f9ff452"
                 },
                 {
-                    "description": "封装 SW29",
+                    "description": "Footprint SW29",
                     "pos": {
                         "x": 12.0,
                         "y": 50.0
@@ -2434,7 +1249,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED161",
+                    "description": "Footprint LED161",
                     "pos": {
                         "x": 111.93,
                         "y": 88.0
@@ -2442,7 +1257,7 @@
                     "uuid": "15ec0cab-e95d-4dbf-8821-a37bf56695d8"
                 },
                 {
-                    "description": "封装 SW61",
+                    "description": "Footprint SW61",
                     "pos": {
                         "x": 107.0,
                         "y": 88.0
@@ -2457,7 +1272,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW53",
+                    "description": "Footprint SW53",
                     "pos": {
                         "x": 202.0,
                         "y": 69.0
@@ -2465,7 +1280,7 @@
                     "uuid": "166f7574-3579-46d8-ab8b-6ac6b1d00fa0"
                 },
                 {
-                    "description": "封装 R153",
+                    "description": "Footprint R153",
                     "pos": {
                         "x": 197.65,
                         "y": 74.1
@@ -2480,7 +1295,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R6",
+                    "description": "Footprint R6",
                     "pos": {
                         "x": 138.3,
                         "y": 16.18
@@ -2488,7 +1303,7 @@
                     "uuid": "16dee33d-40d5-4ada-bb6b-95073c1c300d"
                 },
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -2503,7 +1318,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED152",
+                    "description": "Footprint LED152",
                     "pos": {
                         "x": 187.93,
                         "y": 69.0
@@ -2511,7 +1326,7 @@
                     "uuid": "18872543-871f-42f6-935d-1d099e627d04"
                 },
                 {
-                    "description": "封装 SW52",
+                    "description": "Footprint SW52",
                     "pos": {
                         "x": 183.0,
                         "y": 69.0
@@ -2526,7 +1341,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C2",
+                    "description": "Footprint C2",
                     "pos": {
                         "x": 122.55,
                         "y": 24.5
@@ -2534,7 +1349,7 @@
                     "uuid": "1889a5dd-9396-4f2d-8c8f-23ebc387b0d2"
                 },
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -2549,7 +1364,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R113",
+                    "description": "Footprint R113",
                     "pos": {
                         "x": 244.65,
                         "y": 7.2
@@ -2557,7 +1372,7 @@
                     "uuid": "1900a5f2-20fd-4d9d-b6d3-385984895c3b"
                 },
                 {
-                    "description": "封装 SW13",
+                    "description": "Footprint SW13",
                     "pos": {
                         "x": 240.0,
                         "y": 12.0
@@ -2572,7 +1387,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R162",
+                    "description": "Footprint R162",
                     "pos": {
                         "x": 178.65,
                         "y": 93.1
@@ -2580,7 +1395,7 @@
                     "uuid": "1921c0df-ca17-4028-bb36-581c30318fee"
                 },
                 {
-                    "description": "封装 SW62",
+                    "description": "Footprint SW62",
                     "pos": {
                         "x": 183.0,
                         "y": 88.0
@@ -2595,7 +1410,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R128",
+                    "description": "Footprint R128",
                     "pos": {
                         "x": 254.65,
                         "y": 36.1
@@ -2603,7 +1418,7 @@
                     "uuid": "1aac5a5f-928f-4f80-9cdf-41a40adf7fe1"
                 },
                 {
-                    "description": "封装 SW28",
+                    "description": "Footprint SW28",
                     "pos": {
                         "x": 259.0,
                         "y": 31.0
@@ -2618,7 +1433,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED115",
+                    "description": "Footprint LED115",
                     "pos": {
                         "x": 7.07,
                         "y": 31.0
@@ -2626,7 +1441,7 @@
                     "uuid": "1c5cf03c-77bf-44a1-8ccf-f0a6a2b1ebc3"
                 },
                 {
-                    "description": "封装 SW15",
+                    "description": "Footprint SW15",
                     "pos": {
                         "x": 12.0,
                         "y": 31.0
@@ -2641,7 +1456,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C22",
+                    "description": "Footprint C22",
                     "pos": {
                         "x": 128.75,
                         "y": 26.25
@@ -2649,7 +1464,7 @@
                     "uuid": "1c9111df-84ea-4d10-8a43-bb50ee8260e7"
                 },
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -2664,7 +1479,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C22",
+                    "description": "Footprint C22",
                     "pos": {
                         "x": 128.75,
                         "y": 26.25
@@ -2672,7 +1487,7 @@
                     "uuid": "1c9111df-84ea-4d10-8a43-bb50ee8260e7"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -2687,7 +1502,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R108",
+                    "description": "Footprint R108",
                     "pos": {
                         "x": 148.3,
                         "y": 6.75
@@ -2695,7 +1510,7 @@
                     "uuid": "1d8e1282-316d-4f0d-8a89-4cd23ed82671"
                 },
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -2710,7 +1525,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R158",
+                    "description": "Footprint R158",
                     "pos": {
                         "x": 26.65,
                         "y": 93.1
@@ -2718,7 +1533,7 @@
                     "uuid": "1e2c99ab-1189-45a5-8e8d-e65231554e30"
                 },
                 {
-                    "description": "封装 SW58",
+                    "description": "Footprint SW58",
                     "pos": {
                         "x": 31.0,
                         "y": 88.0
@@ -2733,7 +1548,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R137",
+                    "description": "Footprint R137",
                     "pos": {
                         "x": 159.65,
                         "y": 55.1
@@ -2741,7 +1556,7 @@
                     "uuid": "2044a3ae-6c2a-4a5b-ad63-abd06a292a91"
                 },
                 {
-                    "description": "封装 SW37",
+                    "description": "Footprint SW37",
                     "pos": {
                         "x": 164.0,
                         "y": 50.0
@@ -2756,7 +1571,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED113",
+                    "description": "Footprint LED113",
                     "pos": {
                         "x": 235.07,
                         "y": 12.0
@@ -2764,7 +1579,7 @@
                     "uuid": "2058a0bf-b502-4131-9c7e-da08db598f62"
                 },
                 {
-                    "description": "封装 SW13",
+                    "description": "Footprint SW13",
                     "pos": {
                         "x": 240.0,
                         "y": 12.0
@@ -2779,7 +1594,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW58",
+                    "description": "Footprint SW58",
                     "pos": {
                         "x": 31.0,
                         "y": 88.0
@@ -2787,7 +1602,7 @@
                     "uuid": "27a14630-c7a7-439b-8417-bcc79726b7bb"
                 },
                 {
-                    "description": "封装 LED158",
+                    "description": "Footprint LED158",
                     "pos": {
                         "x": 35.93,
                         "y": 88.0
@@ -2802,7 +1617,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW26",
+                    "description": "Footprint SW26",
                     "pos": {
                         "x": 221.0,
                         "y": 31.0
@@ -2810,7 +1625,7 @@
                     "uuid": "2ada7b62-d775-4490-9c0e-73888543a6f7"
                 },
                 {
-                    "description": "封装 R126",
+                    "description": "Footprint R126",
                     "pos": {
                         "x": 216.65,
                         "y": 36.1
@@ -2825,7 +1640,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW26",
+                    "description": "Footprint SW26",
                     "pos": {
                         "x": 221.0,
                         "y": 31.0
@@ -2833,7 +1648,7 @@
                     "uuid": "2ada7b62-d775-4490-9c0e-73888543a6f7"
                 },
                 {
-                    "description": "封装 LED126",
+                    "description": "Footprint LED126",
                     "pos": {
                         "x": 225.93,
                         "y": 31.0
@@ -2848,7 +1663,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED140",
+                    "description": "Footprint LED140",
                     "pos": {
                         "x": 225.93,
                         "y": 50.0
@@ -2856,7 +1671,7 @@
                     "uuid": "2b6971cc-c69a-42f1-b64e-001111f8dfab"
                 },
                 {
-                    "description": "封装 SW40",
+                    "description": "Footprint SW40",
                     "pos": {
                         "x": 221.0,
                         "y": 50.0
@@ -2871,7 +1686,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED106",
+                    "description": "Footprint LED106",
                     "pos": {
                         "x": 102.07,
                         "y": 12.0
@@ -2879,7 +1694,7 @@
                     "uuid": "2bf26c6a-1e19-4aed-920e-fb8be9cadadb"
                 },
                 {
-                    "description": "封装 SW6",
+                    "description": "Footprint SW6",
                     "pos": {
                         "x": 107.0,
                         "y": 12.0
@@ -2894,7 +1709,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R156",
+                    "description": "Footprint R156",
                     "pos": {
                         "x": 254.65,
                         "y": 74.1
@@ -2902,7 +1717,7 @@
                     "uuid": "2d13d226-5ec4-4b15-96d8-e470c0f860ca"
                 },
                 {
-                    "description": "封装 SW56",
+                    "description": "Footprint SW56",
                     "pos": {
                         "x": 259.0,
                         "y": 69.0
@@ -2917,7 +1732,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED157",
+                    "description": "Footprint LED157",
                     "pos": {
                         "x": 12.0,
                         "y": 92.93
@@ -2925,7 +1740,7 @@
                     "uuid": "2d1cc541-593b-459f-954c-cab6a1df9edd"
                 },
                 {
-                    "description": "封装 SW57",
+                    "description": "Footprint SW57",
                     "pos": {
                         "x": 12.0,
                         "y": 88.0
@@ -2940,7 +1755,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 TP6",
+                    "description": "Footprint TP6",
                     "pos": {
                         "x": 91.0,
                         "y": 43.8
@@ -2948,7 +1763,7 @@
                     "uuid": "2de174fa-826c-463c-aecd-04ed602111c4"
                 },
                 {
-                    "description": "封装 SW33",
+                    "description": "Footprint SW33",
                     "pos": {
                         "x": 88.0,
                         "y": 50.0
@@ -2963,7 +1778,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW59",
+                    "description": "Footprint SW59",
                     "pos": {
                         "x": 50.0,
                         "y": 88.0
@@ -2971,7 +1786,7 @@
                     "uuid": "2f5302fd-0565-4700-9130-cbad521d42dc"
                 },
                 {
-                    "description": "封装 R159",
+                    "description": "Footprint R159",
                     "pos": {
                         "x": 45.65,
                         "y": 93.1
@@ -2986,7 +1801,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW59",
+                    "description": "Footprint SW59",
                     "pos": {
                         "x": 50.0,
                         "y": 88.0
@@ -2994,7 +1809,7 @@
                     "uuid": "2f5302fd-0565-4700-9130-cbad521d42dc"
                 },
                 {
-                    "description": "封装 LED159",
+                    "description": "Footprint LED159",
                     "pos": {
                         "x": 54.93,
                         "y": 88.0
@@ -3009,7 +1824,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED136",
+                    "description": "Footprint LED136",
                     "pos": {
                         "x": 149.93,
                         "y": 50.0
@@ -3017,7 +1832,7 @@
                     "uuid": "3067c273-18cd-48d1-90c0-5735905c7a0a"
                 },
                 {
-                    "description": "封装 SW36",
+                    "description": "Footprint SW36",
                     "pos": {
                         "x": 145.0,
                         "y": 50.0
@@ -3032,7 +1847,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW32",
+                    "description": "Footprint SW32",
                     "pos": {
                         "x": 69.0,
                         "y": 50.0
@@ -3040,7 +1855,7 @@
                     "uuid": "310f5e70-388a-4d71-918e-2ee33a1bb8f5"
                 },
                 {
-                    "description": "封装 LED132",
+                    "description": "Footprint LED132",
                     "pos": {
                         "x": 73.93,
                         "y": 50.0
@@ -3055,7 +1870,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R147",
+                    "description": "Footprint R147",
                     "pos": {
                         "x": 83.65,
                         "y": 74.1
@@ -3063,7 +1878,7 @@
                     "uuid": "34b2c2ae-365d-4ed8-bf10-713a1381209e"
                 },
                 {
-                    "description": "封装 SW47",
+                    "description": "Footprint SW47",
                     "pos": {
                         "x": 88.0,
                         "y": 69.0
@@ -3078,7 +1893,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED141",
+                    "description": "Footprint LED141",
                     "pos": {
                         "x": 244.93,
                         "y": 50.0
@@ -3086,7 +1901,7 @@
                     "uuid": "3843b110-9a0e-4a68-9330-c2d7ea0bc1b2"
                 },
                 {
-                    "description": "封装 SW41",
+                    "description": "Footprint SW41",
                     "pos": {
                         "x": 240.0,
                         "y": 50.0
@@ -3101,7 +1916,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R134",
+                    "description": "Footprint R134",
                     "pos": {
                         "x": 102.65,
                         "y": 55.1
@@ -3109,7 +1924,7 @@
                     "uuid": "3a83c315-7b84-4d02-bec3-46f498df8a33"
                 },
                 {
-                    "description": "封装 SW34",
+                    "description": "Footprint SW34",
                     "pos": {
                         "x": 107.0,
                         "y": 50.0
@@ -3124,7 +1939,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R106",
+                    "description": "Footprint R106",
                     "pos": {
                         "x": 111.65,
                         "y": 7.2
@@ -3132,7 +1947,7 @@
                     "uuid": "3b10427b-7577-4083-a7e4-877ea0f7e685"
                 },
                 {
-                    "description": "封装 SW6",
+                    "description": "Footprint SW6",
                     "pos": {
                         "x": 107.0,
                         "y": 12.0
@@ -3147,7 +1962,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED154",
+                    "description": "Footprint LED154",
                     "pos": {
                         "x": 225.93,
                         "y": 69.0
@@ -3155,7 +1970,7 @@
                     "uuid": "3d811dbb-90e4-4331-9448-2e5d47868864"
                 },
                 {
-                    "description": "封装 SW54",
+                    "description": "Footprint SW54",
                     "pos": {
                         "x": 221.0,
                         "y": 69.0
@@ -3170,7 +1985,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED133",
+                    "description": "Footprint LED133",
                     "pos": {
                         "x": 92.93,
                         "y": 50.0
@@ -3178,7 +1993,7 @@
                     "uuid": "3e4966c2-4dd6-48c1-82b8-85eb8b48f6ab"
                 },
                 {
-                    "description": "封装 SW33",
+                    "description": "Footprint SW33",
                     "pos": {
                         "x": 88.0,
                         "y": 50.0
@@ -3193,7 +2008,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW48",
+                    "description": "Footprint SW48",
                     "pos": {
                         "x": 107.0,
                         "y": 69.0
@@ -3201,7 +2016,7 @@
                     "uuid": "3eba5107-1065-4ef0-b77e-28220a180d34"
                 },
                 {
-                    "description": "封装 LED148",
+                    "description": "Footprint LED148",
                     "pos": {
                         "x": 111.93,
                         "y": 69.0
@@ -3216,7 +2031,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW48",
+                    "description": "Footprint SW48",
                     "pos": {
                         "x": 107.0,
                         "y": 69.0
@@ -3224,7 +2039,7 @@
                     "uuid": "3eba5107-1065-4ef0-b77e-28220a180d34"
                 },
                 {
-                    "description": "封装 R148",
+                    "description": "Footprint R148",
                     "pos": {
                         "x": 102.65,
                         "y": 74.1
@@ -3239,7 +2054,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED150",
+                    "description": "Footprint LED150",
                     "pos": {
                         "x": 149.93,
                         "y": 69.0
@@ -3247,7 +2062,7 @@
                     "uuid": "3f914003-4029-422e-930d-9c704a60e65a"
                 },
                 {
-                    "description": "封装 SW50",
+                    "description": "Footprint SW50",
                     "pos": {
                         "x": 145.0,
                         "y": 69.0
@@ -3262,7 +2077,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED111",
+                    "description": "Footprint LED111",
                     "pos": {
                         "x": 197.07,
                         "y": 12.0
@@ -3270,7 +2085,7 @@
                     "uuid": "40ffcd2d-467f-451a-94a7-114b23189cb8"
                 },
                 {
-                    "description": "封装 SW11",
+                    "description": "Footprint SW11",
                     "pos": {
                         "x": 202.0,
                         "y": 12.0
@@ -3285,7 +2100,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED101",
+                    "description": "Footprint LED101",
                     "pos": {
                         "x": 7.07,
                         "y": 12.0
@@ -3293,7 +2108,7 @@
                     "uuid": "416970eb-615e-4bf1-b04f-fa0abd65bd02"
                 },
                 {
-                    "description": "封装 SW1",
+                    "description": "Footprint SW1",
                     "pos": {
                         "x": 12.0,
                         "y": 12.0
@@ -3308,7 +2123,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 TP9",
+                    "description": "Footprint TP9",
                     "pos": {
                         "x": 87.75,
                         "y": 43.55
@@ -3316,7 +2131,7 @@
                     "uuid": "41fa26dd-bef1-4758-96ab-726f64d56007"
                 },
                 {
-                    "description": "封装 SW33",
+                    "description": "Footprint SW33",
                     "pos": {
                         "x": 88.0,
                         "y": 50.0
@@ -3331,7 +2146,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R101",
+                    "description": "Footprint R101",
                     "pos": {
                         "x": 16.65,
                         "y": 7.2
@@ -3339,7 +2154,7 @@
                     "uuid": "431ed398-1907-4064-bdee-0023c9909129"
                 },
                 {
-                    "description": "封装 SW1",
+                    "description": "Footprint SW1",
                     "pos": {
                         "x": 12.0,
                         "y": 12.0
@@ -3354,7 +2169,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED163",
+                    "description": "Footprint LED163",
                     "pos": {
                         "x": 206.93,
                         "y": 88.0
@@ -3362,7 +2177,7 @@
                     "uuid": "4389b69c-a713-44bb-b995-321443a6495a"
                 },
                 {
-                    "description": "封装 SW63",
+                    "description": "Footprint SW63",
                     "pos": {
                         "x": 202.0,
                         "y": 88.0
@@ -3377,7 +2192,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C10",
+                    "description": "Footprint C10",
                     "pos": {
                         "x": 134.65,
                         "y": 33.1
@@ -3385,7 +2200,7 @@
                     "uuid": "43e84c2e-7613-4530-b5e6-84d6b9155d0a"
                 },
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3400,7 +2215,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED118",
+                    "description": "Footprint LED118",
                     "pos": {
                         "x": 73.93,
                         "y": 31.0
@@ -3408,7 +2223,7 @@
                     "uuid": "4568b81c-c4d7-4602-ab57-a25dee1fe39f"
                 },
                 {
-                    "description": "封装 SW18",
+                    "description": "Footprint SW18",
                     "pos": {
                         "x": 69.0,
                         "y": 31.0
@@ -3423,7 +2238,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW16",
+                    "description": "Footprint SW16",
                     "pos": {
                         "x": 31.0,
                         "y": 31.0
@@ -3431,7 +2246,7 @@
                     "uuid": "4584d510-77a7-4cc4-b0e1-9d875f017d90"
                 },
                 {
-                    "description": "封装 LED116",
+                    "description": "Footprint LED116",
                     "pos": {
                         "x": 35.93,
                         "y": 31.0
@@ -3446,7 +2261,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW16",
+                    "description": "Footprint SW16",
                     "pos": {
                         "x": 31.0,
                         "y": 31.0
@@ -3454,7 +2269,7 @@
                     "uuid": "4584d510-77a7-4cc4-b0e1-9d875f017d90"
                 },
                 {
-                    "description": "封装 R116",
+                    "description": "Footprint R116",
                     "pos": {
                         "x": 26.2,
                         "y": 35.65
@@ -3469,7 +2284,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW14",
+                    "description": "Footprint SW14",
                     "pos": {
                         "x": 259.0,
                         "y": 12.0
@@ -3477,7 +2292,7 @@
                     "uuid": "45ef65b0-3312-4d8d-bbf7-b1494c58adf5"
                 },
                 {
-                    "description": "封装 R114",
+                    "description": "Footprint R114",
                     "pos": {
                         "x": 264.1,
                         "y": 16.65
@@ -3492,7 +2307,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C20",
+                    "description": "Footprint C20",
                     "pos": {
                         "x": 139.8,
                         "y": 31.3
@@ -3500,7 +2315,7 @@
                     "uuid": "4666ed14-6ef2-4966-8a46-4b168e2d4483"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -3515,7 +2330,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED120",
+                    "description": "Footprint LED120",
                     "pos": {
                         "x": 112.18,
                         "y": 30.75
@@ -3523,7 +2338,7 @@
                     "uuid": "4b124694-acba-4a36-a652-7d15560ebb28"
                 },
                 {
-                    "description": "封装 SW20",
+                    "description": "Footprint SW20",
                     "pos": {
                         "x": 107.0,
                         "y": 31.0
@@ -3538,7 +2353,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C9",
+                    "description": "Footprint C9",
                     "pos": {
                         "x": 137.15,
                         "y": 32.1
@@ -3546,7 +2361,7 @@
                     "uuid": "4b84735f-8c69-4985-9aaa-ddcb602e2ec9"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -3561,7 +2376,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW28",
+                    "description": "Footprint SW28",
                     "pos": {
                         "x": 259.0,
                         "y": 31.0
@@ -3569,7 +2384,7 @@
                     "uuid": "4ee8e6e7-d986-40da-9730-cd3ae522598a"
                 },
                 {
-                    "description": "封装 LED128",
+                    "description": "Footprint LED128",
                     "pos": {
                         "x": 263.93,
                         "y": 31.0
@@ -3584,7 +2399,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3592,7 +2407,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C12",
+                    "description": "Footprint C12",
                     "pos": {
                         "x": 122.9,
                         "y": 26.57
@@ -3607,7 +2422,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3615,7 +2430,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C21",
+                    "description": "Footprint C21",
                     "pos": {
                         "x": 130.6,
                         "y": 30.05
@@ -3630,7 +2445,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3638,7 +2453,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C26",
+                    "description": "Footprint C26",
                     "pos": {
                         "x": 132.85,
                         "y": 35.22
@@ -3653,7 +2468,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3661,7 +2476,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C27",
+                    "description": "Footprint C27",
                     "pos": {
                         "x": 131.5,
                         "y": 32.25
@@ -3676,7 +2491,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3684,7 +2499,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C13",
+                    "description": "Footprint C13",
                     "pos": {
                         "x": 128.6,
                         "y": 24.55
@@ -3699,7 +2514,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3707,7 +2522,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -3722,7 +2537,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3730,7 +2545,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 R121",
+                    "description": "Footprint R121",
                     "pos": {
                         "x": 130.2,
                         "y": 37.0
@@ -3745,7 +2560,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3753,7 +2568,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 C7",
+                    "description": "Footprint C7",
                     "pos": {
                         "x": 127.75,
                         "y": 23.0
@@ -3768,7 +2583,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW21",
+                    "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
                         "y": 31.0
@@ -3776,7 +2591,7 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "封装 LED121",
+                    "description": "Footprint LED121",
                     "pos": {
                         "x": 126.0,
                         "y": 26.13
@@ -3791,7 +2606,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C101",
+                    "description": "Footprint C101",
                     "pos": {
                         "x": 108.8,
                         "y": 24.8
@@ -3799,7 +2614,7 @@
                     "uuid": "51682103-cba2-4f01-bc05-fa924ba50ed5"
                 },
                 {
-                    "description": "封装 SW20",
+                    "description": "Footprint SW20",
                     "pos": {
                         "x": 107.0,
                         "y": 31.0
@@ -3814,7 +2629,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW2",
+                    "description": "Footprint SW2",
                     "pos": {
                         "x": 31.0,
                         "y": 12.0
@@ -3822,7 +2637,7 @@
                     "uuid": "53972247-ec13-45b9-8bf6-1f0544ea3cb4"
                 },
                 {
-                    "description": "封装 R102",
+                    "description": "Footprint R102",
                     "pos": {
                         "x": 35.65,
                         "y": 7.2
@@ -3837,7 +2652,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW2",
+                    "description": "Footprint SW2",
                     "pos": {
                         "x": 31.0,
                         "y": 12.0
@@ -3845,7 +2660,7 @@
                     "uuid": "53972247-ec13-45b9-8bf6-1f0544ea3cb4"
                 },
                 {
-                    "description": "封装 LED102",
+                    "description": "Footprint LED102",
                     "pos": {
                         "x": 26.07,
                         "y": 12.0
@@ -3860,7 +2675,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C28",
+                    "description": "Footprint C28",
                     "pos": {
                         "x": 136.85,
                         "y": 30.0
@@ -3868,7 +2683,7 @@
                     "uuid": "554535e1-dda9-48a8-b87c-b5c975b1d744"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -3883,7 +2698,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED125",
+                    "description": "Footprint LED125",
                     "pos": {
                         "x": 206.93,
                         "y": 31.0
@@ -3891,7 +2706,7 @@
                     "uuid": "589304cd-a958-41f7-823f-4b9eb1306595"
                 },
                 {
-                    "description": "封装 SW25",
+                    "description": "Footprint SW25",
                     "pos": {
                         "x": 202.0,
                         "y": 31.0
@@ -3906,7 +2721,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW37",
+                    "description": "Footprint SW37",
                     "pos": {
                         "x": 164.0,
                         "y": 50.0
@@ -3914,7 +2729,7 @@
                     "uuid": "593ced4b-7615-4650-9051-dd4bf838edc4"
                 },
                 {
-                    "description": "封装 LED137",
+                    "description": "Footprint LED137",
                     "pos": {
                         "x": 169.13,
                         "y": 50.7
@@ -3929,7 +2744,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R105",
+                    "description": "Footprint R105",
                     "pos": {
                         "x": 92.65,
                         "y": 7.2
@@ -3937,7 +2752,7 @@
                     "uuid": "5d21d6f2-28fb-44c9-9d57-f86b37967894"
                 },
                 {
-                    "description": "封装 SW5",
+                    "description": "Footprint SW5",
                     "pos": {
                         "x": 88.0,
                         "y": 12.0
@@ -3952,7 +2767,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED155",
+                    "description": "Footprint LED155",
                     "pos": {
                         "x": 244.93,
                         "y": 69.0
@@ -3960,7 +2775,7 @@
                     "uuid": "5e54506a-8bac-475f-8173-864a941a1cd5"
                 },
                 {
-                    "description": "封装 SW55",
+                    "description": "Footprint SW55",
                     "pos": {
                         "x": 240.0,
                         "y": 69.0
@@ -3975,7 +2790,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW45",
+                    "description": "Footprint SW45",
                     "pos": {
                         "x": 50.0,
                         "y": 69.0
@@ -3983,7 +2798,7 @@
                     "uuid": "5e9cd362-df2f-48fb-8ab6-28f8f75135b4"
                 },
                 {
-                    "description": "封装 R145",
+                    "description": "Footprint R145",
                     "pos": {
                         "x": 45.65,
                         "y": 74.1
@@ -3998,7 +2813,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW45",
+                    "description": "Footprint SW45",
                     "pos": {
                         "x": 50.0,
                         "y": 69.0
@@ -4006,7 +2821,7 @@
                     "uuid": "5e9cd362-df2f-48fb-8ab6-28f8f75135b4"
                 },
                 {
-                    "description": "封装 LED145",
+                    "description": "Footprint LED145",
                     "pos": {
                         "x": 54.93,
                         "y": 69.0
@@ -4021,7 +2836,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW10",
+                    "description": "Footprint SW10",
                     "pos": {
                         "x": 183.0,
                         "y": 12.0
@@ -4029,7 +2844,7 @@
                     "uuid": "5f48c40a-ac7a-4d93-a911-d8b5f5e99d3f"
                 },
                 {
-                    "description": "封装 LED110",
+                    "description": "Footprint LED110",
                     "pos": {
                         "x": 178.07,
                         "y": 12.0
@@ -4044,7 +2859,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW10",
+                    "description": "Footprint SW10",
                     "pos": {
                         "x": 183.0,
                         "y": 12.0
@@ -4052,7 +2867,7 @@
                     "uuid": "5f48c40a-ac7a-4d93-a911-d8b5f5e99d3f"
                 },
                 {
-                    "description": "封装 R110",
+                    "description": "Footprint R110",
                     "pos": {
                         "x": 187.65,
                         "y": 7.2
@@ -4067,7 +2882,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C18",
+                    "description": "Footprint C18",
                     "pos": {
                         "x": 141.8,
                         "y": 23.4
@@ -4075,7 +2890,7 @@
                     "uuid": "604868f2-5364-4ef6-8b1b-132f768f2c68"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -4090,7 +2905,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW17",
+                    "description": "Footprint SW17",
                     "pos": {
                         "x": 50.0,
                         "y": 31.0
@@ -4098,7 +2913,7 @@
                     "uuid": "60c01e42-d5b3-477c-b58c-eb21fd6eea5a"
                 },
                 {
-                    "description": "封装 LED117",
+                    "description": "Footprint LED117",
                     "pos": {
                         "x": 54.93,
                         "y": 31.0
@@ -4113,7 +2928,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW17",
+                    "description": "Footprint SW17",
                     "pos": {
                         "x": 50.0,
                         "y": 31.0
@@ -4121,7 +2936,7 @@
                     "uuid": "60c01e42-d5b3-477c-b58c-eb21fd6eea5a"
                 },
                 {
-                    "description": "封装 R117",
+                    "description": "Footprint R117",
                     "pos": {
                         "x": 45.65,
                         "y": 36.1
@@ -4136,7 +2951,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED122",
+                    "description": "Footprint LED122",
                     "pos": {
                         "x": 145.0,
                         "y": 25.97
@@ -4144,7 +2959,7 @@
                     "uuid": "610b86d6-4fc3-4357-9fb5-0832246cf789"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -4159,7 +2974,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R165",
+                    "description": "Footprint R165",
                     "pos": {
                         "x": 235.65,
                         "y": 93.1
@@ -4167,7 +2982,7 @@
                     "uuid": "645b8d08-1701-42e0-ab3f-757093255717"
                 },
                 {
-                    "description": "封装 SW65",
+                    "description": "Footprint SW65",
                     "pos": {
                         "x": 240.0,
                         "y": 88.0
@@ -4182,7 +2997,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R111",
+                    "description": "Footprint R111",
                     "pos": {
                         "x": 206.65,
                         "y": 7.2
@@ -4190,7 +3005,7 @@
                     "uuid": "650fc5f5-8632-499c-a864-44ef6c4fb39a"
                 },
                 {
-                    "description": "封装 SW11",
+                    "description": "Footprint SW11",
                     "pos": {
                         "x": 202.0,
                         "y": 12.0
@@ -4205,7 +3020,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED105",
+                    "description": "Footprint LED105",
                     "pos": {
                         "x": 83.07,
                         "y": 12.0
@@ -4213,7 +3028,7 @@
                     "uuid": "65a2f9dc-127f-4596-b715-442e5039012c"
                 },
                 {
-                    "description": "封装 SW5",
+                    "description": "Footprint SW5",
                     "pos": {
                         "x": 88.0,
                         "y": 12.0
@@ -4228,7 +3043,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW54",
+                    "description": "Footprint SW54",
                     "pos": {
                         "x": 221.0,
                         "y": 69.0
@@ -4236,7 +3051,7 @@
                     "uuid": "65dee062-3aae-4a62-9b80-d5b779a269a9"
                 },
                 {
-                    "description": "封装 R154",
+                    "description": "Footprint R154",
                     "pos": {
                         "x": 216.65,
                         "y": 74.1
@@ -4251,7 +3066,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R118",
+                    "description": "Footprint R118",
                     "pos": {
                         "x": 64.65,
                         "y": 36.1
@@ -4259,7 +3074,7 @@
                     "uuid": "66663ad4-6f94-4c0d-859f-35b110bbab0e"
                 },
                 {
-                    "description": "封装 SW18",
+                    "description": "Footprint SW18",
                     "pos": {
                         "x": 69.0,
                         "y": 31.0
@@ -4274,7 +3089,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -4282,7 +3097,7 @@
                     "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -4297,7 +3112,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -4305,7 +3120,7 @@
                     "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
                 },
                 {
-                    "description": "封装 R2",
+                    "description": "Footprint R2",
                     "pos": {
                         "x": 131.0,
                         "y": 14.2
@@ -4320,7 +3135,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -4328,7 +3143,7 @@
                     "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
                 },
                 {
-                    "description": "封装 R107",
+                    "description": "Footprint R107",
                     "pos": {
                         "x": 119.85,
                         "y": 11.25
@@ -4343,7 +3158,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -4351,7 +3166,7 @@
                     "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
                 },
                 {
-                    "description": "封装 C6",
+                    "description": "Footprint C6",
                     "pos": {
                         "x": 132.8,
                         "y": 15.6
@@ -4366,7 +3181,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW7",
+                    "description": "Footprint SW7",
                     "pos": {
                         "x": 126.0,
                         "y": 12.0
@@ -4374,7 +3189,7 @@
                     "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
                 },
                 {
-                    "description": "封装 LED107",
+                    "description": "Footprint LED107",
                     "pos": {
                         "x": 126.0,
                         "y": 7.07
@@ -4389,7 +3204,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW4",
+                    "description": "Footprint SW4",
                     "pos": {
                         "x": 69.0,
                         "y": 12.0
@@ -4397,7 +3212,7 @@
                     "uuid": "68afa931-b365-4b27-9317-75d072979235"
                 },
                 {
-                    "description": "封装 LED104",
+                    "description": "Footprint LED104",
                     "pos": {
                         "x": 64.069999,
                         "y": 12.0
@@ -4412,7 +3227,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW4",
+                    "description": "Footprint SW4",
                     "pos": {
                         "x": 69.0,
                         "y": 12.0
@@ -4420,7 +3235,7 @@
                     "uuid": "68afa931-b365-4b27-9317-75d072979235"
                 },
                 {
-                    "description": "封装 R104",
+                    "description": "Footprint R104",
                     "pos": {
                         "x": 73.65,
                         "y": 7.2
@@ -4435,7 +3250,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW40",
+                    "description": "Footprint SW40",
                     "pos": {
                         "x": 221.0,
                         "y": 50.0
@@ -4443,7 +3258,7 @@
                     "uuid": "6933b915-4d86-405b-ad83-c02f22db3d7b"
                 },
                 {
-                    "description": "封装 R140",
+                    "description": "Footprint R140",
                     "pos": {
                         "x": 216.65,
                         "y": 55.1
@@ -4458,7 +3273,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED131",
+                    "description": "Footprint LED131",
                     "pos": {
                         "x": 54.93,
                         "y": 50.0
@@ -4466,7 +3281,7 @@
                     "uuid": "69acbd27-28d2-413f-92b8-24a69f185bcb"
                 },
                 {
-                    "description": "封装 SW31",
+                    "description": "Footprint SW31",
                     "pos": {
                         "x": 50.0,
                         "y": 50.0
@@ -4481,7 +3296,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R150",
+                    "description": "Footprint R150",
                     "pos": {
                         "x": 140.65,
                         "y": 74.1
@@ -4489,7 +3304,7 @@
                     "uuid": "6a27e488-773c-44dd-a3a0-8d7a0b15bb82"
                 },
                 {
-                    "description": "封装 SW50",
+                    "description": "Footprint SW50",
                     "pos": {
                         "x": 145.0,
                         "y": 69.0
@@ -4504,7 +3319,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW64",
+                    "description": "Footprint SW64",
                     "pos": {
                         "x": 221.0,
                         "y": 88.0
@@ -4512,7 +3327,7 @@
                     "uuid": "6a980993-7db7-42e8-be86-6f18f87e9f21"
                 },
                 {
-                    "description": "封装 LED164",
+                    "description": "Footprint LED164",
                     "pos": {
                         "x": 225.93,
                         "y": 88.0
@@ -4527,7 +3342,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW64",
+                    "description": "Footprint SW64",
                     "pos": {
                         "x": 221.0,
                         "y": 88.0
@@ -4535,7 +3350,7 @@
                     "uuid": "6a980993-7db7-42e8-be86-6f18f87e9f21"
                 },
                 {
-                    "description": "封装 R164",
+                    "description": "Footprint R164",
                     "pos": {
                         "x": 216.65,
                         "y": 93.1
@@ -4550,7 +3365,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C15",
+                    "description": "Footprint C15",
                     "pos": {
                         "x": 139.92,
                         "y": 17.4
@@ -4558,7 +3373,7 @@
                     "uuid": "6affaa79-8dca-4fd1-9858-07e39464505a"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -4573,7 +3388,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C15",
+                    "description": "Footprint C15",
                     "pos": {
                         "x": 139.92,
                         "y": 17.4
@@ -4581,7 +3396,7 @@
                     "uuid": "6affaa79-8dca-4fd1-9858-07e39464505a"
                 },
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -4596,7 +3411,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C15",
+                    "description": "Footprint C15",
                     "pos": {
                         "x": 139.92,
                         "y": 17.4
@@ -4604,7 +3419,7 @@
                     "uuid": "6affaa79-8dca-4fd1-9858-07e39464505a"
                 },
                 {
-                    "description": "封装 C5",
+                    "description": "Footprint C5",
                     "pos": {
                         "x": 141.1,
                         "y": 16.3
@@ -4619,7 +3434,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED119",
+                    "description": "Footprint LED119",
                     "pos": {
                         "x": 92.93,
                         "y": 31.0
@@ -4627,7 +3442,7 @@
                     "uuid": "6c29801b-7240-45e4-9579-6f8abdd4917a"
                 },
                 {
-                    "description": "封装 SW19",
+                    "description": "Footprint SW19",
                     "pos": {
                         "x": 88.0,
                         "y": 31.0
@@ -4642,7 +3457,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C21",
+                    "description": "Footprint C21",
                     "pos": {
                         "x": 130.6,
                         "y": 30.05
@@ -4650,7 +3465,7 @@
                     "uuid": "6c58f93f-68b6-474c-b29b-7b2fd813d772"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -4665,7 +3480,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED162",
+                    "description": "Footprint LED162",
                     "pos": {
                         "x": 187.93,
                         "y": 88.0
@@ -4673,7 +3488,7 @@
                     "uuid": "7060edf7-9573-499f-ad4c-6980c8730960"
                 },
                 {
-                    "description": "封装 SW62",
+                    "description": "Footprint SW62",
                     "pos": {
                         "x": 183.0,
                         "y": 88.0
@@ -4688,7 +3503,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW27",
+                    "description": "Footprint SW27",
                     "pos": {
                         "x": 240.0,
                         "y": 31.0
@@ -4696,7 +3511,7 @@
                     "uuid": "7196f6ff-e567-4b3f-bab5-9216829693bd"
                 },
                 {
-                    "description": "封装 LED127",
+                    "description": "Footprint LED127",
                     "pos": {
                         "x": 244.93,
                         "y": 31.0
@@ -4711,7 +3526,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW27",
+                    "description": "Footprint SW27",
                     "pos": {
                         "x": 240.0,
                         "y": 31.0
@@ -4719,7 +3534,7 @@
                     "uuid": "7196f6ff-e567-4b3f-bab5-9216829693bd"
                 },
                 {
-                    "description": "封装 R127",
+                    "description": "Footprint R127",
                     "pos": {
                         "x": 235.65,
                         "y": 36.1
@@ -4734,7 +3549,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 TP1",
+                    "description": "Footprint TP1",
                     "pos": {
                         "x": 107.0,
                         "y": 43.8
@@ -4742,7 +3557,7 @@
                     "uuid": "728414bc-6506-43f9-8a32-e0dcdfee9bcd"
                 },
                 {
-                    "description": "封装 SW34",
+                    "description": "Footprint SW34",
                     "pos": {
                         "x": 107.0,
                         "y": 50.0
@@ -4757,7 +3572,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 C13",
+                    "description": "Footprint C13",
                     "pos": {
                         "x": 128.6,
                         "y": 24.55
@@ -4765,7 +3580,7 @@
                     "uuid": "76c10a17-5e9f-4a87-a785-19f2295b1e54"
                 },
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -4780,7 +3595,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED123",
+                    "description": "Footprint LED123",
                     "pos": {
                         "x": 168.93,
                         "y": 31.0
@@ -4788,7 +3603,7 @@
                     "uuid": "77a624f6-a795-4b2d-8846-c2560b84ad67"
                 },
                 {
-                    "description": "封装 SW23",
+                    "description": "Footprint SW23",
                     "pos": {
                         "x": 164.0,
                         "y": 31.0
@@ -4803,7 +3618,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED138",
+                    "description": "Footprint LED138",
                     "pos": {
                         "x": 187.93,
                         "y": 50.0
@@ -4811,7 +3626,7 @@
                     "uuid": "77b60829-86fb-48f3-9463-722134ade924"
                 },
                 {
-                    "description": "封装 SW38",
+                    "description": "Footprint SW38",
                     "pos": {
                         "x": 183.0,
                         "y": 50.0
@@ -4826,7 +3641,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW52",
+                    "description": "Footprint SW52",
                     "pos": {
                         "x": 183.0,
                         "y": 69.0
@@ -4834,7 +3649,7 @@
                     "uuid": "7c144bb8-b2b2-42b9-9de0-219da836aa57"
                 },
                 {
-                    "description": "封装 R152",
+                    "description": "Footprint R152",
                     "pos": {
                         "x": 178.65,
                         "y": 74.1
@@ -4849,7 +3664,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R166",
+                    "description": "Footprint R166",
                     "pos": {
                         "x": 254.65,
                         "y": 93.1
@@ -4857,7 +3672,7 @@
                     "uuid": "7c6d32c3-05a6-4aef-8bad-075489c48ae0"
                 },
                 {
-                    "description": "封装 SW66",
+                    "description": "Footprint SW66",
                     "pos": {
                         "x": 259.0,
                         "y": 88.0
@@ -4872,7 +3687,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R115",
+                    "description": "Footprint R115",
                     "pos": {
                         "x": 16.65,
                         "y": 26.2
@@ -4880,7 +3695,7 @@
                     "uuid": "7caaf109-227f-4711-b569-c07b56f6e754"
                 },
                 {
-                    "description": "封装 SW15",
+                    "description": "Footprint SW15",
                     "pos": {
                         "x": 12.0,
                         "y": 31.0
@@ -4895,7 +3710,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW33",
+                    "description": "Footprint SW33",
                     "pos": {
                         "x": 88.0,
                         "y": 50.0
@@ -4903,7 +3718,7 @@
                     "uuid": "7d4b36ad-8543-4f16-8e2f-4b3ba58e8dd5"
                 },
                 {
-                    "description": "封装 R133",
+                    "description": "Footprint R133",
                     "pos": {
                         "x": 83.65,
                         "y": 55.1
@@ -4918,7 +3733,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW33",
+                    "description": "Footprint SW33",
                     "pos": {
                         "x": 88.0,
                         "y": 50.0
@@ -4926,7 +3741,7 @@
                     "uuid": "7d4b36ad-8543-4f16-8e2f-4b3ba58e8dd5"
                 },
                 {
-                    "description": "封装 TP5",
+                    "description": "Footprint TP5",
                     "pos": {
                         "x": 94.2,
                         "y": 43.8
@@ -4941,7 +3756,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW19",
+                    "description": "Footprint SW19",
                     "pos": {
                         "x": 88.0,
                         "y": 31.0
@@ -4949,7 +3764,7 @@
                     "uuid": "7d62fcdc-9d27-4409-a77d-ac58cb67c50d"
                 },
                 {
-                    "description": "封装 R119",
+                    "description": "Footprint R119",
                     "pos": {
                         "x": 83.65,
                         "y": 36.1
@@ -4964,7 +3779,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED103",
+                    "description": "Footprint LED103",
                     "pos": {
                         "x": 45.07,
                         "y": 12.0
@@ -4972,7 +3787,7 @@
                     "uuid": "7e7531dd-556b-44da-8e78-0e647e4b7a1e"
                 },
                 {
-                    "description": "封装 SW3",
+                    "description": "Footprint SW3",
                     "pos": {
                         "x": 50.0,
                         "y": 12.0
@@ -4987,7 +3802,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R112",
+                    "description": "Footprint R112",
                     "pos": {
                         "x": 225.65,
                         "y": 7.2
@@ -4995,7 +3810,7 @@
                     "uuid": "7fd31dcf-adc8-4683-8d13-e6f2ee979279"
                 },
                 {
-                    "description": "封装 SW12",
+                    "description": "Footprint SW12",
                     "pos": {
                         "x": 221.0,
                         "y": 12.0
@@ -5010,7 +3825,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5018,7 +3833,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 C19",
+                    "description": "Footprint C19",
                     "pos": {
                         "x": 141.0,
                         "y": 21.7
@@ -5033,7 +3848,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5041,7 +3856,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -5056,7 +3871,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5064,7 +3879,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 C14",
+                    "description": "Footprint C14",
                     "pos": {
                         "x": 136.65,
                         "y": 17.48
@@ -5079,7 +3894,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5087,7 +3902,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -5102,7 +3917,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5110,7 +3925,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 C17",
+                    "description": "Footprint C17",
                     "pos": {
                         "x": 140.68,
                         "y": 26.55
@@ -5125,7 +3940,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5133,7 +3948,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 C16",
+                    "description": "Footprint C16",
                     "pos": {
                         "x": 141.0,
                         "y": 20.1
@@ -5148,7 +3963,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 U1",
+                    "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
                         "y": 23.27
@@ -5156,7 +3971,7 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "封装 C11",
+                    "description": "Footprint C11",
                     "pos": {
                         "x": 128.8,
                         "y": 20.55
@@ -5171,7 +3986,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW31",
+                    "description": "Footprint SW31",
                     "pos": {
                         "x": 50.0,
                         "y": 50.0
@@ -5179,7 +3994,7 @@
                     "uuid": "82a4012a-0c11-4bdd-bf75-9c465fc1e8c6"
                 },
                 {
-                    "description": "封装 R131",
+                    "description": "Footprint R131",
                     "pos": {
                         "x": 45.65,
                         "y": 55.1
@@ -5194,7 +4009,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW20",
+                    "description": "Footprint SW20",
                     "pos": {
                         "x": 107.0,
                         "y": 31.0
@@ -5202,7 +4017,7 @@
                     "uuid": "84e59856-1b90-4c72-b7a5-f0e6b86f8a41"
                 },
                 {
-                    "description": "封装 R169",
+                    "description": "Footprint R169",
                     "pos": {
                         "x": 112.2,
                         "y": 35.2
@@ -5217,7 +4032,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW20",
+                    "description": "Footprint SW20",
                     "pos": {
                         "x": 107.0,
                         "y": 31.0
@@ -5225,7 +4040,7 @@
                     "uuid": "84e59856-1b90-4c72-b7a5-f0e6b86f8a41"
                 },
                 {
-                    "description": "封装 R120",
+                    "description": "Footprint R120",
                     "pos": {
                         "x": 102.65,
                         "y": 35.65
@@ -5240,7 +4055,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW20",
+                    "description": "Footprint SW20",
                     "pos": {
                         "x": 107.0,
                         "y": 31.0
@@ -5248,7 +4063,7 @@
                     "uuid": "84e59856-1b90-4c72-b7a5-f0e6b86f8a41"
                 },
                 {
-                    "description": "封装 U5",
+                    "description": "Footprint U5",
                     "pos": {
                         "x": 112.4,
                         "y": 25.6
@@ -5263,7 +4078,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 FB1",
+                    "description": "Footprint FB1",
                     "pos": {
                         "x": 146.25,
                         "y": 23.8
@@ -5271,7 +4086,7 @@
                     "uuid": "86646a05-9761-4349-b76a-1a93b0c62801"
                 },
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -5286,7 +4101,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW42",
+                    "description": "Footprint SW42",
                     "pos": {
                         "x": 259.0,
                         "y": 50.0
@@ -5294,7 +4109,7 @@
                     "uuid": "892d2fa9-be8c-4890-9883-6e98b7c41c46"
                 },
                 {
-                    "description": "封装 R142",
+                    "description": "Footprint R142",
                     "pos": {
                         "x": 254.65,
                         "y": 55.1
@@ -5309,7 +4124,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW42",
+                    "description": "Footprint SW42",
                     "pos": {
                         "x": 259.0,
                         "y": 50.0
@@ -5317,7 +4132,7 @@
                     "uuid": "892d2fa9-be8c-4890-9883-6e98b7c41c46"
                 },
                 {
-                    "description": "封装 LED142",
+                    "description": "Footprint LED142",
                     "pos": {
                         "x": 263.93,
                         "y": 50.0
@@ -5332,7 +4147,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED144",
+                    "description": "Footprint LED144",
                     "pos": {
                         "x": 35.93,
                         "y": 69.0
@@ -5340,7 +4155,7 @@
                     "uuid": "8b5cc530-bd9f-43f3-9360-4a975e7b6383"
                 },
                 {
-                    "description": "封装 SW44",
+                    "description": "Footprint SW44",
                     "pos": {
                         "x": 31.0,
                         "y": 69.0
@@ -5355,7 +4170,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW46",
+                    "description": "Footprint SW46",
                     "pos": {
                         "x": 69.0,
                         "y": 69.0
@@ -5363,7 +4178,7 @@
                     "uuid": "8ce33140-d5f0-420b-824f-b0932ef3c3cd"
                 },
                 {
-                    "description": "封装 LED146",
+                    "description": "Footprint LED146",
                     "pos": {
                         "x": 73.93,
                         "y": 69.0
@@ -5378,7 +4193,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW46",
+                    "description": "Footprint SW46",
                     "pos": {
                         "x": 69.0,
                         "y": 69.0
@@ -5386,7 +4201,7 @@
                     "uuid": "8ce33140-d5f0-420b-824f-b0932ef3c3cd"
                 },
                 {
-                    "description": "封装 R146",
+                    "description": "Footprint R146",
                     "pos": {
                         "x": 64.65,
                         "y": 74.1
@@ -5401,7 +4216,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R123",
+                    "description": "Footprint R123",
                     "pos": {
                         "x": 159.65,
                         "y": 36.1
@@ -5409,7 +4224,7 @@
                     "uuid": "8df9d3b5-7124-4f78-a30e-1f8dda59c980"
                 },
                 {
-                    "description": "封装 SW23",
+                    "description": "Footprint SW23",
                     "pos": {
                         "x": 164.0,
                         "y": 31.0
@@ -5424,7 +4239,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED129",
+                    "description": "Footprint LED129",
                     "pos": {
                         "x": 7.07,
                         "y": 50.0
@@ -5432,7 +4247,7 @@
                     "uuid": "935c8c28-197b-4c92-bd61-c971e00dc4f7"
                 },
                 {
-                    "description": "封装 SW29",
+                    "description": "Footprint SW29",
                     "pos": {
                         "x": 12.0,
                         "y": 50.0
@@ -5447,7 +4262,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R136",
+                    "description": "Footprint R136",
                     "pos": {
                         "x": 140.65,
                         "y": 55.1
@@ -5455,7 +4270,7 @@
                     "uuid": "9831c85b-a44c-4e15-b5d7-b5c54d4369f8"
                 },
                 {
-                    "description": "封装 SW36",
+                    "description": "Footprint SW36",
                     "pos": {
                         "x": 145.0,
                         "y": 50.0
@@ -5470,7 +4285,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW55",
+                    "description": "Footprint SW55",
                     "pos": {
                         "x": 240.0,
                         "y": 69.0
@@ -5478,7 +4293,7 @@
                     "uuid": "98fbbd10-99ac-4d3b-a9d6-acf051daadc6"
                 },
                 {
-                    "description": "封装 R155",
+                    "description": "Footprint R155",
                     "pos": {
                         "x": 235.65,
                         "y": 74.1
@@ -5493,7 +4308,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -5501,7 +4316,7 @@
                     "uuid": "99161c4c-d98f-456d-844a-501620ba458d"
                 },
                 {
-                    "description": "封装 C14",
+                    "description": "Footprint C14",
                     "pos": {
                         "x": 136.65,
                         "y": 17.48
@@ -5516,7 +4331,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -5524,7 +4339,7 @@
                     "uuid": "99161c4c-d98f-456d-844a-501620ba458d"
                 },
                 {
-                    "description": "封装 C5",
+                    "description": "Footprint C5",
                     "pos": {
                         "x": 141.1,
                         "y": 16.3
@@ -5539,7 +4354,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW8",
+                    "description": "Footprint SW8",
                     "pos": {
                         "x": 145.0,
                         "y": 12.0
@@ -5547,7 +4362,7 @@
                     "uuid": "99161c4c-d98f-456d-844a-501620ba458d"
                 },
                 {
-                    "description": "封装 R5",
+                    "description": "Footprint R5",
                     "pos": {
                         "x": 137.58,
                         "y": 14.78
@@ -5562,7 +4377,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW65",
+                    "description": "Footprint SW65",
                     "pos": {
                         "x": 240.0,
                         "y": 88.0
@@ -5570,7 +4385,7 @@
                     "uuid": "9cff792f-89e0-4c21-8e69-95d46c01a6d8"
                 },
                 {
-                    "description": "封装 LED165",
+                    "description": "Footprint LED165",
                     "pos": {
                         "x": 244.93,
                         "y": 88.0
@@ -5585,7 +4400,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R157",
+                    "description": "Footprint R157",
                     "pos": {
                         "x": 7.2,
                         "y": 83.2
@@ -5593,7 +4408,7 @@
                     "uuid": "9dc07e17-8957-4a0a-9a0f-3f8913ed4cd0"
                 },
                 {
-                    "description": "封装 SW57",
+                    "description": "Footprint SW57",
                     "pos": {
                         "x": 12.0,
                         "y": 88.0
@@ -5608,7 +4423,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED139",
+                    "description": "Footprint LED139",
                     "pos": {
                         "x": 206.93,
                         "y": 50.0
@@ -5616,7 +4431,7 @@
                     "uuid": "9e5c160d-7014-4223-a294-f1a456a4be03"
                 },
                 {
-                    "description": "封装 SW39",
+                    "description": "Footprint SW39",
                     "pos": {
                         "x": 202.0,
                         "y": 50.0
@@ -5631,7 +4446,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED166",
+                    "description": "Footprint LED166",
                     "pos": {
                         "x": 263.93,
                         "y": 88.0
@@ -5639,7 +4454,7 @@
                     "uuid": "9ebad0a1-bef9-4074-ad33-0fc5c909c608"
                 },
                 {
-                    "description": "封装 SW66",
+                    "description": "Footprint SW66",
                     "pos": {
                         "x": 259.0,
                         "y": 88.0
@@ -5654,7 +4469,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R160",
+                    "description": "Footprint R160",
                     "pos": {
                         "x": 64.65,
                         "y": 93.1
@@ -5662,7 +4477,7 @@
                     "uuid": "a020f7bd-2edc-4407-8713-23e408a0e72a"
                 },
                 {
-                    "description": "封装 SW60",
+                    "description": "Footprint SW60",
                     "pos": {
                         "x": 69.0,
                         "y": 88.0
@@ -5677,7 +4492,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW63",
+                    "description": "Footprint SW63",
                     "pos": {
                         "x": 202.0,
                         "y": 88.0
@@ -5685,7 +4500,7 @@
                     "uuid": "aee88d8c-7ab1-47c9-a6c7-ed9a9b6e2803"
                 },
                 {
-                    "description": "封装 R163",
+                    "description": "Footprint R163",
                     "pos": {
                         "x": 197.65,
                         "y": 93.1
@@ -5700,7 +4515,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R103",
+                    "description": "Footprint R103",
                     "pos": {
                         "x": 54.65,
                         "y": 7.2
@@ -5708,7 +4523,7 @@
                     "uuid": "b1a21370-6a4c-4b94-b8e2-151e57446c86"
                 },
                 {
-                    "description": "封装 SW3",
+                    "description": "Footprint SW3",
                     "pos": {
                         "x": 50.0,
                         "y": 12.0
@@ -5723,7 +4538,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED160",
+                    "description": "Footprint LED160",
                     "pos": {
                         "x": 73.93,
                         "y": 88.0
@@ -5731,7 +4546,7 @@
                     "uuid": "b327a84f-5f1d-4fbd-89b4-5fde3d2d140e"
                 },
                 {
-                    "description": "封装 SW60",
+                    "description": "Footprint SW60",
                     "pos": {
                         "x": 69.0,
                         "y": 88.0
@@ -5746,7 +4561,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R125",
+                    "description": "Footprint R125",
                     "pos": {
                         "x": 197.65,
                         "y": 36.1
@@ -5754,7 +4569,7 @@
                     "uuid": "c36c74ba-f012-4e1d-8575-033fcce60045"
                 },
                 {
-                    "description": "封装 SW25",
+                    "description": "Footprint SW25",
                     "pos": {
                         "x": 202.0,
                         "y": 31.0
@@ -5769,7 +4584,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW22",
+                    "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
                         "y": 31.0
@@ -5777,7 +4592,7 @@
                     "uuid": "ca87398a-e6b9-4e50-a0ec-652823f6ad2f"
                 },
                 {
-                    "description": "封装 C17",
+                    "description": "Footprint C17",
                     "pos": {
                         "x": 140.68,
                         "y": 26.55
@@ -5792,7 +4607,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW68",
+                    "description": "Footprint SW68",
                     "pos": {
                         "x": 164.0,
                         "y": 88.0
@@ -5800,7 +4615,7 @@
                     "uuid": "cbfaf02b-821d-4d33-a8a4-4bcdf2ea827f"
                 },
                 {
-                    "description": "封装 R168",
+                    "description": "Footprint R168",
                     "pos": {
                         "x": 159.65,
                         "y": 93.1
@@ -5815,7 +4630,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED156",
+                    "description": "Footprint LED156",
                     "pos": {
                         "x": 263.93,
                         "y": 69.0
@@ -5823,7 +4638,7 @@
                     "uuid": "cf8544a3-ac6d-49bd-91ac-98db2379d225"
                 },
                 {
-                    "description": "封装 SW56",
+                    "description": "Footprint SW56",
                     "pos": {
                         "x": 259.0,
                         "y": 69.0
@@ -5838,7 +4653,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 LED134",
+                    "description": "Footprint LED134",
                     "pos": {
                         "x": 111.93,
                         "y": 50.0
@@ -5846,7 +4661,7 @@
                     "uuid": "d234b180-119f-4274-8110-f9b50ee0b920"
                 },
                 {
-                    "description": "封装 SW34",
+                    "description": "Footprint SW34",
                     "pos": {
                         "x": 107.0,
                         "y": 50.0
@@ -5861,7 +4676,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW34",
+                    "description": "Footprint SW34",
                     "pos": {
                         "x": 107.0,
                         "y": 50.0
@@ -5869,7 +4684,7 @@
                     "uuid": "d9303e58-ffb6-4662-98ce-8100a8c6b361"
                 },
                 {
-                    "description": "封装 TP3",
+                    "description": "Footprint TP3",
                     "pos": {
                         "x": 99.85,
                         "y": 43.05
@@ -5884,7 +4699,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R144",
+                    "description": "Footprint R144",
                     "pos": {
                         "x": 26.65,
                         "y": 74.1
@@ -5892,7 +4707,7 @@
                     "uuid": "e21e70c5-214c-43da-9577-496bbab1f80f"
                 },
                 {
-                    "description": "封装 SW44",
+                    "description": "Footprint SW44",
                     "pos": {
                         "x": 31.0,
                         "y": 69.0
@@ -5907,7 +4722,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 SW43",
+                    "description": "Footprint SW43",
                     "pos": {
                         "x": 12.0,
                         "y": 69.0
@@ -5915,7 +4730,7 @@
                     "uuid": "e2b9f92f-0c24-463e-87c3-b69e70c1a6c0"
                 },
                 {
-                    "description": "封装 R143",
+                    "description": "Footprint R143",
                     "pos": {
                         "x": 16.65,
                         "y": 64.2
@@ -5930,7 +4745,7 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "封装 R139",
+                    "description": "Footprint R139",
                     "pos": {
                         "x": 197.65,
                         "y": 55.1
@@ -5938,7 +4753,7 @@
                     "uuid": "f7532d8e-05ea-4892-8b8e-cde3ea0ceedd"
                 },
                 {
-                    "description": "封装 SW39",
+                    "description": "Footprint SW39",
                     "pos": {
                         "x": 202.0,
                         "y": 50.0
@@ -5950,27 +4765,484 @@
             "type": "courtyards_overlap"
         },
         {
-            "description": "Silkscreen clearance",
+            "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Y1 的 线段, 位于 F.Silkscreen",
+                    "description": "Track [3V3] on F.Cu, length 0.6500 mm",
                     "pos": {
-                        "x": 131.84,
-                        "y": 28.41
+                        "x": 141.75,
+                        "y": 22.3
                     },
-                    "uuid": "100f9aed-28b9-488d-9e05-9bdf5b76e891"
-                },
-                {
-                    "description": "U1 的 线段, 位于 F.Silkscreen",
-                    "pos": {
-                        "x": 139.91,
-                        "y": 28.38
-                    },
-                    "uuid": "e56e4a7c-6ae7-4491-98d0-feceefa4f455"
+                    "uuid": "2ea464dc-e1b2-4ae1-af68-1fe0cfe701f9"
                 }
             ],
             "severity": "warning",
-            "type": "silk_overlap"
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_58] on In1.Cu, length 0.4073 mm",
+                    "pos": {
+                        "x": 132.24,
+                        "y": 25.886
+                    },
+                    "uuid": "051e0d01-1bc2-4535-9bdb-3758533db5b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_58] on In1.Cu, length 0.7128 mm",
+                    "pos": {
+                        "x": 130.548,
+                        "y": 32.491999
+                    },
+                    "uuid": "eb855bc8-1979-43aa-a05c-350f2d05ed11"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBUS] on F.Cu, length 2.2627 mm",
+                    "pos": {
+                        "x": 113.7,
+                        "y": 15.35
+                    },
+                    "uuid": "331c3d0e-ce12-443b-b6aa-df055f11dc26"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_16] on In2.Cu, length 0.0707 mm",
+                    "pos": {
+                        "x": 121.0,
+                        "y": 21.95
+                    },
+                    "uuid": "392efc31-6613-4607-a4af-b02ee5aa0fd1"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_16] on In2.Cu, length 2.5500 mm",
+                    "pos": {
+                        "x": 129.949999,
+                        "y": 20.9
+                    },
+                    "uuid": "a626fd13-2eb4-4664-a5ba-d51a05a95ec7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_28] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 138.8,
+                        "y": 19.28
+                    },
+                    "uuid": "19c4f78d-5670-4965-b72e-405177cc37b5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_21] on In1.Cu, length 0.9899 mm",
+                    "pos": {
+                        "x": 130.3,
+                        "y": 27.5
+                    },
+                    "uuid": "5f2c385d-553e-4a60-865f-c6c15951ad06"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_10] on In2.Cu, length 0.3394 mm",
+                    "pos": {
+                        "x": 139.72,
+                        "y": 18.24
+                    },
+                    "uuid": "947b460b-fa6d-4e0b-bdd6-90d307cac0b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_10] on In2.Cu, length 4.6400 mm",
+                    "pos": {
+                        "x": 150.36,
+                        "y": 21.68
+                    },
+                    "uuid": "d74d8471-79fc-4662-be1d-6348b3a789fe"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_17] on F.Cu, length 1.1314 mm",
+                    "pos": {
+                        "x": 119.7651,
+                        "y": 24.7251
+                    },
+                    "uuid": "42e74eaf-523e-4e3c-8c69-1e3cb1318949"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_17] on B.Cu, length 0.1830 mm",
+                    "pos": {
+                        "x": 125.726,
+                        "y": 25.076
+                    },
+                    "uuid": "05950091-5468-40da-9c2b-795b235341a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_04] on In1.Cu, length 0.0177 mm",
+                    "pos": {
+                        "x": 130.75,
+                        "y": 19.6125
+                    },
+                    "uuid": "023a6557-ac40-4658-83d1-12deb3e8e88f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_64] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 139.68,
+                        "y": 26.08
+                    },
+                    "uuid": "12e2538f-a706-4cea-a77f-1b34ba354cfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_01] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 20.47
+                    },
+                    "uuid": "04280c81-6da9-4199-9714-1bc3aa8f6179"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_33] on In2.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 135.9847,
+                        "y": 27.5
+                    },
+                    "uuid": "de7b0e5f-15a3-41c2-88fa-6a831dcc8590"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_46] on F.Cu, length 5.9397 mm",
+                    "pos": {
+                        "x": 117.4066,
+                        "y": 32.1
+                    },
+                    "uuid": "9d892b49-cbfa-4468-95e5-9d96d52e1bb6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_46] on F.Cu, length 0.4500 mm",
+                    "pos": {
+                        "x": 128.25,
+                        "y": 26.1
+                    },
+                    "uuid": "dd425e9b-05dd-444f-85cb-0369b8622d8c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_43] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 130.08,
+                        "y": 24.48
+                    },
+                    "uuid": "d670a977-61b0-442b-bec5-feb19cb0872f"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on F.Cu, length 10.6349 mm",
+                    "pos": {
+                        "x": 112.9986,
+                        "y": 35.8686
+                    },
+                    "uuid": "660bc6ac-6300-4b92-8bc4-c58aced9bf22"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 124.6,
+                        "y": 21.68
+                    },
+                    "uuid": "bfe742c1-a61d-46a6-aac0-8832b6bbd532"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_60] on F.Cu, length 0.0943 mm",
+                    "pos": {
+                        "x": 131.199999,
+                        "y": 28.19
+                    },
+                    "uuid": "b0bcd8a9-5780-4a90-9f53-09e69ebb19fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_60] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 131.1,
+                        "y": 27.5
+                    },
+                    "uuid": "9fb3eff1-9cf9-46b7-894a-57061a4de78a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_44] on B.Cu, length 0.0894 mm",
+                    "pos": {
+                        "x": 119.0,
+                        "y": 25.4
+                    },
+                    "uuid": "0e5c9a6e-2ab0-47b4-9255-39e50ed16b87"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_44] on B.Cu, length 1.4142 mm",
+                    "pos": {
+                        "x": 130.699999,
+                        "y": 24.4
+                    },
+                    "uuid": "a8b1a35b-0f48-4ade-ac2e-da37a229ce6b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_61] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 134.0,
+                        "y": 27.28
+                    },
+                    "uuid": "e0bad513-1af2-480a-ad50-a258e7c81cc7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_61] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 133.1364,
+                        "y": 34.0964
+                    },
+                    "uuid": "ff15337f-6573-4e6c-bf41-fd30298816de"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_62] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 137.6,
+                        "y": 27.07
+                    },
+                    "uuid": "6cfce10b-4ebc-46a9-bbf9-aa2214e1950c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_66] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 138.6,
+                        "y": 24.47
+                    },
+                    "uuid": "d8c639e6-440d-46a0-9364-a172bf71a2db"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [KEY_38] on F.Cu, length 0.5657 mm",
+                    "pos": {
+                        "x": 138.6,
+                        "y": 23.67
+                    },
+                    "uuid": "4692c18f-a3c4-474e-b8ed-1ae4200f3cd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_55] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 139.52,
+                        "y": 23.68
+                    },
+                    "uuid": "9c9f40e5-213b-4f71-a058-106293de08d5"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [KEY_42] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 139.92,
+                        "y": 21.28
+                    },
+                    "uuid": "aea9f2f2-d978-40a1-a3c7-bb04cd5dcde7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
         }
     ]
 }
