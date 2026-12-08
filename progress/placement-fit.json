@@ -1,0 +1,2330 @@
+{
+  "pcb_sha256": "c00df8616438fe39e08769143a530ad908b98ed8fce150688e45ea83909a7774",
+  "board_edge_segments": 426,
+  "fixed_datums": {
+    "outline_sha256": "0110535deac9559b401fbe085a7e7b0c66eb1617def232745526de285674462f",
+    "fixed_hole_sha256": "655171c318be5c8814b0aa8d72ecc26506dc871f754362e3309ba127dfd9568f",
+    "fixed_placements_sha256": "10692722a4172a75a505a89c0297b0748219a3d03431c6e000ea29b2e7e29edd",
+    "board_thickness_mm": 0.8,
+    "switches": 68,
+    "mounting_holes": 9,
+    "fixed_through_drills": 217
+  },
+  "upper_step_sha256": "b9760831dd0b3aa0c987498ddf8cee564613418d221e7dec29fa9a05f2a0a65c",
+  "base_step_sha256": "281538cc51faf7ef93ed68bff0819d0aca05d2014ea57d2eb4bb57bbc67f1d48",
+  "pcb_bounding_box_xyz_mm": [
+    260.6,
+    89.2,
+    0.8
+  ],
+  "supported_mounting_order": "Lift with the bottom open and no switches or stabilizers installed. Slide 0.40 mm toward rear at Z4.05, raise to Z4.10, then install switches.",
+  "pcb_slide_sample_gaps_mm": [
+    [
+      0.0,
+      0.15
+    ],
+    [
+      0.1,
+      0.15
+    ],
+    [
+      0.2,
+      0.15
+    ],
+    [
+      0.30000000000000004,
+      0.15
+    ],
+    [
+      0.4,
+      0.15
+    ]
+  ],
+  "pcb_slide_certified_minimum_gap_mm": 0.15,
+  "pcb_slide_proof_basis": "The trimmed laminate is wholly inside the previously checked outline at every pose along the same installation path. The closed recesses begin at Z4.20 mm. The PCB substrate is at Z4.05 while it slides, and rises to Z4.10 when seated.",
+  "component_models": "Drawing/package envelopes, including 0.05 mm seated allowance for SMD.",
+  "backside_component_count": 0,
+  "key_backlight": {
+    "led_count": 68,
+    "led_recess_radial_offset_mm": 4.93,
+    "led_recess_opening_mm": [
+      2.8,
+      5.5
+    ],
+    "placement_allowance_mm": 0.1,
+    "package_seating_allowance_mm": 0.05,
+    "minimum_nominal_envelope_clearance_mm": {
+      "radial": 0.15,
+      "tangential": 0.5,
+      "vertical": 0.7
+    },
+    "optical_scope": "The original plate openings and the aluminum skirts limit upward light to the gaps between keys. This check measures placement and package clearance.",
+    "sites": {
+      "LED101": {
+        "switch": "SW1",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          7.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED102": {
+        "switch": "SW2",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          26.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED103": {
+        "switch": "SW3",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          45.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED104": {
+        "switch": "SW4",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          64.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED105": {
+        "switch": "SW5",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          83.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED106": {
+        "switch": "SW6",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          102.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED107": {
+        "switch": "SW7",
+        "switch_angle_deg": 90.0,
+        "led_angle_deg": 180.0,
+        "native_xy_mm": [
+          126.0,
+          7.07
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED108": {
+        "switch": "SW8",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": 0.0,
+        "native_xy_mm": [
+          139.77,
+          13.7
+        ],
+        "offset_from_window_center_mm": [
+          0.3,
+          -1.7
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.15,
+          "tangential": 0.5,
+          "vertical": 0.7
+        }
+      },
+      "LED109": {
+        "switch": "SW9",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          159.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED110": {
+        "switch": "SW10",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          178.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED111": {
+        "switch": "SW11",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          197.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED112": {
+        "switch": "SW12",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          216.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED113": {
+        "switch": "SW13",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          235.07,
+          12.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED114": {
+        "switch": "SW14",
+        "switch_angle_deg": 90.0,
+        "led_angle_deg": 180.0,
+        "native_xy_mm": [
+          259.0,
+          7.07
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED115": {
+        "switch": "SW15",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          7.07,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED116": {
+        "switch": "SW16",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          35.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED117": {
+        "switch": "SW17",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          54.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED118": {
+        "switch": "SW18",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          73.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED119": {
+        "switch": "SW19",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          92.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED120": {
+        "switch": "SW20",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          112.18,
+          30.75
+        ],
+        "offset_from_window_center_mm": [
+          0.25,
+          -0.25
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.6,
+          "tangential": 1.55,
+          "vertical": 0.7
+        }
+      },
+      "LED121": {
+        "switch": "SW21",
+        "switch_angle_deg": 90.0,
+        "led_angle_deg": 180.0,
+        "native_xy_mm": [
+          126.0,
+          26.13
+        ],
+        "offset_from_window_center_mm": [
+          -0.06,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.79,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED122": {
+        "switch": "SW22",
+        "switch_angle_deg": 90.0,
+        "led_angle_deg": 180.0,
+        "native_xy_mm": [
+          145.0,
+          25.97
+        ],
+        "offset_from_window_center_mm": [
+          0.1,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.75,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED123": {
+        "switch": "SW23",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          168.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED124": {
+        "switch": "SW24",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          187.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED125": {
+        "switch": "SW25",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          206.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED126": {
+        "switch": "SW26",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          225.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED127": {
+        "switch": "SW27",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          244.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED128": {
+        "switch": "SW28",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          263.93,
+          31.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED129": {
+        "switch": "SW29",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          7.07,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED130": {
+        "switch": "SW30",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          35.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED131": {
+        "switch": "SW31",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          54.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED132": {
+        "switch": "SW32",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          73.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED133": {
+        "switch": "SW33",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          92.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED134": {
+        "switch": "SW34",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          111.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED135": {
+        "switch": "SW35",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          130.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED136": {
+        "switch": "SW36",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          149.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED137": {
+        "switch": "SW37",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          169.13,
+          50.7
+        ],
+        "offset_from_window_center_mm": [
+          0.2,
+          0.7
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.65,
+          "tangential": 1.1,
+          "vertical": 0.7
+        }
+      },
+      "LED138": {
+        "switch": "SW38",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          187.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED139": {
+        "switch": "SW39",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          206.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED140": {
+        "switch": "SW40",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          225.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED141": {
+        "switch": "SW41",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          244.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED142": {
+        "switch": "SW42",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          263.93,
+          50.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED143": {
+        "switch": "SW43",
+        "switch_angle_deg": 180.0,
+        "led_angle_deg": -90.0,
+        "native_xy_mm": [
+          7.07,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          -0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED144": {
+        "switch": "SW44",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          35.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED145": {
+        "switch": "SW45",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          54.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED146": {
+        "switch": "SW46",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          73.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED147": {
+        "switch": "SW47",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          92.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED148": {
+        "switch": "SW48",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          111.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED149": {
+        "switch": "SW49",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          130.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED150": {
+        "switch": "SW50",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          149.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED151": {
+        "switch": "SW51",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          168.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED152": {
+        "switch": "SW52",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          187.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED153": {
+        "switch": "SW53",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          206.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED154": {
+        "switch": "SW54",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          225.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED155": {
+        "switch": "SW55",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          244.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED156": {
+        "switch": "SW56",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          263.93,
+          69.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED157": {
+        "switch": "SW57",
+        "switch_angle_deg": -90.0,
+        "led_angle_deg": 0.0,
+        "native_xy_mm": [
+          12.0,
+          92.93
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED158": {
+        "switch": "SW58",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          35.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED159": {
+        "switch": "SW59",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          54.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED160": {
+        "switch": "SW60",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          73.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED161": {
+        "switch": "SW61",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          111.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED162": {
+        "switch": "SW62",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          187.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED163": {
+        "switch": "SW63",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          206.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED164": {
+        "switch": "SW64",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          225.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED165": {
+        "switch": "SW65",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          244.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED166": {
+        "switch": "SW66",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          263.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED167": {
+        "switch": "SW67",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          149.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      },
+      "LED168": {
+        "switch": "SW68",
+        "switch_angle_deg": 0.0,
+        "led_angle_deg": 90.0,
+        "native_xy_mm": [
+          168.93,
+          88.0
+        ],
+        "offset_from_window_center_mm": [
+          0.0,
+          0.0
+        ],
+        "nominal_envelope_clearance_mm": {
+          "radial": 0.85,
+          "tangential": 1.8,
+          "vertical": 0.7
+        }
+      }
+    }
+  },
+  "package_count_including_usb_shapes": 196,
+  "populated_pcb_upper_overlap_mm3": {
+    "mounted": 0,
+    "lift": 0,
+    "slide": 0,
+    "rise": 0
+  },
+  "component_and_connector_clearance_mm": {
+    "LED168": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW68_base"
+    },
+    "LED151": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW51_base"
+    },
+    "Y1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.55,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED147": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW47_base"
+    },
+    "C4": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.45,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "LED108": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "R132": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW32_base"
+    },
+    "LED114": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW14_base"
+    },
+    "R161": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW61_base"
+    },
+    "LED112": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW12_base"
+    },
+    "LED153": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW53_base"
+    },
+    "C8": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R138": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW38_base"
+    },
+    "R122": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R151": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW51_base"
+    },
+    "R141": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW41_base"
+    },
+    "R1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "LED143": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW43_base"
+    },
+    "R129": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW29_base"
+    },
+    "LED161": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW61_base"
+    },
+    "R6": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "LED152": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW52_base"
+    },
+    "C2": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.1,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "R113": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW13_base"
+    },
+    "R162": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW62_base"
+    },
+    "TP2": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 2.050006,
+      "nearest_hardware_feature": "SW34_base"
+    },
+    "R128": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW28_base"
+    },
+    "LED115": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW15_base"
+    },
+    "C22": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "R108": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "R158": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW58_base"
+    },
+    "R137": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW37_base"
+    },
+    "LED113": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW13_base"
+    },
+    "LED140": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW40_base"
+    },
+    "LED106": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW6_base"
+    },
+    "R156": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW56_base"
+    },
+    "LED157": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW57_base"
+    },
+    "R167": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW67_base"
+    },
+    "TP6": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.37,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "TP4": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 2.362737,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "LED136": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW36_base"
+    },
+    "R147": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW47_base"
+    },
+    "LED1": {
+      "base_gap_lower_bound_mm": 2.6
+    },
+    "LED141": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW41_base"
+    },
+    "R134": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW34_base"
+    },
+    "R4": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.835245,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "R106": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW6_base"
+    },
+    "LED154": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW54_base"
+    },
+    "LED133": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "LED150": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW50_base"
+    },
+    "LED135": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW35_base"
+    },
+    "LED111": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW11_base"
+    },
+    "LED101": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW1_base"
+    },
+    "TP9": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.37,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "R101": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW1_base"
+    },
+    "LED163": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW63_base"
+    },
+    "C10": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.983933,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "TP7": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.932248,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED132": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW32_base"
+    },
+    "LED118": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW18_base"
+    },
+    "C20": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "LED120": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW20_base"
+    },
+    "C9": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.976281,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R153": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW53_base"
+    },
+    "C101": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW20_base"
+    },
+    "TP8": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 2.125447,
+      "nearest_hardware_feature": "SW6_base"
+    },
+    "C28": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.009022,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "LED158": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW58_base"
+    },
+    "LED125": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW25_base"
+    },
+    "R9": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 2.172125,
+      "nearest_hardware_feature": "SW16_base"
+    },
+    "LED128": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW28_base"
+    },
+    "R105": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW5_base"
+    },
+    "LED155": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW55_base"
+    },
+    "C18": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.838525,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R109": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW9_base"
+    },
+    "LED122": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R135": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW35_base"
+    },
+    "C12": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "R165": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW65_base"
+    },
+    "R111": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW11_base"
+    },
+    "LED105": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW5_base"
+    },
+    "R118": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW18_base"
+    },
+    "C1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.953779,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "LED131": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW31_base"
+    },
+    "R150": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW50_base"
+    },
+    "C15": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "LED119": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW19_base"
+    },
+    "C21": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "C26": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "R126": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW26_base"
+    },
+    "LED162": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW62_base"
+    },
+    "LED137": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW37_base"
+    },
+    "R124": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW24_base"
+    },
+    "TP1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.37,
+      "nearest_hardware_feature": "SW34_base"
+    },
+    "R114": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW14_base"
+    },
+    "LED104": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW4_base"
+    },
+    "C27": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "C13": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED123": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW23_base"
+    },
+    "LED138": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW38_base"
+    },
+    "LED117": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW17_base"
+    },
+    "R166": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW66_base"
+    },
+    "R115": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW15_base"
+    },
+    "LED103": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW3_base"
+    },
+    "R112": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW12_base"
+    },
+    "U1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base",
+      "upper_gap_mm": 1.25
+    },
+    "R133": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "LED164": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW64_base"
+    },
+    "FB1": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "LED110": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW10_base"
+    },
+    "R121": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED144": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW44_base"
+    },
+    "R2": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "C19": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 2.206383,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R169": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW20_base"
+    },
+    "R123": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW23_base"
+    },
+    "R142": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW42_base"
+    },
+    "U3": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.975,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "LED129": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW29_base"
+    },
+    "R107": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "R136": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW36_base"
+    },
+    "C102": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.522539,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED127": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW27_base"
+    },
+    "R104": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW4_base"
+    },
+    "LED149": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW49_base"
+    },
+    "LED146": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW46_base"
+    },
+    "R157": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW57_base"
+    },
+    "LED139": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW39_base"
+    },
+    "LED166": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW66_base"
+    },
+    "U4": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.873106,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "R160": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW60_base"
+    },
+    "LED130": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW30_base"
+    },
+    "R149": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW49_base"
+    },
+    "R119": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW19_base"
+    },
+    "C14": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.152443,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "R102": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW2_base"
+    },
+    "R131": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW31_base"
+    },
+    "R159": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW59_base"
+    },
+    "R103": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW3_base"
+    },
+    "R127": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW27_base"
+    },
+    "LED160": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW60_base"
+    },
+    "R145": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW45_base"
+    },
+    "LED126": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW26_base"
+    },
+    "R163": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW63_base"
+    },
+    "R164": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW64_base"
+    },
+    "LED148": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW48_base"
+    },
+    "LED102": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW2_base"
+    },
+    "LED116": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW16_base"
+    },
+    "R125": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW25_base"
+    },
+    "C6": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "LED107": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "C5": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.45,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "LED159": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW59_base"
+    },
+    "R5": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.774935,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "LED156": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW56_base"
+    },
+    "LED145": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW45_base"
+    },
+    "C7": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.078483,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED134": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW34_base"
+    },
+    "LED167": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW67_base"
+    },
+    "R140": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW40_base"
+    },
+    "LED109": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW9_base"
+    },
+    "R117": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW17_base"
+    },
+    "C17": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW22_base"
+    },
+    "R116": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW16_base"
+    },
+    "R146": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW46_base"
+    },
+    "R152": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW52_base"
+    },
+    "R144": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW44_base"
+    },
+    "C16": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.152443,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "R143": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW43_base"
+    },
+    "LED121": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW21_base"
+    },
+    "LED165": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW65_base"
+    },
+    "R155": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW55_base"
+    },
+    "R120": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW20_base"
+    },
+    "TP5": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.37,
+      "nearest_hardware_feature": "SW33_base"
+    },
+    "U5": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.25,
+      "nearest_hardware_feature": "SW20_base"
+    },
+    "R148": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW48_base"
+    },
+    "C11": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.310773,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "TP3": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 1.37,
+      "nearest_hardware_feature": "SW34_base"
+    },
+    "LED142": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW42_base"
+    },
+    "R139": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW39_base"
+    },
+    "R154": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW54_base"
+    },
+    "R130": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW30_base"
+    },
+    "R168": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW68_base"
+    },
+    "LED124": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.7,
+      "nearest_hardware_feature": "SW24_base"
+    },
+    "R110": {
+      "base_gap_lower_bound_mm": 2.6,
+      "nearest_hardware_gap_mm": 0.75,
+      "nearest_hardware_feature": "SW10_base"
+    },
+    "J1_shell": {
+      "base_gap_lower_bound_mm": 0.5,
+      "nearest_hardware_gap_mm": 0.34,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "J1_tongue": {
+      "base_gap_lower_bound_mm": 1.73,
+      "nearest_hardware_gap_mm": 1.57,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "J1_insulator": {
+      "base_gap_lower_bound_mm": 0.83,
+      "nearest_hardware_gap_mm": 0.67,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "J1_stake_1": {
+      "base_gap_lower_bound_mm": 1.75,
+      "nearest_hardware_gap_mm": 1.4,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "J1_stake_2": {
+      "base_gap_lower_bound_mm": 1.75,
+      "nearest_hardware_gap_mm": 1.366771,
+      "nearest_hardware_feature": "SW7_guide"
+    },
+    "J1_stake_3": {
+      "base_gap_lower_bound_mm": 1.75,
+      "nearest_hardware_gap_mm": 1.4,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "J1_stake_4": {
+      "base_gap_lower_bound_mm": 1.75,
+      "nearest_hardware_gap_mm": 1.366771,
+      "nearest_hardware_feature": "SW8_guide"
+    },
+    "J1_solder_1_1": {
+      "base_gap_lower_bound_mm": 1.58,
+      "nearest_hardware_gap_mm": 1.2,
+      "nearest_hardware_feature": "SW7_base"
+    },
+    "J1_solder_1_2": {
+      "base_gap_lower_bound_mm": 1.58,
+      "nearest_hardware_gap_mm": 0.868471,
+      "nearest_hardware_feature": "SW7_guide"
+    },
+    "J1_solder_2_1": {
+      "base_gap_lower_bound_mm": 1.58,
+      "nearest_hardware_gap_mm": 1.2,
+      "nearest_hardware_feature": "SW8_base"
+    },
+    "J1_solder_2_2": {
+      "base_gap_lower_bound_mm": 1.58,
+      "nearest_hardware_gap_mm": 0.868471,
+      "nearest_hardware_feature": "SW8_guide"
+    }
+  },
+  "mechanical_scope": "Nominal solid assemblies. Verify machining tolerance, solder height and USB connector/insert fit on first article. KiCad owns all copper and via geometry.",
+  "authorized_right_edge_trim": {
+    "prior_pcb_sha256": "388cb584b13f37dd1a87e15f3cbc369deea6ec49b2474f9b219da92845027567",
+    "prior_outline_sha256": "e1380ed770bd1ec2e6194c1fa5b2c9e50ee4cf2b631ec51d8ffd6d42a2accb32",
+    "trimmed_outline_sha256": "0110535deac9559b401fbe085a7e7b0c66eb1617def232745526de285674462f",
+    "native_straight_edge_xy_mm": [
+      [
+        265.8,
+        85.5
+      ],
+      [
+        265.8,
+        90.5
+      ]
+    ],
+    "prior_peak_native_x_mm": 266.2,
+    "removed_area_mm2": 1.44,
+    "added_area_mm2": 0.0,
+    "removed_outline_segments": 21,
+    "added_outline_segments": 1,
+    "prior_native_bounds_mm": [
+      5.2,
+      5.2,
+      266.2,
+      94.4
+    ],
+    "trimmed_native_bounds_mm": [
+      5.2,
+      5.2,
+      265.8,
+      94.4
+    ],
+    "fixed_drills_preserved": 217,
+    "insertion_proof": "The trimmed laminate is wholly inside the previously checked outline at every pose along the same installation path.",
+    "final_pcb_sha256": "d51ea305878488576159e06f154324840722ff2a7ec5d4d35fb90fc76f906edb",
+    "equivalent_six_layer_pcb_sha256": "50725a8a52505621e3611f98ebcd13e831d1e5739044835b64f5ace6c894a8a9"
+  },
+  "diode_pocket_closure": {
+    "original_upper_step_sha256": "ed914ec0c7a81cca30f2184cd1efe348467d6ce0e3bbed335ff9e1e0693798eb",
+    "upper_step_sha256": "b9760831dd0b3aa0c987498ddf8cee564613418d221e7dec29fa9a05f2a0a65c",
+    "closed_obsolete_diode_recesses": 64,
+    "added_aluminum_volume_mm3": 927.534056256,
+    "added_material_z_mm": [
+      4.2,
+      5.5
+    ],
+    "substrate_slide_top_z_mm": 4.05,
+    "substrate_mounted_top_z_mm": 4.1,
+    "minimum_slide_gap_to_added_material_mm": 0.15,
+    "minimum_mounted_gap_to_added_material_mm": 0.1,
+    "insertion_basis": "The closed recesses begin at Z4.20 mm. The PCB substrate is at Z4.05 while it slides, and rises to Z4.10 when seated.",
+    "front_film_added_contact_area_mm2": 713.250592
+  }
+}

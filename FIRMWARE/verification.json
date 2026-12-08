@@ -1,0 +1,18 @@
+{
+  "pin_map_sha256": "dd2a00dd06c8fef387771e739f438ff378ee6a013940a5b2075a73dc33e3eff4",
+  "binary_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
+  "elf_sha256": "5dd8fcc441848f9f19b758bfa2ad841c79f1ae1f9789a8659d399eb6277b5bea",
+  "image_address": "0x08000000",
+  "binary_size_bytes": 56492,
+  "verified_direct_gpio_entries": 68,
+  "verified_hid_interrupt_in_interval_ms": [
+    1,
+    1
+  ],
+  "verified_boot_keyboard": true,
+  "verified_nkro_report_id": 6,
+  "verified_backlight_binding": "Fn+L",
+  "backlight_enable_gpio_in_source": "PC10",
+  "verified_usb_max_power_ma": 250,
+  "bench_tested": false
+}

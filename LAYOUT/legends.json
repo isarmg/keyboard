@@ -1,0 +1,229 @@
+{
+  "Esc": {
+    "base": "Esc"
+  },
+  "1": {
+    "base": "1",
+    "shift": "!"
+  },
+  "2": {
+    "base": "2",
+    "shift": "@"
+  },
+  "3": {
+    "base": "3",
+    "shift": "#"
+  },
+  "4": {
+    "base": "4",
+    "shift": "$"
+  },
+  "5": {
+    "base": "5",
+    "shift": "%"
+  },
+  "6": {
+    "base": "6",
+    "shift": "^"
+  },
+  "7": {
+    "base": "7",
+    "shift": "&"
+  },
+  "8": {
+    "base": "8",
+    "shift": "*"
+  },
+  "9": {
+    "base": "9",
+    "shift": "("
+  },
+  "0": {
+    "base": "0",
+    "shift": ")"
+  },
+  "-": {
+    "base": "-",
+    "shift": "_"
+  },
+  "=": {
+    "base": "=",
+    "shift": "+"
+  },
+  "Bksp": {
+    "base": "Bksp"
+  },
+  "Tab": {
+    "base": "Tab"
+  },
+  "Q": {
+    "base": "Q"
+  },
+  "W": {
+    "base": "W"
+  },
+  "E": {
+    "base": "E"
+  },
+  "R": {
+    "base": "R"
+  },
+  "T": {
+    "base": "T"
+  },
+  "Y": {
+    "base": "Y"
+  },
+  "U": {
+    "base": "U"
+  },
+  "I": {
+    "base": "I"
+  },
+  "O": {
+    "base": "O"
+  },
+  "P": {
+    "base": "P"
+  },
+  "[": {
+    "base": "[",
+    "shift": "{"
+  },
+  "]": {
+    "base": "]",
+    "shift": "}"
+  },
+  "\\": {
+    "base": "\\",
+    "shift": "|"
+  },
+  "Caps": {
+    "base": "Caps"
+  },
+  "A": {
+    "base": "A"
+  },
+  "S": {
+    "base": "S"
+  },
+  "D": {
+    "base": "D"
+  },
+  "F": {
+    "base": "F"
+  },
+  "G": {
+    "base": "G"
+  },
+  "H": {
+    "base": "H"
+  },
+  "J": {
+    "base": "J"
+  },
+  "K": {
+    "base": "K"
+  },
+  "L": {
+    "base": "L"
+  },
+  ";": {
+    "base": ";",
+    "shift": ":"
+  },
+  "'": {
+    "base": "'",
+    "shift": "\""
+  },
+  "Grave": {
+    "base": "`",
+    "shift": "~"
+  },
+  "Enter": {
+    "base": "Enter"
+  },
+  "LShift": {
+    "base": "Shift"
+  },
+  "Z": {
+    "base": "Z"
+  },
+  "X": {
+    "base": "X"
+  },
+  "C": {
+    "base": "C"
+  },
+  "V": {
+    "base": "V"
+  },
+  "B": {
+    "base": "B"
+  },
+  "N": {
+    "base": "N"
+  },
+  "M": {
+    "base": "M"
+  },
+  ",": {
+    "base": ",",
+    "shift": "<"
+  },
+  ".": {
+    "base": ".",
+    "shift": ">"
+  },
+  "/": {
+    "base": "/",
+    "shift": "?"
+  },
+  "RShift": {
+    "base": "Shift"
+  },
+  "Up": {
+    "base": "↑"
+  },
+  "Del": {
+    "base": "Del"
+  },
+  "Ctrl": {
+    "base": "Ctrl"
+  },
+  "Fn": {
+    "base": "Fn"
+  },
+  "Win": {
+    "base": "Win"
+  },
+  "Alt": {
+    "base": "Alt"
+  },
+  "Space": {
+    "base": "Space"
+  },
+  "RAlt": {
+    "base": "Alt"
+  },
+  "RCtrl": {
+    "base": "Ctrl"
+  },
+  "Left": {
+    "base": "←"
+  },
+  "Down": {
+    "base": "↓"
+  },
+  "Right": {
+    "base": "→"
+  },
+  "Home": {
+    "base": "Home",
+    "fn": "PrtSc"
+  },
+  "End": {
+    "base": "End",
+    "fn": "Ins"
+  }
+}
