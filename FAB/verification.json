@@ -1,0 +1,27 @@
+{
+  "pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
+  "layers": [
+    "Profile,NP",
+    "Soldermask,Bot",
+    "Copper,L4,Bot",
+    "Copper,L1,Top",
+    "Soldermask,Top",
+    "Legend,Top",
+    "Copper,L3,Inr",
+    "Legend,Bot",
+    "Copper,L2,Inr"
+  ],
+  "plated_vias_by_layer": {
+    "F.Cu-B.Cu": 507,
+    "F.Cu-In1.Cu": 12,
+    "In2.Cu-B.Cu": 10
+  },
+  "selective_filled_and_capped_vias": 29,
+  "leaded_switches": 68,
+  "front_placements": 177,
+  "firmware_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
+  "archives": {
+    "Atelier65-PCB-fabrication.zip": "5f569ca1efa3068f66b7a6245cbfe77c68069c953063a3ad778398c182492c3b",
+    "Atelier65-PCB-assembly.zip": "4aba3a819f1aa8ab90609902c675a3cec91204bdf7056da5f8dc1dcf5f9b1df8"
+  }
+}

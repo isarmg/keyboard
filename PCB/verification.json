@@ -1,10 +1,10 @@
 {
-  "pcb_sha256": "42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8",
-  "source_pcb_sha256": "e1e5ca2297ed1306b4491ac17a779238dcf44f6867d3e0ad1627d96f9f1eefdd",
+  "pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
+  "source_pcb_sha256": "42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8",
   "reference_board": "trimmed checkpoint",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "routing_items": 4332,
+  "routing_items": 5190,
   "direct_switches": 68,
   "individual_backlight_emitters": 68,
   "edge_cuts_match_led166_trim": true,
@@ -17,5 +17,9 @@
     ],
     "removed_peak_mm": 0.4
   },
-  "backside_footprints": 0
+  "backside_footprints": 0,
+  "drc_severities": {
+    "warning": 207
+  },
+  "drc_unconnected": 0
 }

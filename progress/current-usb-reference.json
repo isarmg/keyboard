@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "42ff9acb025e4e24d10d256db20fed7997da86b7efd09f566f39b8b873f68ee8",
+  "pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
   "compared_with_pcb_sha256": "e1e5ca2297ed1306b4491ac17a779238dcf44f6867d3e0ad1627d96f9f1eefdd",
   "measurements": {
     "USB_DP": {
@@ -173,6 +173,15 @@
       0.15
     ],
     [
+      "B6",
+      "KEY_32",
+      [
+        131.16,
+        23.51
+      ],
+      0.125
+    ],
+    [
       "E11",
       "KEY_03",
       [
@@ -227,5 +236,15 @@
       0.15
     ]
   ],
-  "additional_bga_via_in_pad_sites": []
+  "additional_bga_via_in_pad_sites": [
+    [
+      "B6",
+      "KEY_32",
+      [
+        131.16,
+        23.51
+      ],
+      0.125
+    ]
+  ]
 }
