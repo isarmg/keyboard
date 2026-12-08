@@ -1,5 +1,7 @@
 # Atelier65 四层键盘 · 布线进行中
 
+已完成的改动、31 项未连接的分布、候选走线及后续验收项目见[任务进度](TASK_PROGRESS.md)。
+
 2026-12-09 停工快照。当前 PCB 为 0.80 mm 四层板，STM32F446ZEJ6，68 键直连，每键独立白光 LED，QMK 1 kHz。
 
 用 KiCad 打开 [当前工程](PCB/Atelier65-F446-1k.kicad_pro)。[最新 DRC](PCB/drc.json) 记录 31 项未连接和 247 项警告。此版仍在布线，尚不能投板。当前 PCB 的 SHA-256 为 `e1e5ca2297ed1306b4491ac17a779238dcf44f6867d3e0ad1627d96f9f1eefdd`。
