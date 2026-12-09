@@ -1,18 +1,9 @@
 {
-  "baseline_pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
-  "pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
-  "final_board_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+  "baseline_pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+  "final_board_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
   "board": {
     "before": {
-      "planar_centerline_mm": 9231.32314,
-      "native_segments": 3667,
-      "through_vias": 479,
-      "microvias": 21,
-      "blind_or_buried_vias": 0,
-      "coincident_centerline_mm": 0,
-      "unique_centerline_mm": 9231.32314
-    },
-    "after": {
       "planar_centerline_mm": 9233.3441,
       "native_segments": 3668,
       "through_vias": 479,
@@ -21,34 +12,43 @@
       "coincident_centerline_mm": 0,
       "unique_centerline_mm": 9233.3441
     },
-    "planar_centerline_change_mm": 2.02096,
-    "unique_centerline_change_mm": 2.02096
+    "after": {
+      "planar_centerline_mm": 9231.44607,
+      "native_segments": 3663,
+      "through_vias": 477,
+      "microvias": 21,
+      "blind_or_buried_vias": 0,
+      "coincident_centerline_mm": 0,
+      "unique_centerline_mm": 9231.44607
+    },
+    "planar_centerline_change_mm": -1.89803,
+    "unique_centerline_change_mm": -1.89803
   },
   "by_changed_net": {
-    "KEY_LED_A_66": {
-      "before_mm": 6.33622,
-      "after_mm": 6.32139,
-      "length_change_mm": -0.01482,
+    "KEY_03": {
+      "before_mm": 106.06592,
+      "after_mm": 104.10354,
+      "length_change_mm": -1.96238,
       "segments": [
-        2,
-        2
+        28,
+        25
       ],
       "through_vias": [
-        0,
-        0
+        4,
+        3
       ]
     },
-    "LED_5V_SW": {
-      "before_mm": 1425.94161,
-      "after_mm": 1427.9774,
-      "length_change_mm": 2.03579,
+    "KEY_07": {
+      "before_mm": 45.59408,
+      "after_mm": 45.65843,
+      "length_change_mm": 0.06435,
       "segments": [
-        526,
-        527
+        31,
+        29
       ],
       "through_vias": [
-        38,
-        38
+        3,
+        2
       ]
     }
   },
@@ -62,28 +62,7 @@
     "HSE_OUT": true
   },
   "placements": {
-    "changed": {
-      "R166": {
-        "at": [
-          [
-            259.5,
-            82.5
-          ],
-          [
-            261.95,
-            81.5
-          ]
-        ],
-        "angle": [
-          180.0,
-          180.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      }
-    },
+    "changed": {},
     "renumbered": [],
     "added": [],
     "removed": []

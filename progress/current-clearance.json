@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
   "units": "mm",
   "surface_geometry": "Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and plated shield anchors. Unnumbered plated alignment rings on J1 are electrically isolated. Mechanical CAD measures the shield.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
@@ -4580,7 +4580,7 @@
       "nearest_uuid": "d08a4799-49e1-4e7b-8007-e6fa9736ccf0"
     }
   ],
-  "connected_own_pad_departure_items": 100,
+  "connected_own_pad_departure_items": 98,
   "same_net_unrelated_in_clearance": [],
   "zone_setback_by_fill_and_hole_type": {
     "GND-BOTTOM|locator": [
@@ -4984,17 +4984,17 @@
     "basis": "Finished via bore to finished component bore, XY shortest distance; all nets included.",
     "minimum_by_family": {
       "leg": {
-        "ref": "SW7",
+        "ref": "SW22",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
-        "via_net": "KEY_07",
+        "via_uuid": "27a31711-929d-4309-9f34-a9f58fae976b",
+        "via_net": "KEY_52",
         "via_xy_mm": [
-          123.0,
-          17.745
+          139.2,
+          31.93
         ],
-        "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 2.08981
+        "via_drill_mm": 0.15,
+        "drill_wall_to_drill_wall_mm": 2.30441
       },
       "locator": {
         "ref": "SW21",
@@ -6016,27 +6016,27 @@
         "ref": "SW7",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
-        "via_net": "KEY_07",
+        "via_uuid": "3bbdfe20-d4ec-56b2-ae98-68bcb222bac4",
+        "via_net": "GND",
         "via_xy_mm": [
           123.0,
-          17.745
+          19.6
         ],
-        "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 2.08981
+        "via_drill_mm": 0.15,
+        "drill_wall_to_drill_wall_mm": 3.61918
       },
       {
         "ref": "SW7",
         "pad": "2",
         "family": "leg",
-        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
-        "via_net": "KEY_07",
+        "via_uuid": "3bbdfe20-d4ec-56b2-ae98-68bcb222bac4",
+        "via_net": "GND",
         "via_xy_mm": [
           123.0,
-          17.745
+          19.6
         ],
-        "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 2.304
+        "via_drill_mm": 0.15,
+        "drill_wall_to_drill_wall_mm": 2.77319
       },
       {
         "ref": "SW4",
@@ -7212,14 +7212,14 @@
         "ref": "SW18",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "6b140ad4-1a46-460e-8ddc-873a34007fce",
-        "via_net": "KEY_03",
+        "via_uuid": "9a44be0b-2b22-4800-a30f-77fbd6b16e67",
+        "via_net": "GND",
         "via_xy_mm": [
-          61.625,
-          17.0
+          73.93,
+          32.487499
         ],
         "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 8.98404
+        "drill_wall_to_drill_wall_mm": 10.17661
       },
       {
         "ref": "SW18",
@@ -7602,27 +7602,27 @@
         "ref": "SW3",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "6b140ad4-1a46-460e-8ddc-873a34007fce",
-        "via_net": "KEY_03",
+        "via_uuid": "ec346402-9b9d-4101-992c-7dbb06b0b154",
+        "via_net": "GND",
         "via_xy_mm": [
-          61.625,
-          17.0
+          45.07,
+          10.5125
         ],
         "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 7.125
+        "drill_wall_to_drill_wall_mm": 10.17661
       },
       {
         "ref": "SW3",
         "pad": "2",
         "family": "leg",
-        "via_uuid": "6b140ad4-1a46-460e-8ddc-873a34007fce",
-        "via_net": "KEY_03",
+        "via_uuid": "a6e0f253-ff22-4f8f-8edd-e4009ea6194c",
+        "via_net": "GND",
         "via_xy_mm": [
-          61.625,
-          17.0
+          64.069999,
+          10.5125
         ],
         "via_drill_mm": 0.2,
-        "drill_wall_to_drill_wall_mm": 6.90103
+        "drill_wall_to_drill_wall_mm": 7.60431
       },
       {
         "ref": "SW43",

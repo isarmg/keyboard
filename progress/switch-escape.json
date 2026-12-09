@@ -1,0 +1,98 @@
+{
+  "baseline_commit": "827e3140ebff87bd9f951cae984e799c32a45ec9",
+  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+  "before_pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+  "finished_drill_hits": {
+    "before": 725,
+    "after": 723,
+    "removed_through_vias_native_xy_mm": [
+      [
+        61.625,
+        17.0
+      ],
+      [
+        123.0,
+        17.745
+      ]
+    ],
+    "added": 0
+  },
+  "artwork": {
+    "front": {
+      "solder_mask_gerber_equal_excluding_creation_date": true,
+      "exposed_copper_symmetric_difference_mm2": 0.0
+    },
+    "back": {
+      "solder_mask_gerber_equal_excluding_creation_date": true,
+      "exposed_copper_symmetric_difference_mm2": 0.0
+    },
+    "board_outline_equal_excluding_creation_date": true,
+    "top_paste_equal_excluding_creation_date": true
+  },
+  "unchanged_assembly_other_members": [
+    "Assembly-notes.txt",
+    "Atelier65-BOM.csv",
+    "Atelier65-F446-1k-Backlight.bin",
+    "Atelier65-USB-pinout.pdf",
+    "Atelier65-USB-soldering.pdf",
+    "Atelier65-front-pos.csv"
+  ],
+  "component_bore_to_nearest_routing_via_bore_mm": {
+    "sites_compared": 225,
+    "number_decreased": 0,
+    "improved": [
+      {
+        "ref": "SW18",
+        "pad": "1",
+        "before_mm": 8.98404,
+        "after_mm": 10.17661
+      },
+      {
+        "ref": "SW3",
+        "pad": "1",
+        "before_mm": 7.125,
+        "after_mm": 10.17661
+      },
+      {
+        "ref": "SW3",
+        "pad": "2",
+        "before_mm": 6.90103,
+        "after_mm": 7.60431
+      },
+      {
+        "ref": "SW7",
+        "pad": "1",
+        "before_mm": 2.08981,
+        "after_mm": 3.61918
+      },
+      {
+        "ref": "SW7",
+        "pad": "2",
+        "before_mm": 2.304,
+        "after_mm": 2.77319
+      }
+    ]
+  },
+  "all_layer_nearest_foreign_trace_or_via_gap_unchanged_at_fixed_holes": 225,
+  "removed_routing_vias": [
+    {
+      "net": "KEY_07",
+      "xy_mm": [
+        123.0,
+        17.745
+      ],
+      "copper_diameter_mm": 0.4,
+      "bore_mm": 0.2
+    },
+    {
+      "net": "KEY_03",
+      "xy_mm": [
+        61.625,
+        17.0
+      ],
+      "copper_diameter_mm": 0.4,
+      "bore_mm": 0.2
+    }
+  ],
+  "measurement": "Gerber mask, actual copper and Excellon drill geometry from both production packages; nominal mm, not a physical sample. Distinct copper islands can belong to the same electrical net through another copper layer."
+}

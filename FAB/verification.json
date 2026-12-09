@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
   "layers": [
     "Copper,L4,Bot",
     "Soldermask,Bot",
@@ -12,7 +12,7 @@
     "Copper,L3,Inr"
   ],
   "plated_vias_by_layer": {
-    "F.Cu-B.Cu": 479,
+    "F.Cu-B.Cu": 477,
     "F.Cu-In1.Cu": 11,
     "In2.Cu-B.Cu": 10
   },
@@ -108,7 +108,7 @@
   },
   "firmware_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "8234d7996de9b477e06701ae4b3998573b881ca54b052730f4e6711efba661bf",
-    "Atelier65-PCB-assembly.zip": "f7ffd2beec74d2fbcf41d350e4bb282a4152751f30892f9b1e1b52f9ee000610"
+    "Atelier65-PCB-fabrication.zip": "c1a08a263c1cf4f11e4a99c8d44411dad2a4eb2139e34772dbafcb8ffdc888bc",
+    "Atelier65-PCB-assembly.zip": "42e828db34e8aa864e1358769f428aca9fac437fa3604b792326334e4ba9b486"
   }
 }
