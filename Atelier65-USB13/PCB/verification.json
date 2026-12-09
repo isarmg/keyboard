@@ -1,6 +1,17 @@
 {
+  "design_input_sha256": {
+    "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
+    "Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
+    "Atelier65-USB13.kicad_pcb": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
+    "Atelier65-USB13.kicad_pro": "e07010f0ec921145dea44d8e8bfe62059f4f21cbe1b7ec135cb5ed54964eac3e",
+    "Atelier65-USB13.kicad_sch": "e6096c4ddd781a17918cc0ded2502b9523a8e3ab9c4a1af61a44a14fd1eb8a70",
+    "controller.kicad_sch": "4ba289c64ae2b187bfee39e85f37155b1fbb758aa8a1a82fa35302e5fcbc404e",
+    "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
+    "keys.kicad_sch": "e30d2f753a18608fc4c54354707b5382a38d670d5bd6da4cd95d471fde51d5fd",
+    "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
+  },
   "board_sha256": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
-  "drc_json_sha256": "518e3808508f3592d153f1860fb84bd076964dc852d9b96d86a8b1fec52c1d89",
+  "drc_json_sha256": "7a93359b5f7d26469379f89ccd57fc007358a5f56d0c736dffa54c9641f7bda2",
   "keys": 13,
   "white_backlights": 13,
   "dedicated_caps_indicator": "LED1 / PC2",
@@ -52,6 +63,32 @@
     "PORT_DN": "b41f7fbfc7038f1b8b498c0acadc988c0217a35b79c99f04e2a953f04b05796a",
     "USB_DP": "c96c611e203858869681404687dd37aed5332dda8745b088c20526b8cb4fe849",
     "USB_DN": "5c0cf32145df48fcd7cd6d773a7d36b1ed3a07ab865a5c225c969475391b5577"
+  },
+  "usb_copper_paths_excluding_barrels_and_ic_packages": {
+    "J1.A6-U4.6": {
+      "planar_mm": 4.4962,
+      "vertical_vias": 0
+    },
+    "J1.B6-U4.6": {
+      "planar_mm": 4.4962,
+      "vertical_vias": 0
+    },
+    "J1.A7-U4.4": {
+      "planar_mm": 6.0832,
+      "vertical_vias": 2
+    },
+    "J1.B7-U4.4": {
+      "planar_mm": 4.5832,
+      "vertical_vias": 0
+    },
+    "U4.1-U1.B12": {
+      "planar_mm": 6.325,
+      "vertical_vias": 0
+    },
+    "U4.3-U1.C12": {
+      "planar_mm": 6.1783,
+      "vertical_vias": 0
+    }
   },
   "usb_and_cc_routed_items": {
     "CC1": 19,

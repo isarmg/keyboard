@@ -3,7 +3,10 @@ import argparse
 from collections import Counter
 import csv
 from hashlib import sha256
+import heapq
 import json
+import subprocess
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import pcbnew
@@ -38,6 +41,38 @@ def route_geometry(board, net):
                     f"{net}: unexpected routing primitive")
             result.append(("segment", ends, (t.GetLayer(),), t.GetWidth(), 0))
     return sorted(result)
+
+
+def path_length(board, parts, net, a, b):
+    # Centre-line artwork, with vertical barrels counted separately. Coordinates
+    # rounded to 1 micrometre only for joining KiCad's 1 nm pad-centre variation.
+    def endpoint(position, layer):
+        return round(position.x / 1000), round(position.y / 1000), layer
+    def pad(spec):
+        return endpoint(parts[spec[0]].FindPadByNumber(spec[1]).GetPosition(), pcbnew.F_Cu)
+    neighbors = {}
+    for t in board.GetTracks():
+        if t.GetNetname() != net:
+            continue
+        via = isinstance(t, pcbnew.PCB_VIA)
+        top, bot = (t.TopLayer(), t.BottomLayer()) if via else (t.GetLayer(), t.GetLayer())
+        start, end = endpoint(t.GetStart(),top), endpoint(t.GetEnd(),bot)
+        distance = 0.0 if via else pcbnew.ToMM(t.GetLength())
+        neighbors.setdefault(start, []).append((end, distance, int(via)))
+        neighbors.setdefault(end, []).append((start, distance, int(via)))
+    seen = set()
+    queue = [(0.0, 0, pad(a))]
+    while queue:
+        distance, vias, point = heapq.heappop(queue)
+        if point in seen:
+            continue
+        seen.add(point)
+        if point == pad(b):
+            return {"planar_mm":round(distance,4), "vertical_vias":vias}
+        for node,d,n in neighbors.get(point, []):
+            if node not in seen:
+                heapq.heappush(queue,(distance+d,vias+n,node))
+    raise ValueError(f"No continuous {net} path: {a} -> {b}")
 
 
 def profile(board, parts):
@@ -111,6 +146,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--donor", type=Path, help="Independently compare USB/CC copper to the full main keyboard")
     parser.add_argument("--write", action="store_true", help="Refresh verification.json after all checks")
+    parser.add_argument("--run-drc", action="store_true", help="Re-run KiCad DRC with schematic parity")
     args = parser.parse_args()
     board_path = ROOT / "PCB/Atelier65-USB13.kicad_pcb"
     board = pcbnew.LoadBoard(str(board_path))
@@ -170,18 +206,45 @@ def main():
     nets = ("CC1", "CC2", "PORT_DP", "PORT_DN", "USB_DP", "USB_DN")
     routes = {n:route_geometry(board,n) for n in nets}
     require(all(routes.values()), "Missing USB route")
+    paths = {f"J1.{pin}-U4.{pin2}":path_length(board,footprints,net,("J1",pin),("U4",pin2))
+             for pin,pin2,net in (("A6","6","PORT_DP"),("B6","6","PORT_DP"),
+                                  ("A7","4","PORT_DN"),("B7","4","PORT_DN"))}
+    paths.update({f"U4.{p}-U1.{q}":path_length(board,footprints,n,("U4",p),("U1",q))
+                  for p,q,n in (("1","B12","USB_DP"),("3","C12","USB_DN"))})
+
     if args.donor:
         donor = pcbnew.LoadBoard(str(args.donor))
         require(routes == {n:route_geometry(donor,n) for n in nets}, "USB/CC routes differ from donor")
     drc_file = ROOT / "PCB/drc.json"
-    drc = json.loads(drc_file.read_bytes())
+    inputs = {p.name:digest(p) for p in sorted(board_path.parent.iterdir())
+              if p.suffix in {".kicad_pcb",".kicad_pro",".kicad_dru",".kicad_sch",".kicad_sym"}
+              or p.name in {"fp-lib-table", "sym-lib-table"}}
+    if args.write:
+        require(args.run_drc, "Use --write --run-drc together to bind the report to its inputs")
+    if args.run_drc:
+        with TemporaryDirectory() as work:
+            check_file = Path(work)/"drc.json"
+            subprocess.run(["kicad-cli","pcb","drc","--schematic-parity","--format","json",
+                            "-o",str(check_file),str(board_path)],check=True)
+            fresh = check_file.read_bytes()
+        drc = json.loads(fresh)
+    else:
+        drc = json.loads(drc_file.read_bytes())
     require(not drc["unconnected_items"] and not drc["schematic_parity"], "Unconnected or schematic parity violation")
     require(all(v["severity"] == "warning" and v["type"] == "courtyards_overlap" for v in drc["violations"]),
             "Unexpected DRC violation")
+    if args.write:
+        drc_file.write_bytes(fresh)
+    elif args.run_drc:
+        stored = json.loads(drc_file.read_bytes())
+        def violations(report):
+            return Counter((v["type"],v["severity"],tuple(sorted(i["uuid"] for i in v["items"])))
+                           for v in report["violations"])
+        require(violations(drc) == violations(stored), "Live and recorded DRC violations differ")
     shapes = Counter(f"{board.GetLayerName(t.TopLayer())} to {board.GetLayerName(t.BottomLayer())}"
                      for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA))
     report = {
-        "board_sha256":digest(board_path), "drc_json_sha256":digest(drc_file),
+        "design_input_sha256":inputs, "board_sha256":digest(board_path), "drc_json_sha256":digest(drc_file),
         "keys":len(switches), "white_backlights":len(leds), "dedicated_caps_indicator":"LED1 / PC2",
         "caps_indicator_pcb_xy_mm":xy_mm(footprints["LED1"].GetPosition()), "boot1_pull_down":"R7 / 10k",
         "physical_footprints":len(footprints),"copper_layers":board.GetCopperLayerCount(),
@@ -190,6 +253,7 @@ def main():
         "adopted_connector":footprints["J1"].GetValue(),"guide_drill_mm":0.50,"guide_copper_diameter_mm":0.80,
         "nominal_guide_copper_ring_mm":0.15,"guide_to_nearest_signal_land_mm":gaps,
         "usb_and_cc_copper_geometry_sha256":{n:sha256(json.dumps(data,separators=(",",":")).encode()).hexdigest() for n,data in routes.items()},
+        "usb_copper_paths_excluding_barrels_and_ic_packages":paths,
         "usb_and_cc_routed_items":{n:len(data) for n,data in routes.items()},"via_counts":dict(sorted(shapes.items())),
         "drc":{"errors":0,"unconnected":0,"schematic_parity_violations":0,"courtyard_warnings":len(drc["violations"])},
         "physical_first_article":"pending"

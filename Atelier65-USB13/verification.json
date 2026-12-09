@@ -11,7 +11,7 @@
     "J1 plated hole sizing and actual solder inspection"
   ],
   "reports": {
-    "PCB/verification.json": "5c67395710e8700107f1e2ce8289854ad0b92dff61f6d35363769d2154385d69",
+    "PCB/verification.json": "8067d8615c541b33ecf830092163c1bae3aefbf2f56193f22f8ea3b5e6d23190",
     "FAB/verification.json": "afe7ddbb26e35a96a3729a97dc1067e9b0feafb4aef8a967e5452d4b6e2d8e8c",
     "FIRMWARE/verification.json": "d8ec1555df1b4b4b78088c659877943d57392be1ea7bbee2efe65608d375338b",
     "Windows/verification.json": "01c01d926c68525d8db43585f5f2d527b0364ae1b7cf76e5d34cfea908360c55",
