@@ -4,50 +4,548 @@
     0.0,
     3.05
   ],
+  "layout_svg": "LAYOUT/Atelier65-Grid190-68-Front.svg",
+  "layout_svg_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
   "caps": {
     "1u": {
-      "step_sha256": "f2347255221df0a2cee4a8854e0dd5274f7c6145c5abc0f2ff26058b0aed7b27",
+      "step_sha256": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
       "xyz_size_mm": [
-        17.0,
-        17.0,
-        3.75
+        17.000001,
+        17.000001,
+        3.85
       ],
-      "central_socket_to_slider_clearance_mm": 0.03,
-      "cap_to_fixed_switch_housing": {
-        "minimum_sampled_clearance_mm": 0.10296,
-        "minimum_sample_travel_mm": 3.05,
-        "continuous_clearance_lower_bound_mm": 0.055304,
-        "number_of_intervals": 32,
-        "sample_spacing_mm": 0.0953125
+      "lowest_solid_z_from_skirt_datum_mm": -0.45,
+      "outside_geometry": {
+        "skirt_lip_z_mm": -0.0,
+        "crown_z_mm": 3.4,
+        "skirt_to_crown_height_mm": 3.4,
+        "outer_wall_faces": 8,
+        "normals_sampled_per_wall": 9,
+        "max_sidewall_deviation_from_vertical_degrees": 0.0,
+        "continuous_wall_z_mm": [
+          -0.0,
+          3.4
+        ],
+        "sections": [
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2540,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Esc",
+            "source_path_count": 67,
+            "max_registered_source_path_difference_mm": 1e-07,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.977e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": -0.0
+          },
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2692,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Esc",
+            "source_path_count": 67,
+            "max_registered_source_path_difference_mm": 1e-07,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.977e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": 1.7
+          },
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2540,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Esc",
+            "source_path_count": 67,
+            "max_registered_source_path_difference_mm": 1e-07,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.977e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": 3.4
+          }
+        ],
+        "pass": true
       },
-      "bottomed_skirt_above_plate_mm": 0.4
+      "cup_wall_and_crown": {
+        "sections": [
+          {
+            "z_from_skirt_datum_mm": 0.0001,
+            "min_skirt_thickness_mm": 0.703299
+          },
+          {
+            "z_from_skirt_datum_mm": 1.0499,
+            "min_skirt_thickness_mm": 0.951293
+          },
+          {
+            "z_from_skirt_datum_mm": 1.0501,
+            "min_skirt_thickness_mm": 0.951308
+          },
+          {
+            "z_from_skirt_datum_mm": 2.3999,
+            "min_skirt_thickness_mm": 0.951308
+          }
+        ],
+        "roof_thickness_mm": 1.0,
+        "roof_gauge_xy_mm": [
+          0.0,
+          4.0
+        ],
+        "roof_underside_z_mm": 2.4
+      },
+      "central_socket_fit": {
+        "center_x_mm": 0.0,
+        "mouth_above_switch_shoulder_mm": 4.45,
+        "blind_stop_above_switch_shoulder_mm": 6.4,
+        "mouth_gauge_above_lip_mm": 0.001,
+        "mouth_cross_span_xy_mm": [
+          4.299,
+          4.299
+        ],
+        "body_gauge_z_mm": 5.425,
+        "cross_span_xy_mm": [
+          4.1,
+          4.1
+        ],
+        "unribbed_arm_width_xy_mm": [
+          1.36,
+          1.36
+        ],
+        "outer_diameter_mm": 5.3,
+        "effective_engagement_mm": 1.95,
+        "axial_stop_clearance_mm": 0.0,
+        "slider_cross_span_xy_mm": [
+          4.0,
+          4.0
+        ],
+        "slider_arm_width_xy_mm": [
+          1.3,
+          1.3
+        ],
+        "unribbed_end_gap_per_side_xy_mm": [
+          0.05,
+          0.05
+        ],
+        "unribbed_arm_gap_per_side_xy_mm": [
+          0.03,
+          0.03
+        ],
+        "guard_bore_diameter_mm": 5.7,
+        "guard_to_socket_radial_gap_mm": 0.2,
+        "retention_rib_throats_at_x_minus_plus_1_35_mm": [
+          1.24,
+          1.24
+        ],
+        "nominal_rib_deflection_per_side_mm": [
+          0.03,
+          0.03
+        ],
+        "rigid_intersections_before_rib_deflection": [
+          {
+            "x_interval_mm": [
+              -1.51,
+              -1.19
+            ],
+            "y_interval_mm": [
+              0.62,
+              0.65
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              1.19,
+              1.51
+            ],
+            "y_interval_mm": [
+              0.62,
+              0.65
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              1.19,
+              1.51
+            ],
+            "y_interval_mm": [
+              -0.65,
+              -0.62
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              -1.51,
+              -1.19
+            ],
+            "y_interval_mm": [
+              -0.65,
+              -0.62
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          }
+        ],
+        "total_undeformed_rib_overlap_mm3": 0.012
+      },
+      "cap_to_fixed_switch_housing": {
+        "minimum_sampled_clearance_mm": 0.318672,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.293672,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.318672,
+        "broadphase_limit_mm": 0.3196723462305803,
+        "minimum_is_exact_at_samples": true
+      },
+      "cap_to_housing_lowered_0_15_mm": {
+        "minimum_sampled_clearance_mm": 0.261678,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.236678,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.261678,
+        "broadphase_limit_mm": 0.3196723462305803,
+        "minimum_is_exact_at_samples": true
+      },
+      "cap_to_housing_combined_0_30_mm": {
+        "minimum_sampled_clearance_mm": 0.204684,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.179684,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.204684,
+        "broadphase_limit_mm": 0.3196723462305803,
+        "minimum_is_exact_at_samples": true
+      },
+      "bottomed_skirt_above_plate_mm": 1.85,
+      "bottomed_skirt_above_switch_flange_mm": 1.15
     },
     "3u": {
-      "step_sha256": "cda739e17fa9dcc63feab8a03eba7ddb68cc23be522900f819b76d714585af8f",
+      "step_sha256": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86",
       "xyz_size_mm": [
-        55.0,
-        17.0,
-        3.75
+        55.000001,
+        17.000001,
+        3.85
       ],
-      "central_socket_to_slider_clearance_mm": 0.03,
-      "cap_to_fixed_switch_housing": {
-        "minimum_sampled_clearance_mm": 0.15,
-        "minimum_sample_travel_mm": 3.05,
-        "continuous_clearance_lower_bound_mm": 0.102344,
-        "number_of_intervals": 32,
-        "sample_spacing_mm": 0.0953125
+      "lowest_solid_z_from_skirt_datum_mm": -0.45,
+      "outside_geometry": {
+        "skirt_lip_z_mm": -0.0,
+        "crown_z_mm": 3.4,
+        "skirt_to_crown_height_mm": 3.4,
+        "outer_wall_faces": 8,
+        "normals_sampled_per_wall": 9,
+        "max_sidewall_deviation_from_vertical_degrees": 0.0,
+        "continuous_wall_z_mm": [
+          -0.0,
+          3.4
+        ],
+        "sections": [
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2540,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Space",
+            "source_path_count": 1,
+            "max_registered_source_path_difference_mm": 0.0,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.877e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": -0.0
+          },
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2692,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Space",
+            "source_path_count": 1,
+            "max_registered_source_path_difference_mm": 0.0,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.877e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": 1.7
+          },
+          {
+            "step_edge_count": 8,
+            "step_sample_points": 2540,
+            "source_sample_points_per_reference": 1777,
+            "reference_label": "Space",
+            "source_path_count": 1,
+            "max_registered_source_path_difference_mm": 0.0,
+            "bidirectional_sampled_hausdorff_mm": 9.877e-06,
+            "all_source_paths_sampled_deviation_bound_mm": 9.877e-06,
+            "chord_deflection_target_mm": 1e-05,
+            "acceptance_mm": 0.001,
+            "pass": true,
+            "z_from_skirt_datum_mm": 3.4
+          }
+        ],
+        "pass": true
       },
-      "bottomed_skirt_above_plate_mm": 0.4
+      "cup_wall_and_crown": {
+        "sections": [
+          {
+            "z_from_skirt_datum_mm": 0.0001,
+            "min_skirt_thickness_mm": 0.703299
+          },
+          {
+            "z_from_skirt_datum_mm": 1.0499,
+            "min_skirt_thickness_mm": 0.951293
+          },
+          {
+            "z_from_skirt_datum_mm": 1.0501,
+            "min_skirt_thickness_mm": 0.951308
+          },
+          {
+            "z_from_skirt_datum_mm": 2.3999,
+            "min_skirt_thickness_mm": 0.951308
+          }
+        ],
+        "roof_thickness_mm": 1.0,
+        "roof_gauge_xy_mm": [
+          0.0,
+          4.0
+        ],
+        "roof_underside_z_mm": 2.4
+      },
+      "central_socket_fit": {
+        "center_x_mm": 0.0,
+        "mouth_above_switch_shoulder_mm": 4.45,
+        "blind_stop_above_switch_shoulder_mm": 6.4,
+        "mouth_gauge_above_lip_mm": 0.001,
+        "mouth_cross_span_xy_mm": [
+          4.299,
+          4.299
+        ],
+        "body_gauge_z_mm": 5.425,
+        "cross_span_xy_mm": [
+          4.1,
+          4.1
+        ],
+        "unribbed_arm_width_xy_mm": [
+          1.36,
+          1.36
+        ],
+        "outer_diameter_mm": 5.3,
+        "effective_engagement_mm": 1.95,
+        "axial_stop_clearance_mm": 0.0,
+        "slider_cross_span_xy_mm": [
+          4.0,
+          4.0
+        ],
+        "slider_arm_width_xy_mm": [
+          1.3,
+          1.3
+        ],
+        "unribbed_end_gap_per_side_xy_mm": [
+          0.05,
+          0.05
+        ],
+        "unribbed_arm_gap_per_side_xy_mm": [
+          0.03,
+          0.03
+        ],
+        "guard_bore_diameter_mm": 5.7,
+        "guard_to_socket_radial_gap_mm": 0.2,
+        "retention_rib_throats_at_x_minus_plus_1_35_mm": [
+          1.24,
+          1.24
+        ],
+        "nominal_rib_deflection_per_side_mm": [
+          0.03,
+          0.03
+        ],
+        "rigid_intersections_before_rib_deflection": [
+          {
+            "x_interval_mm": [
+              -1.51,
+              -1.19
+            ],
+            "y_interval_mm": [
+              0.62,
+              0.65
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              1.19,
+              1.51
+            ],
+            "y_interval_mm": [
+              0.62,
+              0.65
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              1.19,
+              1.51
+            ],
+            "y_interval_mm": [
+              -0.65,
+              -0.62
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          },
+          {
+            "x_interval_mm": [
+              -1.51,
+              -1.19
+            ],
+            "y_interval_mm": [
+              -0.65,
+              -0.62
+            ],
+            "z_interval_mm": [
+              4.765,
+              5.19
+            ],
+            "volume_mm3": 0.003
+          }
+        ],
+        "total_undeformed_rib_overlap_mm3": 0.012
+      },
+      "cap_to_fixed_switch_housing": {
+        "minimum_sampled_clearance_mm": 0.7,
+        "minimum_sample_travel_mm": 1.55,
+        "continuous_clearance_lower_bound_mm": 0.675,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.7,
+        "broadphase_limit_mm": 0.7009999999999998,
+        "minimum_is_exact_at_samples": true
+      },
+      "cap_to_housing_lowered_0_15_mm": {
+        "minimum_sampled_clearance_mm": 0.6,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.575,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.6,
+        "broadphase_limit_mm": 0.7009999999999998,
+        "minimum_is_exact_at_samples": true
+      },
+      "cap_to_housing_combined_0_30_mm": {
+        "minimum_sampled_clearance_mm": 0.45,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.425,
+        "number_of_intervals": 61,
+        "sample_spacing_mm": 0.05,
+        "bottomed_exact_clearance_mm": 0.45,
+        "broadphase_limit_mm": 0.7009999999999998,
+        "minimum_is_exact_at_samples": true
+      },
+      "bottomed_skirt_above_plate_mm": 1.85,
+      "bottomed_skirt_above_switch_flange_mm": 1.15,
+      "satellite_socket_geometry": [
+        {
+          "center_x_mm": -19.05,
+          "mouth_above_switch_shoulder_mm": 4.45,
+          "blind_stop_above_switch_shoulder_mm": 6.56,
+          "mouth_gauge_above_lip_mm": 0.001,
+          "mouth_cross_span_xy_mm": [
+            4.299,
+            4.299
+          ],
+          "body_gauge_z_mm": 5.505,
+          "cross_span_xy_mm": [
+            4.1,
+            4.1
+          ],
+          "unribbed_arm_width_xy_mm": [
+            1.36,
+            1.36
+          ],
+          "outer_diameter_mm": 5.3
+        },
+        {
+          "center_x_mm": 19.05,
+          "mouth_above_switch_shoulder_mm": 4.45,
+          "blind_stop_above_switch_shoulder_mm": 6.56,
+          "mouth_gauge_above_lip_mm": 0.001,
+          "mouth_cross_span_xy_mm": [
+            4.299,
+            4.299
+          ],
+          "body_gauge_z_mm": 5.505,
+          "cross_span_xy_mm": [
+            4.1,
+            4.1
+          ],
+          "unribbed_arm_width_xy_mm": [
+            1.36,
+            1.36
+          ],
+          "outer_diameter_mm": 5.3
+        }
+      ]
     }
   },
   "slider_to_fixed_housing": {
     "minimum_sampled_clearance_mm": 0.1,
     "minimum_sample_travel_mm": 0.0,
-    "continuous_clearance_lower_bound_mm": 0.052344,
-    "number_of_intervals": 32,
-    "sample_spacing_mm": 0.0953125
+    "continuous_clearance_lower_bound_mm": 0.075,
+    "number_of_intervals": 61,
+    "sample_spacing_mm": 0.05,
+    "bottomed_exact_clearance_mm": 0.1,
+    "broadphase_limit_mm": 0.10099999999999963,
+    "minimum_is_exact_at_samples": true
+  },
+  "height_sensitivity": {
+    "lowered_by_mm": 0.15,
+    "combined_relative_offset_mm": 0.3,
+    "slider_vs_nominal_internal_housing_reference_only": {
+      "minimum_sampled_clearance_mm": 0.0,
+      "minimum_sample_travel_mm": 3.05,
+      "continuous_clearance_lower_bound_mm": 0.0,
+      "number_of_intervals": 61,
+      "sample_spacing_mm": 0.05,
+      "bottomed_exact_clearance_mm": 0.0,
+      "broadphase_limit_mm": 0.10099999999999963,
+      "minimum_is_exact_at_samples": true
+    },
+    "scope": "Translate moving parts 0.15 mm lower, or combine this with a 0.15 mm higher fixed shell. These are assembly-height sensitivity cases. Evaluate cap clearance over full travel. Unsectioned switch interiors are nominal."
   },
   "basis": "Reopened custom keycap STEP and nominal native switch geometry. Rigid vertical translation. The switched slider and cap translate together.",
-  "scope": "Includes the central switch and skirt. Supplier latch ribs, pull force, molding variation, stabilizer sliders/wire and tilted presses require physical samples.",
+  "scope": "The four central retention fingers are measured before elastic deflection. Physical samples are required for insertion and pull force, molding variation, stabilizer sliders and wire, and tilted presses.",
   "status": "pass"
 }

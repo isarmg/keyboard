@@ -43,12 +43,12 @@
       ]
     },
     "Assembly": {
-      "sha256": "cda2df9f65d7f6811e1f0823ff54b0ed5f4d69375c429295ac77a87e2f62bb6e",
+      "sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
       "solids": 629,
       "extents_mm": [
         268.0,
         97.0,
-        14.9
+        16.0
       ]
     }
   },
@@ -1943,6 +1943,38 @@
       }
     ]
   },
+  "keycap_registration": {
+    "artwork_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
+    "part_sha256": {
+      "1u": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
+      "3u": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86"
+    },
+    "verified_installed_caps": 68,
+    "1u_count": 67,
+    "3u_reference": "SW61",
+    "3u_case_center_xy_mm": [
+      107.0,
+      12.0
+    ],
+    "maximum_xy_center_error_mm": 0.0,
+    "maximum_artwork_width_or_height_error_mm": 1.04e-06,
+    "maximum_sampled_top_outline_deviation_mm": 1e-05,
+    "outline_acceptance_mm": 0.001,
+    "nominal_installed_skirt_z_mm": 12.600000000000001,
+    "measured_heights": {
+      "1u": {
+        "minimum_installed_skirt_z_mm": 12.6,
+        "minimum_installed_solid_z_mm": 12.15,
+        "maximum_projection_below_skirt_mm": 0.45
+      },
+      "3u": {
+        "minimum_installed_skirt_z_mm": 12.6,
+        "minimum_installed_solid_z_mm": 12.15,
+        "maximum_projection_below_skirt_mm": 0.45
+      }
+    },
+    "basis": "Registered SVG outlines use the 1.50 mm front-artwork origin offset and increasing case Y toward the rear. Labels are joined to PCB axis references. Each STEP cap is compared by oriented boundary samples, surface centroids/areas and volume to its standalone master. Blank cap rotations with identical geometry are indistinguishable; legends are separate artwork."
+  },
   "minimum_SMT_package_to_package_mm": {
     "mm": 0.495,
     "components": [
@@ -3026,7 +3058,13 @@
     }
   },
   "c2_to_SW21_minimum_mm": 0.4,
-  "minimum_keycap_to_upper_z_gap_at_3_05_mm_travel": 0.4,
+  "minimum_keycap_to_upper_z_gap_at_3_05_mm_travel": 1.4,
+  "minimum_skirt_to_upper_z_gap_at_3_05_mm_travel": 1.85,
+  "keycap_stroke_to_upper": {
+    "travel_mm": 3.05,
+    "minimum_clearance_lower_bound_mm": 1.4,
+    "caps_requiring_surface_distances": []
+  },
   "keycap_to_switch_motion": "keycap-motion.json",
   "unmodeled_hardware": "Stabilizer sliders and wire have no released supplier assembly dimensions. Solder fillets and formed screw threads are not modeled.",
   "status": "pass",

@@ -97,8 +97,43 @@ def add_usb(assembly, footprint, board_path):
         add(assembly, name, shape.translate((x, y, at_z)), colors.get(name, PLASTIC))
 
 
+def export_keyboard(board, upper, base, pcba, output):
+    """Add switches, keycaps and fasteners to a placed PCB assembly in the case frame."""
+    assembly = cq.Assembly(name='Atelier65')
+    add(assembly, 'Upper', load_shape(upper), (.56, .58, .60))
+    add(assembly, 'Base', load_shape(base), (.41, .43, .45))
+    assembly.add(pcba, name='Populated PCB')
+    caps = key_widths()
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        ref = fp.GetReference()
+        if ref not in caps or fp.IsDNP():
+            continue
+        x, y = case_position(fp)
+        position = cq.Location((x, y, design.STOCK_TOP))
+        legs = []
+        for pad in fp.Pads():
+            if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                px, py = case_position(pad)
+                legs.append((pad.GetNumber(), px-x, py-y))
+        switch = components.switch(fp.GetOrientationDegrees(), legs)
+        assembly.add(switch, name=ref, loc=position, color=cq.Color(.30, .34, .38))
+
+        if caps[ref] == 3:
+            left, right = design.STABILIZER.centers_x
+            if abs(x - (left + right) / 2) > 1e-6 or abs(y - design.STABILIZER.center_y) > 1e-6:
+                raise ValueError(f'{ref}: 3u keycap is not centered on the stabilizer guides')
+        # Reusing the local shape keeps one STEP part definition per key width.
+        assembly.add(components.keycap(caps[ref]), name='Keycap '+ref, loc=position,
+                     color=cq.Color(.82, .83, .81))
+    for i, (x, y) in enumerate(design.screw_sites(), 1):
+        assembly.add(components.screw(), name=f'Case screw H{i}',
+                     loc=cq.Location((x, y, 0)), color=cq.Color(.64, .66, .69))
+    assembly.export(str(output))
+    return output
+
+
 def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
-    """Export three STEP products. Upper and base may be new solids or paths to their STEP files."""
+    """Export three STEP products. Upper and base may be solids or their STEP paths."""
     board_path = Path(board_path).resolve()
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -109,54 +144,27 @@ def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
 
     pcba = cq.Assembly(name='Atelier65 Populated PCB')
     add(pcba, 'PCB', bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z)), PCB_GREEN)
-    hardware = []
-    caps = key_widths()
+    switch_refs = key_widths()
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
-        if fp.IsDNP():
-            continue
         ref = fp.GetReference()
         name = str(fp.GetFPID().GetLibItemName())
-        x, y = case_position(fp)
-        angle = fp.GetOrientationDegrees()
-        if ref in caps:
-            legs = []
-            for pad in fp.Pads():
-                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-                    px, py = case_position(pad)
-                    legs.append((pad.GetNumber(), px - x, py - y))
-            seat = (x, y, design.STOCK_TOP)
-            hardware.append((ref, components.switch(angle, legs).translate(seat), (.30, .34, .38)))
-            if caps[ref] == 3:
-                left, right = design.STABILIZER.centers_x
-                if abs(x - (left + right) / 2) > 1e-6 or abs(y - design.STABILIZER.center_y) > 1e-6:
-                    raise ValueError(f'{ref}: 3u keycap is not centered on the stabilizer guides')
-            hardware.append(('Keycap ' + ref, components.keycap(caps[ref]).translate(seat),
-                             (.82, .83, .81)))
-        elif name == 'USB_C_HK_J7C_0165B_Straddle':
-            add_usb(pcba, fp, board_path)
-        elif name.startswith(('MountingHole_', 'TestPoint_')):
+        if fp.IsDNP() or ref in switch_refs or name.startswith(('MountingHole_', 'TestPoint_')):
             continue
-        else:
-            body = components.surface_mount(ref, name)
-            front = fp.GetLayer() == pcbnew.F_Cu
-            if not front:
-                body = body.rotate(ORIGIN, (1, 0, 0), 180)
-            z = design.PCB_SEAT_Z + (design.BOARD_THICKNESS if front else 0)
-            body = body.rotate(ORIGIN, Z_AXIS, angle).translate((x, y, z))
-            add(pcba, ref, body, (.86, .86, .74) if ref.startswith('LED') else PLASTIC)
+        if name == 'USB_C_HK_J7C_0165B_Straddle':
+            add_usb(pcba, fp, board_path)
+            continue
+        body = components.surface_mount(ref, name)
+        front = fp.GetLayer() == pcbnew.F_Cu
+        if not front:
+            body = body.rotate(ORIGIN, (1, 0, 0), 180)
+        z = design.PCB_SEAT_Z + (design.BOARD_THICKNESS if front else 0)
+        x, y = case_position(fp)
+        body = body.rotate(ORIGIN, Z_AXIS, fp.GetOrientationDegrees()).translate((x, y, z))
+        add(pcba, ref, body, (.86, .86, .74) if ref.startswith('LED') else PLASTIC)
 
     pcba_out = output / 'Atelier65-Populated-PCB.step'
     pcba.export(str(pcba_out))
-    assembly = cq.Assembly(name='Atelier65')
-    add(assembly, 'Upper', load_shape(upper), (.56, .58, .60))
-    add(assembly, 'Base', load_shape(base), (.41, .43, .45))
-    assembly.add(pcba, name='Populated PCB')
-    for ref, shape, color in hardware:
-        add(assembly, ref, shape, color)
-    for i, (x, y) in enumerate(design.screw_sites(), 1):
-        add(assembly, f'Case screw H{i}', components.screw().translate((x, y, 0)), (.64, .66, .69))
-    assembly_out = output / 'Atelier65-Assembly.step'
-    assembly.export(str(assembly_out))
+    assembly_out = export_keyboard(board, upper, base, pcba, output / 'Atelier65-Assembly.step')
     return bare_out, pcba_out, assembly_out
 
 
@@ -167,5 +175,12 @@ if __name__ == '__main__':
     parser.add_argument('base', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--kicad-cli', default='kicad-cli')
+    parser.add_argument('--populated', type=Path,
+                        help='Use this already exported PCB assembly in case coordinates and export only the keyboard.')
     args = parser.parse_args()
-    build_assembly(args.board, args.upper, args.base, args.output, args.kicad_cli)
+    if args.populated:
+        args.output.mkdir(parents=True, exist_ok=True)
+        export_keyboard(pcbnew.LoadBoard(str(args.board)), args.upper, args.base,
+                        cq.Assembly.importStep(str(args.populated)), args.output / 'Atelier65-Assembly.step')
+    else:
+        build_assembly(args.board, args.upper, args.base, args.output, args.kicad_cli)

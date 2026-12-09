@@ -5,7 +5,13 @@ from functools import lru_cache
 import cadquery as cq
 import hardware_design as design
 
-KEYCAP_SKIRT_Z = 3.45
+from .key_outline import profile
+
+KEYCAP_SOCKET_Z = 4.45
+KEYCAP_SKIRT_Z = 4.90
+KEYCAP_INNER_SHOULDER_Z = 5.95
+KEYCAP_INNER_ROOF_Z = 7.30
+KEYCAP_TOP_Z = 8.30
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -69,28 +75,62 @@ def switch(orientation, legs):
     return cq.Compound.makeCompound(pieces)
 
 
-@lru_cache(maxsize=None)
+def socket_opening(stop_z):
+    """A crossed blind pocket with a 0.20 mm axial lead on all entry faces."""
+    bottom = KEYCAP_SOCKET_Z
+    # Build each arm separately so the re-entrant corners of the cross stay defined.
+    cut = drive_cross(4.10, 1.36, bottom + .19, stop_z)
+    wing = (cq.Workplane('XY').workplane(offset=bottom).rect(4.30, 1.56)
+            .workplane(offset=.20).rect(4.10, 1.36).loft(ruled=True).val())
+    return cut.fuse(wing, wing.rotate((0, 0, 0), (0, 0, 1), 90)).clean()
+
+
+def retention_features():
+    """Four locally compliant fingers avoid a four-wall rigid interference fit."""
+    # Each tooth ramps into and out of its short axial contact land; a U-slot
+    # behind it leaves a 0.36 mm thick cantilever rooted at Z6.16.
+    root_y = .68
+    section = [(.70, 4.65), (root_y, 4.65), (.62, 4.88), (.62, 5.08),
+               (root_y, 5.30), (.70, 5.30)]
+    tooth = cq.Workplane('YZ', origin=(1.35 - .16, 0, 0)).polyline(section).close().extrude(.32).val()
+    relief = (box(.99-.27, .99, .54, 1.31, KEYCAP_SOCKET_Z-.01, 6.16)
+              .fuse(box(1.71, 1.71+.27, .54, 1.31, KEYCAP_SOCKET_Z-.01, 6.16),
+                    box(.99-.01, 1.71+.01, 1.04, 1.31, KEYCAP_SOCKET_Z-.01, 6.16)).clean())
+    return ([tooth, tooth.mirror('XZ'), tooth.mirror('YZ'), tooth.rotate((0,0,0), (0,0,1), 180)],
+            [relief, relief.mirror('XZ'), relief.mirror('YZ'), relief.rotate((0,0,0), (0,0,1), 180)])
+
+
+@lru_cache(maxsize=2)
 def keycap(units):
-    """One-piece nominal keycap with its local Z measured from the switch shoulder."""
-    if units not in (1, 3):
-        raise ValueError(f'Unsupported keycap width {units}u')
-    width = 17.00 + 19.00 * (units - 1)
-    cap = (cq.Workplane('XY').workplane(offset=KEYCAP_SKIRT_Z).rect(width, 17.00)
-           .workplane(offset=3.75).rect(width - 1.35, 15.65).loft().val())
-    # The lower skirt passes the 15.00 mm switch shoulder near full travel.
-    lower = rounded_box(width - 1.50, 15.50, .65, 3.30, 4.15)
-    upper = rounded_box(width - 3.10, 13.90, .65, 4.14, 6.70)
-    shell = cap.cut(lower, upper)
-    socket = cylinder(2.60, 4.23, 6.72)
-    socket_hole = drive_cross(4.08, 1.36, 4.20, 6.56)
-    offsets = (0.,)
-    if units == 3:
-        left, right = design.STABILIZER.centers_x
-        half_span = (right - left) / 2
-        offsets = (-half_span, 0., half_span)
-    bosses = [socket.translate((x, 0, 0)) for x in offsets]
-    holes = [socket_hole.translate((x, 0, 0)) for x in offsets]
-    return shell.fuse(*bosses).cut(*holes).clean()
+    """Straight-sided G4 artwork, with the keycap on its central switch stop."""
+    width = {1: 17., 3: 55.}[units]
+    outer = profile(units)
+    # The inside changes from the relieved skirt mouth to a thicker upper wall.
+    # Both profiles have axial straight lands and round internal corners, so the
+    # mouth opens towards the tool. The outside is a single straight extrusion.
+    def cavity_section(inset, radius, z):
+        wire = cq.Workplane('XY', origin=(0, 0, z)).rect(width - 2 * inset, 17. - 2 * inset).val()
+        return wire.fillet2D(radius, wire.Vertices())
+
+    mouth = cavity_section(.90, 3.05, KEYCAP_SKIRT_Z)
+    upper = cavity_section(1.00, 3.40, KEYCAP_INNER_SHOULDER_Z)
+    relief = cq.Solid.makeLoft([mouth, upper], ruled=True)
+    cavity = cq.Solid.extrudeLinear(upper, [], cq.Vector(0, 0, KEYCAP_INNER_ROOF_Z - KEYCAP_INNER_SHOULDER_Z))
+    shell = cq.Solid.extrudeLinear(outer, [], cq.Vector(0, 0, KEYCAP_TOP_Z - KEYCAP_SKIRT_Z))
+    shell = shell.translate((0, 0, KEYCAP_SKIRT_Z)).cut(relief, cavity).clean()
+
+    boss = cylinder(2.65, KEYCAP_SOCKET_Z, KEYCAP_INNER_ROOF_Z + .02)
+    teeth, slots = retention_features()
+    center = boss.cut(socket_opening(6.40), *slots).fuse(*teeth).clean()
+    if units == 1:
+        return shell.fuse(center).clean()
+    left, right = design.STABILIZER.centers_x
+    spacing = (right - left) / 2
+    # The two unqualified stabilizer sliders use smooth sample sockets. Their
+    # sockets have no centre-switch retention fingers or axial stop at Z6.40.
+    outboard = boss.cut(socket_opening(6.56))
+    return shell.fuse(center, outboard.translate((-spacing, 0, 0)),
+                      outboard.translate((spacing, 0, 0))).clean()
 
 
 @lru_cache(maxsize=None)

@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PIN_MAP = ROOT / "PCB/key-pin-map.csv"
+FRONT_LAYOUT = ROOT / "LAYOUT/Atelier65-Grid190-68-Front.svg"
 CASE_Y_DATUM = 100.0
 BOARD_THICKNESS = 0.80
 BASE_TOP = 1.50

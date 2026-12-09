@@ -71,7 +71,7 @@ materials={
         material("Machined base section","858e99",.43,.71,grain=milling),
     ),
     "cap": (
-        material("Ivory matte PBT keycap","e6dcc9",.37,grain=plastic),
+        material("Ivory POM-C keycap","e6dcc9",.37,grain=plastic),
         material("Exposed keycap material","d5cbb7",.51,grain=plastic),
     ),
     "switch": (

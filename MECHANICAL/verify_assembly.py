@@ -10,7 +10,8 @@ import cadquery as cq
 import pcbnew
 
 import hardware_design as design
-from .inspection import courtyards
+from .inspection import caps as keycaps, courtyards
+from .keycaps import TRAVEL
 from .model.step import load_shape, model_leaves
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,38 @@ class Skin:
         return round(nearest, 6)
 
 
+def cap_stroke(assembly, bounds, caps, upper):
+    """Use vertical separation where possible. Socket projections can travel into an empty switch hole."""
+    closest = inf
+    overlapping_z_ranges = []
+    for name in caps:
+        gap_z = bounds[name].zmin - TRAVEL - bounds['Upper'].zmax
+        if gap_z > 0:
+            closest = min(closest, gap_z)
+            continue
+        overlapping_z_ranges.append(name)
+        intervals = [(0., TRAVEL)]
+        while intervals:
+            lo, hi = intervals.pop()
+            mid = (lo + hi) / 2
+            moved = assembly[name].moved(cq.Location((0, 0, -mid)))
+            measured = upper.distance(moved, moved.BoundingBox())
+            # Distance to the stationary solid changes by at most half the
+            # interval on either side of its midpoint. Allow for rounding in Skin.
+            lower = measured - (hi - lo)/2 - 1e-6
+            if lower > 0:
+                closest = min(closest, lower)
+            elif measured <= 1e-6 or hi - lo < 1e-5:
+                overlap = intersection_volume(moved, assembly['Upper'])
+                if overlap > INTERFERENCE_LIMIT:
+                    raise ValueError(f'{name} intersects the upper by {overlap:.6f} mm³ at {mid:.6f} mm travel')
+                raise ValueError(f'{name} upper-shell clearance unresolved at travel {lo:.6f}–{hi:.6f} mm')
+            else:
+                intervals.extend(((lo, mid), (mid, hi)))
+    return {'travel_mm': TRAVEL, 'minimum_clearance_lower_bound_mm': round(closest, 6),
+            'caps_requiring_surface_distances': overlapping_z_ranges}
+
+
 def summarize_step(path, shape):
     bounds = shape.BoundingBox()
     return {'sha256': digest(path), 'solids': len(shape.Solids()),
@@ -121,6 +154,7 @@ def measure():
         raise ValueError('Incomplete assembly')
     bounds = {k: v.BoundingBox() for k, v in a.items()}
     placement = registration(a, bounds, smt, switches)
+    keycap_registration = keycaps.check(a, bounds, REVIEW)
     pcb = a['PCB']
     case = {k: Skin(a[k]) for k in ('Upper', 'Base')}
     print('Measuring package distances to the upper, base and switches', flush=True)
@@ -147,7 +181,10 @@ def measure():
         seated[name] = round(intersection_volume(left, right), 9)
         print(name, seated[name], flush=True)
     spacings = nearest_pairs(combinations(smt, 2), a, bounds)
-    key_gap = min(bounds[n].zmin for n in caps) - 3.05 - bounds['Upper'].zmax
+    key_gap = min(bounds[n].zmin for n in caps) - TRAVEL - bounds['Upper'].zmax
+    lowest_skirt = min(level['minimum_installed_skirt_z_mm'] for level in keycap_registration['measured_heights'].values())
+    skirt_gap = lowest_skirt - TRAVEL - bounds['Upper'].zmax
+    cap_motion = cap_stroke(a, bounds, caps, case['Upper'])
     bare_path = REVIEW / 'Atelier65-Bare-PCB.step'
     bare = load_shape(bare_path)
     aligned = bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z))
@@ -184,6 +221,7 @@ def measure():
             'intersection_limit_mm3': INTERFERENCE_LIMIT, 'intersections_mm3': seated,
             'touching_or_interfering_smt_to_case_mm3': smt_intersections,
             'projected_courtyard_review': warnings,
+            'keycap_registration': keycap_registration,
             'minimum_SMT_package_to_package_mm': spacings,
             'minimum_smt_or_port_envelope_to_switch_model': nearest_pairs(
                 ((ref, s) for ref in [*smt, *port] for s in switches), a, bounds),
@@ -191,10 +229,12 @@ def measure():
             'each_smt_to_case_and_nearest_switch_mm': each,
             'c2_to_SW21_minimum_mm': round(a['C2'].distance(a['SW21']), 6),
             'minimum_keycap_to_upper_z_gap_at_3_05_mm_travel': round(key_gap, 6),
+            'minimum_skirt_to_upper_z_gap_at_3_05_mm_travel': round(skirt_gap, 6),
+            'keycap_stroke_to_upper': cap_motion,
             'keycap_to_switch_motion': 'keycap-motion.json',
             'unmodeled_hardware': 'Stabilizer sliders and wire have no released supplier assembly dimensions. Solder fillets and formed screw threads are not modeled.',
             'status': 'pass' if max([mismatch, *seated.values()]) <= INTERFERENCE_LIMIT
-                      and spacings['mm'] > 0 and key_gap > 0 and
+                      and spacings['mm'] > 0 and cap_motion['minimum_clearance_lower_bound_mm'] > 0 and
                       (warnings['minimum_mm'] is None or warnings['minimum_mm'] > 0) and
                       min(min(v['Upper'], v['Base'], v['switch_gap_mm']) for v in each.values()) > 0 else 'interference',
             'motion_and_socket_tolerances': 'USB-port-check.json'}

@@ -16,9 +16,6 @@ import hardware_design as design
 from .step import model_leaves
 
 
-ARTWORK = Path(__file__).resolve().parents[2] / 'LAYOUT/Atelier65-Grid190-68-Front.svg'
-
-
 def material(name, solid):
     if name in ('Upper', 'Base', 'PCB'):
         return name.lower()
@@ -86,7 +83,7 @@ def cut_mesh(source, section_x, scratch):
 
 
 def ink_texture(scratch, inkscape):
-    art = ET.parse(ARTWORK).getroot()
+    art = ET.parse(design.FRONT_LAYOUT).getroot()
     left, top, width, height = map(float, art.attrib['viewBox'].split())
     marks = next(node for node in art if node.get('id') == 'print-marks')
     indicator = next(node for node in art if node.get('id') == 'caps-indicator')

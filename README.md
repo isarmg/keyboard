@@ -14,6 +14,12 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 
 68 个轴孔均为 14.20 × 14.20 mm、四角 R1.00 mm。每侧卡扣槽的退让统一为 **0.50 mm**，中间直段长 7.50 mm。两端各由一对 R0.50 相切圆弧接回轴孔直壁。空格键的两处平衡器导向孔使用同一 T 形轮廓，短端中央键口宽 1.70 mm、伸出 1.10 mm，每个转角只用一段 R0.20。九组螺钉座、USB 侧壁孔和 Caps Lock 同心灯孔的尺寸见加工图。[平衡器实际截面](MECHANICAL/review/Atelier65-stabilizer-window.png) · [加工检验图](MECHANICAL/review/Atelier65-case-machining.pdf)
 
+## 键帽外形
+
+整机的 68 枚键帽逐键采用原始布局 SVG 中的闭合轮廓。67 枚 1u 帽的俯视外跨为 17 × 17 mm，SW61 的 3u 空格帽为 55 × 17 mm。1u 节距 19 mm，相邻帽裙的标称直边间隙为 2 mm。冠顶外沿和下裙外沿共用同一条 iOS G4 轮廓，外侧壁与顶面成 90°。一体 POM-C 帽的竖直侧壁高 3.40 mm，含突出母座的整件高 3.85 mm。帽内采用带四个弹指的中心十字母座，空格帽两端另设平衡器样座。键帽打样时以 SVG 核对俯视外缘，以 STEP 核对高度及帽轴配合。[原始 68 键轮廓](LAYOUT/Atelier65-Grid190-68-Front.svg) · [键帽 STEP 与配合尺寸](MECHANICAL/KEYCAPS.md)
+
+![从成品 STEP 回读的键帽顶视叠图与装配侧剖](MECHANICAL/review/Atelier65-keycap-geometry.png)
+
 ## 主板与生产文件
 
 [下载首件交付包](FAB/Atelier65-first-article.zip)。包内有制板与贴装订单、上下壳加工图与 STEP、1u 和 3u 键帽样件 STEP、整机装配、固件、验收报告和待填写的首件工单。固件使用样机标识 `FEED:676D`。备料时先核对 3u 空格平衡器的滑块、钢丝与键帽三座尺寸。[首件工单](FAB/first-article.md) · [键帽与平衡器](MECHANICAL/KEYCAPS.md)
@@ -31,7 +37,7 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 
 [共用尺寸与坐标](hardware_design.py)定义轴孔、卡扣、主控腔、USB 和平衡器接口。[轴位表](PCB/key-pin-map.csv)记录 68 键的位置、引脚与卡扣方向。[上壳](MECHANICAL/model/upper.py)和[底壳](MECHANICAL/model/base.py)从毛坯建模。整机从当前 PCB 读取钻孔、元件位置、旋转角和装配面。
 
-从仓库根目录运行。机壳建模使用 Python 3 与 CadQuery 2.7；整机和生产包还需 KiCad 10 的 `pcbnew` 和 `kicad-cli`。加工图使用 Matplotlib 与中文字体，彩色侧剖渲染使用 Blender 4 和 Inkscape。
+从仓库根目录运行。机壳建模使用 Python 3 与 CadQuery 2.7。整机和生产包还需 KiCad 10 的 `pcbnew` 和 `kicad-cli`。键帽轮廓与装配复核使用 svgpathtools、NumPy 和 Shapely 2。加工图使用 Matplotlib 与中文字体，彩色侧剖渲染使用 Blender 4 和 Inkscape。
 
 ```sh
 python3 -m MECHANICAL.build --output build/mechanical --drawings --section

@@ -4,19 +4,21 @@
   "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
   "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
   "purchasing_sha256": "de3e3dacc887a65abfb8b35501f56fdf7c121051ba2404a60fb1fb4d640da020",
+  "layout_svg_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
   "package_geometry": "Supplier maximum bodies for selected passives; nominal mechanisms and remaining package envelopes.",
   "published_files_sha256": {
-    "Atelier65-Assembly.step": "cda2df9f65d7f6811e1f0823ff54b0ed5f4d69375c429295ac77a87e2f62bb6e",
     "Atelier65-Bare-PCB.step": "bdcdcda13cac62e6a684f513cc0424aa737dcf8ab33453c2801e9e9f21e511b4",
     "Atelier65-Populated-PCB.step": "a2a059b9f76f2ff3d89b607a8f080b23f823b22058896bf862f316fd980e1792",
-    "Atelier65-keycap-1u.step": "f2347255221df0a2cee4a8854e0dd5274f7c6145c5abc0f2ff26058b0aed7b27",
-    "Atelier65-keycap-3u.step": "cda739e17fa9dcc63feab8a03eba7ddb68cc23be522900f819b76d714585af8f",
+    "Atelier65-Assembly.step": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
+    "Atelier65-keycap-1u.step": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
+    "Atelier65-keycap-3u.step": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86",
     "Atelier65-case-machining.pdf": "df2766472f8b556e28114c6c4ca70919e6eddd439b5c9968fe8c6dce4fabc9ce",
     "Atelier65-controller-pocket.png": "fbb949c8b8f44ab2fb6357e3ddcb709e3546ee45e84172897157f2f543ee447b",
     "Atelier65-stabilizer-window.png": "63f272b5a288b01cef5e34c81414633c84be245eab5e9366a265593020a9f39b",
     "Atelier65-stabilizer-slots.png": "7750b6837edd14f7a55edb5c506d71f8b54d9da4b682ec820bd38a5ea7e09745",
     "Atelier65-usb-and-clip-detail.png": "d3fad2a8b9c43c2dafe92f368eb3fab34faffa2b1c364ade57df6f169bb15005",
-    "Atelier65-side-cutaway.png": "be1a299924e231b9e35b9ba3027c8553ee029d5b6ae52ba531fe8b546b55cef1"
+    "Atelier65-side-cutaway.png": "689558e1523629c8a6080562c0b2c35daca060802276723c1b7bdf82e10e845d",
+    "Atelier65-keycap-geometry.png": "ffb02cb83fa6822d9c7f8a697650a8cdf2eece5d90ed400ac6b09de4af821d32"
   },
   "side_cutaway": {
     "cut_x_mm": 145.0,
@@ -45,7 +47,7 @@
       "Upper"
     ],
     "filename": "Atelier65-side-cutaway.png",
-    "source_assembly_sha256": "cda2df9f65d7f6811e1f0823ff54b0ed5f4d69375c429295ac77a87e2f62bb6e",
-    "image_sha256": "be1a299924e231b9e35b9ba3027c8553ee029d5b6ae52ba531fe8b546b55cef1"
+    "source_assembly_sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
+    "image_sha256": "689558e1523629c8a6080562c0b2c35daca060802276723c1b7bdf82e10e845d"
   }
 }

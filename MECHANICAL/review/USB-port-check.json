@@ -1,7 +1,7 @@
 {
   "units": "mm",
   "pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
-  "source_assembly_sha256": "cda2df9f65d7f6811e1f0823ff54b0ed5f4d69375c429295ac77a87e2f62bb6e",
+  "source_assembly_sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
   "housing_sha256": {
     "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"

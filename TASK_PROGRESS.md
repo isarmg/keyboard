@@ -31,7 +31,7 @@ C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊�
 
 生产资料已对照最终板回读，覆盖四类钻孔、IPC-D-356、Gerber、钢网、贴装坐标和选定的采购料号。固件用锁定的 QMK 提交和工具链重编，56,492 字节与交付 BIN 逐字节一致。样机继续使用 FEED:676D，当前没有实物测试记录。开关、空格平衡器、USB 接口受力和通电实测在工单留空，由首件工位填写。[首件包](FAB/Atelier65-first-article.zip) · [生产核对](FAB/release-check.json) · [固件证据](FIRMWARE/verification.json) · [实物工单](FAB/first-article.md)
 
-轴心与键帽的公母接口已按凯华外形图更正，三座空格帽的中心到两端各 19.05 mm。单独的键帽 STEP 可交给打样方。卡扣保持力和钢丝/滑块的实配仍需样件。[键帽配合与行程检查](MECHANICAL/KEYCAPS.md) · [本版机壳尺寸测量](MECHANICAL/review/housing-inspection.json)
+整机 67 枚 1u 和一枚 3u 的 XY 外缘按原始 SVG 中各自的闭合轮廓建立。1u 帽俯视外跨为 17 × 17 mm，SW61 空格帽为 55 × 17 mm。相邻直边的标称间隙为 2.00 mm。上、下沿使用同一 iOS G4 轮廓，一体 POM-C 帽的外壁与顶面垂直。可见裙边加长，冠顶和内腔上段加厚，内腔下口逐渐扩开，为固定轴壳留出按压空间。空格帽中心至两个平衡器支点各 19.05 mm。实际卡合力、注塑收缩和钢丝、滑块配合待实物首件验证。[原始 68 键轮廓](LAYOUT/Atelier65-Grid190-68-Front.svg) · [键帽配合与行程检查](MECHANICAL/KEYCAPS.md) · [本版机壳尺寸测量](MECHANICAL/review/housing-inspection.json)
 
 
 ## 按键和背光布线（提交 `f4692ae`）

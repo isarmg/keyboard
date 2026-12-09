@@ -332,12 +332,50 @@ def render(output, upper, base, pcb, board):
     plt.close(fig)
 
 
+def keycap_drawing(cap_dir, destination):
+    from MECHANICAL.keycaps import TRAVEL, cap_path
+    from MECHANICAL.inspection.keycap_outline import read_outlines
+    from MECHANICAL.model import components
+
+    caps = {u: cq.importers.importStep(str(cap_path(cap_dir, u))).val() for u in (1, 3)}
+    artwork = read_outlines(design.FRONT_LAYOUT)
+    ivory, slider, fixed = "#e8d7b2", "#68aba3", "#aebfc4"
+    fig = plt.figure(figsize=(11.8, 8), facecolor=BACKGROUND)
+    fig.text(.07, .94, "Atelier65   /   iOS G4 键帽", size=24, weight="bold", color=INK)
+    fig.text(.07, .895, "成品 STEP 顶视与轴心剖面　·　单位 mm", size=11, color=SECONDARY)
+    ax = panel(fig, (.07,.54,.86,.30), (-12,77,-11,12), "顶视　／　虚线为原稿 G4 轮廓")
+    for units, x in ((1, 0), (3, 45)):
+        body = caps[units].translate((x,0,0))
+        top = max(body.Faces(), key=lambda f: f.Center().z)
+        draw_face(ax, top, color=ivory, width=1.0)
+        xy = artwork[units].points
+        ax.plot(x + xy[:,0], xy[:,1], color=ACCENT, dashes=(4, 3), linewidth=.8)
+        bounds = body.BoundingBox()
+        ax.text(x, 0, f"{units}u   {bounds.xlen:.2f} × {bounds.ylen:.2f}",
+                ha="center", va="center", size=10, color=INK)
+
+    ax = panel(fig, (.07,.265,.86,.215), (-12,46,-2.7,8.7), "1u 轴心横剖　／　装在 PG1353 上")
+    for x, travel, label in ((0,0,"释放"), (29,TRAVEL,"全按下")):
+        for body, dz, color in ((components.switch_housing(),0,fixed), (components.stem(),-travel,slider),
+                                (caps[1],components.KEYCAP_SKIRT_Z-travel,ivory)):
+            section(ax, body.translate((x,0,dz)), "XZ", 0, color=color)
+        ax.text(x + 10, 3.0, label, fontsize=9, color=SECONDARY)
+    skirt_length = caps[3].BoundingBox().zmax  # Standalone parts use the skirt lip as Z0.
+    ax = panel(fig, (.07,.085,.86,.12), (-30,30,-.9,skirt_length+1),
+               f"3u 长向中心剖面　／　垂直裙边 {skirt_length:.2f} mm")
+    section(ax, caps[3], "XZ", 0, color=ivory, width=.85)
+    fig.text(.07,.047, "米色　键帽　　 青色　活动轴心　　 灰色　固定轴壳", size=10, color=SECONDARY)
+    fig.savefig(destination, dpi=170, facecolor=BACKGROUND)
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upper", type=Path, default=HERE / "STP/ATELIER65_UPPER.stp")
     parser.add_argument("--base", type=Path, default=HERE / "STP/ATELIER65_BASE.stp")
     parser.add_argument("--board", type=Path, default=HERE.parent / "PCB/Atelier65-F446-1k.kicad_pcb")
     parser.add_argument("--bare-board", type=Path, default=HERE / "review/Atelier65-Bare-PCB.step")
+    parser.add_argument("--keycap-dir", type=Path, help="Include the inspection view of both finished keycap STEP files.")
     parser.add_argument("--output", type=Path, default=HERE / "review")
     parser.add_argument("--font", type=Path)
     args = parser.parse_args()
@@ -350,6 +388,8 @@ def main():
     with TemporaryDirectory(dir=args.output) as directory:
         temporary = Path(directory)
         render(temporary, upper, base, pcb, board)
+        if args.keycap_dir:
+            keycap_drawing(args.keycap_dir, temporary / "Atelier65-keycap-geometry.png")
         for file in temporary.iterdir():
             file.replace(args.output / file.name)
 

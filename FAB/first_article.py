@@ -25,6 +25,7 @@ CONTENTS = (
     "MECHANICAL/review/Atelier65-stabilizer-slots.png", "MECHANICAL/review/Atelier65-stabilizer-window.png",
     "MECHANICAL/review/Atelier65-usb-and-clip-detail.png", "MECHANICAL/review/Atelier65-machining-details.png",
     "MECHANICAL/review/Atelier65-keycap-1u.step", "MECHANICAL/review/Atelier65-keycap-3u.step",
+    "MECHANICAL/review/Atelier65-keycap-geometry.png",
     "MECHANICAL/review/keycap-motion.json",
     "MECHANICAL/review/housing-machining.json", "MECHANICAL/review/housing-inspection.json",
     "MECHANICAL/review/assembly-check.json",
@@ -68,7 +69,14 @@ def digital_inputs():
     check_digests({section["filename"]: section["image_sha256"], "purchasing.csv": exports["purchasing_sha256"]})
     check_digests(report("MECHANICAL/review/housing-inspection.json")["source_sha256"])
     caps = report("MECHANICAL/review/keycap-motion.json")
+    layout = "Atelier65-Grid190-68-Front.svg"
+    check_digests({layout: caps["layout_svg_sha256"]})
+    installed = fit["keycap_registration"]
+    require(exports["layout_svg_sha256"] == installed["artwork_sha256"] == caps["layout_svg_sha256"],
+            "Keycaps and assembly use different front artwork")
     require(caps["status"] == "pass", "Keycap travel failed")
+    require(installed["part_sha256"] == {size: details["step_sha256"] for size, details in caps["caps"].items()},
+            "Installed keycaps differ from the inspected parts")
     check_digests({f"Atelier65-keycap-{size}.step": details["step_sha256"] for size, details in caps["caps"].items()})
     require(usb["source_assembly_sha256"] == assembly and
             fit["reopened_step_files"]["Assembly"]["sha256"] == assembly, "Assembly inspection is stale")
