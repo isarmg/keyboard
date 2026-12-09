@@ -9,7 +9,7 @@
   {"ref": "SW20", "legend": "Enter", "row": 1, "col": 2, "width": 1, "base": 40},
   {"ref": "SW21", "legend": "1", "row": 1, "col": 3, "width": 1, "base": 30},
   {"ref": "SW22", "legend": "C", "row": 1, "col": 4, "width": 1, "base": 6},
-  {"ref": "SW33", "legend": "Space", "row": 2, "col": 1, "width": 3, "base": 44},
+  {"ref": "SW33", "legend": "Space", "row": 2, "col": 1, "width": 1, "base": 44},
   {"ref": "SW35", "legend": "Del", "row": 2, "col": 3, "width": 1, "base": 76},
   {"ref": "SW36", "legend": "Backspace", "row": 2, "col": 4, "width": 1, "base": 42}
 ]

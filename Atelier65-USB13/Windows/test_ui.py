@@ -78,7 +78,8 @@ def run(browser, output, binary, elf, screenshot):
         expect(page.locator("#save")).to_be_disabled()
         rect = key("SW33").bounding_box()
         unit = key("SW4").bounding_box()
-        assert rect["width"] >= 3 * unit["width"] - 1 and abs(rect["x"] - unit["x"]) <= 1
+        assert abs(rect["width"] - unit["width"]) <= 1
+        assert abs(rect["x"] - key("SW5").bounding_box()["x"]) <= 1
         page.click("#connect")
         expect(page.locator("#state")).to_contain_text("USB13 / 13 键")
         if screenshot:
@@ -113,7 +114,7 @@ def run(browser, output, binary, elf, screenshot):
     output.write_text(json.dumps({"browser": version, "hardware": "emulated WebHID + ARM firmware + flash",
           "firmware_sha256": hashlib.sha256(firmware).hexdigest(), "elf_sha256": hashlib.sha256(image).hexdigest(),
           "cold_boot_persisted": True, "physical_windows_keyboard_tested": False, "keys": len(keys),
-          "raw_hid_transactions": packets, "visible_3u_spacebar": True,
+          "raw_hid_transactions": packets, "visible_1u_spacebar": True,
           "fn_mapping_and_tap_hold_and_reset_passed": True, "web_sha256": {
               p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(assets.iterdir())}},
               indent=2) + "\n")

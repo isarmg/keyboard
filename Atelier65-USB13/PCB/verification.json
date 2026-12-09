@@ -2,7 +2,7 @@
   "design_input_sha256": {
     "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
-    "Atelier65-USB13.kicad_pcb": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
+    "Atelier65-USB13.kicad_pcb": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
     "Atelier65-USB13.kicad_pro": "e07010f0ec921145dea44d8e8bfe62059f4f21cbe1b7ec135cb5ed54964eac3e",
     "Atelier65-USB13.kicad_sch": "e6096c4ddd781a17918cc0ded2502b9523a8e3ab9c4a1af61a44a14fd1eb8a70",
     "controller.kicad_sch": "4ba289c64ae2b187bfee39e85f37155b1fbb758aa8a1a82fa35302e5fcbc404e",
@@ -10,8 +10,8 @@
     "keys.kicad_sch": "e30d2f753a18608fc4c54354707b5382a38d670d5bd6da4cd95d471fde51d5fd",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
   },
-  "board_sha256": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
-  "drc_json_sha256": "7a93359b5f7d26469379f89ccd57fc007358a5f56d0c736dffa54c9641f7bda2",
+  "board_sha256": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
+  "drc_json_sha256": "ecb2b928fd71dfeccab0d08ae737ce37208860fe1b2b97794378671981adf23b",
   "keys": 13,
   "white_backlights": 13,
   "dedicated_caps_indicator": "LED1 / PC2",
@@ -45,9 +45,6 @@
       61.9
     ]
   },
-  "stabilizer_slots": 2,
-  "stabilizer_slot_width_mm": 7.5,
-  "stabilizer_keepout_mm": 1,
   "adopted_connector": "PTCFW-H22A-132",
   "guide_drill_mm": 0.5,
   "guide_copper_diameter_mm": 0.8,

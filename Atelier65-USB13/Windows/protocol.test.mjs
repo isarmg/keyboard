@@ -41,12 +41,12 @@ class Device {
   }
 }
 
-test("13 editable positions match the PCB file, centre-only 3U on the front row", () => {
+test("13 editable positions match the PCB file, all are standard 1U", () => {
   const csv=read("../PCB/key-pin-map.csv").trim().split(/\r?\n/);
   assert.deepEqual(keys.map(({ref,legend,row,col,width})=>[ref,legend,row,col,width]),
     csv.slice(1).map((l)=>{const r=l.split(","); return [r[0],r[1],+r[2],+r[3],+r[12]];}));
   assert.equal(keys.length,13);
-  assert.deepEqual(keys.slice(10).map(({legend,col,width})=>[legend,col,width]), [["Space",1,3],["Del",3,1],["Backspace",4,1]]);
+  assert.deepEqual(keys.slice(10).map(({legend,col,width})=>[legend,col,width]), [["Space",1,1],["Del",3,1],["Backspace",4,1]]);
 });
 test("only USB13 is selected; Vial UID is checked before any map writes", async () => {
   assert.deepEqual(deviceFilter,{vendorId:0xfeed,productId:0x677d,usagePage:0xff60,usage:0x61});
@@ -56,7 +56,7 @@ test("only USB13 is selected; Vial UID is checked before any map writes", async 
   await assert.rejects(kb.setKey(0,0,0,4));
   assert.equal(dev.calls.length,1);
 });
-test("reads 4×3×5 matrix without writing either stabilizer position", async () => {
+test("reads 4×3×5 matrix without writing either empty front-row position", async () => {
   const dev=new Device(), kb=new Keyboard(dev);
   assert.deepEqual((await kb.connect()).map,[...defaults()]);
   assert.deepEqual(dev.calls.filter(([c])=>c===0x12).map((p)=>[p[2],p[3]]),[[0,28],[28,28],[56,28],[84,28],[112,8]]);

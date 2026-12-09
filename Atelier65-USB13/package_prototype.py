@@ -9,7 +9,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = "Atelier65-USB13-Prototype.zip"
-PARTS = ("FAB", "FIRMWARE", "LAYOUT", "MECHANICAL", "PCB", "VIEWS")
+PARTS = ("FAB", "FIRMWARE", "LAYOUT", "MECHANICAL", "PCB", "VIEWS", "Windows")
 
 
 def verify_ywf(snapshot):
@@ -29,6 +29,14 @@ def verify_ywf(snapshot):
         raise ValueError("Mechanical validation did not pass")
     if display["visible_direct_parts"] != cad["assembly"]["component_occurrences"]:
         raise ValueError("FreeCAD did not display the entire assembly")
+    flat = "MECHANICAL/Atelier65-USB13-Assembly-flat.stp"
+    match(flat, cad["flat"]["step_sha256"])
+    for name, checksum in cad["sha256"].items():
+        match("MECHANICAL/" + name, checksum)
+    for name, checksum in report("verification.json")["reports"].items():
+        match(name, checksum)
+    if cad["flat"]["component_occurrences"] != 0 or cad["flat"]["solids"] != cad["assembly"]["solids"]:
+        raise ValueError("Flat colour product differs from named assembly")
     match(board, cad["board_sha256"])
     match(board, fab["board_sha256"])
     match(assembly, display["assembly_sha256"])

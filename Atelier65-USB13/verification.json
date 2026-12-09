@@ -1,21 +1,22 @@
 {
-  "imported_prototype_commit": "4ad99c7029492c67853acd92792b6410f8be4b9e",
-  "main_design_reference": "77dc9121d2995b3327797ddf113ed886305ef8e8",
-  "board_sha256": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
-  "solids": 201,
-  "physical_checks_pending": [
-    "assembly and USB insertion",
-    "3U travel",
-    "live USB tests",
-    "PCB flex under key and connector loads",
-    "J1 plated hole sizing and actual solder inspection"
-  ],
+  "board_sha256": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
+  "mechanical_review_only": true,
+  "baseline": "88f9968",
+  "pcb_routes_preserved": 1840,
+  "pcb_footprints_preserved": 92,
   "reports": {
-    "PCB/verification.json": "8067d8615c541b33ecf830092163c1bae3aefbf2f56193f22f8ea3b5e6d23190",
-    "FAB/verification.json": "afe7ddbb26e35a96a3729a97dc1067e9b0feafb4aef8a967e5452d4b6e2d8e8c",
-    "FIRMWARE/verification.json": "d8ec1555df1b4b4b78088c659877943d57392be1ea7bbee2efe65608d375338b",
-    "Windows/verification.json": "01c01d926c68525d8db43585f5f2d527b0364ae1b7cf76e5d34cfea908360c55",
-    "Windows/ui-check.json": "f80643cdf60a9bfa821467729a68081660adce1a8ffa042a8f8c8cbc737bbb73",
-    "MECHANICAL/revision-check.json": "7c71b0f2d8a714a84d212ed835320af2732797cedc992ae90f2f18397af76f40"
-  }
+    "PCB/verification.json": "f3eb3010e97b1a6f10fd6385d109cdc607a11dd752fb6bb11fba15f4c266987b",
+    "MECHANICAL/case-check.json": "1dfc880f38e6a23422cbb8e8d33acdcedc510a16f40837f72fa63272007f6d6e",
+    "MECHANICAL/revision-check.json": "eef6eeb88f767afcb481302a6e9e9423200e93abe67a9b45289f892ce380dc85"
+  },
+  "windows_browser_protocol_tests_passed": 5,
+  "not_yet_built": [
+    "firmware BIN/ELF",
+    "Windows EXE",
+    "fab and assembly order ZIPs"
+  ],
+  "not_validated": [
+    "CNC and live physical first article",
+    "Windows live USB and firmware emulation"
+  ]
 }

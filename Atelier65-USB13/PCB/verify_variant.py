@@ -92,31 +92,10 @@ def profile(board, parts):
         holes[ref] = xy_mm(pad.GetPosition())
     require(holes == dict(H1=[62.1,21.5], H2=[151.9,21.5], H3=[62.1,61.9], H4=[151.9,61.9]),
             "Mount centers changed")
-    # The slots open into the outside edge. Check the actual milled walls/ends,
-    # not just the names or width of their copper keep-outs.
-    def segment(a, b):
-        return tuple(sorted((tuple(round(v, 4) for v in a), tuple(round(v, 4) for v in b))))
-    edges = {(e.GetShape(), segment(xy_mm(e.GetStart()), xy_mm(e.GetEnd()))) for e in board.GetDrawings()
-             if e.GetLayer() == pcbnew.Edge_Cuts}
-    for left in (65.2, 103.3):
-        right = left + 7.5
-        walls = [([left,65.0],[left,43.1]),([left+0.9,42.2],[right-0.9,42.2]),([right,43.1],[right,65.0])]
-        fillets = [([left,43.1],[left+0.9,42.2]),([right-0.9,42.2],[right,43.1])]
-        require(all((pcbnew.SHAPE_T_SEGMENT,segment(a,b)) in edges for a,b in walls)
-                and all((pcbnew.SHAPE_T_ARC,segment(a,b)) in edges for a,b in fillets),
-                "Incorrect 7.50 mm saddle slot in finished board outline")
-    layers = {pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu}
-    slots = []
-    for zone in board.Zones():
-        if "3U stabilizer" not in zone.GetZoneName():
-            continue
-        require(zone.GetIsRuleArea() and set(zone.GetLayerSet().Seq()) == layers
-                and zone.GetDoNotAllowPads() and zone.GetDoNotAllowVias()
-                and zone.GetDoNotAllowTracks() and zone.GetDoNotAllowZoneFills(), "Stabilizer keep-out incomplete")
-        zbox = zone.GetBoundingBox()
-        slots.append([round(pcbnew.ToMM(n),6) for n in (zbox.GetLeft(), zbox.GetTop(), zbox.GetRight(), zbox.GetBottom())])
-    require(sorted(slots) == [[64.2,41.2,73.7,66.0],[102.3,41.2,111.8,66.0]],
-            "Left-3U stabilizer keep-outs changed")
+    front = {tuple(sorted((tuple(xy_mm(e.GetStart())), tuple(xy_mm(e.GetEnd())))))
+             for e in board.GetDrawings() if e.GetLayer() == pcbnew.Edge_Cuts
+             and e.GetShape() == pcbnew.SHAPE_T_SEGMENT}
+    require(((61.,65.),(153.,65.)) in front, "Expected the full-width straight front edge")
     return holes
 
 
@@ -186,8 +165,8 @@ def main():
         seen.add((r, c))
     require({(r, c) for r, row in enumerate(direct) for c, pin in enumerate(row) if pin}
             == seen, "Extra or missing QMK inputs")
-    require(keys["Space"]["matrix"] == [2, 1] and keys["Space"]["w"] == 3
-            and direct[2][:3] == [None, "B9", None], "Wrong left 3U spacebar")
+    require(keys["Space"]["matrix"] == [2, 1] and keys["Space"]["x"] == 1 and all(key.get("w",1) == 1 for key in keys.values())
+            and direct[2][:3] == [None, "B9", None], "Wrong 1U layout or SW33 input")
     for ref, signal in {"TP3": "SWDIO", "TP4": "SWCLK", "TP5": "NRST",
                         "TP6": "BOOT0", "TP8": "3V3", "TP9": "GND"}.items():
         require(net(ref, "1") == signal, f"{ref}: expected {signal}")
@@ -249,7 +228,6 @@ def main():
         "caps_indicator_pcb_xy_mm":xy_mm(footprints["LED1"].GetPosition()), "boot1_pull_down":"R7 / 10k",
         "physical_footprints":len(footprints),"copper_layers":board.GetCopperLayerCount(),
         "finished_thickness_mm":0.8,"outline_mm":[95.0,59.8],"mount_holes_native_xy_mm":holes,
-        "stabilizer_slots":2,"stabilizer_slot_width_mm":7.5,"stabilizer_keepout_mm":1,
         "adopted_connector":footprints["J1"].GetValue(),"guide_drill_mm":0.50,"guide_copper_diameter_mm":0.80,
         "nominal_guide_copper_ring_mm":0.15,"guide_to_nearest_signal_land_mm":gaps,
         "usb_and_cc_copper_geometry_sha256":{n:sha256(json.dumps(data,separators=(",",":")).encode()).hexdigest() for n,data in routes.items()},
@@ -263,7 +241,7 @@ def main():
         dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     else:
         require(report == json.loads(dest.read_bytes()), "Stored verification differs; investigate before using --write")
-    print(f"13 switches, 13 backlights, dedicated Caps, BOOT1, left 3U, YWF and four-layer PCB: OK ({len(drc['violations'])} courtyard warnings).")
+    print(f"13 switches, 13 backlights, dedicated Caps, BOOT1, all 1U, YWF and four-layer PCB: OK ({len(drc['violations'])} courtyard warnings).")
     if args.donor:
         print("Six USB/CC nets match the donor exactly (segment ends, widths, layers and via drills).")
 

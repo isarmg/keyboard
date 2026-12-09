@@ -22,8 +22,8 @@
 <text x="69.50" y="30.50" fill="white" font-family="sans-serif" font-size="3.2" font-weight="600" text-anchor="middle">1</text>
 <rect x="80.00" y="21.00" width="17" height="17" rx="1.5" fill="#253f54" stroke="#102b41" stroke-width="0.3"/>
 <text x="88.50" y="30.50" fill="white" font-family="sans-serif" font-size="3.2" font-weight="600" text-anchor="middle">C</text>
-<rect x="4.00" y="40.00" width="55" height="17" rx="1.5" fill="#253f54" stroke="#102b41" stroke-width="0.3"/>
-<text x="31.50" y="49.50" fill="white" font-family="sans-serif" font-size="3.2" font-weight="600" text-anchor="middle">Space  ·  3U</text>
+<rect x="23.00" y="40.00" width="17" height="17" rx="1.5" fill="#253f54" stroke="#102b41" stroke-width="0.3"/>
+<text x="31.50" y="49.50" fill="white" font-family="sans-serif" font-size="3.2" font-weight="600" text-anchor="middle">Space</text>
 <circle cx="12.45" cy="48.5" r="1.6" fill="none" stroke="#b3d4e9" stroke-width=".38"/>
 <circle cx="50.55" cy="48.5" r="1.6" fill="none" stroke="#b3d4e9" stroke-width=".38"/>
 <rect x="61.00" y="40.00" width="17" height="17" rx="1.5" fill="#253f54" stroke="#102b41" stroke-width="0.3"/>

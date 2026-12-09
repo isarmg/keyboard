@@ -1,6 +1,6 @@
 # USB13 固件
 
-USB13 用自己的 [BIN](Atelier65-USB13.bin)，不要刷 70 键主板固件。它识别 13 路直连开关；左侧 3U 空格只有中央 SW33 触发，两侧卫星轴没有电气输入。
+USB13 必须使用由本目录源码构建的专用 BIN，不要刷 70 键主板固件。它识别 13 路直连开关，空格对应 SW33。
 
 - 按住 **Fn + V** 切换 13 颗白色背光；上电和 USB 挂起时熄灭。琥珀色 Caps 指示灯由主机单独控制。
 - 有四层可编程键位。原 Fn 是临时层；空格等普通键可设成点按原键、按住切层。使用 [USB13 Windows 配置器](../Windows/README.md) 或 Vial。Vial 要求物理解锁时，同时按住 **Esc + Backspace** 约 5 秒。
@@ -15,7 +15,7 @@ USB13 用自己的 [BIN](Atelier65-USB13.bin)，不要刷 70 键主板固件。�
 
 ## 从源码复核
 
-发布物附 [ELF](Atelier65-USB13.elf) 和[核验记录](verification.json)。依赖为 Python 的 QMK CLI、上游 requirements、Unicorn 2.1.4、GNU Make 4.4.1、[xPack Arm GNU 15.2.1-1.1](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v15.2.1-1.1)。使用主板同一 [Vial-QMK 提交](https://github.com/vial-kb/vial-qmk/tree/dd43959ae5c08d8a28d38a1acf7b04e86b14a344)，设 `QMK_HOME` 指向该检出，并将上述工具放入 PATH。在本仓库根目录执行：
+核验需要与同版源码配套的 BIN 和 ELF。依赖为 Python 的 QMK CLI、上游 requirements、Unicorn 2.1.4、GNU Make 4.4.1、[xPack Arm GNU 15.2.1-1.1](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v15.2.1-1.1)。使用主板同一 [Vial-QMK 提交](https://github.com/vial-kb/vial-qmk/tree/dd43959ae5c08d8a28d38a1acf7b04e86b14a344)，设 `QMK_HOME` 指向该检出，并将上述工具放入 PATH。在本仓库根目录执行：
 
 ```sh
 test "$(git -C "$QMK_HOME" rev-parse HEAD)" = dd43959ae5c08d8a28d38a1acf7b04e86b14a344
@@ -27,4 +27,4 @@ python3 Atelier65-USB13/FIRMWARE/verify_usb13.py
 cmp "$QMK_HOME/.build-usb13/atelier65_usb13_default.bin" Atelier65-USB13/FIRMWARE/Atelier65-USB13.bin
 ```
 
-核验程序从 ELF 重构 BIN，逐个比对 PCB 的 13 路 GPIO、出厂键码和描述符，再在模拟 Cortex-M 上逐帧验证 7 个普通键同时按下、逐一释放，以及按键、改键、冷启动、恢复出厂、灯控与挂起流程。两次独立构建目录生成的 BIN、ELF 逐字节一致。[实物首件表](../FAB/First-article.md)另记录两向枚举、13 键、NKRO、Caps、挂起电流与断电后恢复。
+核验程序从 ELF 重构 BIN，逐个比对 PCB 的 13 路 GPIO、出厂键码和描述符，再在模拟 Cortex-M 上逐帧验证 7 个普通键同时按下、逐一释放，以及按键、改键、冷启动、恢复出厂、灯控与挂起流程。正式发布前应进行独立双构建，核对两次生成的 BIN、ELF 逐字节一致。[实物首件表](../FAB/YWF-first-article.md)另记录两向枚举、13 键、NKRO、Caps、挂起电流与断电后恢复。

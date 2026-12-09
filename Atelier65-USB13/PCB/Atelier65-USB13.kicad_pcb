@@ -15848,128 +15848,14 @@
 		(uuid "69bc3dc9-8b5e-44f3-9862-bdd34515d9cb")
 	)
 	(gr_line
-		(start 65.2 43.1)
-		(end 65.2 65)
+		(start 61 65)
+		(end 153 65)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "2f1ad8bc-64c9-4530-9b71-669e36259a96")
-	)
-	(gr_arc
-		(start 65.2 43.1)
-		(mid 65.463604 42.463604)
-		(end 66.1 42.2)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7b1d03fd-3a52-4a7b-956e-0ad55db4a01c")
-	)
-	(gr_line
-		(start 65.2 65)
-		(end 61 65)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4ce177d7-170d-4eb7-a2f7-042208e0b9e7")
-	)
-	(gr_line
-		(start 71.8 42.2)
-		(end 66.1 42.2)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7b5c7dc2-f897-41f0-86f9-50b39acd214f")
-	)
-	(gr_arc
-		(start 71.8 42.2)
-		(mid 72.436396 42.463604)
-		(end 72.7 43.1)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "856d4420-cee1-44b1-af7f-05f4097be3ad")
-	)
-	(gr_line
-		(start 72.7 65)
-		(end 72.7 43.1)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7b16124a-786b-4d35-ae7d-42c8e066b1fa")
-	)
-	(gr_line
-		(start 103.3 43.1)
-		(end 103.3 65)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "087a8864-ec94-4ff3-9121-b34af33a1dcf")
-	)
-	(gr_arc
-		(start 103.3 43.1)
-		(mid 103.563604 42.463604)
-		(end 104.2 42.2)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "ff7fc8a0-71ce-4b4f-af66-52aa14cdf8c2")
-	)
-	(gr_line
-		(start 103.3 65)
-		(end 72.7 65)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "fb16f3c7-af87-4da1-b3c4-d4486293c492")
-	)
-	(gr_line
-		(start 109.899999 42.2)
-		(end 104.2 42.2)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "dfc2191b-ee8a-4836-a9dc-3b8188273b2f")
-	)
-	(gr_arc
-		(start 109.899999 42.2)
-		(mid 110.536396 42.463604)
-		(end 110.8 43.1)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "4da41356-66e8-477f-96f7-1b460effc05b")
-	)
-	(gr_line
-		(start 110.8 65)
-		(end 110.8 43.1)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "dff15057-8982-4243-9259-979c37daaf99")
+		(uuid "631398b9-7735-4b1e-a788-d07e98304e93")
 	)
 	(gr_arc
 		(start 128.1 5.2)
@@ -16149,16 +16035,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "03ffeff9-2177-4308-895e-d2991e5fd2b7")
-	)
-	(gr_line
-		(start 153 65)
-		(end 110.8 65)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "daf9cd0d-1f6f-4667-bcfa-7a9620f28132")
 	)
 	(gr_line
 		(start 154.5 6.7)
@@ -31703,68 +31579,6 @@
 				(xy 150.344366 60.344367) (xy 150.677746 60.070768) (xy 151.058097 59.867467) (xy 151.470802 59.742274)
 				(xy 151.9 59.700001) (xy 152.329198 59.742274) (xy 152.741903 59.867467) (xy 153.122254 60.070768)
 				(xy 153.455634 60.344367) (xy 153.729233 60.677747) (xy 153.932534 61.058098) (xy 154.057727 61.470803)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "389734d2-5c8f-4d2d-8d47-826ccb5156c8")
-		(name "Right 3U stabilizer, 1 mm copper setback")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 102.3 41.2) (xy 111.8 41.2) (xy 111.8 66) (xy 102.3 66)
-			)
-		)
-	)
-	(zone
-		(layers "F.Cu" "B.Cu" "In1.Cu" "In2.Cu")
-		(uuid "3f8411b7-be26-4e7a-a798-6f0eaaeb173f")
-		(name "Left 3U stabilizer, 1 mm copper setback")
-		(hatch edge 0.5)
-		(connect_pads
-			(clearance 0)
-		)
-		(min_thickness 0.25)
-		(keepout
-			(tracks not_allowed)
-			(vias not_allowed)
-			(pads not_allowed)
-			(copperpour not_allowed)
-			(footprints allowed)
-		)
-		(placement
-			(enabled no)
-			(sheetname "")
-		)
-		(fill
-			(thermal_gap 0.5)
-			(thermal_bridge_width 0.5)
-			(island_removal_mode 0)
-		)
-		(polygon
-			(pts
-				(xy 64.2 41.2) (xy 73.7 41.2) (xy 73.7 66) (xy 64.2 66)
 			)
 		)
 	)

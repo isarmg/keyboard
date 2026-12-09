@@ -11,6 +11,8 @@ import cadquery as cq
 import pcbnew
 
 from export_assembly import bounds, export_assembly
+from export_flat import export_flat
+from case_parts import CASE_BOTTOM
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -19,9 +21,7 @@ from MECHANICAL.model import assembly as main, components
 from MECHANICAL.model.step import load_shape
 
 PREFIX = "Atelier65-USB13-"
-UPPER, BASE, LARGE_CAP, STABILIZER = (
-    "Upper", "Base", "3U-Spacebar", "Stabilizer-Fit-Reference"
-)
+UPPER, BASE = "Upper", "Base"
 
 
 def nearby(a, b, margin=1e-5):
@@ -53,10 +53,8 @@ def build(board_file, pin_map, mechanical, output):
     switches = {row["switch"]: row for row in rows}
     if len(rows) != len(switches) or len(switches) != 13:
         raise ValueError("Expected exactly 13 distinct physical switches")
-    if not {"1", "3"} == {row["width_u"] for row in rows} or [
-        row["switch"] for row in rows if row["width_u"] == "3"
-    ] != ["SW33"]:
-        raise ValueError("The left SW33 is the only 3U cap")
+    if {row["width_u"] for row in rows} != {"1"} or "SW33" not in switches:
+        raise ValueError("Expected 13 one-unit keycaps")
 
     def model(part):
         return load_shape(mechanical / f"{PREFIX}{part}.stp")
@@ -94,18 +92,15 @@ def build(board_file, pin_map, mechanical, output):
                 for px, py in (main.case_position(pad),)]
         switch = components.switch(fp.GetOrientationDegrees(), legs).translate((x, y, design.STOCK_TOP))
         keys.append((ref, switch, (.30, .34, .38)))
-        cap = (model(LARGE_CAP).translate((x, y, design.STOCK_TOP + components.KEYCAP_SKIRT_Z))
-               if row["width_u"] == "3"
-               else components.keycap(1).translate((x, y, design.STOCK_TOP)))
+        cap = components.keycap(1).translate((x, y, design.STOCK_TOP))
         keys.append((f"Keycap {ref}", cap, (.82, .83, .81)))
-    keys.append(("3U stabilizer", model(STABILIZER), (.55, .56, .59)))
 
     upper, shell_base = model(UPPER), model(BASE)
     screws = []
     for ref, fp in sorted(footprints.items()):
         if ref.startswith("H") and ref[1:].isdigit():
             x, y = main.case_position(fp)
-            screws.append((f"Case screw {ref}", components.screw().translate((x, y, 0)), main.SHIELD))
+            screws.append((f"Case screw {ref}", components.screw().translate((x, y, CASE_BOTTOM)), main.SHIELD))
     if len(screws) != 4:
         raise ValueError("Expected four USB13 case fasteners")
     housing = [("Upper", upper, (.56, .58, .60)), ("Base", shell_base, (.41, .43, .45))]
@@ -115,15 +110,14 @@ def build(board_file, pin_map, mechanical, output):
         interference["Base"] = {"upper": mated}
     report = {"board_sha256": sha256(board_file.read_bytes()).hexdigest(),
               "positive_volume_interference_mm3": interference,
-              "physical_checks_pending": ["assembly and USB insertion", "3U travel", "live USB tests"]}
+              "physical_checks_pending": ["assembly and USB insertion", "1U key travel", "live USB tests"]}
     (output / "candidate-interference.json").write_text(json.dumps(report, indent=2) + "\n")
     if interference:
         raise ValueError("Candidate interferes with the housing: see candidate-interference.json")
     report["pcba"] = export_assembly(pcb_parts, output / f"{PREFIX}PCBA.stp", name=f"{PREFIX}PCBA")
     all_parts = housing + pcb_parts + keys + screws
     report["assembly"] = export_assembly(all_parts, output / f"{PREFIX}Assembly.stp")
-    flat = cq.Compound.makeCompound([body for _, shape, *_ in all_parts for body in shape.Solids()])
-    cq.exporters.export(flat, str(output / f"{PREFIX}Assembly-flat.stp"), exportType="STEP")
+    report["flat"] = export_flat(all_parts, output / f"{PREFIX}Assembly-flat.stp")
     (output / "candidate-interference.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

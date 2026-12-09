@@ -76,11 +76,11 @@ def family(board, mapping):
     refs = switch_population(board, mapping)
     with mapping.open(encoding="utf-8", newline="") as source:
         keys = list(csv.DictReader(source))
-    spaces = [(r["switch"], r["base"], r["matrix_col"], float(r["width_u"]))
-              for r in keys if float(r["width_u"]) != 1]
     led_refs = {f.GetReference() for f in board.GetFootprints() if f.GetValue() == "LTW-C191DS5"}
     need(led_refs == {"LED" + str(100 + int(k[2:])) for k in refs}, "Expected a dedicated white LED at each switch")
-    need(len(refs) == 13 and spaces == [("SW33", "Space", "1", 3.0)], "Expected USB13 with a single left 3U space")
+    need(len(refs) == 13 and all(float(row["width_u"]) == 1 for row in keys)
+         and any(row["switch"] == "SW33" and row["base"] == "Space" for row in keys),
+         "Expected thirteen 1U keys with SW33 as Space")
     socket = board.FindFootprintByReference("J1")
     need(socket and socket.GetValue() == "PTCFW-H22A-132" and
          socket.GetFPIDAsString() == "Atelier:USB_C_YWF_PTCFW_H22A_132", "Not a YWF USB13 board")
