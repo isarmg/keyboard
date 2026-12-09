@@ -1,23 +1,18 @@
 """Measure the released keyboard STEP assembly. Run as python -m MECHANICAL.verify_assembly."""
 from hashlib import sha256
 from itertools import combinations
-import json
 from math import inf, sqrt
-from pathlib import Path
 import re
 
 import cadquery as cq
 import pcbnew
 
 import hardware_design as design
-from .inspection import caps as keycaps, courtyards
+from .inspection import caps as keycaps, courtyards, switch_pins
+from .inspection.files import AssemblyFiles, inspect_cli
 from .keycaps import TRAVEL
 from .model.step import load_shape, model_leaves
 
-ROOT = Path(__file__).resolve().parents[1]
-REVIEW = ROOT / 'MECHANICAL/review'
-BOARD = ROOT / 'PCB/Atelier65-F446-1k.kicad_pcb'
-HOUSING = ROOT / 'MECHANICAL/STP'
 INTERFERENCE_LIMIT = 1e-6
 
 
@@ -106,16 +101,15 @@ def summarize_step(path, shape):
             'extents_mm': [round(getattr(bounds, a+'len'), 6) for a in 'xyz']}
 
 
-def registration(assembly, bounds, smt, switches):
+def registration(assembly, bounds, smt, switches, base_skin, board_path):
     """Compare the released STEP placements and switch blades to native PCB coordinates."""
-    board = pcbnew.LoadBoard(str(BOARD))
+    board = pcbnew.LoadBoard(str(board_path))
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
     populated = {ref for ref,fp in footprints.items()
                  if not fp.IsDNP() and not re.fullmatch(r'(?:H|TP)\d+',ref)}
     if populated != set([*smt,*switches,'J1']):
         raise ValueError(f'PCB and assembly designators differ: {sorted(populated ^ set([*smt,*switches,"J1"]))}')
     center_error = 0.
-    blade_error = 0.
     for ref in [*smt, *switches, 'J1']:
         fp = footprints[ref]
         if fp.IsDNP():
@@ -125,23 +119,18 @@ def registration(assembly, bounds, smt, switches):
         b = bounds['J1_shell' if ref == 'J1' else ref]
         step_y = b.ymax if ref == 'J1' else b.center.y
         center_error = max(center_error, abs(b.center.x-x), abs(step_y-y))
-        if ref in switches:
-            boxes = [s.BoundingBox() for s in assembly[ref].Solids()]
-            blades = [b.center for b in boxes if b.zmin < design.PCB_SEAT_Z and max(b.xlen,b.ylen)<1.]
-            for pad in fp.Pads():
-                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-                    p = pad.GetPosition()
-                    px,py = design.pcb_to_case(pcbnew.ToMM(p.x),pcbnew.ToMM(p.y))
-                    blade_error = max(blade_error,min(max(abs(px-c.x),abs(py-c.y)) for c in blades))
-    if max(center_error,blade_error) > 2e-5:
-        raise ValueError(f'PCB/STEP position mismatch: packages {center_error}, switch blades {blade_error}')
+    if center_error > 2e-5:
+        raise ValueError(f'PCB/STEP package placement error {center_error} mm')
+    measured = switch_pins.inspect(assembly, footprints, switches, base_skin)
+    blade_error = max(p['center_error_mm'] for row in measured['switches'] for p in row['pins'])
     return {'smt_centers':len(smt),'switch_centers':len(switches),'J1_datum':'center of shell mouth',
             'maximum_axis_center_error_mm':round(center_error,7),
-            'maximum_switch_blade_to_plated_pad_axis_error_mm':round(blade_error,7)}
+            'maximum_switch_blade_to_plated_pad_axis_error_mm':round(blade_error,7), 'switch_interfaces': measured}
 
 
-def measure():
-    path = REVIEW / 'Atelier65-Assembly.step'
+def measure(files=AssemblyFiles()):
+    """Check the physical stack and placement against the supplied native board."""
+    path = files.review / 'Atelier65-Assembly.step'
     a = step_parts(path)
     smt = sorted(ref for ref in a if re.fullmatch(r'(?:C|R|LED|U|FB|Y)\d+', ref))
     switches = sorted(ref for ref in a if re.fullmatch(r'SW\d+', ref))
@@ -153,10 +142,10 @@ def measure():
     if len(caps) != len(switches) or len(screws) != len(design.screw_sites()):
         raise ValueError('Incomplete assembly')
     bounds = {k: v.BoundingBox() for k, v in a.items()}
-    placement = registration(a, bounds, smt, switches)
-    keycap_registration = keycaps.check(a, bounds, REVIEW)
-    pcb = a['PCB']
     case = {k: Skin(a[k]) for k in ('Upper', 'Base')}
+    placement = registration(a, bounds, smt, switches, case['Base'], files.board)
+    keycap_registration = keycaps.check(a, bounds, files.review)
+    pcb = a['PCB']
     print('Measuring package distances to the upper, base and switches', flush=True)
     each = {}
     for ref in smt:
@@ -185,10 +174,10 @@ def measure():
     lowest_skirt = min(level['minimum_installed_skirt_z_mm'] for level in keycap_registration['measured_heights'].values())
     skirt_gap = lowest_skirt - TRAVEL - bounds['Upper'].zmax
     cap_motion = cap_stroke(a, bounds, caps, case['Upper'])
-    bare_path = REVIEW / 'Atelier65-Bare-PCB.step'
+    bare_path = files.review / 'Atelier65-Bare-PCB.step'
     bare = load_shape(bare_path)
     aligned = bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z))
-    populated_path = REVIEW / 'Atelier65-Populated-PCB.step'
+    populated_path = files.review / 'Atelier65-Populated-PCB.step'
     populated = step_parts(populated_path)
     if set(populated) != set(['PCB', *port, *smt]):
         raise ValueError('Populated-board content differs from full assembly')
@@ -204,11 +193,11 @@ def measure():
     # the integral by a few nanolitres; compare the solids in their installed frame.
     mismatch = max(sum(s.Volume() for s in x.cut(y).Solids()) for x, y in
                    [(aligned, pcb), (pcb, aligned)])
-    warnings = courtyards.check(a, BOARD, BOARD.with_name('drc.json'))
+    warnings = courtyards.check(a, files.board, files.board.with_name('drc.json'))
     smt_intersections = {f'{ref}/{name}': round(intersection_volume(a[ref], a[name]), 9)
                          for ref, gaps in each.items() for name in case if gaps[name] == 0.0}
-    return {'pcb_sha256': digest(BOARD), 'upper_sha256': digest(HOUSING / 'ATELIER65_UPPER.stp'),
-            'base_sha256': digest(HOUSING / 'ATELIER65_BASE.stp'), 'units': 'mm',
+    return {'pcb_sha256': digest(files.board), 'upper_sha256': digest(files.housing / 'ATELIER65_UPPER.stp'),
+            'base_sha256': digest(files.housing / 'ATELIER65_BASE.stp'), 'units': 'mm',
             'models': 'Released STEP boundary representations. Switches and keycaps are nominal external models; SMT uses package envelopes with 0.05 mm allowance. No physical sample or solder meniscus measured.',
             'smt_placements': len(smt), 'switch_count': len(switches), 'keycap_count': len(caps),
             'native_pcb_to_step_registration': placement,
@@ -241,6 +230,4 @@ def measure():
 
 
 if __name__ == '__main__':
-    result = measure()
-    (REVIEW / 'assembly-check.json').write_text(json.dumps(result, indent=2) + '\n')
-    raise SystemExit(0 if result['status'] == 'pass' else 1)
+    raise SystemExit(inspect_cli(measure, 'assembly-check.json'))

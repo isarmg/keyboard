@@ -5,32 +5,13 @@ import sys
 from pathlib import Path
 import pcbnew as k
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from MECHANICAL.model.packages import envelope
+
 board_path = Path(sys.argv[1]).resolve()
 board_hash = hashlib.sha256(board_path.read_bytes()).hexdigest()
 board = k.LoadBoard(str(board_path))
 
-
-def component_dimensions(reference, footprint):
-    """Return nominal package envelopes in millimeters for the fit audit."""
-    if "0402" in footprint:
-        return 1.10, 0.60, 0.55
-    if "0603" in footprint:
-        return 1.70, 0.95, 0.95 if reference.startswith("LED") or reference == "C2" else 0.90
-    if "0805" in footprint:
-        return 2.10, 1.40, 1.45
-    if "UFBGA" in footprint:
-        return 10.10, 10.10, 1.20
-    if "3225" in footprint:
-        return 3.30, 2.60, 0.85
-    if "SOT-23-5" in footprint:
-        return 2.95, 1.75, 1.45
-    if "SOT-363" in footprint:
-        return 2.20, 1.35, 1.10
-    if "SOT-666" in footprint:
-        return 1.70, 1.35, 0.65
-    if "TestPoint" in footprint:
-        return None
-    raise ValueError(f"No package envelope for {reference} ({footprint})")
 
 layers = [k.F_Cu, k.In1_Cu, k.In2_Cu, k.B_Cu]
 def xy(v):
@@ -52,7 +33,7 @@ for f in board.GetFootprints():
     ref = f.GetReference()
     fp = str(f.GetFPID().GetLibItemName())
     pos = xy(f.GetPosition())
-    dims = None if ref.startswith(('SW','H')) or ref=='J1' else component_dimensions(ref,fp)
+    dims = None if ref.startswith(('SW','H','TP')) or ref=='J1' else envelope(ref,fp)
     pads = []
     for p in f.Pads():
         drill = None
@@ -78,7 +59,9 @@ for t in board.GetTracks():
     span = [i for i, layer in enumerate(layers) if t.IsOnLayer(layer)] if via else [layers.index(t.GetLayer())]
     tracks.append(dict(id=t.m_Uuid.AsString(),net=t.GetNetname(),layer=-1 if via else layers.index(t.GetLayer()),
                        a=xy(t.GetStart()),b=xy(t.GetEnd()),w=k.ToMM(t.GetWidth(k.F_Cu) if via else t.GetWidth()),
-                       layers=span, drill=k.ToMM(t.GetDrillValue()) if via else None))
+                       layers=span, drill=k.ToMM(t.GetDrillValue()) if via else None,
+                       via_type=({k.VIATYPE_THROUGH: 'through', k.VIATYPE_MICROVIA: 'micro'}.get(
+                           t.GetViaType(), 'blind_or_buried') if via else None)))
 shape=k.SHAPE_POLY_SET()
 assert board.GetBoardPolygonOutlines(shape,False)
 zones=[]

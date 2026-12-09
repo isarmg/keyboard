@@ -20,11 +20,13 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 
 ![从成品 STEP 回读的键帽顶视叠图与装配侧剖](MECHANICAL/review/Atelier65-keycap-geometry.png)
 
+直焊版整机的 PCB 正面至轴壳底为 1.40 mm。以板背贴底、轴座正面回流为候选结构，保持现有轴高可得到 3.20 mm；若让定位柱底与板背齐平，则为 2.50 mm。两种板位及轴脚插合深度见尺寸表。[正面热插拔的高度预算](MECHANICAL/CASE.md#正面热插拔的高度预算)
+
 ## 主板与生产文件
 
 [下载首件交付包](FAB/Atelier65-first-article.zip)。包内有制板与贴装订单、上下壳加工图与 STEP、1u 和 3u 键帽样件 STEP、整机装配、固件、验收报告和待填写的首件工单。固件使用样机标识 `FEED:676D`。备料时先核对 3u 空格平衡器的滑块、钢丝与键帽三座尺寸。[首件工单](FAB/first-article.md) · [键帽与平衡器](MECHANICAL/KEYCAPS.md)
 
-本版修复了 C16/C19 地网连接、VBUS 残线和三个测试点的旧标识，并移动 R114、R128 给上壳装配留出净距。KiCad 10.0.8 DRC 为 0 个错误、0 个未连接，188 条警告均为封装庭院重叠。这些投影在整机 CAD 中另行逐对核对。C1、C102、C26 和其余回流器件均在正面。[电气验收](PCB/verification.json) · [装配验收](MECHANICAL/review/assembly-check.json) · [生产包核对](FAB/release-check.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
+11 只背光限流电阻重新摆位，以增加器件与铝壳的净距。68 路按键逐一对照固件、ST 原厂球位表和实际 PCB，四层 Gerber 用加工包中的实际钻孔重建连通性，并与 IPC-D-356 网表比对。[电气验收](PCB/verification.json) · [装配验收](MECHANICAL/review/assembly-check.json) · [生产包核对](FAB/release-check.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
 
 
 ## 整机侧剖
@@ -40,7 +42,7 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 从仓库根目录运行。机壳建模使用 Python 3 与 CadQuery 2.7。整机和生产包还需 KiCad 10 的 `pcbnew` 和 `kicad-cli`。键帽轮廓与装配复核使用 svgpathtools、NumPy 和 Shapely 2。加工图使用 Matplotlib 与中文字体，彩色侧剖渲染使用 Blender 4 和 Inkscape。
 
 ```sh
-python3 -m MECHANICAL.build --output build/mechanical --drawings --section
+python3 -m MECHANICAL.build --output build/mechanical --drawings --section --inspect
 python3 FAB/export.py --output build/fab
 ```
 

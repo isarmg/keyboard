@@ -1,9 +1,9 @@
 """Read the actual KiCad Excellon, Gerber X2 and IPC-D-356A files shipped in an order."""
 from collections import Counter
+from typing import NamedTuple
 import math
 import re
 
-import pcbnew as pcb
 
 
 def need(condition, message):
@@ -27,6 +27,8 @@ def quantized(number, step):
 
 
 def drills(board, archive):
+    import pcbnew as pcb
+
     span = {pcb.F_Cu: 1, pcb.In1_Cu: 2, pcb.In2_Cu: 3, pcb.B_Cu: 4}
     expected, actual = Counter(), Counter()
     via_tools = {}
@@ -94,9 +96,38 @@ def drills(board, archive):
                                   in sorted(via_tools.items())]}
 
 
+class IpcRecord(NamedTuple):
+    code: str
+    net: str
+    ref: str
+    pin: str
+    x: int
+    y: int
+    drill: int
+    access: str
+    span: str
+
+
+def ipc_records(data):
+    """IPC-D-356A coordinates and drills in ten-thousandths of an inch."""
+    lines = data.splitlines()
+    need(any(s.startswith("P  UNITS CUST 0") for s in lines) and lines[-1].startswith("999"), "IPC units or EOF")
+    for s in lines:
+        if s.startswith(("P  ", "999")):
+            continue
+        code, net, ref, pin = s[:3], s[3:17].strip(), s[20:26].strip(), s[27:31].strip()
+        point = re.search(r"A(\d{2})X([+-]\d{6})Y([+-]\d{6})", s)
+        need(point and code in {"027", "307", "317", "327", "367"}, f"Unsupported IPC record: {s}")
+        diameter = int(s[33:37]) if s[32] == "D" else 0
+        link = re.search(r"L\d{2}L\d{2}", s)
+        yield IpcRecord(code, net, ref, pin, int(point[2]), int(point[3]), diameter, point[1], link[0] if link else "")
+
+
 def ipc(board, data):
     """Match all terminals, via spans and accessibility records at the IPC file's own precision."""
-    expected, actual = Counter(), Counter()
+    import pcbnew as pcb
+
+    expected = Counter()
     access = {pcb.F_Cu: "01", pcb.B_Cu: "04"}
     layer = {pcb.F_Cu: "01", pcb.In1_Cu: "02", pcb.In2_Cu: "03", pcb.B_Cu: "04"}
 
@@ -123,17 +154,7 @@ def ipc(board, data):
         if blind:
             expected["027", via.GetNetname(), "VIA", "", *site(via), 0, face, ""] += 1
 
-    lines = data.splitlines()
-    need(any(s.startswith("P  UNITS CUST 0") for s in lines) and lines[-1].startswith("999"), "IPC units or EOF")
-    for s in lines:
-        if s.startswith(("P  ", "999")):
-            continue
-        code, net, ref, pin = s[:3], s[3:17].strip(), s[20:26].strip(), s[27:31].strip()
-        point = re.search(r"A(\d{2})X([+-]\d{6})Y([+-]\d{6})", s)
-        need(point and code in {"027", "307", "317", "327", "367"}, f"Unsupported IPC record: {s}")
-        diameter = int(s[33:37]) if s[32] == "D" else 0
-        link = re.search(r"L\d{2}L\d{2}", s)
-        actual[code, net, ref, pin, int(point[2]), int(point[3]), diameter, point[1], link[0] if link else ""] += 1
+    actual = Counter(ipc_records(data))
     equal_rows(actual, expected, "IPC net, terminal, XY, drill, access or span")
     return {"records": actual.total(), "records_by_type": dict(sorted(Counter(k[0] for k in actual.elements()).items())),
             "named_nets": len({k[1] for k in actual} - {"N/C"}), "coordinate_resolution_mm": .00254}
@@ -141,6 +162,8 @@ def ipc(board, data):
 
 def outline(board, data):
     """Compare actual routing centerlines, including the two rear-notch arcs and their handedness."""
+    import pcbnew as pcb
+
     actual, expected, ref_points = Counter(), Counter(), Counter()
     need("%FSLAX46Y46*%" in data and "%MOMM*%" in data, "Unsupported outline Gerber units")
     for item in board.GetDrawings():

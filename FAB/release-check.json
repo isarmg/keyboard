@@ -1,10 +1,10 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
-    "Atelier65-PCB-fabrication.zip": "6306f84455cf35a1525814faab3878c8aa322c1ebdc803d367f0552b567aa72f",
-    "Atelier65-PCB-assembly.zip": "e655d9a910491dbe73ee5c8fff725b534723dba5a02b49e6b030bd1b23d18e43",
+    "Atelier65-F446-1k.kicad_pcb": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+    "Atelier65-PCB-fabrication.zip": "0f951a7eb97de694b547307fb2313666c3ffbac21042168fa3d390f4966bc5e5",
+    "Atelier65-PCB-assembly.zip": "cad0bf2906fb4c3b2413b6da00a0f832cb1f013be93661c0c2289f4c5bad15fc",
     "Atelier65-F446-1k-Backlight.bin": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
-    "purchasing.csv": "de3e3dacc887a65abfb8b35501f56fdf7c121051ba2404a60fb1fb4d640da020"
+    "purchasing.csv": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a"
   },
   "kicad": "10.0.8",
   "checks": {
@@ -14,10 +14,10 @@
     },
     "gerber_and_outline": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 7502,
-        "Copper,L2,Inr": 37480,
-        "Copper,L3,Inr": 56036,
-        "Copper,L4,Bot": 51998,
+        "Copper,L1,Top": 7516,
+        "Copper,L2,Inr": 36969,
+        "Copper,L3,Inr": 56027,
+        "Copper,L4,Bot": 52421,
         "Legend,Bot": 13,
         "Legend,Top": 2019,
         "Paste,Top": 1072,
@@ -48,11 +48,11 @@
     "excellon": {
       "hits_by_file_function": {
         "NonPlated,1,4,NPTH": 77,
-        "Plated,1,4,PTH": 631,
+        "Plated,1,4,PTH": 618,
         "Plated,1,2,Blind": 11,
         "Plated,3,4,Blind": 10
       },
-      "total": 729,
+      "total": 716,
       "coordinate_resolution_mm": 0.001,
       "routing_via_tools": [
         {
@@ -64,13 +64,13 @@
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.15,
-          "hits": 210,
+          "hits": 196,
           "smallest_nominal_ring_mm": 0.1
         },
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.2,
-          "hits": 277,
+          "hits": 278,
           "smallest_nominal_ring_mm": 0.1
         },
         {
@@ -88,16 +88,36 @@
       ]
     },
     "ipc_d356": {
-      "records": 1270,
+      "records": 1257,
       "records_by_type": {
         "027": 21,
         "307": 21,
-        "317": 631,
+        "317": 618,
         "327": 520,
         "367": 77
       },
       "named_nets": 159,
       "coordinate_resolution_mm": 0.00254
+    },
+    "cam_connectivity": {
+      "copper_components_after_drilling_by_layer": {
+        "4": 363,
+        "1": 656,
+        "2": 372,
+        "3": 365
+      },
+      "plated_barrels": 639,
+      "ipc_sites_mapped": 1159,
+      "named_nets": 159,
+      "isolated_no_connect_terminals": 39,
+      "open_nets": {},
+      "shorted_nets": [],
+      "exposed_terminal_centers_by_layer": {
+        "1": 661,
+        "4": 145
+      },
+      "arc_chord_error_mm": 0.0005,
+      "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings."
     },
     "selective_fill": {
       "listed_sites": 31,
@@ -137,7 +157,7 @@
         "TP8",
         "TP9"
       ],
-      "designators_with_purchasing_datasheet_link": 101,
+      "designators_with_purchasing_datasheet_link": 176,
       "purchasing_groups_without_fixed_mpn_or_manufacturer": [],
       "designators_without_fixed_mpn_or_manufacturer": 0,
       "probe_points": {

@@ -43,14 +43,14 @@ def export_manifest(board, upper, base, products, section=None):
     record = {"units": "mm", "pcb_sha256": sha(board), "upper_sha256": sha(upper),
               "base_sha256": sha(base), "purchasing_sha256": sha(design.ROOT / "FAB/sources/purchasing.csv"),
               "layout_svg_sha256": sha(design.FRONT_LAYOUT),
-              "package_geometry": "Supplier maximum bodies for selected passives; nominal mechanisms and remaining package envelopes.",
+              "package_geometry": "Published supplier envelopes for all 176 SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
               "published_files_sha256": {p.name: sha(p) for p in products}}
     if section is not None:
         record["side_cutaway"] = section
     return record
 
 
-def build(args, stage):
+def generate_housing(stage):
     stp = stage / "STP"
     review = stage / "review"
     stp.mkdir()
@@ -63,20 +63,27 @@ def build(args, stage):
     dimensions = nominal_dimensions()
     dimensions["source_sha256"] = {path.name: sha(path) for path in (upper, base)}
     write_record(review / "housing-machining.json", dimensions)
-    if args.housing_only:
-        return
+    return upper, base
+
+
+def generate_assembly(args, stage, upper, base):
+    review = stage / "review"
 
     from .model.assembly import build_assembly
     from .keycaps import export_keycaps
+    purchasing = design.ROOT / "FAB/sources/purchasing.csv"
+    inputs = {path: sha(path) for path in (args.board, upper, base, purchasing, design.FRONT_LAYOUT)}
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
     products = [bare, populated, assembly, *export_keycaps(review)]
     if args.drawings:
-        old = set(review.iterdir())
         font_options = ["--font", str(args.font)] if args.font else []
-        subprocess.run([sys.executable, str(Path(__file__).with_name("drawing.py")),
-                        "--upper", str(upper), "--base", str(base), "--board", str(args.board),
-                        "--bare-board", str(bare), "--keycap-dir", str(review), "--output", str(review), *font_options], check=True)
-        products.extend(sorted(set(review.iterdir()) - old))
+        with TemporaryDirectory(dir=stage) as scratch:
+            drawings = Path(scratch)
+            subprocess.run([sys.executable, str(Path(__file__).with_name("drawing.py")),
+                            "--upper", upper, "--base", base, "--board", args.board, "--bare-board", bare,
+                            "--keycap-dir", review, "--output", drawings, *font_options], check=True)
+            for item in sorted(drawings.iterdir()):
+                products.append(item.replace(review / item.name))
 
     section = None
     if args.section:
@@ -86,7 +93,25 @@ def build(args, stage):
                                  inkscape=args.inkscape, threads=args.threads)
         products.append(image)
     record = export_manifest(args.board, upper, base, products, section)
+    if any(sha(path) != expected for path, expected in inputs.items()):
+        raise ValueError("Native board, housing, artwork or purchasing changed during the assembly build")
     write_record(review / "assembly-export.json", record)
+
+
+def inspect_build(stage, board):
+    """Reopen every manufactured STEP from this build before publishing its results."""
+    review = stage / "review"
+    jobs = (
+        ("MECHANICAL.verify_case", "--stp", stage / "STP", "--bare-board", review / "Atelier65-Bare-PCB.step",
+         "--output", review / "housing-inspection.json"),
+        ("MECHANICAL.keycaps", "--measure-only", "--output", review),
+        ("MECHANICAL.verify_assembly", "--mechanical", stage, "--board", board),
+        ("MECHANICAL.verify_usb", "--mechanical", stage, "--board", board),
+        ("MECHANICAL.inspection.board_deflection", "--board", board, "--upper", stage / "STP/ATELIER65_UPPER.stp",
+         "--output", review / "board-deflection.json"),
+    )
+    for module, *options in jobs:
+        subprocess.run([sys.executable, "-m", module, *map(str, options)], check=True)
 
 
 def main():
@@ -97,17 +122,22 @@ def main():
     parser.add_argument("--drawings", action="store_true", help="Include machining drawing and detail images.")
     parser.add_argument("--font", type=Path, help="Chinese font for machining drawings.")
     parser.add_argument("--section", action="store_true", help="Include the rendered full assembly section.")
+    parser.add_argument("--inspect", action="store_true", help="Reopen the generated solids and check fit, travel, board registration and installation.")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--inkscape", default="inkscape")
     parser.add_argument("--threads", type=int, default=4, help="Threads for rendering the full section.")
     args = parser.parse_args()
-    if args.housing_only and (args.drawings or args.section):
-        parser.error("--drawings and --section require the assembly")
+    if args.housing_only and (args.drawings or args.section or args.inspect):
+        parser.error("--drawings, --section and --inspect require the assembly")
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output) as scratch:
         stage = Path(scratch)
-        build(args, stage)
+        upper, base = generate_housing(stage)
+        if not args.housing_only:
+            generate_assembly(args, stage, upper, base)
+        if args.inspect:
+            inspect_build(stage, args.board.resolve())
         for folder in sorted(stage.iterdir()):
             dest = args.output / folder.name
             dest.mkdir(exist_ok=True)

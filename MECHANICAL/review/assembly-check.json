@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
+  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
   "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
   "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
   "units": "mm",
@@ -12,7 +12,3711 @@
     "switch_centers": 68,
     "J1_datum": "center of shell mouth",
     "maximum_axis_center_error_mm": 0.0,
-    "maximum_switch_blade_to_plated_pad_axis_error_mm": 0.0
+    "maximum_switch_blade_to_plated_pad_axis_error_mm": 0.0,
+    "switch_interfaces": {
+      "mount": "Through-hole direct solder, without hot-swap contacts",
+      "drawing": "Kaihua KHA-PG1353S-001, CPG1353S01D01-07 page 1 (2024-04-01)",
+      "switch_count": 68,
+      "electrical_blade_count": 136,
+      "footprint_rotation_counts": {
+        "-90.0": 1,
+        "0.0": 48,
+        "90.0": 4,
+        "180.0": 15
+      },
+      "switches": [
+        {
+          "switch": "SW1",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                15.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                17.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW2",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                34.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                36.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW3",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                53.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                55.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW4",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                72.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                74.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW5",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                91.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                93.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW6",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                110.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                112.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW7",
+          "footprint_rotation_deg": 90.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                121.0,
+                84.2
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                126.0,
+                82.1
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW8",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                148.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                150.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW9",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                167.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                169.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW10",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                186.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                188.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW11",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                205.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                207.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW12",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                224.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                226.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW13",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                243.8,
+                83.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                245.9,
+                88.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW14",
+          "footprint_rotation_deg": 90.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                254.0,
+                84.2
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                259.0,
+                82.1
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW15",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                15.8,
+                64.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                17.9,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW16",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                27.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                25.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW17",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                46.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                44.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW18",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                65.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                63.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW19",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                84.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                82.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW20",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                103.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                101.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW21",
+          "footprint_rotation_deg": 90.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                121.0,
+                65.2
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                126.0,
+                63.1
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW22",
+          "footprint_rotation_deg": 90.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                140.0,
+                65.2
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                145.0,
+                63.1
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW23",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                160.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                158.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW24",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                179.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                177.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW25",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                198.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                196.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW26",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                217.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                215.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW27",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                236.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                234.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW28",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                255.2,
+                74.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                253.1,
+                69.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW29",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                15.8,
+                45.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                17.9,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW30",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                27.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                25.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW31",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                46.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                44.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW32",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                65.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                63.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW33",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                84.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                82.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW34",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                103.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                101.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW35",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                122.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                120.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW36",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                141.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                139.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW37",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                160.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                158.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW38",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                179.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                177.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW39",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                198.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                196.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW40",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                217.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                215.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW41",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                236.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                234.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW42",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                255.2,
+                55.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                253.1,
+                50.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW43",
+          "footprint_rotation_deg": 180.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                15.8,
+                26.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                17.9,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW44",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                27.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                25.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW45",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                46.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                44.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW46",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                65.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                63.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW47",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                84.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                82.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW48",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                103.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                101.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW49",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                122.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                120.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW50",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                141.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                139.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW51",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                160.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                158.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW52",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                179.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                177.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW53",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                198.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                196.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW54",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                217.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                215.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW55",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                236.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                234.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW56",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                255.2,
+                36.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                253.1,
+                31.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW57",
+          "footprint_rotation_deg": -90.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                17.0,
+                15.8
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                12.0,
+                17.9
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 0.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW58",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                27.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                25.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW59",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                46.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                44.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW60",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                65.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                63.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW61",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                103.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                101.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW62",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                179.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                177.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW63",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                198.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                196.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW64",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                217.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                215.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW65",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                236.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                234.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW66",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                255.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                253.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW67",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                141.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                139.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW68",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                160.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                158.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        }
+      ],
+      "nominal_minima_mm": {
+        "pin_to_finished_hole_wall": 0.152786,
+        "electrical_pin_to_base": 1.0,
+        "center_post_to_base": 0.7
+      },
+      "clip_tolerance_limits": {
+        "smallest_centered_lug_overlap_per_side_mm": 0.04,
+        "maximum_lateral_body_float_per_side_mm": 0.16,
+        "worst_one_side_signed_overlap_mm": -0.12,
+        "axial_lug_play_mm": [
+          0.02,
+          0.18
+        ],
+        "body_corner_r_needed_at_tight_fit_mm": 0.722721,
+        "corner_basis": "Centred, aligned, tangent quarter-rounds; opening 14.18, R1.03 and switch body 14.00. The actual moulded corner is not dimensioned on the drawing.",
+        "scope": "Independent drawing limits before soldering. They do not guarantee simultaneous engagement at all four lugs on a fully displaced switch."
+      },
+      "limits": "Nominal external envelopes. Local PCB bore clearance assumes a centred switch. The post uses the maximum diameter through its tip. Lead tapers, solder fillets, moulded corners, contact forces and assembled tolerance extremes require inspection of parts."
+    }
   },
   "screw_count": 9,
   "connector_model_leaves": [
@@ -25,7 +3729,7 @@
   ],
   "reopened_step_files": {
     "Bare-PCB": {
-      "sha256": "bdcdcda13cac62e6a684f513cc0424aa737dcf8ab33453c2801e9e9f21e511b4",
+      "sha256": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
       "solids": 1,
       "extents_mm": [
         260.6,
@@ -34,7 +3738,7 @@
       ]
     },
     "Populated-PCB": {
-      "sha256": "a2a059b9f76f2ff3d89b607a8f080b23f823b22058896bf862f316fd980e1792",
+      "sha256": "926e5648b88ac98890b369bc8c154c49916b5fe1d36be784b94963906213397e",
       "solids": 210,
       "extents_mm": [
         260.6,
@@ -43,7 +3747,7 @@
       ]
     },
     "Assembly": {
-      "sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
+      "sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
       "solids": 629,
       "extents_mm": [
         268.0,
@@ -73,7 +3777,7 @@
   },
   "touching_or_interfering_smt_to_case_mm3": {},
   "projected_courtyard_review": {
-    "native_drc_sha256": "4c8159fdffc7f14aa76770a47202316dd0542c2364ccd362cc6f2f4d40b9e6ba",
+    "native_drc_sha256": "02bc93d4daf552605dcc2b5d2216f2dc6a627cd6862c59680b9a718a5570a688",
     "procedure": "Minimum Euclidean boundary distance of installed STEP geometry for every reported pair. A test point is an exposed front-copper disk at the actual PCB position with no populated body. Switch electrical blades are measured separately from the plastic housing, center guide and stem.",
     "pairs": 188,
     "counts": {
@@ -81,16 +3785,16 @@
       "package / package": 11,
       "switch / exposed probe land": 5
     },
-    "minimum_mm": 0.15,
+    "minimum_mm": 0.25,
     "details": [
       {
         "components": [
           "LED168",
           "SW68"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -98,9 +3802,9 @@
           "LED151",
           "SW51"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -108,9 +3812,9 @@
           "SW21",
           "Y1"
         ],
-        "minimum_mm": 0.5,
-        "switch_plastic_to_other_mm": 0.5,
-        "switch_electrical_blades_to_other_mm": 7.976773,
+        "minimum_mm": 0.55,
+        "switch_plastic_to_other_mm": 0.55,
+        "switch_electrical_blades_to_other_mm": 7.877112,
         "kind": "switch / package"
       },
       {
@@ -118,7 +3822,7 @@
           "C28",
           "Y1"
         ],
-        "minimum_mm": 0.775,
+        "minimum_mm": 0.725,
         "kind": "package / package"
       },
       {
@@ -126,7 +3830,7 @@
           "U1",
           "Y1"
         ],
-        "minimum_mm": 0.5,
+        "minimum_mm": 0.475,
         "kind": "package / package"
       },
       {
@@ -136,7 +3840,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.356627,
+        "switch_electrical_blades_to_other_mm": 5.139402,
         "kind": "switch / package"
       },
       {
@@ -144,9 +3848,9 @@
           "LED124",
           "SW24"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -154,9 +3858,9 @@
           "LED147",
           "SW47"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -166,7 +3870,7 @@
         ],
         "minimum_mm": 0.45,
         "switch_plastic_to_other_mm": 0.45,
-        "switch_electrical_blades_to_other_mm": 9.842002,
+        "switch_electrical_blades_to_other_mm": 9.981232,
         "kind": "switch / package"
       },
       {
@@ -174,9 +3878,9 @@
           "LED149",
           "SW49"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -186,7 +3890,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -194,9 +3898,9 @@
           "LED108",
           "SW8"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.210909,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.347628,
         "kind": "switch / package"
       },
       {
@@ -206,7 +3910,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.502768,
+        "switch_electrical_blades_to_other_mm": 7.534259,
         "kind": "switch / package"
       },
       {
@@ -214,9 +3918,9 @@
           "LED114",
           "SW14"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -226,7 +3930,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.570121,
+        "switch_electrical_blades_to_other_mm": 5.734653,
         "kind": "switch / package"
       },
       {
@@ -234,9 +3938,9 @@
           "LED112",
           "SW12"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -244,9 +3948,9 @@
           "LED153",
           "SW53"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -254,9 +3958,9 @@
           "LED135",
           "SW35"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -266,7 +3970,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -274,7 +3978,7 @@
           "C8",
           "U1"
         ],
-        "minimum_mm": 0.525,
+        "minimum_mm": 0.55,
         "kind": "package / package"
       },
       {
@@ -284,7 +3988,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 5.005,
+        "switch_electrical_blades_to_other_mm": 5.205,
         "kind": "switch / package"
       },
       {
@@ -294,7 +3998,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -304,7 +4008,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -312,9 +4016,9 @@
           "LED167",
           "SW67"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -324,7 +4028,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.590888,
+        "switch_electrical_blades_to_other_mm": 4.380211,
         "kind": "switch / package"
       },
       {
@@ -334,7 +4038,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -342,9 +4046,9 @@
           "LED130",
           "SW30"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -354,7 +4058,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -364,7 +4068,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.272775,
+        "switch_electrical_blades_to_other_mm": 7.308163,
         "kind": "switch / package"
       },
       {
@@ -374,7 +4078,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.461642,
+        "switch_electrical_blades_to_other_mm": 4.24102,
         "kind": "switch / package"
       },
       {
@@ -384,7 +4088,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -392,9 +4096,9 @@
           "LED109",
           "SW9"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -402,9 +4106,9 @@
           "LED143",
           "SW43"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -414,7 +4118,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 10.757149,
+        "switch_electrical_blades_to_other_mm": 10.644306,
         "kind": "switch / package"
       },
       {
@@ -422,9 +4126,9 @@
           "LED161",
           "SW61"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -434,7 +4138,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -444,7 +4148,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 9.581213,
+        "switch_electrical_blades_to_other_mm": 9.776075,
         "kind": "switch / package"
       },
       {
@@ -452,9 +4156,9 @@
           "LED152",
           "SW52"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -464,7 +4168,7 @@
         ],
         "minimum_mm": 0.4,
         "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 9.447733,
+        "switch_electrical_blades_to_other_mm": 9.635749,
         "kind": "switch / package"
       },
       {
@@ -474,7 +4178,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -484,7 +4188,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -494,7 +4198,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 6.629951,
+        "switch_electrical_blades_to_other_mm": 6.795311,
         "kind": "switch / package"
       },
       {
@@ -502,9 +4206,9 @@
           "LED115",
           "SW15"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -514,7 +4218,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 10.010807,
+        "switch_electrical_blades_to_other_mm": 10.237492,
         "kind": "switch / package"
       },
       {
@@ -522,7 +4226,7 @@
           "C22",
           "U1"
         ],
-        "minimum_mm": 0.725,
+        "minimum_mm": 0.75,
         "kind": "package / package"
       },
       {
@@ -532,7 +4236,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.154731,
+        "switch_electrical_blades_to_other_mm": 4.983096,
         "kind": "switch / package"
       },
       {
@@ -542,7 +4246,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.493267,
+        "switch_electrical_blades_to_other_mm": 4.268659,
         "kind": "switch / package"
       },
       {
@@ -552,7 +4256,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.559742,
+        "switch_electrical_blades_to_other_mm": 4.337194,
         "kind": "switch / package"
       },
       {
@@ -560,9 +4264,9 @@
           "LED113",
           "SW13"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -570,9 +4274,9 @@
           "LED158",
           "SW58"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -582,7 +4286,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -590,9 +4294,9 @@
           "LED126",
           "SW26"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -600,9 +4304,9 @@
           "LED140",
           "SW40"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -610,9 +4314,9 @@
           "LED106",
           "SW6"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -622,7 +4326,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.559742,
+        "switch_electrical_blades_to_other_mm": 4.337194,
         "kind": "switch / package"
       },
       {
@@ -630,9 +4334,9 @@
           "LED157",
           "SW57"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -642,7 +4346,7 @@
         ],
         "minimum_mm": 1.4,
         "switch_plastic_to_other_mm": 1.4,
-        "switch_electrical_blades_to_other_mm": 5.977654,
+        "switch_electrical_blades_to_other_mm": 6.148308,
         "kind": "switch / exposed probe land"
       },
       {
@@ -652,7 +4356,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -660,9 +4364,9 @@
           "LED159",
           "SW59"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -670,9 +4374,9 @@
           "LED136",
           "SW36"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -680,9 +4384,9 @@
           "LED132",
           "SW32"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -692,7 +4396,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.272775,
+        "switch_electrical_blades_to_other_mm": 7.308163,
         "kind": "switch / package"
       },
       {
@@ -700,9 +4404,9 @@
           "LED141",
           "SW41"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -712,7 +4416,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.340213,
+        "switch_electrical_blades_to_other_mm": 4.136357,
         "kind": "switch / package"
       },
       {
@@ -722,7 +4426,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -730,9 +4434,9 @@
           "LED154",
           "SW54"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -740,9 +4444,9 @@
           "LED133",
           "SW33"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -750,9 +4454,9 @@
           "LED148",
           "SW48"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -762,7 +4466,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -770,9 +4474,9 @@
           "LED150",
           "SW50"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -780,9 +4484,9 @@
           "LED111",
           "SW11"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -790,9 +4494,9 @@
           "LED101",
           "SW1"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -802,7 +4506,7 @@
         ],
         "minimum_mm": 1.4,
         "switch_plastic_to_other_mm": 1.4,
-        "switch_electrical_blades_to_other_mm": 2.888953,
+        "switch_electrical_blades_to_other_mm": 3.010698,
         "kind": "switch / exposed probe land"
       },
       {
@@ -812,7 +4516,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.436919,
+        "switch_electrical_blades_to_other_mm": 4.17208,
         "kind": "switch / package"
       },
       {
@@ -820,9 +4524,9 @@
           "LED163",
           "SW63"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -832,7 +4536,7 @@
         ],
         "minimum_mm": 0.894427,
         "switch_plastic_to_other_mm": 0.894427,
-        "switch_electrical_blades_to_other_mm": 8.21348,
+        "switch_electrical_blades_to_other_mm": 8.049301,
         "kind": "switch / package"
       },
       {
@@ -840,9 +4544,9 @@
           "LED118",
           "SW18"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -852,7 +4556,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 5.701973,
+        "switch_electrical_blades_to_other_mm": 5.418718,
         "kind": "switch / package"
       },
       {
@@ -860,9 +4564,9 @@
           "LED116",
           "SW16"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -872,7 +4576,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.32743,
+        "switch_electrical_blades_to_other_mm": 4.049525,
         "kind": "switch / package"
       },
       {
@@ -882,7 +4586,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 6.629951,
+        "switch_electrical_blades_to_other_mm": 6.795311,
         "kind": "switch / package"
       },
       {
@@ -892,7 +4596,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 2.825,
+        "switch_electrical_blades_to_other_mm": 3.025,
         "kind": "switch / package"
       },
       {
@@ -900,9 +4604,9 @@
           "LED120",
           "SW20"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.909603,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 9.035425,
         "kind": "switch / package"
       },
       {
@@ -912,7 +4616,7 @@
         ],
         "minimum_mm": 0.945053,
         "switch_plastic_to_other_mm": 0.945053,
-        "switch_electrical_blades_to_other_mm": 2.930017,
+        "switch_electrical_blades_to_other_mm": 2.902585,
         "kind": "switch / package"
       },
       {
@@ -920,9 +4624,9 @@
           "LED128",
           "SW28"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -932,7 +4636,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 9.873188,
+        "switch_electrical_blades_to_other_mm": 9.944639,
         "kind": "switch / package"
       },
       {
@@ -942,7 +4646,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 7.445445,
+        "switch_electrical_blades_to_other_mm": 7.626706,
         "kind": "switch / package"
       },
       {
@@ -952,7 +4656,7 @@
         ],
         "minimum_mm": 0.45,
         "switch_plastic_to_other_mm": 0.45,
-        "switch_electrical_blades_to_other_mm": 5.95,
+        "switch_electrical_blades_to_other_mm": 6.15,
         "kind": "switch / package"
       },
       {
@@ -962,7 +4666,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 7.277105,
+        "switch_electrical_blades_to_other_mm": 7.359093,
         "kind": "switch / package"
       },
       {
@@ -972,7 +4676,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 6.626179,
+        "switch_electrical_blades_to_other_mm": 6.440206,
         "kind": "switch / package"
       },
       {
@@ -982,7 +4686,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 6.227459,
+        "switch_electrical_blades_to_other_mm": 6.193646,
         "kind": "switch / package"
       },
       {
@@ -992,7 +4696,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 11.787546,
+        "switch_electrical_blades_to_other_mm": 11.836649,
         "kind": "switch / package"
       },
       {
@@ -1000,9 +4704,9 @@
           "SW21",
           "U1"
         ],
-        "minimum_mm": 0.15,
-        "switch_plastic_to_other_mm": 0.15,
-        "switch_electrical_blades_to_other_mm": 8.957394,
+        "minimum_mm": 0.75,
+        "switch_plastic_to_other_mm": 0.75,
+        "switch_electrical_blades_to_other_mm": 9.150172,
         "kind": "switch / package"
       },
       {
@@ -1012,7 +4716,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 3.825,
+        "switch_electrical_blades_to_other_mm": 3.525,
         "kind": "switch / package"
       },
       {
@@ -1022,7 +4726,7 @@
         ],
         "minimum_mm": 1.043132,
         "switch_plastic_to_other_mm": 1.043132,
-        "switch_electrical_blades_to_other_mm": 12.617845,
+        "switch_electrical_blades_to_other_mm": 12.701575,
         "kind": "switch / package"
       },
       {
@@ -1030,9 +4734,9 @@
           "LED121",
           "SW21"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.73868,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.853412,
         "kind": "switch / package"
       },
       {
@@ -1042,7 +4746,7 @@
         ],
         "minimum_mm": 0.75,
         "switch_plastic_to_other_mm": 0.75,
-        "switch_electrical_blades_to_other_mm": 4.9,
+        "switch_electrical_blades_to_other_mm": 5.1,
         "kind": "switch / package"
       },
       {
@@ -1052,7 +4756,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1060,9 +4764,9 @@
           "LED102",
           "SW2"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1072,7 +4776,7 @@
         ],
         "minimum_mm": 1.030776,
         "switch_plastic_to_other_mm": 1.030776,
-        "switch_electrical_blades_to_other_mm": 4.785003,
+        "switch_electrical_blades_to_other_mm": 4.863769,
         "kind": "switch / package"
       },
       {
@@ -1080,9 +4784,9 @@
           "LED125",
           "SW25"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1090,9 +4794,9 @@
           "LED137",
           "SW37"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 9.300835,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 9.400048,
         "kind": "switch / package"
       },
       {
@@ -1102,7 +4806,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1110,9 +4814,9 @@
           "LED155",
           "SW55"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1122,7 +4826,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.440813,
+        "switch_electrical_blades_to_other_mm": 5.346256,
         "kind": "switch / package"
       },
       {
@@ -1130,9 +4834,9 @@
           "LED145",
           "SW45"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1140,9 +4844,9 @@
           "LED110",
           "SW10"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1152,7 +4856,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1162,7 +4866,7 @@
         ],
         "minimum_mm": 0.927847,
         "switch_plastic_to_other_mm": 0.927847,
-        "switch_electrical_blades_to_other_mm": 10.894276,
+        "switch_electrical_blades_to_other_mm": 11.076518,
         "kind": "switch / package"
       },
       {
@@ -1170,9 +4874,9 @@
           "LED117",
           "SW17"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1182,7 +4886,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.36514,
+        "switch_electrical_blades_to_other_mm": 4.169706,
         "kind": "switch / package"
       },
       {
@@ -1190,9 +4894,9 @@
           "LED122",
           "SW22"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.881696,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.998605,
         "kind": "switch / package"
       },
       {
@@ -1202,7 +4906,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.493267,
+        "switch_electrical_blades_to_other_mm": 4.268659,
         "kind": "switch / package"
       },
       {
@@ -1212,7 +4916,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1220,9 +4924,9 @@
           "LED105",
           "SW5"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1232,7 +4936,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -1242,7 +4946,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.36514,
+        "switch_electrical_blades_to_other_mm": 4.169706,
         "kind": "switch / package"
       },
       {
@@ -1250,9 +4954,9 @@
           "SW7",
           "U1"
         ],
-        "minimum_mm": 0.15,
-        "switch_plastic_to_other_mm": 0.15,
-        "switch_electrical_blades_to_other_mm": 3.65,
+        "minimum_mm": 0.75,
+        "switch_plastic_to_other_mm": 0.75,
+        "switch_electrical_blades_to_other_mm": 3.383881,
         "kind": "switch / package"
       },
       {
@@ -1262,7 +4966,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.318952,
+        "switch_electrical_blades_to_other_mm": 5.259396,
         "kind": "switch / package"
       },
       {
@@ -1272,7 +4976,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 3.864981,
+        "switch_electrical_blades_to_other_mm": 4.049578,
         "kind": "switch / package"
       },
       {
@@ -1282,7 +4986,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 6.679165,
+        "switch_electrical_blades_to_other_mm": 6.483151,
         "kind": "switch / package"
       },
       {
@@ -1290,9 +4994,9 @@
           "LED107",
           "SW7"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1300,9 +5004,9 @@
           "LED104",
           "SW4"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792243,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.907801,
         "kind": "switch / package"
       },
       {
@@ -1312,7 +5016,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1322,7 +5026,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.272775,
+        "switch_electrical_blades_to_other_mm": 7.308163,
         "kind": "switch / package"
       },
       {
@@ -1330,9 +5034,9 @@
           "LED131",
           "SW31"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1342,7 +5046,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.570121,
+        "switch_electrical_blades_to_other_mm": 5.734653,
         "kind": "switch / package"
       },
       {
@@ -1350,9 +5054,9 @@
           "LED164",
           "SW64"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1362,7 +5066,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -1370,7 +5074,7 @@
           "C15",
           "U1"
         ],
-        "minimum_mm": 0.545,
+        "minimum_mm": 0.57,
         "kind": "package / package"
       },
       {
@@ -1380,7 +5084,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 7.955,
+        "switch_electrical_blades_to_other_mm": 8.155,
         "kind": "switch / package"
       },
       {
@@ -1388,9 +5092,9 @@
           "LED119",
           "SW19"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1398,7 +5102,7 @@
           "C21",
           "U1"
         ],
-        "minimum_mm": 1.205,
+        "minimum_mm": 1.23,
         "kind": "package / package"
       },
       {
@@ -1406,9 +5110,9 @@
           "LED162",
           "SW62"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1416,9 +5120,9 @@
           "LED127",
           "SW27"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1428,7 +5132,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -1438,7 +5142,7 @@
         ],
         "minimum_mm": 1.4,
         "switch_plastic_to_other_mm": 1.4,
-        "switch_electrical_blades_to_other_mm": 3.044009,
+        "switch_electrical_blades_to_other_mm": 3.187818,
         "kind": "switch / exposed probe land"
       },
       {
@@ -1446,7 +5150,7 @@
           "C13",
           "U1"
         ],
-        "minimum_mm": 0.625,
+        "minimum_mm": 0.65,
         "kind": "package / package"
       },
       {
@@ -1454,9 +5158,9 @@
           "LED123",
           "SW23"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1464,9 +5168,9 @@
           "LED138",
           "SW38"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1476,7 +5180,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -1486,7 +5190,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 3.375093,
+        "switch_electrical_blades_to_other_mm": 3.575,
         "kind": "switch / package"
       },
       {
@@ -1496,7 +5200,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.436919,
+        "switch_electrical_blades_to_other_mm": 4.17208,
         "kind": "switch / package"
       },
       {
@@ -1506,7 +5210,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.440813,
+        "switch_electrical_blades_to_other_mm": 5.346256,
         "kind": "switch / package"
       },
       {
@@ -1516,7 +5220,7 @@
         ],
         "minimum_mm": 1.4,
         "switch_plastic_to_other_mm": 1.4,
-        "switch_electrical_blades_to_other_mm": 9.151943,
+        "switch_electrical_blades_to_other_mm": 9.332599,
         "kind": "switch / exposed probe land"
       },
       {
@@ -1526,7 +5230,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.272775,
+        "switch_electrical_blades_to_other_mm": 7.308163,
         "kind": "switch / package"
       },
       {
@@ -1534,9 +5238,9 @@
           "LED103",
           "SW3"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1546,7 +5250,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1554,7 +5258,7 @@
           "C19",
           "U1"
         ],
-        "minimum_mm": 0.825,
+        "minimum_mm": 0.85,
         "kind": "package / package"
       },
       {
@@ -1562,9 +5266,9 @@
           "SW8",
           "U1"
         ],
-        "minimum_mm": 0.15,
-        "switch_plastic_to_other_mm": 0.15,
-        "switch_electrical_blades_to_other_mm": 8.610627,
+        "minimum_mm": 0.75,
+        "switch_plastic_to_other_mm": 0.75,
+        "switch_electrical_blades_to_other_mm": 8.815591,
         "kind": "switch / package"
       },
       {
@@ -1572,7 +5276,7 @@
           "C14",
           "U1"
         ],
-        "minimum_mm": 0.585,
+        "minimum_mm": 0.61,
         "kind": "package / package"
       },
       {
@@ -1580,9 +5284,9 @@
           "SW22",
           "U1"
         ],
-        "minimum_mm": 0.15,
-        "switch_plastic_to_other_mm": 0.15,
-        "switch_electrical_blades_to_other_mm": 6.08,
+        "minimum_mm": 0.75,
+        "switch_plastic_to_other_mm": 0.75,
+        "switch_electrical_blades_to_other_mm": 6.305,
         "kind": "switch / package"
       },
       {
@@ -1590,7 +5294,7 @@
           "C16",
           "U1"
         ],
-        "minimum_mm": 0.785,
+        "minimum_mm": 0.81,
         "kind": "package / package"
       },
       {
@@ -1598,7 +5302,7 @@
           "C11",
           "U1"
         ],
-        "minimum_mm": 0.775,
+        "minimum_mm": 0.8,
         "kind": "package / package"
       },
       {
@@ -1608,7 +5312,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.849602,
+        "switch_electrical_blades_to_other_mm": 7.855333,
         "kind": "switch / package"
       },
       {
@@ -1618,7 +5322,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 10.8702,
+        "switch_electrical_blades_to_other_mm": 11.052206,
         "kind": "switch / package"
       },
       {
@@ -1628,7 +5332,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 9.688976,
+        "switch_electrical_blades_to_other_mm": 9.851713,
         "kind": "switch / package"
       },
       {
@@ -1638,7 +5342,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.340385,
+        "switch_electrical_blades_to_other_mm": 7.385205,
         "kind": "switch / package"
       },
       {
@@ -1648,7 +5352,7 @@
         ],
         "minimum_mm": 0.25,
         "switch_plastic_to_other_mm": 0.25,
-        "switch_electrical_blades_to_other_mm": 7.7,
+        "switch_electrical_blades_to_other_mm": 7.8,
         "kind": "switch / package"
       },
       {
@@ -1658,7 +5362,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 11.578644,
+        "switch_electrical_blades_to_other_mm": 11.690006,
         "kind": "switch / package"
       },
       {
@@ -1666,9 +5370,9 @@
           "LED142",
           "SW42"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1676,9 +5380,9 @@
           "LED144",
           "SW44"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1686,9 +5390,9 @@
           "LED146",
           "SW46"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1698,7 +5402,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.440813,
+        "switch_electrical_blades_to_other_mm": 5.346256,
         "kind": "switch / package"
       },
       {
@@ -1708,7 +5412,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.338506,
+        "switch_electrical_blades_to_other_mm": 5.118755,
         "kind": "switch / package"
       },
       {
@@ -1716,9 +5420,9 @@
           "LED129",
           "SW29"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1728,7 +5432,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       },
       {
@@ -1738,7 +5442,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -1748,7 +5452,7 @@
         ],
         "minimum_mm": 1.083005,
         "switch_plastic_to_other_mm": 1.083005,
-        "switch_electrical_blades_to_other_mm": 11.105,
+        "switch_electrical_blades_to_other_mm": 11.305,
         "kind": "switch / package"
       },
       {
@@ -1758,7 +5462,7 @@
         ],
         "minimum_mm": 0.45,
         "switch_plastic_to_other_mm": 0.45,
-        "switch_electrical_blades_to_other_mm": 6.45224,
+        "switch_electrical_blades_to_other_mm": 6.65,
         "kind": "switch / package"
       },
       {
@@ -1768,7 +5472,7 @@
         ],
         "minimum_mm": 0.965091,
         "switch_plastic_to_other_mm": 0.965091,
-        "switch_electrical_blades_to_other_mm": 10.672537,
+        "switch_electrical_blades_to_other_mm": 10.841727,
         "kind": "switch / package"
       },
       {
@@ -1776,9 +5480,9 @@
           "LED165",
           "SW65"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1788,7 +5492,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.689483,
+        "switch_electrical_blades_to_other_mm": 4.859141,
         "kind": "switch / package"
       },
       {
@@ -1796,9 +5500,9 @@
           "LED139",
           "SW39"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1806,9 +5510,9 @@
           "LED166",
           "SW66"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1818,7 +5522,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.437392,
+        "switch_electrical_blades_to_other_mm": 4.231129,
         "kind": "switch / package"
       },
       {
@@ -1828,7 +5532,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -1838,7 +5542,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.119076,
+        "switch_electrical_blades_to_other_mm": 7.156902,
         "kind": "switch / package"
       },
       {
@@ -1846,9 +5550,9 @@
           "LED160",
           "SW60"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1858,7 +5562,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.454397,
+        "switch_electrical_blades_to_other_mm": 5.235499,
         "kind": "switch / package"
       },
       {
@@ -1868,7 +5572,7 @@
         ],
         "minimum_mm": 0.8,
         "switch_plastic_to_other_mm": 0.8,
-        "switch_electrical_blades_to_other_mm": 7.078323,
+        "switch_electrical_blades_to_other_mm": 7.245043,
         "kind": "switch / package"
       },
       {
@@ -1878,7 +5582,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.435136,
+        "switch_electrical_blades_to_other_mm": 6.465002,
         "kind": "switch / package"
       },
       {
@@ -1886,9 +5590,9 @@
           "LED156",
           "SW56"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1896,9 +5600,9 @@
           "LED134",
           "SW34"
         ],
-        "minimum_mm": 0.4,
-        "switch_plastic_to_other_mm": 0.4,
-        "switch_electrical_blades_to_other_mm": 8.792242,
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -1908,7 +5612,7 @@
         ],
         "minimum_mm": 1.400015,
         "switch_plastic_to_other_mm": 1.400015,
-        "switch_electrical_blades_to_other_mm": 2.930015,
+        "switch_electrical_blades_to_other_mm": 3.010698,
         "kind": "switch / exposed probe land"
       },
       {
@@ -1918,7 +5622,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 4.36514,
+        "switch_electrical_blades_to_other_mm": 4.169706,
         "kind": "switch / package"
       },
       {
@@ -1928,7 +5632,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 5.47186,
+        "switch_electrical_blades_to_other_mm": 5.635712,
         "kind": "switch / package"
       },
       {
@@ -1938,7 +5642,7 @@
         ],
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
-        "switch_electrical_blades_to_other_mm": 7.462257,
+        "switch_electrical_blades_to_other_mm": 7.491719,
         "kind": "switch / package"
       }
     ]
@@ -1946,8 +5650,8 @@
   "keycap_registration": {
     "artwork_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
     "part_sha256": {
-      "1u": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
-      "3u": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86"
+      "1u": "9349c87157630dad50a242af6b566845ef316b2ff8b4524bef914f3e119baf54",
+      "3u": "0f0e118631410047d65caf0a7759b349441202e4f736ab417413d9b45bf242fb"
     },
     "verified_installed_caps": 68,
     "1u_count": 67,
@@ -1976,23 +5680,23 @@
     "basis": "Registered SVG outlines use the 1.50 mm front-artwork origin offset and increasing case Y toward the rear. Labels are joined to PCB axis references. Each STEP cap is compared by oriented boundary samples, surface centroids/areas and volume to its standalone master. Blank cap rotations with identical geometry are indistinguishable; legends are separate artwork."
   },
   "minimum_SMT_package_to_package_mm": {
-    "mm": 0.495,
+    "mm": 0.475,
     "components": [
-      "C15",
-      "C5"
+      "U1",
+      "Y1"
     ]
   },
   "minimum_smt_or_port_envelope_to_switch_model": {
-    "mm": 0.15,
+    "mm": 0.22,
     "components": [
-      "U1",
-      "SW21"
+      "J1_shell",
+      "SW7"
     ]
   },
   "minimum_smt_to_case_mm": {
     "Upper": [
-      0.075,
-      "R149"
+      0.306305,
+      "R114"
     ],
     "Base": [
       2.6,
@@ -2163,418 +5867,418 @@
       "switch_gap_mm": 0.8
     },
     "LED1": {
-      "Upper": 0.326283,
+      "Upper": 0.338231,
       "Base": 2.6,
       "switch": "SW15",
-      "switch_gap_mm": 3.062539
+      "switch_gap_mm": 3.088116
     },
     "LED101": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW1",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED102": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW2",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED103": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW3",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED104": {
-      "Upper": 1.694999,
+      "Upper": 1.719999,
       "Base": 2.6,
       "switch": "SW4",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED105": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW5",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED106": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW6",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED107": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW7",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED108": {
-      "Upper": 1.360294,
+      "Upper": 1.574929,
       "Base": 2.6,
       "switch": "SW8",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED109": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW9",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED110": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW10",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED111": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW11",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED112": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW12",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED113": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW13",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED114": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW14",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED115": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW15",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED116": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW16",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED117": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW17",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED118": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW18",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED119": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW19",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED120": {
-      "Upper": 1.445,
+      "Upper": 1.47,
       "Base": 2.6,
       "switch": "SW20",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED121": {
-      "Upper": 1.972315,
+      "Upper": 2.146718,
       "Base": 2.6,
       "switch": "SW21",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED122": {
-      "Upper": 1.8314,
+      "Upper": 2.016036,
       "Base": 2.6,
       "switch": "SW22",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED123": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW23",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED124": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW24",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED125": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW25",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED126": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW26",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED127": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW27",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED128": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW28",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED129": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW29",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED130": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW30",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED131": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW31",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED132": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW32",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED133": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW33",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED134": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW34",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED135": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW35",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED136": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW36",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED137": {
-      "Upper": 1.495,
+      "Upper": 1.52,
       "Base": 2.6,
       "switch": "SW37",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED138": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW38",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED139": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW39",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED140": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW40",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED141": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW41",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED142": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW42",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED143": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW43",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED144": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW44",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED145": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW45",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED146": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW46",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED147": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW47",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED148": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW48",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED149": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW49",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED150": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW50",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED151": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW51",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED152": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW52",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED153": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW53",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED154": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW54",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED155": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW55",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED156": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW56",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED157": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW57",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED158": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW58",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED159": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW59",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED160": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW60",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED161": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW61",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED162": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW62",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED163": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW63",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED164": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW64",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED165": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW65",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED166": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW66",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED167": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW67",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "LED168": {
-      "Upper": 1.695,
+      "Upper": 1.72,
       "Base": 2.6,
       "switch": "SW68",
-      "switch_gap_mm": 0.4
+      "switch_gap_mm": 0.7
     },
     "R1": {
       "Upper": 2.140823,
@@ -2751,7 +6455,7 @@
       "switch_gap_mm": 0.95
     },
     "R129": {
-      "Upper": 0.17404,
+      "Upper": 0.360195,
       "Base": 2.6,
       "switch": "SW43",
       "switch_gap_mm": 0.95
@@ -2871,7 +6575,7 @@
       "switch_gap_mm": 0.95
     },
     "R149": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW49",
       "switch_gap_mm": 0.95
@@ -2889,13 +6593,13 @@
       "switch_gap_mm": 0.95
     },
     "R152": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW52",
       "switch_gap_mm": 0.95
     },
     "R153": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW53",
       "switch_gap_mm": 0.95
@@ -2907,7 +6611,7 @@
       "switch_gap_mm": 0.95
     },
     "R155": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW55",
       "switch_gap_mm": 0.95
@@ -2931,7 +6635,7 @@
       "switch_gap_mm": 0.95
     },
     "R159": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW59",
       "switch_gap_mm": 0.95
@@ -2949,19 +6653,19 @@
       "switch_gap_mm": 0.95
     },
     "R162": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW62",
       "switch_gap_mm": 0.95
     },
     "R163": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW63",
       "switch_gap_mm": 0.95
     },
     "R164": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW64",
       "switch_gap_mm": 0.95
@@ -2979,13 +6683,13 @@
       "switch_gap_mm": 0.95
     },
     "R167": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW67",
       "switch_gap_mm": 0.95
     },
     "R168": {
-      "Upper": 0.075,
+      "Upper": 0.47793,
       "Base": 2.6,
       "switch": "SW68",
       "switch_gap_mm": 0.95
@@ -3027,34 +6731,34 @@
       "switch_gap_mm": 0.8
     },
     "U1": {
-      "Upper": 0.65,
+      "Upper": 1.25,
       "Base": 2.6,
       "switch": "SW21",
-      "switch_gap_mm": 0.15
+      "switch_gap_mm": 0.75
     },
     "U3": {
       "Upper": 0.4,
       "Base": 2.6,
       "switch": "SW7",
-      "switch_gap_mm": 1.5
+      "switch_gap_mm": 0.85
     },
     "U4": {
-      "Upper": 1.2,
+      "Upper": 1.23,
       "Base": 2.6,
       "switch": "SW7",
-      "switch_gap_mm": 1.978004
+      "switch_gap_mm": 1.827163
     },
     "U5": {
-      "Upper": 0.6,
+      "Upper": 0.375,
       "Base": 2.6,
       "switch": "SW20",
       "switch_gap_mm": 0.25
     },
     "Y1": {
-      "Upper": 1.0,
+      "Upper": 1.05,
       "Base": 2.6,
       "switch": "SW21",
-      "switch_gap_mm": 0.5
+      "switch_gap_mm": 0.55
     }
   },
   "c2_to_SW21_minimum_mm": 0.4,

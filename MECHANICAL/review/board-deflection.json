@@ -1,0 +1,1195 @@
+{
+  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+  "purchasing_sha256": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a",
+  "native_model_sha256": {
+    "hardware_design.py": "464bf8426a0acfd1f6e32bf6da3ee4671a39b9dae60f8313563a03751e31db6a",
+    "MECHANICAL/model/components.py": "91fd87f6913593ac838125d4993af2476df033a117495e2e5dcd57192858bafc",
+    "MECHANICAL/model/packages.py": "6b2f1118fd48f4c776e33fb098817ab2eb96ca0e14f688bd5223a1a893aea4bf"
+  },
+  "units": "mm",
+  "packages_examined_per_case": 176,
+  "switches": 68,
+  "reported_distance_limit_mm": 0.5,
+  "basis": "Native board coordinates and rotations, purchased maximum SMT dimensions with the assembly model allowance, native switch solids, and the published upper STEP. Coordinates at the package site are relative to the shell. Rows omitted from each close-package list exceed the reporting limit for both the upper and the switches.",
+  "interpretation": "Independent local rigid translations. Board bending, plated pad protrusions, solder fillets and fastener clamping loads are not physically simulated. Nonzero overlap identifies a potentially colliding displacement in this envelope.",
+  "scenarios": {
+    "nominal": {
+      "xy_each_axis_mm": 0.0,
+      "upward_mm": 0.0,
+      "close_packages": [
+        {
+          "ref": "C1",
+          "switch": "SW21",
+          "switch_mm": 0.45
+        },
+        {
+          "ref": "C102",
+          "upper_mm": 0.425
+        },
+        {
+          "ref": "C2",
+          "switch": "SW21",
+          "switch_mm": 0.4
+        },
+        {
+          "ref": "C4",
+          "switch": "SW22",
+          "switch_mm": 0.45
+        },
+        {
+          "ref": "C5",
+          "switch": "SW8",
+          "switch_mm": 0.45
+        },
+        {
+          "ref": "LED1",
+          "upper_mm": 0.338231
+        },
+        {
+          "ref": "R114",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R128",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R129",
+          "upper_mm": 0.360195
+        },
+        {
+          "ref": "R149",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R150",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R152",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R153",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R155",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R159",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R161",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R162",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R163",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R164",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R167",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R9",
+          "upper_mm": 0.4
+        },
+        {
+          "ref": "U3",
+          "upper_mm": 0.4
+        },
+        {
+          "ref": "U5",
+          "upper_mm": 0.375,
+          "switch": "SW20",
+          "switch_mm": 0.25
+        }
+      ],
+      "minimum_upper_mm": 0.306305,
+      "limiting_upper_packages": [
+        "R114",
+        "R128"
+      ],
+      "upper_contact_or_overlap": [],
+      "minimum_switch_mm": 0.25,
+      "limiting_switch_packages": [
+        "U5"
+      ],
+      "switch_contact_or_overlap": []
+    },
+    "rise_0_10": {
+      "xy_each_axis_mm": 0.0,
+      "upward_mm": 0.1,
+      "close_packages": [
+        {
+          "ref": "C1",
+          "switch": "SW21",
+          "switch_mm": 0.35
+        },
+        {
+          "ref": "C102",
+          "upper_mm": 0.425
+        },
+        {
+          "ref": "C2",
+          "switch": "SW21",
+          "switch_mm": 0.3
+        },
+        {
+          "ref": "C4",
+          "switch": "SW22",
+          "switch_mm": 0.35
+        },
+        {
+          "ref": "C5",
+          "switch": "SW8",
+          "switch_mm": 0.35
+        },
+        {
+          "ref": "LED1",
+          "upper_mm": 0.338231
+        },
+        {
+          "ref": "R114",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R128",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R129",
+          "upper_mm": 0.360195
+        },
+        {
+          "ref": "R149",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R150",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R152",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R153",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R155",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R159",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R161",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R162",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R163",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R164",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R167",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R9",
+          "upper_mm": 0.4
+        },
+        {
+          "ref": "U3",
+          "upper_mm": 0.3
+        },
+        {
+          "ref": "U5",
+          "upper_mm": 0.375,
+          "switch": "SW20",
+          "switch_mm": 0.15
+        },
+        {
+          "ref": "Y1",
+          "switch": "SW21",
+          "switch_mm": 0.45
+        }
+      ],
+      "minimum_upper_mm": 0.3,
+      "limiting_upper_packages": [
+        "U3"
+      ],
+      "upper_contact_or_overlap": [],
+      "minimum_switch_mm": 0.15,
+      "limiting_switch_packages": [
+        "U5"
+      ],
+      "switch_contact_or_overlap": []
+    },
+    "rise_0_20": {
+      "xy_each_axis_mm": 0.0,
+      "upward_mm": 0.2,
+      "close_packages": [
+        {
+          "ref": "C1",
+          "switch": "SW21",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "C102",
+          "upper_mm": 0.425
+        },
+        {
+          "ref": "C2",
+          "switch": "SW21",
+          "switch_mm": 0.2
+        },
+        {
+          "ref": "C4",
+          "switch": "SW22",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "C5",
+          "switch": "SW8",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "LED1",
+          "upper_mm": 0.252906
+        },
+        {
+          "ref": "LED101",
+          "switch": "SW1",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED102",
+          "switch": "SW2",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED103",
+          "switch": "SW3",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED104",
+          "switch": "SW4",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED105",
+          "switch": "SW5",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED106",
+          "switch": "SW6",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED107",
+          "switch": "SW7",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED108",
+          "switch": "SW8",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED109",
+          "switch": "SW9",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED110",
+          "switch": "SW10",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED111",
+          "switch": "SW11",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED112",
+          "switch": "SW12",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED113",
+          "switch": "SW13",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED114",
+          "switch": "SW14",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED115",
+          "switch": "SW15",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED116",
+          "switch": "SW16",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED117",
+          "switch": "SW17",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED118",
+          "switch": "SW18",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED119",
+          "switch": "SW19",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED120",
+          "switch": "SW20",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED121",
+          "switch": "SW21",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED122",
+          "switch": "SW22",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED123",
+          "switch": "SW23",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED124",
+          "switch": "SW24",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED125",
+          "switch": "SW25",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED126",
+          "switch": "SW26",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED127",
+          "switch": "SW27",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED128",
+          "switch": "SW28",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED129",
+          "switch": "SW29",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED130",
+          "switch": "SW30",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED131",
+          "switch": "SW31",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED132",
+          "switch": "SW32",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED133",
+          "switch": "SW33",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED134",
+          "switch": "SW34",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED135",
+          "switch": "SW35",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED136",
+          "switch": "SW36",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED137",
+          "switch": "SW37",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED138",
+          "switch": "SW38",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED139",
+          "switch": "SW39",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED140",
+          "switch": "SW40",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED141",
+          "switch": "SW41",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED142",
+          "switch": "SW42",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED143",
+          "switch": "SW43",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED144",
+          "switch": "SW44",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED145",
+          "switch": "SW45",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED146",
+          "switch": "SW46",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED147",
+          "switch": "SW47",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED148",
+          "switch": "SW48",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED149",
+          "switch": "SW49",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED150",
+          "switch": "SW50",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED151",
+          "switch": "SW51",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED152",
+          "switch": "SW52",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED153",
+          "switch": "SW53",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED154",
+          "switch": "SW54",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED155",
+          "switch": "SW55",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED156",
+          "switch": "SW56",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED157",
+          "switch": "SW57",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED158",
+          "switch": "SW58",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED159",
+          "switch": "SW59",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED160",
+          "switch": "SW60",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED161",
+          "switch": "SW61",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED162",
+          "switch": "SW62",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED163",
+          "switch": "SW63",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED164",
+          "switch": "SW64",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED165",
+          "switch": "SW65",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED166",
+          "switch": "SW66",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED167",
+          "switch": "SW67",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED168",
+          "switch": "SW68",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "R114",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R128",
+          "upper_mm": 0.306305
+        },
+        {
+          "ref": "R129",
+          "upper_mm": 0.360195
+        },
+        {
+          "ref": "R149",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R150",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R152",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R153",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R155",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R159",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R161",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "R162",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R163",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R164",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R167",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R9",
+          "upper_mm": 0.4
+        },
+        {
+          "ref": "U3",
+          "upper_mm": 0.2
+        },
+        {
+          "ref": "U5",
+          "upper_mm": 0.375,
+          "switch": "SW20",
+          "switch_mm": 0.05
+        },
+        {
+          "ref": "Y1",
+          "switch": "SW21",
+          "switch_mm": 0.35
+        }
+      ],
+      "minimum_upper_mm": 0.2,
+      "limiting_upper_packages": [
+        "U3"
+      ],
+      "upper_contact_or_overlap": [],
+      "minimum_switch_mm": 0.05,
+      "limiting_switch_packages": [
+        "U5"
+      ],
+      "switch_contact_or_overlap": []
+    },
+    "xy_0_10_and_rise_0_20": {
+      "xy_each_axis_mm": 0.1,
+      "upward_mm": 0.2,
+      "close_packages": [
+        {
+          "ref": "C1",
+          "switch": "SW21",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "C102",
+          "upper_mm": 0.325
+        },
+        {
+          "ref": "C2",
+          "switch": "SW21",
+          "switch_mm": 0.2
+        },
+        {
+          "ref": "C4",
+          "switch": "SW22",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "C5",
+          "switch": "SW8",
+          "switch_mm": 0.25
+        },
+        {
+          "ref": "LED1",
+          "upper_mm": 0.202275
+        },
+        {
+          "ref": "LED101",
+          "switch": "SW1",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED102",
+          "switch": "SW2",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED103",
+          "switch": "SW3",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED104",
+          "switch": "SW4",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED105",
+          "switch": "SW5",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED106",
+          "switch": "SW6",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED107",
+          "switch": "SW7",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED108",
+          "switch": "SW8",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED109",
+          "switch": "SW9",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED110",
+          "switch": "SW10",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED111",
+          "switch": "SW11",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED112",
+          "switch": "SW12",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED113",
+          "switch": "SW13",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED114",
+          "switch": "SW14",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED115",
+          "switch": "SW15",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED116",
+          "switch": "SW16",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED117",
+          "switch": "SW17",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED118",
+          "switch": "SW18",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED119",
+          "switch": "SW19",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED120",
+          "switch": "SW20",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED121",
+          "switch": "SW21",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED122",
+          "switch": "SW22",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED123",
+          "switch": "SW23",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED124",
+          "switch": "SW24",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED125",
+          "switch": "SW25",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED126",
+          "switch": "SW26",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED127",
+          "switch": "SW27",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED128",
+          "switch": "SW28",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED129",
+          "switch": "SW29",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED130",
+          "switch": "SW30",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED131",
+          "switch": "SW31",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED132",
+          "switch": "SW32",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED133",
+          "switch": "SW33",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED134",
+          "switch": "SW34",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED135",
+          "switch": "SW35",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED136",
+          "switch": "SW36",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED137",
+          "switch": "SW37",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED138",
+          "switch": "SW38",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED139",
+          "switch": "SW39",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED140",
+          "switch": "SW40",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED141",
+          "switch": "SW41",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED142",
+          "switch": "SW42",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED143",
+          "switch": "SW43",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED144",
+          "switch": "SW44",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED145",
+          "switch": "SW45",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED146",
+          "switch": "SW46",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED147",
+          "switch": "SW47",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED148",
+          "switch": "SW48",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED149",
+          "switch": "SW49",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED150",
+          "switch": "SW50",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED151",
+          "switch": "SW51",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED152",
+          "switch": "SW52",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED153",
+          "switch": "SW53",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED154",
+          "switch": "SW54",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED155",
+          "switch": "SW55",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED156",
+          "switch": "SW56",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED157",
+          "switch": "SW57",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED158",
+          "switch": "SW58",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED159",
+          "switch": "SW59",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED160",
+          "switch": "SW60",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED161",
+          "switch": "SW61",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED162",
+          "switch": "SW62",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED163",
+          "switch": "SW63",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED164",
+          "switch": "SW64",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED165",
+          "switch": "SW65",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED166",
+          "switch": "SW66",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED167",
+          "switch": "SW67",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED168",
+          "switch": "SW68",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "R114",
+          "upper_mm": 0.168523
+        },
+        {
+          "ref": "R121",
+          "upper_mm": 0.475
+        },
+        {
+          "ref": "R128",
+          "upper_mm": 0.168523
+        },
+        {
+          "ref": "R129",
+          "upper_mm": 0.21884
+        },
+        {
+          "ref": "R149",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R150",
+          "upper_mm": 0.225
+        },
+        {
+          "ref": "R152",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R153",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R155",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R157",
+          "upper_mm": 0.475
+        },
+        {
+          "ref": "R159",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R161",
+          "upper_mm": 0.225
+        },
+        {
+          "ref": "R162",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R163",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R164",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R167",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R168",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R9",
+          "upper_mm": 0.3
+        },
+        {
+          "ref": "U3",
+          "upper_mm": 0.2
+        },
+        {
+          "ref": "U5",
+          "upper_mm": 0.234739,
+          "switch": "SW20",
+          "switch_mm": 0.05
+        },
+        {
+          "ref": "Y1",
+          "switch": "SW21",
+          "switch_mm": 0.35
+        }
+      ],
+      "minimum_upper_mm": 0.168523,
+      "limiting_upper_packages": [
+        "R114",
+        "R128"
+      ],
+      "upper_contact_or_overlap": [],
+      "minimum_switch_mm": 0.05,
+      "limiting_switch_packages": [
+        "U5"
+      ],
+      "switch_contact_or_overlap": []
+    }
+  }
+}

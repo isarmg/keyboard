@@ -25,9 +25,13 @@ C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊�
 
 制板包和贴装包从发行的 PCB 导出，机加工包和整机图从参数化模型导出。源文件与交付物的 SHA-256 见对应清单。[制板与贴装包](FAB/README.md) · [主板文件摘要](FAB/verification.json) · [机械文件摘要](MECHANICAL/review/assembly-export.json)
 
-本版用 KiCad 10.0.8 修复并复核 C16/C19 的 GND 连接和 VBUS 残线，TP5、TP6、TP8 改为正确的 NRST、BOOT0、3V3，全部九个探点都有可见编号。最终全板 DRC 为 0 错误、0 未连接、188 个庭院投影警告。两组背光电阻 R114、R128 最终坐标为 (252.35, 8.35)、(262.65, 24.35)，都在正面。两组 LED 至其电阻焊盘/本体的最小间距均为 5.117 mm。[原生 DRC](PCB/drc.json) · [铜箔与轴脚净距](progress/current-clearance.json) · [USB 地参考](progress/current-usb-reference.json)
+相对提交 `39f71fa`，四层走线中心线总长从 9,126.75 降至 9,018.68 mm。按同层、同网、同一直线合并重叠区间后，实际铜线路径缩短 93.92 mm。贯通过孔从 488 个降至 475 个，21 个激光微孔保留。USB 四条数据网与两条晶振网按原生铜线和过孔逐一比对。KiCad 10.0.8 报告 0 错误、0 未连接，188 项庭院投影重叠对应的器件均进入整机测距。[本次逐网布线记录](progress/production-routing.json) · [原生 DRC](PCB/drc.json) · [USB 返回路径](progress/current-usb-reference.json)
 
-整机 STEP 对 188 对庭院重叠逐一测距，最小三维净距 0.15 mm（U1 / SW21）。176 个贴装器件到上壳的最小净距为 0.075 mm（R149）。USB-C 金属口面与侧壁标称齐平。治具对中时，最大母座通过最小成品孔的斜插净距仅 0.0091 mm，首件须实测对中、刮碰和插拔受力。[逐对装配净距](MECHANICAL/review/assembly-check.json) · [USB 装入检查](MECHANICAL/review/USB-port-check.json)
+11 只背光限流电阻移入各自轴位的可用空间。布局调整前，有 10 只电阻到上壳内壁只有 0.075 mm。主控、电源芯片和 USB 保护器件按采购料号的原厂封装最大尺寸核算。原先用于 U1 的 1.20 mm 高包络已用 ST 对该 UFBGA144 的 0.60 mm 最大高度校正，焊装高度另留 0.05 mm。最终 176 个器件距上壳至少 0.306 mm，距开关至少 0.250 mm。[采购规格与原厂图纸](FAB/sources/purchasing.csv) · [逐件装配净距](MECHANICAL/review/assembly-check.json)
+
+68 路按键从 QMK 行列定义经实际 GPIO、UFBGA 球位一直核到轴脚。原生板检查同时覆盖 U1 的全部 144 个球位，以及稳压、去耦、复位、启动和晶振等 30 个器件。[主板检验](PCB/verification.json) · [ST 球位数据](https://github.com/STMicroelectronics/STM32_open_pin_data/blob/45c04599e2e0a788c5ed9b6218dc5a28a36041f7/mcu/STM32F446Z%28C-E%29Jx.xml)
+
+机壳维持原加工实体，最大 USB-C 母座通过最小成品孔的装配轨迹改为边推进边放平。治具居中时，连续轨迹的间隙下界为 0.0524 mm，计入治具规定的定位偏差后为 0.0182 mm。首件仍需测量母座、孔口轮廓和实际插拔受力。[装板轨迹与工装尺寸](MECHANICAL/USB/README.md) · [装入测量](MECHANICAL/review/USB-port-check.json)
 
 生产资料已对照最终板回读，覆盖四类钻孔、IPC-D-356、Gerber、钢网、贴装坐标和选定的采购料号。固件用锁定的 QMK 提交和工具链重编，56,492 字节与交付 BIN 逐字节一致。样机继续使用 FEED:676D，当前没有实物测试记录。开关、空格平衡器、USB 接口受力和通电实测在工单留空，由首件工位填写。[首件包](FAB/Atelier65-first-article.zip) · [生产核对](FAB/release-check.json) · [固件证据](FIRMWARE/verification.json) · [实物工单](FAB/first-article.md)
 

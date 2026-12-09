@@ -8,7 +8,7 @@
   "layout_svg_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
   "caps": {
     "1u": {
-      "step_sha256": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
+      "step_sha256": "9349c87157630dad50a242af6b566845ef316b2ff8b4524bef914f3e119baf54",
       "xyz_size_mm": [
         17.000001,
         17.000001,
@@ -243,7 +243,7 @@
       "bottomed_skirt_above_switch_flange_mm": 1.15
     },
     "3u": {
-      "step_sha256": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86",
+      "step_sha256": "0f0e118631410047d65caf0a7759b349441202e4f736ab417413d9b45bf242fb",
       "xyz_size_mm": [
         55.000001,
         17.000001,

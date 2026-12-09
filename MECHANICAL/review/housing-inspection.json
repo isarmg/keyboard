@@ -4,7 +4,7 @@
   "source_sha256": {
     "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
-    "Atelier65-Bare-PCB.step": "bdcdcda13cac62e6a684f513cc0424aa737dcf8ab33453c2801e9e9f21e511b4",
+    "Atelier65-Bare-PCB.step": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
     "key-pin-map.csv": "bf76ea4bbaf26b0b3793be5a29ca8a61c15c69122b782e31c87ef9f1e67ee0ac"
   },
   "top_plane_z": 7.7,

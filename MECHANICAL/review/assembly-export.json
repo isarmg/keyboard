@@ -1,24 +1,24 @@
 {
   "units": "mm",
-  "pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
+  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
   "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
   "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
-  "purchasing_sha256": "de3e3dacc887a65abfb8b35501f56fdf7c121051ba2404a60fb1fb4d640da020",
+  "purchasing_sha256": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a",
   "layout_svg_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
-  "package_geometry": "Supplier maximum bodies for selected passives; nominal mechanisms and remaining package envelopes.",
+  "package_geometry": "Published supplier envelopes for all 176 SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
   "published_files_sha256": {
-    "Atelier65-Bare-PCB.step": "bdcdcda13cac62e6a684f513cc0424aa737dcf8ab33453c2801e9e9f21e511b4",
-    "Atelier65-Populated-PCB.step": "a2a059b9f76f2ff3d89b607a8f080b23f823b22058896bf862f316fd980e1792",
-    "Atelier65-Assembly.step": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
-    "Atelier65-keycap-1u.step": "3f730f2d2e0c169c515417c9fa316e65dea2dcec4ced6407e4763d1557b5a005",
-    "Atelier65-keycap-3u.step": "b1d0ceb85a020d001604d6e05adc4154207fac215f95dcf8f2a2e29651096e86",
-    "Atelier65-case-machining.pdf": "df2766472f8b556e28114c6c4ca70919e6eddd439b5c9968fe8c6dce4fabc9ce",
-    "Atelier65-controller-pocket.png": "fbb949c8b8f44ab2fb6357e3ddcb709e3546ee45e84172897157f2f543ee447b",
-    "Atelier65-stabilizer-window.png": "63f272b5a288b01cef5e34c81414633c84be245eab5e9366a265593020a9f39b",
-    "Atelier65-stabilizer-slots.png": "7750b6837edd14f7a55edb5c506d71f8b54d9da4b682ec820bd38a5ea7e09745",
-    "Atelier65-usb-and-clip-detail.png": "d3fad2a8b9c43c2dafe92f368eb3fab34faffa2b1c364ade57df6f169bb15005",
-    "Atelier65-side-cutaway.png": "689558e1523629c8a6080562c0b2c35daca060802276723c1b7bdf82e10e845d",
-    "Atelier65-keycap-geometry.png": "ffb02cb83fa6822d9c7f8a697650a8cdf2eece5d90ed400ac6b09de4af821d32"
+    "Atelier65-Bare-PCB.step": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
+    "Atelier65-Populated-PCB.step": "926e5648b88ac98890b369bc8c154c49916b5fe1d36be784b94963906213397e",
+    "Atelier65-Assembly.step": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
+    "Atelier65-keycap-1u.step": "9349c87157630dad50a242af6b566845ef316b2ff8b4524bef914f3e119baf54",
+    "Atelier65-keycap-3u.step": "0f0e118631410047d65caf0a7759b349441202e4f736ab417413d9b45bf242fb",
+    "Atelier65-case-machining.pdf": "a7db7ae64b6df9b16f352f84c138c96bf9d4893d8572dc5f8045345e4316cee8",
+    "Atelier65-controller-pocket.png": "5d4290a804f872512909254d356d5d17389c60a7f29a8fe25d2ce9124dcce775",
+    "Atelier65-keycap-geometry.png": "095c5c3cd15a5ab9da4fce4a618749275d39d1c76bcd48dfef66fb260d9575cc",
+    "Atelier65-stabilizer-slots.png": "508da59c884f33103b73b786efd39520e5ac2b5976d851a88de8c844f143029a",
+    "Atelier65-stabilizer-window.png": "297c549bb2461b546b900a0e232fa8866090169f4c7be514e3e2401504e962bd",
+    "Atelier65-usb-and-clip-detail.png": "d40f6312a84c458caa375ce2ce490c8db31251f6e69a2123f7bfc938c2453bd8",
+    "Atelier65-side-cutaway.png": "3a111e34c3a7b65049b5b06e482f628a46a57e88e22fa9c347934cbd7d02fbda"
   },
   "side_cutaway": {
     "cut_x_mm": 145.0,
@@ -47,7 +47,7 @@
       "Upper"
     ],
     "filename": "Atelier65-side-cutaway.png",
-    "source_assembly_sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
-    "image_sha256": "689558e1523629c8a6080562c0b2c35daca060802276723c1b7bdf82e10e845d"
+    "source_assembly_sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
+    "image_sha256": "3a111e34c3a7b65049b5b06e482f628a46a57e88e22fa9c347934cbd7d02fbda"
   }
 }

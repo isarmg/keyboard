@@ -1,24 +1,27 @@
 """Measure USB-C insertion and gauge fit from the released STEP. Run as python -m MECHANICAL.verify_usb."""
-import json
 import re
 
 import cadquery as cq
 import hardware_design as design
-from .inspection.installation import (PITCH, PIVOT, SETBACK, board_envelopes, enclosing_box, lift,
-                                      obround, rotation_bound, slide_box, swing_box, tilt)
+from .inspection.installation import (ANGLE_ERROR, BOARD_REGISTRATION, BOARD_THICKNESS_TOLERANCE,
+                                      PIVOT, SHELL_REGISTRATION,
+                                      STATIONS, board_boxes, fixture_poses, obround,
+                                      shell_clearance, swept_box)
 from .inspection.geometry import rounded_rectangle
 from .model.components import box
-from .verify_assembly import (BOARD, HOUSING, INTERFERENCE_LIMIT, REVIEW, compound, digest,
-                              intersection_volume, lower_bound, step_parts)
+from .inspection.files import AssemblyFiles, inspect_cli
+from .verify_assembly import (INTERFERENCE_LIMIT, compound, digest,
+                              intersection_volume, step_parts)
 
 
-def measure():
-    source = REVIEW / 'Atelier65-Assembly.step'
+def measure(files=AssemblyFiles()):
+    """Check insertion and USB mating against this assembly and housing."""
+    source = files.review / 'Atelier65-Assembly.step'
     parts = step_parts(source)
     upper, base, pcb = (parts[k] for k in ('Upper','Base','PCB'))
     shell = parts['J1_shell']
     socket = compound(v for k,v in parts.items() if k.startswith('J1_'))
-    sockets = [parts[k] for k in ('J1_fork_left','J1_fork_right','J1_contacts')]
+    tails = [parts[k] for k in ('J1_fork_left','J1_fork_right','J1_contacts')]
     smt = {k:v for k,v in parts.items() if re.fullmatch(r'(?:C|R|LED|U|FB|Y)\d+',k)}
     x, _, z = PIVOT
     wall = upper.BoundingBox().ymax
@@ -28,13 +31,9 @@ def measure():
     # boundaries lie outside every checked shell and therefore cannot hide a hit.
     case = upper.intersect(box(x-8,x+8,82,wall+1,-1,design.STOCK_TOP+1))
     max_shell = obround(9.01,3.21,1.40,face_y-8.65,face_y)
-    insertion = tilt(obround(9.01,3.21,1.40,face_y-8.65-SETBACK,face_y))
-    nominal = tilt(obround(size.xlen,size.zlen,1.46,size.ymin-SETBACK,face_y))
     local_checks = {'upper_to_base': (case,base), 'seated_socket_to_upper': (socket,case),
                     'seated_socket_to_base': (socket,base), 'seated_max_shell_to_upper': (max_shell,case),
-                    'seated_max_shell_to_base': (max_shell,base),
-                    'maximum_shell_pitched_raise': (lift(tilt(enclosing_box(max_shell).translate((0,-SETBACK,0)))),case),
-                    'maximum_shell_pitched_insertion': (insertion,case)}
+                    'seated_max_shell_to_base': (max_shell,base)}
     plug_gap = []
     for angle in (0,180):
         plug = obround(8.28,2.43,1.15,face_y-6.40,face_y+8.).rotate((x,0,z),(x,1,z),angle)
@@ -50,40 +49,33 @@ def measure():
         print(name, volumes[name], flush=True)
     for name,pair in local_checks.items():
         record(name,pair)
-    rotation = rotation_bound(max_shell,case,resolution=.0005)
-    print('Gauge rotation',rotation,flush=True)
     measured = {'width': size.xlen,'height':size.zlen, 'y':face_y}
     plane = cq.Workplane('XZ',origin=(0,97,0)).newObject([case]).section().val()
     openings = [w for w in plane.Wires() if abs(w.BoundingBox().xlen - design.USB.opening_width)<.1]
     opening, = openings
     extent, radii = rounded_rectangle(opening,design.USB.opening_width,design.USB.opening_height,
                                       design.USB.opening_radius,'USB at Y97',('x','z'))
-    for name, sweep in board_envelopes(pcb).items():
-        record(name,(upper,sweep))
-    smt_rotation = {}
-    for label,objects in [('usb_tails',sockets),('smt',smt.values())]:
-        sweeps = {'pitched_raise': (lift(tilt(enclosing_box(o).translate((0,-SETBACK,0)))) for o in objects),
-                  'pitched_insertion': (slide_box(o) for o in objects),
-                  }
-        for phase, shapes in sweeps.items():
-            record(f'{label}_{phase}',(upper,compound(shapes)))
-        if label == 'usb_tails':
-            record('usb_tails_final_swing', (upper,compound(swing_box(o) for o in objects)))
-        else:
-            # A tilted part is low when it moves back in Y. Bounding Y and Z
-            # independently can touch the wall at a position the part never reaches.
-            # Certify those broad-phase candidates by the true rotating solid.
-            boxes = {ref:swing_box(obj) for ref,obj in smt.items()}
-            hits = upper.intersect(compound(boxes.values()),tol=1e-7).Solids()
-            candidates = [k for k,b in boxes.items() if any(
-                lower_bound(b.BoundingBox(),hit.BoundingBox()) < 1e-6 for hit in hits)]
-            for ref in candidates:
-                b = boxes[ref].BoundingBox()
-                crop = box(b.xmin-1,b.xmax+1,b.ymin-1,b.ymax+1,b.zmin-1,b.zmax+1)
-                smt_rotation[ref] = rotation_bound(smt[ref],upper.intersect(crop))
-                print('SMT rotation', ref, smt_rotation[ref], flush=True)
-            if all(item['status'] == 'pass' for item in smt_rotation.values()):
-                volumes['smt_final_swing'] = 0.0
+    # The shell gauge must enclose the installed metal and both moulded inserts.
+    housed = compound(parts[k] for k in ('J1_shell','J1_insert','J1_tongue'))
+    volumes['J1_outside_maximum_gauge'] = round(sum(
+        s.Volume() for s in housed.cut(max_shell,tol=1e-7).Solids()),9)
+    poses = fixture_poses()
+    schedule = [[round(p.angle,4),round(p.y,6),round(p.z,6)] for p in poses]
+    checks = {}
+    mx, my, mz = SHELL_REGISTRATION
+    for label, dimensions, error in (
+        ('nominal', (size.xlen,size.zlen,1.46,size.ymin,face_y),0.),
+        ('purchasing_maximum', (9.01,3.21,1.40,face_y-8.65,face_y),0.),
+        ('purchasing_maximum_with_registration',
+         (9.01+2*mx,3.21+2*mz,1.40,face_y-8.65-my,face_y+my),ANGLE_ERROR)):
+        checks[label] = shell_clearance(dimensions,case,poses,angle_error=error)
+        print(label, checks[label],flush=True)
+    # Continuous swept hulls retain Y-Z correlation. Split the PCB edge at rounded corners.
+    groups = {'PCB':board_boxes(pcb), 'SMT':list(smt.values()), 'J1_tails':tails}
+    for i,(a,b) in enumerate(zip(poses,poses[1:])):
+        for label, solids in groups.items():
+            swept = compound(swept_box(s,a,b,connector=(label=="J1_tails")) for s in solids)
+            record(f'phase_{i}_{label}',(swept,upper))
 
     # The board notch is open at +Y. Find its two walls by intersecting the
     # released PCB with a line crossing a straight segment, just behind the sockets.
@@ -96,17 +88,9 @@ def measure():
                   and f.BoundingBox().ymax < y_cut]
     root_y = max(root_faces)
     insert_gap = parts['J1_insert'].BoundingBox().ymin - root_y
-    centered_clearance = insertion.distance(case)
-    # Quantify permitted axial flush offsets separately; transverse axis and fixture
-    # position tolerances have no manufacturer guarantee in this mechanical model.
-    flush_sensitivity = {}
-    for dy in (-.10, .10):
-        shifted = insertion.translate((0,dy,0))
-        flush_sensitivity[str(dy)] = {'clearance_mm': round(shifted.distance(case),6),
-                                      'interference_mm3': round(intersection_volume(shifted,case),9)}
     return {
-        'units': 'mm', 'pcb_sha256': digest(BOARD), 'source_assembly_sha256': digest(source),
-        'housing_sha256': {p.name: digest(p) for p in (HOUSING/'ATELIER65_UPPER.stp',HOUSING/'ATELIER65_BASE.stp')},
+        'units': 'mm', 'pcb_sha256': digest(files.board), 'source_assembly_sha256': digest(source),
+        'housing_sha256': {p.name: digest(p) for p in (files.housing/'ATELIER65_UPPER.stp',files.housing/'ATELIER65_BASE.stp')},
         'socket_mpn': design.USB.mpn, 'gauge_source': 'Hongkang drawing A0-06-002-A/0; drawing envelope plus modeled shell corner radii.',
         'mouth_center_case_xyz': [round((size.xmin+size.xmax)/2,6),round(face_y,6),round((size.zmin+size.zmax)/2,6)],
         'rear_wall_y': round(wall,6), 'metal_mouth_to_wall_nominal': round(measured['y']-wall,6),
@@ -121,21 +105,23 @@ def measure():
         'centered_each_side_at_min_slot_and_max_shell_width_mm':round((right-left-.05-9.01)/2,6),
         'max_socket_envelope_w_h_l':[9.01,3.21,8.65], 'max_gauge_corner_radius_assumption_mm':1.40,
         'check_plug_shell_w_h_insertion':[8.28,2.43,6.40], 'minimum_modeled_overmold_gap':round(min(plug_gap),6),
-        'installation_motion':{'pitch_deg':PITCH,'initial_axial_setback_mm':SETBACK,'axis_yz_mm':list(PIVOT[1:]),
-            'vertical_lift_mm':10.0, 'smt_placements':len(smt), 'socket_rotation':rotation,
-            'smt_rotation_refined_from_bounding_boxes': smt_rotation,
-            'pitched_insertion_maximum_shell_to_minimum_opening_mm':round(centered_clearance,6),
-            'pitched_insertion_nominal_shell_to_minimum_opening_mm':round(nominal.distance(case),6),
-            'maximum_shell_pitched_insertion_at_axial_offsets_mm':flush_sensitivity},
+        'installation_motion':{
+            'fixture':'Linear interpolation in all three axes: rotate about fixed case X-axis, then translate in case Y,Z.',
+            'fixed_pivot_xyz_mm':list(PIVOT), 'setpoints_pitch_deg_y_mm_z_mm':schedule,
+            'axial_setbacks_mm_after_raise':[step[0] for step in STATIONS],
+            'residual_pitch_tolerance_deg':ANGLE_ERROR, 'fixture_minimum_actual_pitch_deg':0.,
+            'shell_registration_xyz_local_plus_minus_mm':list(SHELL_REGISTRATION),
+            'board_and_SMT_registration_xyz_case_plus_minus_mm':list(BOARD_REGISTRATION),
+            'independent_finished_board_thickness_plus_minus_mm':BOARD_THICKNESS_TOLERANCE,
+            'smt_placements':len(smt), 'shell_continuous_clearance':checks,
+            'method':'Shell: enclosing midpoint-frame translations plus arc displacement. Board: outer contour bands. Board/SMT/tails: convex hull of endpoint bounds plus arc sagitta, pitch error and registration. The base is fitted later.'},
         'interference_mm3':volumes, 'intersection_limit_mm3': INTERFERENCE_LIMIT,
-        'status': 'pass' if max(volumes.values()) <= INTERFERENCE_LIMIT and rotation['status']=='pass'
-                  and all(r['status']=='pass' for r in smt_rotation.values())
-                  and centered_clearance>0 and abs(face_y-wall)<=.10 else 'interference',
-        'scope':'Finished minimum hole, centered 3.2 degree fixture path. Complete PCB and fitted SMT checked against the upper with the base removed. Gauges bound shell width, height and length; supplier does not tolerance the assumed corner radius. Positive clearance under the stated conditions does not certify an unspecified assembly-position, angle or burr tolerance. Plug shell checks the housing and metal shield. Internal contact mating, real cable overmolds, loaded shell retention and actual flushness require physical measurements.'
+        'status': 'pass' if max(volumes.values()) <= INTERFERENCE_LIMIT
+                  and all(item['status']=='pass' for item in checks.values())
+                  and abs(face_y-wall)<=.10 else 'interference',
+        'scope':'Case nominal STEP is the smallest permitted finished bore; incoming shell must fit maximum silhouette, including untoleranced corners. Fixture offsets combine all dynamic errors including solder placement, flatness, part variant and setup; accepted longitudinal shell displacement includes assembled flush tolerance. Proof excludes burrs and loads. Actual cable overmolds, contact performance, fixture capability, load retention and flushness require first-article measurements.'
     }
 
 
 if __name__ == '__main__':
-    result = measure()
-    (REVIEW/'USB-port-check.json').write_text(json.dumps(result,indent=2)+'\n')
-    raise SystemExit(0 if result['status']=='pass' else 1)
+    raise SystemExit(inspect_cli(measure, 'USB-port-check.json'))

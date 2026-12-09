@@ -1,11 +1,11 @@
 """Nominal PG1353 switch, keycap, package and DIN 965 fastener solids, in mm."""
-import csv
 from functools import lru_cache
 
 import cadquery as cq
 import hardware_design as design
 
 from .key_outline import profile
+from .packages import envelope
 
 KEYCAP_SOCKET_Z = 4.45
 KEYCAP_SKIRT_Z = 4.90
@@ -70,7 +70,9 @@ def switch(orientation, legs):
     pieces = [body, stem(), cylinder(2.40, -5.50, -2.20)]
     for number, dx, dy in legs:
         thickness = .40 if number == '1' else .20
-        blade = box(-.40, .40, -thickness / 2, thickness / 2, -5.20, -2.20)
+        # KHA-PG1353S-001: seen edge-on from the front, both 0.80 mm
+        # blade widths run along local Y. Pin 1 is the thicker, inboard blade.
+        blade = box(-thickness / 2, thickness / 2, -.40, .40, -5.20, -2.20)
         pieces.append(blade.rotate((0, 0, 0), (0, 0, 1), orientation).translate((dx, dy, 0)))
     return cq.Compound.makeCompound(pieces)
 
@@ -140,37 +142,6 @@ def screw():
     return head.fuse(cylinder(.80, .774, 6.075)).clean()
 
 
-# Maximum external package envelopes from the assembly drawings (length, width, height).
-PACKAGES = {
-    'C_0402_1005Metric': (1.10, .60, .55),
-    'C_0402_1005Metric_CompactSilk': (1.10, .60, .55),
-    'R_0402_1005Metric': (1.10, .60, .55),
-    'L_0402_1005Metric': (1.10, .60, .55),
-    'C_0603_1608Metric': (1.70, .95, .90),
-    'R_0603_1608Metric': (1.70, .95, .90),
-    'LED_0603_1608Metric': (1.70, .95, .95),
-    'Crystal_SMD_3225-4Pin_CompactSilk': (3.30, 2.60, .85),
-    'UFBGA-144_10x10mm_Layout12x12_P0.8mm': (10.10, 10.10, 1.20),
-    'SOT-23-5': (2.95, 1.75, 1.45),
-    'SOT-363_SC-70-6': (2.20, 1.35, 1.10),
-    'SOT-666': (1.70, 1.35, .65),
-}
-
-
-@lru_cache(maxsize=1)
-def purchased_envelopes():
-    """Look up maximum body dimensions of the parts selected in the production BOM."""
-    by_ref = {}
-    with (design.ROOT / 'FAB/sources/purchasing.csv').open(newline='', encoding='utf-8') as source:
-        for row in csv.DictReader(source):
-            limits = [row[col] for col in ('Max length mm', 'Max width mm', 'Max height mm')]
-            if any(limits):
-                size = tuple(float(value) for value in limits)
-                for ref in row['Designators'].split(','):
-                    by_ref[ref.strip()] = size
-    return by_ref
-
-
 def surface_mount(reference, footprint):
-    length, width, height = purchased_envelopes().get(reference, PACKAGES[footprint])
-    return box(-length / 2, length / 2, -width / 2, width / 2, 0, height + .05)
+    width_x, length_y, height = envelope(reference, footprint)
+    return box(-width_x / 2, width_x / 2, -length_y / 2, length_y / 2, 0, height + .05)

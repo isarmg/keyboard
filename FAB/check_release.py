@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 
+from cam_connectivity import connectivity
 from inspect_cam import drills, equal_rows, ipc, need, outline, xy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -269,7 +270,9 @@ def main():
         check("manifest", check_manifest, asm)
         check("gerber_and_outline", plots, args, board, fab, asm)
         check("excellon", drills, board, fab)
-        check("ipc_d356", ipc, board, member(fab, ".d356").decode())
+        ipc_data = member(fab, ".d356").decode()
+        check("ipc_d356", ipc, board, ipc_data)
+        check("cam_connectivity", connectivity, fab, ipc_data)
         check("selective_fill", fill, board, fab)
         check("stencil", paste, board, asm)
         check("assembly", assembly_data, board, asm, source)

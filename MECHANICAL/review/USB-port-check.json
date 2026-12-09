@@ -1,7 +1,7 @@
 {
   "units": "mm",
-  "pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
-  "source_assembly_sha256": "ec98dd41c9f1596ba3f7b88bdd4eb1e351a9bc2394d5c5d3dd589d63a9b5e74d",
+  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "source_assembly_sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
   "housing_sha256": {
     "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"
@@ -62,94 +62,167 @@
   ],
   "minimum_modeled_overmold_gap": 0.11,
   "installation_motion": {
-    "pitch_deg": 3.2,
-    "initial_axial_setback_mm": 4.1,
-    "axis_yz_mm": [
-      96.72,
+    "fixture": "Linear interpolation in all three axes: rotate about fixed case X-axis, then translate in case Y,Z.",
+    "fixed_pivot_xyz_mm": [
+      135.5,
+      96.8,
       3.7
     ],
-    "vertical_lift_mm": 10.0,
+    "setpoints_pitch_deg_y_mm_z_mm": [
+      [
+        3.35,
+        -4.095899,
+        -10.140245
+      ],
+      [
+        3.35,
+        -4.095899,
+        -0.140245
+      ],
+      [
+        3.35,
+        -3.097351,
+        -0.090575
+      ],
+      [
+        2.6,
+        -1.699125,
+        -0.038559
+      ],
+      [
+        1.9,
+        -0.699808,
+        -0.011604
+      ],
+      [
+        1.5,
+        -0.249957,
+        -0.003272
+      ],
+      [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    ],
+    "axial_setbacks_mm_after_raise": [
+      4.1,
+      3.1,
+      1.7,
+      0.7,
+      0.25,
+      0.0
+    ],
+    "residual_pitch_tolerance_deg": 0.035,
+    "fixture_minimum_actual_pitch_deg": 0.0,
+    "shell_registration_xyz_local_plus_minus_mm": [
+      0.02,
+      0.15,
+      0.02
+    ],
+    "board_and_SMT_registration_xyz_case_plus_minus_mm": [
+      0.02,
+      0.035,
+      0.035
+    ],
+    "independent_finished_board_thickness_plus_minus_mm": 0.05,
     "smt_placements": 176,
-    "socket_rotation": {
-      "status": "pass",
-      "intervals": 17,
-      "clearance_lower_bound_mm": 0.008768,
-      "smallest_sampled_clearance_mm": 0.009069
-    },
-    "smt_rotation_refined_from_bounding_boxes": {
-      "R149": {
+    "shell_continuous_clearance": {
+      "nominal": {
         "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.023752,
-        "smallest_sampled_clearance_mm": 0.075
+        "clearance_lower_bound_mm": 0.102403,
+        "smallest_sampled_clearance_mm": 0.103357,
+        "phases": [
+          {
+            "lower_bound_mm": 0.571442,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.135184,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.10393,
+            "intervals": 5
+          },
+          {
+            "lower_bound_mm": 0.102403,
+            "intervals": 35
+          },
+          {
+            "lower_bound_mm": 0.102834,
+            "intervals": 12
+          },
+          {
+            "lower_bound_mm": 0.103163,
+            "intervals": 6
+          }
+        ]
       },
-      "R152": {
+      "purchasing_maximum": {
         "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.023752,
-        "smallest_sampled_clearance_mm": 0.075
+        "clearance_lower_bound_mm": 0.052497,
+        "smallest_sampled_clearance_mm": 0.053444,
+        "phases": [
+          {
+            "lower_bound_mm": 0.571442,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.078491,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.054363,
+            "intervals": 7
+          },
+          {
+            "lower_bound_mm": 0.052513,
+            "intervals": 42
+          },
+          {
+            "lower_bound_mm": 0.052497,
+            "intervals": 13
+          },
+          {
+            "lower_bound_mm": 0.053757,
+            "intervals": 9
+          }
+        ]
       },
-      "R153": {
+      "purchasing_maximum_with_registration": {
         "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.023752,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R155": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.023752,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R159": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R162": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R163": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R164": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R167": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
-      },
-      "R168": {
-        "status": "pass",
-        "intervals": 7,
-        "clearance_lower_bound_mm": 0.00718,
-        "smallest_sampled_clearance_mm": 0.075
+        "clearance_lower_bound_mm": 0.018264,
+        "smallest_sampled_clearance_mm": 0.023632,
+        "phases": [
+          {
+            "lower_bound_mm": 0.416993,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.039183,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.019117,
+            "intervals": 9
+          },
+          {
+            "lower_bound_mm": 0.018264,
+            "intervals": 37
+          },
+          {
+            "lower_bound_mm": 0.018279,
+            "intervals": 21
+          },
+          {
+            "lower_bound_mm": 0.019911,
+            "intervals": 9
+          }
+        ]
       }
     },
-    "pitched_insertion_maximum_shell_to_minimum_opening_mm": 0.009069,
-    "pitched_insertion_nominal_shell_to_minimum_opening_mm": 0.053101,
-    "maximum_shell_pitched_insertion_at_axial_offsets_mm": {
-      "-0.1": {
-        "clearance_mm": 0.009069,
-        "interference_mm3": 0
-      },
-      "0.1": {
-        "clearance_mm": 0.007787,
-        "interference_mm3": 0
-      }
-    }
+    "method": "Shell: enclosing midpoint-frame translations plus arc displacement. Board: outer contour bands. Board/SMT/tails: convex hull of endpoint bounds plus arc sagitta, pitch error and registration. The base is fitted later."
   },
   "interference_mm3": {
     "upper_to_base": 0,
@@ -157,8 +230,6 @@
     "seated_socket_to_base": 0,
     "seated_max_shell_to_upper": 0,
     "seated_max_shell_to_base": 0,
-    "maximum_shell_pitched_raise": 0,
-    "maximum_shell_pitched_insertion": 0,
     "plug_0_upper": 0,
     "plug_0_base": 0,
     "plug_0_shield": 0,
@@ -169,17 +240,27 @@
     "plug_180_shield": 0,
     "overmold_180_upper": 0,
     "overmold_180_base": 0,
-    "pcb_pitched_raise": 0,
-    "pcb_pitched_insertion": 0,
-    "pcb_final_swing": 0,
-    "usb_tails_pitched_raise": 0,
-    "usb_tails_pitched_insertion": 0,
-    "usb_tails_final_swing": 0,
-    "smt_pitched_raise": 0,
-    "smt_pitched_insertion": 0,
-    "smt_final_swing": 0.0
+    "J1_outside_maximum_gauge": 0,
+    "phase_0_PCB": 0,
+    "phase_0_SMT": 0,
+    "phase_0_J1_tails": 0,
+    "phase_1_PCB": 0,
+    "phase_1_SMT": 0,
+    "phase_1_J1_tails": 0,
+    "phase_2_PCB": 0,
+    "phase_2_SMT": 0,
+    "phase_2_J1_tails": 0,
+    "phase_3_PCB": 0,
+    "phase_3_SMT": 0,
+    "phase_3_J1_tails": 0,
+    "phase_4_PCB": 0,
+    "phase_4_SMT": 0,
+    "phase_4_J1_tails": 0,
+    "phase_5_PCB": 0,
+    "phase_5_SMT": 0,
+    "phase_5_J1_tails": 0
   },
   "intersection_limit_mm3": 1e-06,
   "status": "pass",
-  "scope": "Finished minimum hole, centered 3.2 degree fixture path. Complete PCB and fitted SMT checked against the upper with the base removed. Gauges bound shell width, height and length; supplier does not tolerance the assumed corner radius. Positive clearance under the stated conditions does not certify an unspecified assembly-position, angle or burr tolerance. Plug shell checks the housing and metal shield. Internal contact mating, real cable overmolds, loaded shell retention and actual flushness require physical measurements."
+  "scope": "Case nominal STEP is the smallest permitted finished bore; incoming shell must fit maximum silhouette, including untoleranced corners. Fixture offsets combine all dynamic errors including solder placement, flatness, part variant and setup; accepted longitudinal shell displacement includes assembled flush tolerance. Proof excludes burrs and loads. Actual cable overmolds, contact performance, fixture capability, load retention and flushness require first-article measurements."
 }

@@ -17,6 +17,7 @@ import pcbnew as k
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import hardware_design as design
+from PCB.controller_circuit import check_controller_balls, check_controller_support
 
 FIRMWARE = HERE.parent / "FIRMWARE" / "atelier65_f446_1k_backlight" / "keyboard.json"
 LAYERS = (k.F_Cu, k.In1_Cu, k.In2_Cu, k.B_Cu)
@@ -243,7 +244,7 @@ def check_port(footprint, parts):
         check(value in ("5.1k", "5k1") and {pad.GetNetname() for pad in resistor.Pads()} == {cc, "GND"},
               f"Missing separate Rd on {cc}")
     esd = pads_of(parts["U4"])
-    for pin, net in {"6": "PORT_DP", "4": "PORT_DN", "1": "USB_DP", "3": "USB_DN"}.items():
+    for pin, net in {"6": "PORT_DP", "4": "PORT_DN", "1": "USB_DP", "3": "USB_DN", "2": "GND", "5": "VBUS"}.items():
         check(esd[pin].GetNetname() == net, f"USB ESD data mapping at U4 pin {pin} differs")
     return {"mpn": footprint.GetValue(), "electrical_lands": 9, "metal_terminals": 14,
             "rear_shell_mount_sites": 2, "slot_width_mm": usb.slot_width,
@@ -275,11 +276,9 @@ def direct_keys(footprints, by_net, pin_map_path, firmware_path):
         check(by_net[net] == {("U1", ball), (ref, row["signal_pad"])}, f"{net} is not point to point")
 
     check(not positions, "QMK contains direct key positions absent from the board map")
-    for ball, net in {"C12": "USB_DN", "B12": "USB_DP", "H7": "VCAP1", "G9": "VCAP2",
-                      "B11": "BL_EN", "H3": "CAPS_LED"}.items():
-        check(balls[ball].GetNetname() == net, f"U1 {ball} must connect to {net}")
+    controller = check_controller_balls({name: pad.GetNetname() for name, pad in balls.items()}, rows)
     check(firmware["indicators"]["caps_lock"] == "C2", "QMK Caps Lock indicator must use PC2")
-    return len(rows)
+    return len(rows), controller
 
 
 def check_lights(footprints, by_net):
@@ -406,7 +405,8 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
               "capacitor_beneath_sw21": {"reference": "C2", "mpn": str(c2.GetFieldText("MPN")),
                                          "footprint": str(c2.GetFPID().GetLibItemName()), "value": c2.GetValue()}}
     mechanical_sites(parts, pin_map_path)
-    result["direct_switches"] = direct_keys(parts, by_net, pin_map_path, firmware_path)
+    result["direct_switches"], result["controller"] = direct_keys(parts, by_net, pin_map_path, firmware_path)
+    result["controller"]["verified_support_components"] = check_controller_support(parts)
     result["j1"] = check_port(parts["J1"], parts)
     result["front_fixture_points"] = fixture_points(parts)
     result["individual_backlight_emitters"] = check_lights(parts, by_net)
