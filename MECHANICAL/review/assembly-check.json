@@ -1,14 +1,14 @@
 {
-  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
-  "upper_sha256": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+  "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
+  "upper_sha256": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
   "base_sha256": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a",
   "pcb_nominal_thickness_mm": 0.8,
   "component_count": 182,
   "assembly_path": "With the base removed, pitch the populated board 3.2 degrees, receptacle end raised. Lift with a 4.10 mm axial setback, slide along the receptacle axis through the sidewall opening and swing the front of the PCB to level. Install through-hole switches and close the base.",
   "swept_geometry": "Continuous conservative envelopes for the lift, pitched axial insertion and swing to level. Rotating maximum-size receptacle clearance certified by bounding point movement about the pivot.",
   "installation_motion": {
-    "pitched_insertion_maximum_shell_to_minimum_opening_mm": 0.00906,
-    "pitched_insertion_nominal_shell_to_minimum_opening_mm": 0.05269,
+    "pitched_insertion_maximum_shell_to_minimum_opening_mm": 0.00907,
+    "pitched_insertion_nominal_shell_to_minimum_opening_mm": 0.0531,
     "pitch_deg": 3.2,
     "initial_axial_setback_mm": 4.1,
     "axis_yz_mm": [
@@ -38,56 +38,7 @@
   "connector_reference": "HK-TYCF-J7C-0165B, manufacturer A0-06-002-A/0",
   "switch_reference": "CPG1353S01D01-07, drawing KHA-PG1353S-001, 2024-04-01",
   "geometry_scope": "External case and PCB B-reps, drawing-derived switch and receptacle envelopes, nominal keycaps and maximum SMT packages.",
-  "base_rear_edge_y_mm": 96.4,
-  "usb_to_base_minimum_mm": 0.62,
-  "reopened_step_files": {
-    "Bare-PCB": {
-      "solids": 1,
-      "extents_mm": [
-        260.6,
-        89.2,
-        0.8
-      ],
-      "sha256": "d1799d16e467e778a4b05b7c3918da7069e8cc8dfc27855be38583908e36fd20"
-    },
-    "Populated-PCB": {
-      "solids": 210,
-      "extents_mm": [
-        260.6,
-        92.9,
-        3.48
-      ],
-      "sha256": "5b91774dd949ed2259f297d2158b59954be1d44ac883fabadaf46f188455d532"
-    },
-    "Assembly": {
-      "solids": 629,
-      "extents_mm": [
-        268.0,
-        97.0,
-        14.9
-      ],
-      "sha256": "d94368a297c1e725a0f00cc6d2c0a18517a69e47a2003906460f77e627a8c49d"
-    }
-  },
-  "reopened_assembly_intersections_mm3": {
-    "all_switches_to_Upper": 0,
-    "all_switches_to_Base": 0,
-    "all_switches_to_PCB": 0,
-    "usb_to_pcb": 0,
-    "fasteners_to_pcb": 0,
-    "fasteners_to_base": 0
-  },
-  "minimum_smt_or_port_envelope_to_switch_model": {
-    "mm": 0.15,
-    "component": "U1",
-    "switch": "SW21"
-  },
-  "c2_to_SW21_minimum_mm": 0.4,
-  "minimum_keycap_to_upper_z_gap_at_3_05_mm_travel": 0.4,
-  "screw_count": 9,
-  "switch_count": 68,
-  "usb_section_x_mm": 135.5,
-  "side_cutaway": {
+  "previous_side_cutaway": {
     "image": "Atelier65-side-cutaway.png",
     "image_sha256": "6e745d9744002e5d245fe9517fe817f273fca575ae872417cccbeaf5bfe9e3b2",
     "source_assembly_sha256": "d94368a297c1e725a0f00cc6d2c0a18517a69e47a2003906460f77e627a8c49d",
@@ -98,6 +49,7 @@
       "SW36",
       "SW50",
       "SW67"
-    ]
+    ],
+    "source_revision": "2c09360df9fe959d40ab24a2210c60e96cb45cb2"
   }
 }

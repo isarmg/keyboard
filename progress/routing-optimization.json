@@ -1,929 +1,2427 @@
 {
-  "baseline_commit": "1123276f6dbd1f9e7f106da40086df8d7e0b4e8c",
-  "baseline_pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
-  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
-  "measurement": "Sum of the planar centerline lengths of the KiCad trace objects on the four copper layers. This counts coincident objects separately and excludes the vertical barrels and copper pours.",
+  "baseline_commit": "2c09360df9fe959d40ab24a2210c60e96cb45cb2",
+  "measurement": "Centreline lengths in mm; vias counted once; zone areas from native refilled copper. Adjacent-ground percentages are geometric projections of the 68 key signal centrelines on each outer face.",
   "before": {
-    "trace_length_mm": {
-      "all": 9914.019,
-      "gpio_key_signals": 6205.313,
-      "backlight_anodes": 1044.067,
-      "switched_backlight_supply": 1527.606,
-      "swd_data": 149.703
+    "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
+    "traces": 3924,
+    "vias": {
+      "through": 491,
+      "L1-L2": 11,
+      "L3-L4": 10
     },
-    "trace_segments": 4661,
-    "vias": 529,
-    "through_vias": 507,
-    "front_blind_vias": 12,
-    "back_blind_vias": 10,
-    "unconnected": 0,
-    "drc_errors": 0,
-    "dangling_tracks": 18,
-    "courtyard_warnings": 189,
-    "courtyard_warnings_with_switch": 174
-  },
-  "after": {
-    "trace_length_mm": {
-      "all": 9502.272,
-      "gpio_key_signals": 6054.39,
-      "backlight_anodes": 864.291,
-      "switched_backlight_supply": 1512.349,
-      "swd_data": 104.339
+    "routing_vias": 512,
+    "all_traces_mm": 9506.94948,
+    "length_by_layer_mm": {
+      "B.Cu": 1694.08403,
+      "F.Cu": 3845.44027,
+      "In1.Cu": 1112.13103,
+      "In2.Cu": 2855.29415
     },
-    "trace_segments": 3930,
-    "vias": 517,
-    "through_vias": 496,
-    "front_blind_vias": 11,
-    "back_blind_vias": 10,
-    "unconnected": 0,
-    "drc_errors": 0,
-    "dangling_tracks": 0,
-    "courtyard_warnings": 185,
-    "courtyard_warnings_with_switch": 174
-  },
-  "minimum_package_land_or_mask_spacing_mm": {
-    "C17-U1": {
-      "before": 0.52,
-      "after": 1.52
+    "groups": {
+      "3V3": {
+        "trace_length_mm": 235.26192,
+        "vias": 50
+      },
+      "3V3_A": {
+        "trace_length_mm": 58.35469,
+        "vias": 4
+      },
+      "68_direct_key_inputs": {
+        "trace_length_mm": 6054.38958,
+        "vias": 230
+      },
+      "68_resistor_to_LED_branches": {
+        "trace_length_mm": 864.29067,
+        "vias": 8
+      },
+      "GND": {
+        "trace_length_mm": 170.80691,
+        "vias": 136
+      },
+      "LED_5V_SW": {
+        "trace_length_mm": 1512.34888,
+        "vias": 40
+      },
+      "USB_data": {
+        "trace_length_mm": 21.68555,
+        "vias": 2
+      },
+      "VBUS": {
+        "trace_length_mm": 53.81119,
+        "vias": 7
+      },
+      "crystal": {
+        "trace_length_mm": 12.09252,
+        "vias": 0
+      },
+      "programming_and_reset": {
+        "trace_length_mm": 280.01636,
+        "vias": 18
+      },
+      "remaining_nets": {
+        "trace_length_mm": 243.89123,
+        "vias": 17
+      }
     },
-    "C19-U1": {
-      "before": 0.39,
-      "after": 0.59
+    "nets": {
+      "3V3": {
+        "trace_length_mm": 235.26192,
+        "vias": 50,
+        "segments": 298
+      },
+      "3V3_A": {
+        "trace_length_mm": 58.35469,
+        "vias": 4,
+        "segments": 38
+      },
+      "BL_EN": {
+        "trace_length_mm": 35.60527,
+        "vias": 2,
+        "segments": 41
+      },
+      "BOOT0": {
+        "trace_length_mm": 56.83692,
+        "vias": 3,
+        "segments": 41
+      },
+      "CAPS_LED": {
+        "trace_length_mm": 155.35821,
+        "vias": 4,
+        "segments": 39
+      },
+      "CC1": {
+        "trace_length_mm": 14.24364,
+        "vias": 2,
+        "segments": 18
+      },
+      "CC2": {
+        "trace_length_mm": 5.17451,
+        "vias": 2,
+        "segments": 5
+      },
+      "GND": {
+        "trace_length_mm": 170.80691,
+        "vias": 136,
+        "segments": 337
+      },
+      "HSE_IN": {
+        "trace_length_mm": 8.12451,
+        "vias": 0,
+        "segments": 9
+      },
+      "HSE_OUT": {
+        "trace_length_mm": 3.96801,
+        "vias": 0,
+        "segments": 5
+      },
+      "KEY_01": {
+        "trace_length_mm": 123.81349,
+        "vias": 4,
+        "segments": 44
+      },
+      "KEY_02": {
+        "trace_length_mm": 117.11206,
+        "vias": 4,
+        "segments": 46
+      },
+      "KEY_03": {
+        "trace_length_mm": 158.85353,
+        "vias": 6,
+        "segments": 54
+      },
+      "KEY_04": {
+        "trace_length_mm": 125.01043,
+        "vias": 5,
+        "segments": 34
+      },
+      "KEY_05": {
+        "trace_length_mm": 112.00689,
+        "vias": 4,
+        "segments": 35
+      },
+      "KEY_06": {
+        "trace_length_mm": 92.10445,
+        "vias": 3,
+        "segments": 33
+      },
+      "KEY_07": {
+        "trace_length_mm": 110.38636,
+        "vias": 4,
+        "segments": 48
+      },
+      "KEY_08": {
+        "trace_length_mm": 15.3796,
+        "vias": 3,
+        "segments": 15
+      },
+      "KEY_09": {
+        "trace_length_mm": 35.48574,
+        "vias": 1,
+        "segments": 19
+      },
+      "KEY_10": {
+        "trace_length_mm": 54.60332,
+        "vias": 2,
+        "segments": 24
+      },
+      "KEY_11": {
+        "trace_length_mm": 73.11607,
+        "vias": 2,
+        "segments": 19
+      },
+      "KEY_12": {
+        "trace_length_mm": 95.40439,
+        "vias": 3,
+        "segments": 28
+      },
+      "KEY_13": {
+        "trace_length_mm": 119.66342,
+        "vias": 1,
+        "segments": 17
+      },
+      "KEY_14": {
+        "trace_length_mm": 130.59152,
+        "vias": 2,
+        "segments": 18
+      },
+      "KEY_15": {
+        "trace_length_mm": 129.29837,
+        "vias": 2,
+        "segments": 27
+      },
+      "KEY_16": {
+        "trace_length_mm": 110.65226,
+        "vias": 4,
+        "segments": 32
+      },
+      "KEY_17": {
+        "trace_length_mm": 101.1689,
+        "vias": 4,
+        "segments": 55
+      },
+      "KEY_18": {
+        "trace_length_mm": 68.03316,
+        "vias": 3,
+        "segments": 18
+      },
+      "KEY_19": {
+        "trace_length_mm": 52.17323,
+        "vias": 3,
+        "segments": 30
+      },
+      "KEY_20": {
+        "trace_length_mm": 30.83396,
+        "vias": 4,
+        "segments": 19
+      },
+      "KEY_21": {
+        "trace_length_mm": 28.21009,
+        "vias": 3,
+        "segments": 16
+      },
+      "KEY_22": {
+        "trace_length_mm": 10.86009,
+        "vias": 3,
+        "segments": 19
+      },
+      "KEY_23": {
+        "trace_length_mm": 23.7246,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_24": {
+        "trace_length_mm": 42.28769,
+        "vias": 1,
+        "segments": 11
+      },
+      "KEY_25": {
+        "trace_length_mm": 62.6294,
+        "vias": 2,
+        "segments": 12
+      },
+      "KEY_26": {
+        "trace_length_mm": 89.51776,
+        "vias": 4,
+        "segments": 30
+      },
+      "KEY_27": {
+        "trace_length_mm": 105.39792,
+        "vias": 1,
+        "segments": 19
+      },
+      "KEY_28": {
+        "trace_length_mm": 123.80647,
+        "vias": 4,
+        "segments": 35
+      },
+      "KEY_29": {
+        "trace_length_mm": 131.30294,
+        "vias": 6,
+        "segments": 34
+      },
+      "KEY_30": {
+        "trace_length_mm": 123.99822,
+        "vias": 7,
+        "segments": 41
+      },
+      "KEY_31": {
+        "trace_length_mm": 94.19059,
+        "vias": 3,
+        "segments": 27
+      },
+      "KEY_32": {
+        "trace_length_mm": 77.59878,
+        "vias": 4,
+        "segments": 25
+      },
+      "KEY_33": {
+        "trace_length_mm": 76.16866,
+        "vias": 3,
+        "segments": 40
+      },
+      "KEY_34": {
+        "trace_length_mm": 36.81576,
+        "vias": 3,
+        "segments": 18
+      },
+      "KEY_35": {
+        "trace_length_mm": 27.06777,
+        "vias": 4,
+        "segments": 24
+      },
+      "KEY_36": {
+        "trace_length_mm": 20.89224,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_37": {
+        "trace_length_mm": 36.00575,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_38": {
+        "trace_length_mm": 50.63585,
+        "vias": 6,
+        "segments": 29
+      },
+      "KEY_39": {
+        "trace_length_mm": 70.21484,
+        "vias": 2,
+        "segments": 26
+      },
+      "KEY_40": {
+        "trace_length_mm": 93.30034,
+        "vias": 4,
+        "segments": 17
+      },
+      "KEY_41": {
+        "trace_length_mm": 111.29957,
+        "vias": 4,
+        "segments": 36
+      },
+      "KEY_42": {
+        "trace_length_mm": 127.62961,
+        "vias": 2,
+        "segments": 28
+      },
+      "KEY_43": {
+        "trace_length_mm": 142.79677,
+        "vias": 4,
+        "segments": 66
+      },
+      "KEY_44": {
+        "trace_length_mm": 127.01025,
+        "vias": 5,
+        "segments": 44
+      },
+      "KEY_45": {
+        "trace_length_mm": 114.96781,
+        "vias": 7,
+        "segments": 45
+      },
+      "KEY_46": {
+        "trace_length_mm": 84.4446,
+        "vias": 4,
+        "segments": 34
+      },
+      "KEY_47": {
+        "trace_length_mm": 77.64719,
+        "vias": 3,
+        "segments": 23
+      },
+      "KEY_48": {
+        "trace_length_mm": 58.46833,
+        "vias": 2,
+        "segments": 21
+      },
+      "KEY_49": {
+        "trace_length_mm": 72.26155,
+        "vias": 1,
+        "segments": 29
+      },
+      "KEY_50": {
+        "trace_length_mm": 40.55765,
+        "vias": 1,
+        "segments": 18
+      },
+      "KEY_51": {
+        "trace_length_mm": 55.67834,
+        "vias": 3,
+        "segments": 23
+      },
+      "KEY_52": {
+        "trace_length_mm": 70.9066,
+        "vias": 5,
+        "segments": 31
+      },
+      "KEY_53": {
+        "trace_length_mm": 79.73906,
+        "vias": 1,
+        "segments": 24
+      },
+      "KEY_54": {
+        "trace_length_mm": 95.71108,
+        "vias": 1,
+        "segments": 27
+      },
+      "KEY_55": {
+        "trace_length_mm": 115.12527,
+        "vias": 6,
+        "segments": 31
+      },
+      "KEY_56": {
+        "trace_length_mm": 146.91763,
+        "vias": 4,
+        "segments": 30
+      },
+      "KEY_57": {
+        "trace_length_mm": 164.32035,
+        "vias": 7,
+        "segments": 35
+      },
+      "KEY_58": {
+        "trace_length_mm": 143.92758,
+        "vias": 6,
+        "segments": 44
+      },
+      "KEY_59": {
+        "trace_length_mm": 176.89661,
+        "vias": 6,
+        "segments": 43
+      },
+      "KEY_60": {
+        "trace_length_mm": 99.32276,
+        "vias": 6,
+        "segments": 46
+      },
+      "KEY_61": {
+        "trace_length_mm": 72.92718,
+        "vias": 1,
+        "segments": 17
+      },
+      "KEY_62": {
+        "trace_length_mm": 78.45001,
+        "vias": 5,
+        "segments": 35
+      },
+      "KEY_63": {
+        "trace_length_mm": 93.49056,
+        "vias": 2,
+        "segments": 38
+      },
+      "KEY_64": {
+        "trace_length_mm": 114.17759,
+        "vias": 6,
+        "segments": 62
+      },
+      "KEY_65": {
+        "trace_length_mm": 123.21628,
+        "vias": 2,
+        "segments": 25
+      },
+      "KEY_66": {
+        "trace_length_mm": 157.92773,
+        "vias": 5,
+        "segments": 49
+      },
+      "KEY_67": {
+        "trace_length_mm": 58.86919,
+        "vias": 2,
+        "segments": 14
+      },
+      "KEY_68": {
+        "trace_length_mm": 69.38554,
+        "vias": 2,
+        "segments": 17
+      },
+      "KEY_LED_A_01": {
+        "trace_length_mm": 14.33612,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_02": {
+        "trace_length_mm": 14.33058,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_03": {
+        "trace_length_mm": 14.33058,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_04": {
+        "trace_length_mm": 14.33058,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_05": {
+        "trace_length_mm": 14.3501,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_06": {
+        "trace_length_mm": 14.33058,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_07": {
+        "trace_length_mm": 6.56384,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_08": {
+        "trace_length_mm": 31.61838,
+        "vias": 2,
+        "segments": 15
+      },
+      "KEY_LED_A_09": {
+        "trace_length_mm": 14.18295,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_10": {
+        "trace_length_mm": 14.3501,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_11": {
+        "trace_length_mm": 14.3501,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_12": {
+        "trace_length_mm": 14.3501,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_13": {
+        "trace_length_mm": 14.3501,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_14": {
+        "trace_length_mm": 6.80897,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_15": {
+        "trace_length_mm": 14.33612,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_16": {
+        "trace_length_mm": 14.723,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_17": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_18": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_19": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_20": {
+        "trace_length_mm": 13.35545,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_21": {
+        "trace_length_mm": 24.13756,
+        "vias": 6,
+        "segments": 42
+      },
+      "KEY_LED_A_22": {
+        "trace_length_mm": 18.00258,
+        "vias": 0,
+        "segments": 17
+      },
+      "KEY_LED_A_23": {
+        "trace_length_mm": 10.76203,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_24": {
+        "trace_length_mm": 10.72617,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_25": {
+        "trace_length_mm": 10.7676,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_26": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_27": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_28": {
+        "trace_length_mm": 6.80897,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_29": {
+        "trace_length_mm": 11.59358,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_30": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_31": {
+        "trace_length_mm": 9.07396,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_32": {
+        "trace_length_mm": 10.27845,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_33": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_34": {
+        "trace_length_mm": 13.78743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_35": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_36": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_37": {
+        "trace_length_mm": 15.20826,
+        "vias": 0,
+        "segments": 7
+      },
+      "KEY_LED_A_38": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_39": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_40": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_41": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_42": {
+        "trace_length_mm": 12.56725,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_43": {
+        "trace_length_mm": 6.93029,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_44": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_45": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_46": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_47": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_48": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_49": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_50": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_51": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_52": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_53": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_54": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_55": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_56": {
+        "trace_length_mm": 14.87602,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_57": {
+        "trace_length_mm": 6.62325,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_58": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_59": {
+        "trace_length_mm": 13.82885,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_60": {
+        "trace_length_mm": 13.82885,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_61": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_62": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_63": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_64": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_65": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_66": {
+        "trace_length_mm": 6.33622,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_67": {
+        "trace_length_mm": 13.82885,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_68": {
+        "trace_length_mm": 13.82885,
+        "vias": 0,
+        "segments": 3
+      },
+      "LED_5V_SW": {
+        "trace_length_mm": 1512.34888,
+        "vias": 40,
+        "segments": 546
+      },
+      "LED_A": {
+        "trace_length_mm": 1.6875,
+        "vias": 0,
+        "segments": 1
+      },
+      "NRST": {
+        "trace_length_mm": 60.7163,
+        "vias": 4,
+        "segments": 33
+      },
+      "PORT_DN": {
+        "trace_length_mm": 6.12957,
+        "vias": 2,
+        "segments": 11
+      },
+      "PORT_DP": {
+        "trace_length_mm": 3.05264,
+        "vias": 0,
+        "segments": 3
+      },
+      "SWCLK": {
+        "trace_length_mm": 58.12371,
+        "vias": 8,
+        "segments": 33
+      },
+      "SWDIO": {
+        "trace_length_mm": 104.33943,
+        "vias": 3,
+        "segments": 41
+      },
+      "USB_DN": {
+        "trace_length_mm": 6.17828,
+        "vias": 0,
+        "segments": 5
+      },
+      "USB_DP": {
+        "trace_length_mm": 6.32505,
+        "vias": 0,
+        "segments": 5
+      },
+      "USB_VBUS_SENSE": {
+        "trace_length_mm": 14.00851,
+        "vias": 3,
+        "segments": 11
+      },
+      "VBUS": {
+        "trace_length_mm": 53.81119,
+        "vias": 7,
+        "segments": 89
+      },
+      "VCAP1": {
+        "trace_length_mm": 7.86174,
+        "vias": 2,
+        "segments": 10
+      },
+      "VCAP2": {
+        "trace_length_mm": 9.95185,
+        "vias": 2,
+        "segments": 15
+      }
     },
-    "C16-U1": {
-      "before": 0.39,
-      "after": 0.55
+    "outer_layer_supply_widths_mm_and_total_length_mm": {
+      "3V3": {
+        "0.1": 7.9196,
+        "0.13": 7.93918,
+        "0.18": 78.75092,
+        "0.21": 20.39118,
+        "0.22": 12.8308,
+        "0.24": 1.74687
+      },
+      "LED_5V_SW": {
+        "0.2": 18.29095,
+        "0.25": 1429.84567
+      },
+      "VBUS": {
+        "0.13": 4.68713,
+        "0.18": 22.15371,
+        "0.22": 9.2341,
+        "0.24": 4.17152
+      }
     },
-    "C8-U1": {
-      "before": 0.37,
-      "after": 0.49
+    "actual_poured_ground_area_mm2": {
+      "In1.Cu": 16173.89583,
+      "In2.Cu": 15.12621
     },
-    "C14-U1": {
-      "before": 0.43,
-      "after": 0.55
+    "key_routes_over_adjacent_ground": {
+      "F.Cu": {
+        "adjacent_layer": "In1.Cu",
+        "key_signal_length_mm": 1328.15454,
+        "length_over_ground_mm": 1063.87517,
+        "over_ground_percent": 80.10176
+      },
+      "B.Cu": {
+        "adjacent_layer": "In2.Cu",
+        "key_signal_length_mm": 1198.45922,
+        "length_over_ground_mm": 1.6215,
+        "over_ground_percent": 0.1353
+      }
     },
-    "C18-C4": {
-      "before": 0.4127,
-      "after": 0.5368
-    },
-    "C5-C15": {
-      "before": 0.315,
-      "after": 0.435
-    },
-    "C27-Y1": {
-      "before": 0.4032,
-      "after": 0.4994
-    },
-    "R5-R6": {
-      "before": 0.3,
-      "after": 0.45
+    "drc": {
+      "errors": 0,
+      "unconnected": 0,
+      "warnings_by_type": {
+        "courtyards_overlap": 185
+      }
     }
   },
-  "moved_components": 69,
-  "moved_backlight_resistors": 60,
-  "placement_coordinate_system": "Absolute KiCad front view, [X mm, Y mm, orientation degrees].",
-  "placements": {
-    "C5": {
-      "from": [
-        141.1,
-        16.3,
-        0.0
-      ],
-      "to": [
-        141.1,
-        16.18,
-        0.0
-      ]
+  "after": {
+    "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
+    "traces": 3744,
+    "vias": {
+      "through": 486,
+      "L1-L2": 11,
+      "L3-L4": 10
     },
-    "C8": {
-      "from": [
-        139.7,
-        29.0,
+    "routing_vias": 507,
+    "all_traces_mm": 9141.81201,
+    "length_by_layer_mm": {
+      "B.Cu": 1827.8419,
+      "F.Cu": 3648.451,
+      "In1.Cu": 1062.10759,
+      "In2.Cu": 2603.41151
+    },
+    "groups": {
+      "3V3": {
+        "trace_length_mm": 234.1874,
+        "vias": 50
+      },
+      "3V3_A": {
+        "trace_length_mm": 58.35469,
+        "vias": 4
+      },
+      "68_direct_key_inputs": {
+        "trace_length_mm": 5945.28329,
+        "vias": 225
+      },
+      "68_resistor_to_LED_branches": {
+        "trace_length_mm": 729.72588,
+        "vias": 8
+      },
+      "GND": {
+        "trace_length_mm": 171.38349,
+        "vias": 136
+      },
+      "LED_5V_SW": {
+        "trace_length_mm": 1424.90267,
+        "vias": 38
+      },
+      "USB_data": {
+        "trace_length_mm": 21.68555,
+        "vias": 2
+      },
+      "VBUS": {
+        "trace_length_mm": 53.56266,
+        "vias": 7
+      },
+      "crystal": {
+        "trace_length_mm": 12.09252,
+        "vias": 0
+      },
+      "programming_and_reset": {
+        "trace_length_mm": 269.69267,
+        "vias": 18
+      },
+      "remaining_nets": {
+        "trace_length_mm": 220.9412,
+        "vias": 19
+      }
+    },
+    "nets": {
+      "3V3": {
+        "trace_length_mm": 234.1874,
+        "vias": 50,
+        "segments": 296
+      },
+      "3V3_A": {
+        "trace_length_mm": 58.35469,
+        "vias": 4,
+        "segments": 38
+      },
+      "BL_EN": {
+        "trace_length_mm": 35.60527,
+        "vias": 2,
+        "segments": 41
+      },
+      "BOOT0": {
+        "trace_length_mm": 56.24602,
+        "vias": 3,
+        "segments": 34
+      },
+      "CAPS_LED": {
+        "trace_length_mm": 132.40817,
+        "vias": 6,
+        "segments": 30
+      },
+      "CC1": {
+        "trace_length_mm": 14.24364,
+        "vias": 2,
+        "segments": 18
+      },
+      "CC2": {
+        "trace_length_mm": 5.17451,
+        "vias": 2,
+        "segments": 5
+      },
+      "GND": {
+        "trace_length_mm": 171.38349,
+        "vias": 136,
+        "segments": 339
+      },
+      "HSE_IN": {
+        "trace_length_mm": 8.12451,
+        "vias": 0,
+        "segments": 9
+      },
+      "HSE_OUT": {
+        "trace_length_mm": 3.96801,
+        "vias": 0,
+        "segments": 5
+      },
+      "KEY_01": {
+        "trace_length_mm": 123.81349,
+        "vias": 4,
+        "segments": 44
+      },
+      "KEY_02": {
+        "trace_length_mm": 115.61066,
+        "vias": 4,
+        "segments": 39
+      },
+      "KEY_03": {
+        "trace_length_mm": 100.66149,
+        "vias": 4,
+        "segments": 27
+      },
+      "KEY_04": {
+        "trace_length_mm": 125.01043,
+        "vias": 5,
+        "segments": 34
+      },
+      "KEY_05": {
+        "trace_length_mm": 107.32618,
+        "vias": 4,
+        "segments": 32
+      },
+      "KEY_06": {
+        "trace_length_mm": 91.01995,
+        "vias": 3,
+        "segments": 34
+      },
+      "KEY_07": {
+        "trace_length_mm": 110.38636,
+        "vias": 4,
+        "segments": 48
+      },
+      "KEY_08": {
+        "trace_length_mm": 15.3796,
+        "vias": 3,
+        "segments": 15
+      },
+      "KEY_09": {
+        "trace_length_mm": 35.48574,
+        "vias": 1,
+        "segments": 19
+      },
+      "KEY_10": {
+        "trace_length_mm": 54.60332,
+        "vias": 2,
+        "segments": 24
+      },
+      "KEY_11": {
+        "trace_length_mm": 73.11607,
+        "vias": 2,
+        "segments": 19
+      },
+      "KEY_12": {
+        "trace_length_mm": 93.3416,
+        "vias": 3,
+        "segments": 26
+      },
+      "KEY_13": {
+        "trace_length_mm": 116.81556,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_14": {
+        "trace_length_mm": 127.83327,
+        "vias": 2,
+        "segments": 18
+      },
+      "KEY_15": {
+        "trace_length_mm": 127.38401,
+        "vias": 2,
+        "segments": 24
+      },
+      "KEY_16": {
+        "trace_length_mm": 109.78241,
+        "vias": 4,
+        "segments": 30
+      },
+      "KEY_17": {
+        "trace_length_mm": 100.10554,
+        "vias": 4,
+        "segments": 49
+      },
+      "KEY_18": {
+        "trace_length_mm": 68.03316,
+        "vias": 3,
+        "segments": 18
+      },
+      "KEY_19": {
+        "trace_length_mm": 52.17323,
+        "vias": 3,
+        "segments": 30
+      },
+      "KEY_20": {
+        "trace_length_mm": 30.83396,
+        "vias": 4,
+        "segments": 19
+      },
+      "KEY_21": {
+        "trace_length_mm": 28.21009,
+        "vias": 3,
+        "segments": 16
+      },
+      "KEY_22": {
+        "trace_length_mm": 10.86009,
+        "vias": 3,
+        "segments": 19
+      },
+      "KEY_23": {
+        "trace_length_mm": 23.7246,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_24": {
+        "trace_length_mm": 42.28769,
+        "vias": 1,
+        "segments": 11
+      },
+      "KEY_25": {
+        "trace_length_mm": 62.6294,
+        "vias": 2,
+        "segments": 12
+      },
+      "KEY_26": {
+        "trace_length_mm": 88.60417,
+        "vias": 4,
+        "segments": 28
+      },
+      "KEY_27": {
+        "trace_length_mm": 103.73278,
+        "vias": 1,
+        "segments": 17
+      },
+      "KEY_28": {
+        "trace_length_mm": 123.43652,
+        "vias": 4,
+        "segments": 25
+      },
+      "KEY_29": {
+        "trace_length_mm": 131.30294,
+        "vias": 6,
+        "segments": 34
+      },
+      "KEY_30": {
+        "trace_length_mm": 122.25988,
+        "vias": 6,
+        "segments": 36
+      },
+      "KEY_31": {
+        "trace_length_mm": 94.19059,
+        "vias": 3,
+        "segments": 27
+      },
+      "KEY_32": {
+        "trace_length_mm": 77.59878,
+        "vias": 4,
+        "segments": 25
+      },
+      "KEY_33": {
+        "trace_length_mm": 76.16866,
+        "vias": 3,
+        "segments": 40
+      },
+      "KEY_34": {
+        "trace_length_mm": 36.81576,
+        "vias": 3,
+        "segments": 18
+      },
+      "KEY_35": {
+        "trace_length_mm": 27.06777,
+        "vias": 4,
+        "segments": 24
+      },
+      "KEY_36": {
+        "trace_length_mm": 20.89224,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_37": {
+        "trace_length_mm": 36.00575,
+        "vias": 1,
+        "segments": 13
+      },
+      "KEY_38": {
+        "trace_length_mm": 50.63585,
+        "vias": 6,
+        "segments": 29
+      },
+      "KEY_39": {
+        "trace_length_mm": 70.21484,
+        "vias": 2,
+        "segments": 26
+      },
+      "KEY_40": {
+        "trace_length_mm": 93.30034,
+        "vias": 4,
+        "segments": 17
+      },
+      "KEY_41": {
+        "trace_length_mm": 111.29957,
+        "vias": 4,
+        "segments": 36
+      },
+      "KEY_42": {
+        "trace_length_mm": 127.62961,
+        "vias": 2,
+        "segments": 28
+      },
+      "KEY_43": {
+        "trace_length_mm": 142.79677,
+        "vias": 4,
+        "segments": 66
+      },
+      "KEY_44": {
+        "trace_length_mm": 125.03896,
+        "vias": 5,
+        "segments": 42
+      },
+      "KEY_45": {
+        "trace_length_mm": 114.87973,
+        "vias": 6,
+        "segments": 39
+      },
+      "KEY_46": {
+        "trace_length_mm": 84.4446,
+        "vias": 4,
+        "segments": 34
+      },
+      "KEY_47": {
+        "trace_length_mm": 77.64719,
+        "vias": 3,
+        "segments": 23
+      },
+      "KEY_48": {
+        "trace_length_mm": 57.69978,
+        "vias": 2,
+        "segments": 22
+      },
+      "KEY_49": {
+        "trace_length_mm": 69.46841,
+        "vias": 1,
+        "segments": 31
+      },
+      "KEY_50": {
+        "trace_length_mm": 40.55765,
+        "vias": 1,
+        "segments": 18
+      },
+      "KEY_51": {
+        "trace_length_mm": 55.67834,
+        "vias": 3,
+        "segments": 23
+      },
+      "KEY_52": {
+        "trace_length_mm": 69.2995,
+        "vias": 5,
+        "segments": 28
+      },
+      "KEY_53": {
+        "trace_length_mm": 78.52062,
+        "vias": 1,
+        "segments": 22
+      },
+      "KEY_54": {
+        "trace_length_mm": 95.71108,
+        "vias": 1,
+        "segments": 27
+      },
+      "KEY_55": {
+        "trace_length_mm": 115.12527,
+        "vias": 6,
+        "segments": 31
+      },
+      "KEY_56": {
+        "trace_length_mm": 145.53224,
+        "vias": 3,
+        "segments": 27
+      },
+      "KEY_57": {
+        "trace_length_mm": 153.98891,
+        "vias": 7,
+        "segments": 38
+      },
+      "KEY_58": {
+        "trace_length_mm": 141.31004,
+        "vias": 6,
+        "segments": 38
+      },
+      "KEY_59": {
+        "trace_length_mm": 176.89661,
+        "vias": 6,
+        "segments": 43
+      },
+      "KEY_60": {
+        "trace_length_mm": 99.32276,
+        "vias": 6,
+        "segments": 46
+      },
+      "KEY_61": {
+        "trace_length_mm": 70.31133,
+        "vias": 1,
+        "segments": 16
+      },
+      "KEY_62": {
+        "trace_length_mm": 78.45001,
+        "vias": 5,
+        "segments": 35
+      },
+      "KEY_63": {
+        "trace_length_mm": 91.85035,
+        "vias": 2,
+        "segments": 18
+      },
+      "KEY_64": {
+        "trace_length_mm": 114.17759,
+        "vias": 6,
+        "segments": 62
+      },
+      "KEY_65": {
+        "trace_length_mm": 122.80916,
+        "vias": 2,
+        "segments": 18
+      },
+      "KEY_66": {
+        "trace_length_mm": 157.92773,
+        "vias": 5,
+        "segments": 49
+      },
+      "KEY_67": {
+        "trace_length_mm": 58.86919,
+        "vias": 2,
+        "segments": 14
+      },
+      "KEY_68": {
+        "trace_length_mm": 69.38554,
+        "vias": 2,
+        "segments": 17
+      },
+      "KEY_LED_A_01": {
+        "trace_length_mm": 14.33612,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_02": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_03": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_04": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_05": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_06": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_07": {
+        "trace_length_mm": 6.56384,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_08": {
+        "trace_length_mm": 31.61838,
+        "vias": 2,
+        "segments": 15
+      },
+      "KEY_LED_A_09": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_10": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_11": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_12": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_13": {
+        "trace_length_mm": 10.36099,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_14": {
+        "trace_length_mm": 6.80897,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_15": {
+        "trace_length_mm": 14.33612,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_16": {
+        "trace_length_mm": 14.723,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_17": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_18": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_19": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_20": {
+        "trace_length_mm": 7.87335,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_21": {
+        "trace_length_mm": 24.13756,
+        "vias": 6,
+        "segments": 42
+      },
+      "KEY_LED_A_22": {
+        "trace_length_mm": 18.00258,
+        "vias": 0,
+        "segments": 17
+      },
+      "KEY_LED_A_23": {
+        "trace_length_mm": 10.76203,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_24": {
+        "trace_length_mm": 10.72617,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_25": {
+        "trace_length_mm": 10.7676,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_26": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_27": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_28": {
+        "trace_length_mm": 6.80897,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_29": {
+        "trace_length_mm": 11.59358,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_30": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_31": {
+        "trace_length_mm": 9.07396,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_32": {
+        "trace_length_mm": 10.27845,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_33": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_34": {
+        "trace_length_mm": 13.78743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_35": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_36": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_37": {
+        "trace_length_mm": 15.20826,
+        "vias": 0,
+        "segments": 7
+      },
+      "KEY_LED_A_38": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_39": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_40": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_41": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_42": {
+        "trace_length_mm": 12.56725,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_43": {
+        "trace_length_mm": 6.93029,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_44": {
+        "trace_length_mm": 13.68743,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_45": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_46": {
+        "trace_length_mm": 12.31454,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_47": {
+        "trace_length_mm": 10.32483,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_48": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_49": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_50": {
+        "trace_length_mm": 6.52117,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_51": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_52": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_53": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_54": {
+        "trace_length_mm": 10.33339,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_55": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_56": {
+        "trace_length_mm": 14.87602,
+        "vias": 0,
+        "segments": 6
+      },
+      "KEY_LED_A_57": {
+        "trace_length_mm": 6.62325,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_58": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_59": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_60": {
+        "trace_length_mm": 13.82885,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_61": {
+        "trace_length_mm": 6.52117,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_62": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_63": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_64": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_65": {
+        "trace_length_mm": 14.07028,
+        "vias": 0,
+        "segments": 3
+      },
+      "KEY_LED_A_66": {
+        "trace_length_mm": 6.33622,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_67": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "KEY_LED_A_68": {
+        "trace_length_mm": 6.37257,
+        "vias": 0,
+        "segments": 2
+      },
+      "LED_5V_SW": {
+        "trace_length_mm": 1424.90267,
+        "vias": 38,
+        "segments": 520
+      },
+      "LED_A": {
+        "trace_length_mm": 1.6875,
+        "vias": 0,
+        "segments": 1
+      },
+      "NRST": {
+        "trace_length_mm": 54.83815,
+        "vias": 4,
+        "segments": 28
+      },
+      "PORT_DN": {
+        "trace_length_mm": 6.12957,
+        "vias": 2,
+        "segments": 11
+      },
+      "PORT_DP": {
+        "trace_length_mm": 3.05264,
+        "vias": 0,
+        "segments": 3
+      },
+      "SWCLK": {
+        "trace_length_mm": 58.12371,
+        "vias": 8,
+        "segments": 33
+      },
+      "SWDIO": {
+        "trace_length_mm": 100.4848,
+        "vias": 3,
+        "segments": 40
+      },
+      "USB_DN": {
+        "trace_length_mm": 6.17828,
+        "vias": 0,
+        "segments": 5
+      },
+      "USB_DP": {
+        "trace_length_mm": 6.32505,
+        "vias": 0,
+        "segments": 5
+      },
+      "USB_VBUS_SENSE": {
+        "trace_length_mm": 14.00851,
+        "vias": 3,
+        "segments": 11
+      },
+      "VBUS": {
+        "trace_length_mm": 53.56266,
+        "vias": 7,
+        "segments": 88
+      },
+      "VCAP1": {
+        "trace_length_mm": 7.86174,
+        "vias": 2,
+        "segments": 10
+      },
+      "VCAP2": {
+        "trace_length_mm": 9.95185,
+        "vias": 2,
+        "segments": 15
+      }
+    },
+    "outer_layer_supply_widths_mm_and_total_length_mm": {
+      "3V3": {
+        "0.1": 7.9196,
+        "0.13": 6.89067,
+        "0.18": 7.23446,
+        "0.2": 2.01137,
+        "0.21": 12.48199,
+        "0.22": 7.46021,
+        "0.24": 0.41905,
+        "0.25": 15.97239,
+        "0.3": 5.84947,
+        "0.35": 62.26483
+      },
+      "LED_5V_SW": {
+        "0.2": 2.81,
+        "0.25": 60.46989,
+        "0.35": 28.30048,
+        "0.4": 24.37879,
+        "0.45": 1247.0626
+      },
+      "VBUS": {
+        "0.13": 4.23713,
+        "0.18": 11.84529,
+        "0.22": 4.10622,
+        "0.24": 1.04665,
+        "0.25": 3.5668,
+        "0.3": 2.48,
+        "0.35": 4.40711,
+        "0.4": 8.30874
+      }
+    },
+    "actual_poured_ground_area_mm2": {
+      "In1.Cu": 16199.81078,
+      "In2.Cu": 14909.1252
+    },
+    "key_routes_over_adjacent_ground": {
+      "F.Cu": {
+        "adjacent_layer": "In1.Cu",
+        "key_signal_length_mm": 1347.47551,
+        "length_over_ground_mm": 1106.3524,
+        "over_ground_percent": 82.10557
+      },
+      "B.Cu": {
+        "adjacent_layer": "In2.Cu",
+        "key_signal_length_mm": 1315.65161,
+        "length_over_ground_mm": 689.91485,
+        "over_ground_percent": 52.43902
+      }
+    },
+    "drc": {
+      "errors": 0,
+      "unconnected": 0,
+      "warnings_by_type": {
+        "courtyards_overlap": 185
+      }
+    }
+  },
+  "moved_parts": {
+    "C101": {
+      "before_xy_mm_deg": [
+        108.8,
+        24.8,
+        -90.0
+      ],
+      "after_xy_mm_deg": [
+        108.8,
+        25.4,
+        -90.0
+      ],
+      "displacement_mm": 0.6
+    },
+    "C11": {
+      "before_xy_mm_deg": [
+        128.8,
+        20.55,
+        90.0
+      ],
+      "after_xy_mm_deg": [
+        128.7,
+        20.75,
+        90.0
+      ],
+      "displacement_mm": 0.22361
+    },
+    "C12": {
+      "before_xy_mm_deg": [
+        122.9,
+        26.57,
         180.0
       ],
-      "to": [
-        139.7,
-        29.12,
+      "after_xy_mm_deg": [
+        122.5,
+        26.72,
         180.0
-      ]
-    },
-    "C14": {
-      "from": [
-        136.65,
-        17.48,
-        0.0
       ],
-      "to": [
-        136.77,
-        17.36,
-        0.0
-      ]
+      "displacement_mm": 0.4272
     },
-    "C16": {
-      "from": [
-        141.0,
-        20.1,
-        0.0
-      ],
-      "to": [
-        141.16,
-        20.1,
-        0.0
-      ]
-    },
-    "C17": {
-      "from": [
-        140.68,
-        26.55,
+    "C6": {
+      "before_xy_mm_deg": [
+        132.8,
+        15.6,
         90.0
       ],
-      "to": [
-        141.68,
-        26.9,
-        90.0
-      ]
-    },
-    "C18": {
-      "from": [
-        141.8,
-        23.4,
-        0.0
-      ],
-      "to": [
-        141.76,
-        23.28,
-        0.0
-      ]
-    },
-    "C19": {
-      "from": [
-        141.0,
-        21.7,
-        0.0
-      ],
-      "to": [
-        141.2,
-        21.65,
-        0.0
-      ]
-    },
-    "C27": {
-      "from": [
-        131.5,
-        32.25,
-        0.0
-      ],
-      "to": [
-        131.5,
-        32.35,
-        0.0
-      ]
-    },
-    "R5": {
-      "from": [
-        137.58,
-        14.78,
+      "after_xy_mm_deg": [
+        132.8,
+        15.15,
         90.0
       ],
-      "to": [
-        137.58,
-        14.63,
-        90.0
-      ]
+      "displacement_mm": 0.45
     },
     "R102": {
-      "from": [
-        35.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         35.216667,
         6.766667,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        30.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.31824
     },
     "R103": {
-      "from": [
-        54.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         54.216667,
         6.766667,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        49.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.31824
     },
     "R104": {
-      "from": [
-        73.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         73.216667,
         6.766667,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        68.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.31824
     },
     "R105": {
-      "from": [
-        92.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         92.25,
         6.8,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        87.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.35259
     },
     "R106": {
-      "from": [
-        111.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         111.216667,
         6.766667,
         0.0
-      ]
-    },
-    "R107": {
-      "from": [
-        119.85,
-        11.25,
-        180.0
       ],
-      "to": [
-        119.8825,
-        11.28,
-        180.0
-      ]
+      "after_xy_mm_deg": [
+        106.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.31824
     },
     "R109": {
-      "from": [
-        168.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         168.0,
         6.6,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        163.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.1003
     },
     "R110": {
-      "from": [
-        187.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         187.25,
         6.8,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        182.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.35259
     },
     "R111": {
-      "from": [
-        206.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         206.25,
         6.8,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        201.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.35259
     },
     "R112": {
-      "from": [
-        225.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         225.25,
         6.8,
         0.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        220.9,
+        6.65,
+        90.0
+      ],
+      "displacement_mm": 4.35259
     },
     "R113": {
-      "from": [
-        244.65,
-        7.2,
-        0.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         244.25,
         6.8,
         0.0
-      ]
-    },
-    "R114": {
-      "from": [
-        264.1,
-        16.65,
-        180.0
       ],
-      "to": [
-        252.0,
-        8.0,
+      "after_xy_mm_deg": [
+        239.9,
+        6.65,
         90.0
-      ]
+      ],
+      "displacement_mm": 4.35259
     },
-    "R116": {
-      "from": [
-        26.2,
+    "R120": {
+      "before_xy_mm_deg": [
+        102.65,
         35.65,
         180.0
       ],
-      "to": [
-        26.17,
-        35.7,
+      "after_xy_mm_deg": [
+        107.6,
+        36.15,
         180.0
-      ]
-    },
-    "R117": {
-      "from": [
-        45.65,
-        36.1,
-        90.0
       ],
-      "to": [
-        46.16,
-        35.59,
-        180.0
-      ]
-    },
-    "R118": {
-      "from": [
-        64.65,
-        36.1,
-        90.0
-      ],
-      "to": [
-        65.16,
-        35.59,
-        180.0
-      ]
-    },
-    "R119": {
-      "from": [
-        83.65,
-        36.1,
-        90.0
-      ],
-      "to": [
-        88.19,
-        36.48,
-        -90.0
-      ]
-    },
-    "R123": {
-      "from": [
-        159.65,
-        36.1,
-        -90.0
-      ],
-      "to": [
-        160.12,
-        36.6,
-        180.0
-      ]
-    },
-    "R124": {
-      "from": [
-        178.65,
-        36.1,
-        -90.0
-      ],
-      "to": [
-        179.16,
-        36.61,
-        180.0
-      ]
-    },
-    "R125": {
-      "from": [
-        197.65,
-        36.1,
-        -90.0
-      ],
-      "to": [
-        198.16,
-        36.71,
-        180.0
-      ]
-    },
-    "R126": {
-      "from": [
-        216.65,
-        36.1,
-        90.0
-      ],
-      "to": [
-        221.264286,
-        36.68,
-        -90.0
-      ]
-    },
-    "R127": {
-      "from": [
-        235.65,
-        36.1,
-        90.0
-      ],
-      "to": [
-        240.264286,
-        36.68,
-        -90.0
-      ]
-    },
-    "R128": {
-      "from": [
-        254.65,
-        36.1,
-        90.0
-      ],
-      "to": [
-        263.0,
-        24.0,
-        0.0
-      ]
-    },
-    "R129": {
-      "from": [
-        16.65,
-        45.2,
-        0.0
-      ],
-      "to": [
-        8.5,
-        62.0,
-        0.0
-      ]
-    },
-    "R130": {
-      "from": [
-        26.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        31.264286,
-        55.68,
-        -90.0
-      ]
-    },
-    "R131": {
-      "from": [
-        45.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        50.5,
-        56.0,
-        180.0
-      ]
-    },
-    "R132": {
-      "from": [
-        64.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        69.319231,
-        55.68,
-        -90.0
-      ]
-    },
-    "R133": {
-      "from": [
-        83.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        85.74,
-        55.09,
-        180.0
-      ]
-    },
-    "R134": {
-      "from": [
-        102.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        103.06,
-        54.59,
-        180.0
-      ]
-    },
-    "R135": {
-      "from": [
-        121.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        126.264286,
-        55.68,
-        -90.0
-      ]
-    },
-    "R136": {
-      "from": [
-        140.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        145.264286,
-        55.68,
-        -90.0
-      ]
-    },
-    "R138": {
-      "from": [
-        178.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        183.264286,
-        55.68,
-        -90.0
-      ]
-    },
-    "R139": {
-      "from": [
-        197.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        202.264286,
-        55.68,
-        -90.0
-      ]
-    },
-    "R140": {
-      "from": [
-        216.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        221.19,
-        55.48,
-        -90.0
-      ]
-    },
-    "R141": {
-      "from": [
-        235.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        240.19,
-        55.48,
-        -90.0
-      ]
-    },
-    "R142": {
-      "from": [
-        254.65,
-        55.1,
-        90.0
-      ],
-      "to": [
-        261.96,
-        37.25,
-        180.0
-      ]
-    },
-    "R143": {
-      "from": [
-        16.65,
-        64.2,
-        0.0
-      ],
-      "to": [
-        9.5,
-        75.5,
-        180.0
-      ]
-    },
-    "R144": {
-      "from": [
-        26.65,
-        74.1,
-        90.0
-      ],
-      "to": [
-        27.16,
-        73.59,
-        180.0
-      ]
-    },
-    "R145": {
-      "from": [
-        45.65,
-        74.1,
-        90.0
-      ],
-      "to": [
-        47.74,
-        74.09,
-        180.0
-      ]
-    },
-    "R146": {
-      "from": [
-        64.65,
-        74.1,
-        90.0
-      ],
-      "to": [
-        66.74,
-        74.09,
-        180.0
-      ]
-    },
-    "R147": {
-      "from": [
-        83.65,
-        74.1,
-        90.0
-      ],
-      "to": [
-        88.19,
-        74.48,
-        -90.0
-      ]
-    },
-    "R148": {
-      "from": [
-        102.65,
-        74.1,
-        90.0
-      ],
-      "to": [
-        107.264286,
-        74.68,
-        -90.0
-      ]
+      "displacement_mm": 4.97519
     },
     "R149": {
-      "from": [
-        121.65,
-        74.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         122.16,
         73.59,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        130.45,
+        62.25,
+        0.0
+      ],
+      "displacement_mm": 14.04705
     },
     "R150": {
-      "from": [
-        140.65,
-        74.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         141.16,
         73.59,
         180.0
-      ]
-    },
-    "R151": {
-      "from": [
-        159.65,
-        74.1,
+      ],
+      "after_xy_mm_deg": [
+        147.35,
+        62.25,
         90.0
       ],
-      "to": [
-        164.264286,
-        74.68,
-        -90.0
-      ]
+      "displacement_mm": 12.91943
     },
     "R152": {
-      "from": [
-        178.65,
-        74.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         179.16,
         73.59,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        187.45,
+        62.25,
+        0.0
+      ],
+      "displacement_mm": 14.04705
     },
     "R153": {
-      "from": [
-        197.65,
-        74.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         198.16,
         73.59,
         180.0
-      ]
-    },
-    "R154": {
-      "from": [
-        216.65,
-        74.1,
-        90.0
       ],
-      "to": [
-        221.264286,
-        74.68,
-        -90.0
-      ]
+      "after_xy_mm_deg": [
+        206.45,
+        62.25,
+        0.0
+      ],
+      "displacement_mm": 14.04705
     },
     "R155": {
-      "from": [
-        235.65,
-        74.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         236.16,
         73.59,
         180.0
-      ]
-    },
-    "R157": {
-      "from": [
-        7.2,
-        83.2,
-        90.0
       ],
-      "to": [
-        18.5,
-        89.5,
+      "after_xy_mm_deg": [
+        244.45,
+        62.25,
         0.0
-      ]
-    },
-    "R158": {
-      "from": [
-        26.65,
-        93.1,
-        90.0
       ],
-      "to": [
-        26.86,
-        92.79,
-        180.0
-      ]
+      "displacement_mm": 14.04705
     },
     "R159": {
-      "from": [
-        45.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         46.06,
         92.69,
         180.0
-      ]
-    },
-    "R160": {
-      "from": [
-        64.65,
-        93.1,
-        90.0
       ],
-      "to": [
-        65.06,
-        92.69,
-        180.0
-      ]
+      "after_xy_mm_deg": [
+        54.45,
+        81.25,
+        0.0
+      ],
+      "displacement_mm": 14.18681
     },
     "R161": {
-      "from": [
-        102.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         102.86,
         92.79,
         180.0
-      ]
-    },
-    "R162": {
-      "from": [
-        178.65,
-        93.1,
+      ],
+      "after_xy_mm_deg": [
+        109.35,
+        81.25,
         90.0
       ],
-      "to": [
+      "displacement_mm": 13.23978
+    },
+    "R162": {
+      "before_xy_mm_deg": [
         178.86,
         92.79,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        187.45,
+        81.25,
+        0.0
+      ],
+      "displacement_mm": 14.38609
     },
     "R163": {
-      "from": [
-        197.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         197.86,
         92.79,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        206.45,
+        81.25,
+        0.0
+      ],
+      "displacement_mm": 14.38609
     },
     "R164": {
-      "from": [
-        216.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         216.86,
         92.79,
         180.0
-      ]
-    },
-    "R165": {
-      "from": [
-        235.65,
-        93.1,
-        90.0
       ],
-      "to": [
-        235.86,
-        92.79,
-        180.0
-      ]
-    },
-    "R166": {
-      "from": [
-        254.65,
-        93.1,
-        90.0
+      "after_xy_mm_deg": [
+        225.45,
+        81.25,
+        0.0
       ],
-      "to": [
-        259.5,
-        82.5,
-        180.0
-      ]
+      "displacement_mm": 14.38609
     },
     "R167": {
-      "from": [
-        140.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         141.06,
         92.69,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        149.45,
+        81.25,
+        0.0
+      ],
+      "displacement_mm": 14.18681
     },
     "R168": {
-      "from": [
-        159.65,
-        93.1,
-        90.0
-      ],
-      "to": [
+      "before_xy_mm_deg": [
         160.06,
         92.69,
         180.0
-      ]
+      ],
+      "after_xy_mm_deg": [
+        168.45,
+        81.25,
+        0.0
+      ],
+      "displacement_mm": 14.18681
     }
   },
-  "verified_netlist": {
-    "named_nets": 159,
-    "connected_pads": 631,
-    "matching_footprints": 263,
-    "all_pad_pin_and_net_assignments_match": true
+  "changed_nets": [
+    "3V3",
+    "BOOT0",
+    "CAPS_LED",
+    "GND",
+    "KEY_02",
+    "KEY_03",
+    "KEY_05",
+    "KEY_06",
+    "KEY_12",
+    "KEY_13",
+    "KEY_14",
+    "KEY_15",
+    "KEY_16",
+    "KEY_17",
+    "KEY_26",
+    "KEY_27",
+    "KEY_28",
+    "KEY_30",
+    "KEY_44",
+    "KEY_45",
+    "KEY_48",
+    "KEY_49",
+    "KEY_52",
+    "KEY_53",
+    "KEY_56",
+    "KEY_57",
+    "KEY_58",
+    "KEY_61",
+    "KEY_63",
+    "KEY_65",
+    "KEY_LED_A_02",
+    "KEY_LED_A_03",
+    "KEY_LED_A_04",
+    "KEY_LED_A_05",
+    "KEY_LED_A_06",
+    "KEY_LED_A_09",
+    "KEY_LED_A_10",
+    "KEY_LED_A_11",
+    "KEY_LED_A_12",
+    "KEY_LED_A_13",
+    "KEY_LED_A_20",
+    "KEY_LED_A_49",
+    "KEY_LED_A_50",
+    "KEY_LED_A_52",
+    "KEY_LED_A_53",
+    "KEY_LED_A_55",
+    "KEY_LED_A_59",
+    "KEY_LED_A_61",
+    "KEY_LED_A_62",
+    "KEY_LED_A_63",
+    "KEY_LED_A_64",
+    "KEY_LED_A_67",
+    "KEY_LED_A_68",
+    "LED_5V_SW",
+    "NRST",
+    "SWDIO",
+    "VBUS"
+  ],
+  "protected_layout": {
+    "unchanged_footprint_count": 236,
+    "pad_UUIDs_assignments_and_sizes_checked": 740,
+    "mechanical_outline_drill_pattern_fixed": true,
+    "all_68_switches_emitters_and_nine_probe_sites_fixed": true
   },
-  "verified_manufacturing": {
-    "front_placement_coordinates_and_rotations_checked": 177,
-    "via_fill_drill_sites_checked": 31,
-    "fabrication_and_assembly_archives_crc_and_sha256_checked": true,
-    "same_firmware_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285"
+  "supply_width_changes": {
+    "LED_5V_SW": {
+      "segments": 356,
+      "total_length_mm": 1299.74188,
+      "maximum_new_width_mm": 0.45
+    },
+    "VBUS": {
+      "segments": 18,
+      "total_length_mm": 18.76265,
+      "maximum_new_width_mm": 0.4
+    },
+    "3V3": {
+      "segments": 51,
+      "total_length_mm": 86.09805,
+      "maximum_new_width_mm": 0.35
+    }
   },
-  "usb_data_track_geometry_and_ground_projection_match_baseline": true,
-  "all_optical_emitter_placements_match_baseline": true
+  "backlight_resistive_model": {
+    "before": {
+      "sinks": 68,
+      "current_per_branch_mA": 1.0,
+      "total_current_mA": 68.0,
+      "maximum_copper_drop_mV": 26.16427,
+      "mean_copper_drop_mV": 16.51312,
+      "worst_resistor": "R108",
+      "resistor_drop_mV": {
+        "R101": 1.02569,
+        "R102": 0.98754,
+        "R103": 0.90882,
+        "R104": 0.79074,
+        "R105": 0.63325,
+        "R106": 0.43692,
+        "R107": 0.32733,
+        "R108": 26.16427,
+        "R109": 26.12434,
+        "R110": 26.04537,
+        "R111": 25.92753,
+        "R112": 25.77042,
+        "R113": 25.57402,
+        "R114": 25.48403,
+        "R115": 12.25705,
+        "R116": 12.22698,
+        "R117": 11.83668,
+        "R118": 11.46716,
+        "R119": 4.71628,
+        "R120": 4.68791,
+        "R121": 1.08959,
+        "R122": 20.73208,
+        "R123": 20.70784,
+        "R124": 21.71367,
+        "R125": 22.7075,
+        "R126": 24.03617,
+        "R127": 24.4333,
+        "R128": 25.06564,
+        "R129": 12.26322,
+        "R130": 12.02305,
+        "R131": 11.77963,
+        "R132": 11.28461,
+        "R133": 10.82269,
+        "R134": 8.73153,
+        "R135": 18.40782,
+        "R136": 19.72733,
+        "R137": 20.6153,
+        "R138": 22.05513,
+        "R139": 22.90113,
+        "R140": 23.4467,
+        "R141": 23.57653,
+        "R142": 24.82949,
+        "R143": 12.29475,
+        "R144": 12.32477,
+        "R145": 13.22891,
+        "R146": 13.14848,
+        "R147": 13.5796,
+        "R148": 15.21941,
+        "R149": 16.29068,
+        "R150": 19.37717,
+        "R151": 22.01003,
+        "R152": 21.954,
+        "R153": 22.72219,
+        "R154": 23.59547,
+        "R155": 23.64808,
+        "R156": 23.73169,
+        "R157": 12.40381,
+        "R158": 12.41062,
+        "R159": 13.27815,
+        "R160": 13.20197,
+        "R161": 14.80971,
+        "R162": 22.00393,
+        "R163": 22.77178,
+        "R164": 23.60623,
+        "R165": 23.69014,
+        "R166": 23.75796,
+        "R167": 19.42524,
+        "R168": 22.06498
+      },
+      "method": "2-D centreline resistance on all 4 copper layers. Outer 35 µm, inner 15 µm, 20 °C copper resistivity 1.724e-8 Ω·m. Constant 1 mA per branch. U5 pins 5/6 share a source. Treat pad junctions and via barrels as ideal. Excludes U5 on-resistance, connector and ground return."
+    },
+    "after": {
+      "sinks": 68,
+      "current_per_branch_mA": 1.0,
+      "total_current_mA": 68.0,
+      "maximum_copper_drop_mV": 17.93226,
+      "mean_copper_drop_mV": 12.01559,
+      "worst_resistor": "R108",
+      "resistor_drop_mV": {
+        "R101": 0.67973,
+        "R102": 0.66421,
+        "R103": 0.62048,
+        "R104": 0.55487,
+        "R105": 0.47169,
+        "R106": 0.36312,
+        "R107": 0.26819,
+        "R108": 17.93226,
+        "R109": 17.91545,
+        "R110": 17.87199,
+        "R111": 17.81025,
+        "R112": 17.72794,
+        "R113": 17.62505,
+        "R114": 17.54863,
+        "R115": 9.66746,
+        "R116": 9.64689,
+        "R117": 9.43223,
+        "R118": 9.23843,
+        "R119": 4.49892,
+        "R120": 4.37876,
+        "R121": 0.95645,
+        "R122": 14.74797,
+        "R123": 14.72923,
+        "R124": 15.40431,
+        "R125": 15.98865,
+        "R126": 16.75523,
+        "R127": 16.97276,
+        "R128": 17.31946,
+        "R129": 9.66684,
+        "R130": 9.53577,
+        "R131": 9.40244,
+        "R132": 9.14042,
+        "R133": 8.89317,
+        "R134": 7.78007,
+        "R135": 13.10125,
+        "R136": 13.85221,
+        "R137": 14.67165,
+        "R138": 15.59345,
+        "R139": 16.09937,
+        "R140": 16.43474,
+        "R141": 16.52839,
+        "R142": 17.18869,
+        "R143": 9.68291,
+        "R144": 9.70122,
+        "R145": 10.18591,
+        "R146": 10.16399,
+        "R147": 10.38119,
+        "R148": 11.30642,
+        "R149": 13.61839,
+        "R150": 13.93591,
+        "R151": 15.5371,
+        "R152": 15.96482,
+        "R153": 16.43928,
+        "R154": 16.52035,
+        "R155": 16.6143,
+        "R156": 16.64152,
+        "R157": 9.74332,
+        "R158": 9.74707,
+        "R159": 10.19994,
+        "R160": 10.20614,
+        "R161": 11.39925,
+        "R162": 15.99596,
+        "R163": 16.51425,
+        "R164": 16.56983,
+        "R165": 16.58112,
+        "R166": 16.6538,
+        "R167": 15.55663,
+        "R168": 15.52071
+      },
+      "method": "2-D centreline resistance on all 4 copper layers. Outer 35 µm, inner 15 µm, 20 °C copper resistivity 1.724e-8 Ω·m. Constant 1 mA per branch. U5 pins 5/6 share a source. Treat pad junctions and via barrels as ideal. Excludes U5 on-resistance, connector and ground return."
+    }
+  },
+  "deltas": {
+    "total_trace_reduction_mm": 365.13747,
+    "routing_vias_removed": 5,
+    "changed_nets": 57,
+    "moved_footprints": 27,
+    "resistor_to_LED_reduction_mm": 134.56479
+  }
 }

@@ -1,9 +1,9 @@
 {
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+    "ATELIER65_UPPER.stp": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
     "ATELIER65_BASE.stp": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a",
-    "Atelier65-Bare-PCB.step": "d1799d16e467e778a4b05b7c3918da7069e8cc8dfc27855be38583908e36fd20"
+    "Atelier65-Bare-PCB.step": "ceb2db28fae66132b970230193a99b2e1863a8e4ab674a581a4407e0dbc3c58e"
   },
   "top_plane_z": 7.7,
   "switch_clip_ledge_z": 6.5,
@@ -1031,6 +1031,80 @@
     }
   ],
   "quarter_arcs_measured": 272,
+  "outside_corner_inner_walls": [
+    {
+      "corner": "front_left",
+      "center_xy_mm": [
+        5.9,
+        5.9
+      ],
+      "radius_mm": 1.0,
+      "arc_degrees": 90,
+      "continuous_wall_z_mm": [
+        1.5,
+        7.7
+      ],
+      "full_height_tangent_plane_coordinates_mm": {
+        "x": 4.9,
+        "y": 4.9
+      },
+      "rounded_wall_to_installed_pcb_mm": 0.54967
+    },
+    {
+      "corner": "rear_left",
+      "center_xy_mm": [
+        5.9,
+        94.1
+      ],
+      "radius_mm": 1.0,
+      "arc_degrees": 90,
+      "continuous_wall_z_mm": [
+        1.5,
+        7.7
+      ],
+      "full_height_tangent_plane_coordinates_mm": {
+        "x": 4.9,
+        "y": 95.1
+      },
+      "rounded_wall_to_installed_pcb_mm": 0.41268
+    },
+    {
+      "corner": "front_right",
+      "center_xy_mm": [
+        265.1,
+        5.9
+      ],
+      "radius_mm": 1.0,
+      "arc_degrees": 90,
+      "continuous_wall_z_mm": [
+        1.5,
+        7.7
+      ],
+      "full_height_tangent_plane_coordinates_mm": {
+        "x": 266.1,
+        "y": 4.9
+      },
+      "rounded_wall_to_installed_pcb_mm": 0.54967
+    },
+    {
+      "corner": "rear_right",
+      "center_xy_mm": [
+        265.1,
+        94.1
+      ],
+      "radius_mm": 1.0,
+      "arc_degrees": 90,
+      "continuous_wall_z_mm": [
+        1.5,
+        7.7
+      ],
+      "full_height_tangent_plane_coordinates_mm": {
+        "x": 266.1,
+        "y": 95.1
+      },
+      "rounded_wall_to_installed_pcb_mm": 0.41268
+    }
+  ],
   "screw_positions_aligned_to_pcb": [
     [
       21.5,
@@ -1081,7 +1155,7 @@
   "spacebar_wire_channel_floor_z": 0.8,
   "stabilizer_apertures": 2,
   "indicator_aperture_diameter": 2.0,
-  "indicator_pocket_ceiling_z": 5.45,
+  "indicator_pocket_ceiling_z": 5.5,
   "usb_main_board_clearances": {
     "slot_wall_x_mm": [
       130.52,
@@ -1113,5 +1187,318 @@
     "base_rear_edge_y_mm": 96.4,
     "base_setback_from_outer_face_mm": 2.1,
     "flat_deck_top_z_mm": 1.5
+  },
+  "stabilizer_insertion_comparison": {
+    "reference_upper_sha256": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+    "revised_upper_sha256": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
+    "stabilizer_guides": [
+      {
+        "center_x_mm": 87.95,
+        "common_inspection_box_mm": [
+          [
+            83.15,
+            3.7,
+            4.2
+          ],
+          [
+            92.75,
+            20.3,
+            7.701
+          ]
+        ],
+        "metal_added_inside_original_insertion_space_mm3": 0,
+        "metal_removed_from_original_walls_mm3": 1.6316887
+      },
+      {
+        "center_x_mm": 126.05,
+        "common_inspection_box_mm": [
+          [
+            121.25,
+            3.7,
+            4.2
+          ],
+          [
+            130.85,
+            20.3,
+            7.701
+          ]
+        ],
+        "metal_added_inside_original_insertion_space_mm3": 0,
+        "metal_removed_from_original_walls_mm3": 1.6316887
+      }
+    ]
+  },
+  "indicator_and_resistor_pocket": {
+    "components": [
+      "LED1",
+      "R9"
+    ],
+    "center_xy_mm": [
+      23.25,
+      59.5
+    ],
+    "width_height_mm": [
+      7.4,
+      3.4
+    ],
+    "four_corner_radii_mm": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "single_ceiling_z_mm": 5.5,
+    "pocket_depth_mm": 1.3,
+    "light_bore_center_xy_mm": [
+      21.5,
+      59.5
+    ],
+    "light_bore_diameter_mm": 2.0
+  },
+  "straight_sidewalls_at_former_led_slots": [
+    {
+      "switch": "SW66",
+      "wall_x_mm": 266.1,
+      "y_interval_mm": [
+        9.0,
+        14.6
+      ],
+      "z_interval_mm": [
+        1.5,
+        4.2
+      ],
+      "material_restored_mm3": 4.48965
+    },
+    {
+      "switch": "SW43",
+      "wall_x_mm": 4.9,
+      "y_interval_mm": [
+        28.0,
+        33.6
+      ],
+      "z_interval_mm": [
+        1.5,
+        4.2
+      ],
+      "material_restored_mm3": 4.48965
+    },
+    {
+      "switch": "SW29",
+      "wall_x_mm": 4.9,
+      "y_interval_mm": [
+        47.0,
+        52.6
+      ],
+      "z_interval_mm": [
+        1.5,
+        4.2
+      ],
+      "material_restored_mm3": 4.48965
+    },
+    {
+      "switch": "SW15",
+      "wall_x_mm": 4.9,
+      "y_interval_mm": [
+        66.0,
+        71.6
+      ],
+      "z_interval_mm": [
+        1.5,
+        4.2
+      ],
+      "material_restored_mm3": 4.48965
+    },
+    {
+      "switch": "SW1",
+      "wall_x_mm": 4.9,
+      "y_interval_mm": [
+        85.0,
+        90.6
+      ],
+      "z_interval_mm": [
+        1.5,
+        4.2
+      ],
+      "material_restored_mm3": 4.48965
+    }
+  ],
+  "controller_lower_switch_rounds": [
+    {
+      "switch": "SW7",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        119.9,
+        94.1
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW7",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        132.1,
+        94.1
+      ],
+      "remaining_arc_deg": 46.458
+    },
+    {
+      "switch": "SW8",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        138.9,
+        94.1
+      ],
+      "remaining_arc_deg": 46.458
+    },
+    {
+      "switch": "SW8",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        151.1,
+        81.9
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW8",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        151.1,
+        94.1
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW21",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        119.9,
+        62.9
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW21",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        132.1,
+        62.9
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW22",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        138.9,
+        62.9
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW22",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        151.1,
+        62.9
+      ],
+      "remaining_arc_deg": 90.0
+    },
+    {
+      "switch": "SW22",
+      "radius_mm": 1.0,
+      "section_z_mm": 5.7,
+      "arc_center_xy_mm": [
+        151.1,
+        75.1
+      ],
+      "remaining_arc_deg": 90.0
+    }
+  ],
+  "vertical_wall_audit": {
+    "minimum_reported_angle_deg": 0.1,
+    "base": [],
+    "upper_transverse_usb_opening_rims": [
+      {
+        "xy_mm": [
+          130.87,
+          95.1
+        ],
+        "z_mm": [
+          3.58,
+          3.82
+        ],
+        "wall_normal_angle_deg": 90.0
+      },
+      {
+        "xy_mm": [
+          130.87,
+          98.5
+        ],
+        "z_mm": [
+          3.58,
+          3.82
+        ],
+        "wall_normal_angle_deg": 90.0
+      },
+      {
+        "xy_mm": [
+          140.13,
+          95.51701
+        ],
+        "z_mm": [
+          3.58,
+          3.82
+        ],
+        "wall_normal_angle_deg": 107.058
+      },
+      {
+        "xy_mm": [
+          140.13,
+          98.5
+        ],
+        "z_mm": [
+          3.58,
+          3.82
+        ],
+        "wall_normal_angle_deg": 90.0
+      }
+    ]
+  },
+  "machining_detail_figures": [
+    {
+      "figure": "Atelier65-case-corners.png",
+      "figure_sha256": "c9de81c4de02125263b60e490454f8658f81bcf74ebab0b9f20e6ef3b54b0e08",
+      "baseline_upper_sha256": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+      "revised_upper_sha256": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
+      "samples_z_mm": [
+        3,
+        7
+      ],
+      "representative_corner": "front_left"
+    },
+    {
+      "figure": "Atelier65-machining-details.png",
+      "figure_sha256": "57e29dd19e6ad06dff03afb52d2cd3484b8bbcfd6cd6a929fa2527eeab3b45ac",
+      "baseline_upper_sha256": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+      "revised_upper_sha256": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
+      "features": [
+        "SW66 left in bottom view",
+        "LED1 and R9 shared pocket"
+      ]
+    }
+  ],
+  "inspection_drawing": {
+    "filename": "Atelier65-case-machining.pdf",
+    "sha256": "48823b32e6767c1c4e919c774cd63145dcafcff31bfd740ff7d7367ad6a4e6e6"
   }
 }

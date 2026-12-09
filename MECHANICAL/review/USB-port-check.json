@@ -1,8 +1,8 @@
 {
   "units": "mm",
-  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
+  "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
   "housing_sha256": {
-    "ATELIER65_UPPER.stp": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+    "ATELIER65_UPPER.stp": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
     "ATELIER65_BASE.stp": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a"
   },
   "socket_mpn": "HK-TYCF-J7C-0165B",
@@ -24,7 +24,7 @@
   "profile_corner_radius": 1.61,
   "nominal_normal_clearance_to_shield": 0.15,
   "relative_to_ordinary_sidewall_stock": {
-    "volume_cut_by_the_profile_mm3": 105.259792,
+    "volume_cut_by_the_profile_mm3": 104.066963,
     "added_material_mm3": 0,
     "other_removed_material_mm3": 0,
     "checked_local_xyz_min": [
@@ -88,8 +88,8 @@
   "physical_first_article": "pending actual connector contour and contact continuity, engagement, axial push/pull on assembled hardware and flush measurement",
   "drawing": {
     "filename": "Atelier65-USB-port-section.png",
-    "sha256": "b39e46a5ada42c9357c475ae15b73b8696b18d7e3ee6175a30e6873468299650",
-    "source_bare_board_sha256": "d1799d16e467e778a4b05b7c3918da7069e8cc8dfc27855be38583908e36fd20",
+    "sha256": "ed607b3bd29e684421e78c86fc697f752aebb46bd4c865c8e0bf37c1395fe38f",
+    "source_bare_board_sha256": "ceb2db28fae66132b970230193a99b2e1863a8e4ab674a581a4407e0dbc3c58e",
     "longitudinal_section_x_mm": 135.5,
     "transverse_section_y_mm": 97.0
   }

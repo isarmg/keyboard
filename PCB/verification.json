@@ -1,10 +1,14 @@
 {
-  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
+  "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
   "source_pcb_sha256": "669140ad36f8d37328dfcecde1af252ab476bfef8a4515d59b8ef0fe3c9474be",
   "reference_board": "trimmed checkpoint",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "routing_items": 4436,
+  "inner_ground_pour_mm2": {
+    "In1.Cu": 16199.811,
+    "In2.Cu": 14909.125
+  },
+  "routing_items": 4251,
   "direct_switches": 68,
   "individual_backlight_emitters": 68,
   "edge_cuts_match_led166_trim_and_straddle_port": true,

@@ -4,9 +4,11 @@ import csv
 import hashlib
 import json
 import math
+from collections import defaultdict
 from pathlib import Path
 
 import cadquery as cq
+from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.BRepClass3d import BRepClass3d_SolidClassifier
 from OCP.gp import gp_Pnt
 from OCP.TopAbs import TopAbs_IN
@@ -41,6 +43,169 @@ def circular_edges(shape):
             c = edge.arcCenter()
             rings.add(tuple(round(v, 4) for v in (c.x, c.y, c.z, edge.radius())))
     return rings
+
+
+def outside_corner_walls(upper, board):
+    """Measure the room-side round and its two tangent walls through their full height."""
+    faces = upper.Faces()
+    planes = [face for face in faces if face.geomType() == 'PLANE']
+    cylinders = []
+    for face in faces:
+        if face.geomType() == 'CYLINDER':
+            cylinder = BRepAdaptor_Surface(face.wrapped).Cylinder()
+            if near(cylinder.Radius(), 1.0) and near(abs(cylinder.Axis().Direction().Z()), 1):
+                center = cylinder.Location()
+                cylinders.append((center.X(), center.Y(), face))
+
+    installed_board = board.translate((0, 100, 3.30))
+    measurements = []
+    for side, cx in (('left', 5.90), ('right', 265.10)):
+        for end, cy in (('front', 5.90), ('rear', 94.10)):
+            arc, = [face for x, y, face in cylinders if near(x, cx) and near(y, cy)]
+            bounds = arc.BoundingBox()
+            height = bounds.zlen
+            assert near(bounds.zmin, 1.50) and near(bounds.zmax, 7.70), (side, end)
+            assert near(arc.Area(), math.pi * height / 2), (side, end)
+            tangencies = [edge for edge in arc.Edges() if edge.geomType() == 'LINE']
+            assert len(tangencies) == 2 and all(near(edge.Length(), height) for edge in tangencies)
+            walls = {}
+            for edge in tangencies:
+                face, = [plane for plane in planes if any(other.isSame(edge) for other in plane.Edges())]
+                extent = face.BoundingBox()
+                assert near(extent.zmin, 1.50) and near(extent.zmax, 7.70)
+                if near(extent.xlen, 0) and near(abs(extent.xmin - cx), 1):
+                    walls['x'] = round(extent.xmin, 5)
+                elif near(extent.ylen, 0) and near(abs(extent.ymin - cy), 1):
+                    walls['y'] = round(extent.ymin, 5)
+            assert set(walls) == {'x', 'y'}, (side, end, walls)
+            gap = arc.distance(installed_board)
+            assert gap > 0, (side, end, gap)
+            measurements.append({'corner': end + '_' + side, 'center_xy_mm': [cx, cy],
+                                 'radius_mm': 1.0, 'arc_degrees': 90,
+                                 'continuous_wall_z_mm': [round(bounds.zmin, 5), round(bounds.zmax, 5)],
+                                 'full_height_tangent_plane_coordinates_mm': walls,
+                                 'rounded_wall_to_installed_pcb_mm': round(gap, 5)})
+    return measurements
+
+
+def straight_sidewalls(upper, board):
+    sites = [('SW66', 266.10, 9.0), ('SW43', 4.90, 28.0), ('SW29', 4.90, 47.0),
+             ('SW15', 4.90, 66.0), ('SW1', 4.90, 85.0)]
+    installed = board.translate((0, 100, 3.30))
+    results = []
+    for switch, x, y in sites:
+        direction = 1 if x > 135 else -1
+        # Test the full former slot volume on both sides of the finished tangent wall.
+        for sign in (1, -1):
+            x0 = min(x, x + sign * direction * .30)
+            gauge = cq.Solid.makeBox(.30, 5.60, 2.70, (x0, y, 1.50))
+            occupied = sum(s.Volume() for s in upper.intersect(gauge).Solids())
+            expected = gauge.Volume() if sign > 0 else 0
+            assert near(occupied, expected), (switch, occupied, expected)
+        wall_wire = cq.Workplane('YZ', origin=(x, y + 2.80, 2.85)).rect(5.60, 2.70).val()
+        clearance = cq.Face.makeFromWires(wall_wire).distance(installed)
+        assert clearance > 0, (switch, clearance)
+        results.append({'switch': switch, 'wall_x_mm': x, 'y_interval_mm': [y, y + 5.60],
+                        'z_interval_mm': [1.50, 4.20],
+                        'wall_to_installed_pcb_mm': round(clearance, 5)})
+    return results
+
+
+def indicator_pocket(upper):
+    floors = []
+    for face in upper.Faces():
+        b = face.BoundingBox()
+        if near(b.zmin, 5.50) and near(b.zlen, 0) and b.xmin < 21.50 < b.xmax and b.ymin < 59.50 < b.ymax:
+            floors.append(face)
+    ceiling, = floors
+    bounds = ceiling.BoundingBox()
+    assert near(bounds.xlen, 7.40) and near(bounds.ylen, 3.40)
+    assert near((bounds.xmin + bounds.xmax) / 2, 23.25) and near((bounds.ymin + bounds.ymax) / 2, 59.50)
+    corners = [edge for edge in ceiling.outerWire().Edges() if edge.geomType() == 'CIRCLE']
+    assert len(corners) == 4 and all(near(e.radius(), 1) and near(e.Length(), math.pi / 2) for e in corners)
+    aperture, = ceiling.innerWires()
+    bore, = aperture.Edges()
+    assert bore.geomType() == 'CIRCLE' and near(bore.radius(), 1) and near(bore.Length(), 2*math.pi)
+    assert near(bore.arcCenter().x, 21.50) and near(bore.arcCenter().y, 59.50)
+    assert near(ceiling.Area(), 7.4 * 3.4 - (4 - math.pi) - math.pi)
+    gauge = cq.Solid.extrudeLinear(ceiling.outerWire(), [], (0, 0, -1.30))
+    assert near(sum(s.Volume() for s in upper.intersect(gauge).Solids()), 0)
+    return {'components': ['LED1', 'R9'], 'center_xy_mm': [23.25, 59.50],
+            'width_height_mm': [7.40, 3.40], 'four_corner_radii_mm': [1.0]*4,
+            'single_ceiling_z_mm': 5.50, 'pocket_depth_mm': 1.30,
+            'light_bore_center_xy_mm': [21.50, 59.50], 'light_bore_diameter_mm': 2.00}
+
+
+def controller_lower_corners(upper, apertures):
+    """Read the R1 sections that survive where the controller cavity meets four switch wells."""
+    # Above the roof of the transverse USB bore, both rear corner arcs are visible.
+    height = 5.70
+    section = cq.Workplane('XY', origin=(0, 0, height)).newObject([upper]).section().val()
+    circles = [edge for edge in section.Edges() if edge.geomType() == 'CIRCLE' and near(edge.radius(), 1)]
+    centers = {record['switch']: record['center_xy_mm'] for record in apertures}
+    positions = {'SW7': [(-1, 1), (1, 1)], 'SW8': [(-1, 1), (1, -1), (1, 1)],
+                 'SW21': [(-1, -1), (1, -1)], 'SW22': [(-1, -1), (1, -1), (1, 1)]}
+    measured = []
+    for ref, corners in positions.items():
+        x, y = centers[ref]
+        for sx, sy in corners:
+            cx, cy = x + sx * 6.10, y + sy * 6.10
+            arcs = [edge for edge in circles if near(edge.arcCenter().x, cx) and near(edge.arcCenter().y, cy)]
+            sweep = math.degrees(sum(edge.Length() for edge in arcs))
+            assert 1 < sweep <= 90.001, (ref, cx, cy, sweep)
+            measured.append({'switch': ref, 'radius_mm': 1.0, 'section_z_mm': height,
+                             'arc_center_xy_mm': [round(cx, 3), round(cy, 3)],
+                             'remaining_arc_deg': round(sweep, 3)})
+    return measured
+
+
+def stabilizer_comparison(previous, upper):
+    """Compare the entire old insertion space to the new guide at both space-bar ends."""
+    results = []
+    for x in (87.95, 126.05):
+        lower_corner = (x - 4.80, 3.70, 4.20)
+        upper_corner = (x + 4.80, 20.30, 7.701)
+        window = cq.Solid.makeBox(9.60, 16.60, 3.501, lower_corner)
+        old = previous.intersect(window)
+        new = upper.intersect(window)
+        added = sum(s.Volume() for s in new.cut(old).Solids())
+        removed = sum(s.Volume() for s in old.cut(new).Solids())
+        assert added < 1e-6 and removed > 0, (x, added, removed)
+        results.append({'center_x_mm': x, 'common_inspection_box_mm':
+                        [[round(v, 3) for v in corner] for corner in (lower_corner, upper_corner)],
+                        'metal_added_inside_original_insertion_space_mm3': round(added, 7),
+                        'metal_removed_from_original_walls_mm3': round(removed, 7)})
+    return results
+
+
+def vertical_wall_junctions(shape):
+    """Locate non-tangent vertical edges and distinguish the transverse USB opening rims."""
+    adjacent = defaultdict(list)
+    edges = {}
+    for face in shape.Faces():
+        for edge in face.Edges():
+            key = edge.hashCode()
+            adjacent[key].append(face)
+            edges[key] = edge
+    junctions = []
+    for key, faces in adjacent.items():
+        if len(faces) != 2:
+            continue
+        edge = edges[key]
+        bounds = edge.BoundingBox()
+        if edge.geomType() != 'LINE' or bounds.xlen > 1e-5 or bounds.ylen > 1e-5 or bounds.zlen < 1e-5:
+            continue
+        point = edge.Center()
+        normals = [face.normalAt(point) for face in faces]
+        if max(abs(n.z) for n in normals) > 1e-5:
+            continue
+        angle = math.degrees(math.acos(max(-1., min(1., normals[0].dot(normals[1])))))
+        if angle < .10:
+            continue
+        junctions.append({'xy_mm': [round(point.x, 5), round(point.y, 5)],
+                          'z_mm': [round(bounds.zmin, 5), round(bounds.zmax, 5)],
+                          'wall_normal_angle_deg': round(angle, 4)})
+    return sorted(junctions, key=lambda row: (row['xy_mm'], row['z_mm']))
 
 
 def switch_apertures(upper, path, board_rings):
@@ -157,6 +322,7 @@ def main():
     parser.add_argument('--stp', type=Path, default=HERE / 'STP')
     parser.add_argument('--bare-board', type=Path, default=HERE / 'review/Atelier65-Bare-PCB.step')
     parser.add_argument('--key-map', type=Path, default=HERE.parent / 'PCB/key-pin-map.csv')
+    parser.add_argument('--previous-upper', type=Path, help='Previous upper STEP for the stabilizer insertion comparison')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     paths = [args.stp / 'ATELIER65_UPPER.stp', args.stp / 'ATELIER65_BASE.stp', args.bare_board]
@@ -167,19 +333,41 @@ def main():
     wall, deck = contains(upper), contains(base)
     for x, y in ((97.4, 56.), (103.8, 58.8), (112.5, 78.7)):
         assert wall(x, y, 4.40)
-    assert not wall(22.70, 59.50, 5.44) and wall(22.70, 59.50, 5.46)
+    optical_pocket = indicator_pocket(upper)
+    upper_junctions = vertical_wall_junctions(upper)
+    base_junctions = vertical_wall_junctions(base)
+    assert not base_junctions, base_junctions
+    assert len(upper_junctions) == 4
+    assert sum(near(j['xy_mm'][1], 98.50) for j in upper_junctions) == 2
+    for junction in upper_junctions:
+        x, y = junction['xy_mm']
+        assert near(abs(x - 135.50), 9.26 / 2) and 95.09 <= y <= 98.51, junction
+        assert all(near(v, h) for v, h in zip(junction['z_mm'], (3.58, 3.82))), junction
     assert deck(107., 6.70, .79) and not deck(107., 6.70, .81)
     result = {
         'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
         'top_plane_z': 7.70, 'switch_clip_ledge_z': 6.50, 'plate_at_switch_clips': 1.20,
         'switch_apertures': apertures, 'quarter_arcs_measured': len(apertures) * 4,
+        'outside_corner_inner_walls': outside_corner_walls(upper, board),
+        'straight_sidewalls_at_former_led_slots': straight_sidewalls(upper, board),
+        'controller_lower_switch_rounds': controller_lower_corners(upper, apertures),
+        'vertical_wall_audit': {'minimum_reported_angle_deg': .10, 'base': base_junctions,
+                                'upper_transverse_usb_opening_rims': upper_junctions},
         'screw_positions_aligned_to_pcb': screws, 'base_boss_od': 3.70, 'base_boss_seat_z': 3.30,
         'base_through_bore': 1.90, 'base_countersink_major_diameter': 3.15, 'base_countersink_angle_deg': 90,
         'upper_tap': 'M1.6 x 0.35', 'upper_pilot_diameter': 1.25, 'upper_pilot_floor_z': 6.85,
         'spacebar_wire_channels': 1, 'spacebar_wire_channel_floor_z': .80, 'stabilizer_apertures': 2,
-        'indicator_aperture_diameter': 2.00, 'indicator_pocket_ceiling_z': 5.45,
+        'indicator_aperture_diameter': 2.00, 'indicator_pocket_ceiling_z': 5.50,
+        'indicator_and_resistor_pocket': optical_pocket,
         'usb_main_board_clearances': pcb_slot(board), 'usb_sidewall_through_profile': rear_profile(upper, base),
     }
+    if args.previous_upper:
+        previous = solid(args.previous_upper)
+        result['stabilizer_insertion_comparison'] = {
+            'reference_upper_sha256': hashlib.sha256(args.previous_upper.read_bytes()).hexdigest(),
+            'revised_upper_sha256': result['source_sha256'][paths[0].name],
+            'stabilizer_guides': stabilizer_comparison(previous, upper),
+        }
     if args.output:
         args.output.write_text(json.dumps(result, indent=2) + '\n')
     print(f"{len(apertures)} apertures, {len(apertures)*4} quarter circles, {len(screws)} screws, sidewall profile verified")

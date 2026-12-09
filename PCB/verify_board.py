@@ -129,6 +129,20 @@ def drilling(footprint):
     return sorted(drilled)
 
 
+def inner_ground_areas(board, switches):
+    centers = [switch.GetPosition() for switch in switches]
+    areas = {}
+    for layer in (k.In1_Cu, k.In2_Cu):
+        name = board.GetLayerName(layer)
+        fills = [zone.GetFilledPolysList(layer) for zone in board.Zones()
+                 if not zone.GetIsRuleArea() and zone.GetNetname() == "GND"
+                 and zone.IsOnLayer(layer) and zone.IsFilled()]
+        check(any(fill.OutlineCount() and all(fill.BBox().Contains(p) for p in centers)
+                  for fill in fills), f"{name} has no filled GND zone spanning the switch array")
+        areas[name] = round(sum(fill.Area() for fill in fills) / k.FromMM(1)**2, 3)
+    return areas
+
+
 def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_is_checkpoint=False):
     board = k.LoadBoard(str(board_path))
     source = k.LoadBoard(str(source_path))
@@ -245,6 +259,7 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
         "reference_board": "trimmed checkpoint" if source_is_checkpoint else "original matrix PCB",
         "board_thickness_mm": k.ToMM(board.GetDesignSettings().GetBoardThickness()),
         "copper_layers": board.GetCopperLayerCount(),
+        "inner_ground_pour_mm2": inner_ground_areas(board, (footprints[ref] for ref in switch_refs)),
         "routing_items": len(list(board.GetTracks())),
         "direct_switches": len(rows),
         "individual_backlight_emitters": len(channels),

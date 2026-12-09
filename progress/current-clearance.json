@@ -1,23 +1,23 @@
 {
-  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
+  "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
   "units": "mm",
   "surface_geometry": "Union of top mask opening, land and worst-case package envelope; USB receptacle measured at its actual exposed lands. Fixed receptacle shell is checked in mechanical CAD.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
   "surface_to_hole": {
     "mount": {
       "nearest": [
-        5.03438,
-        5.03438,
-        "R115",
-        "H1",
+        3.96215,
+        3.96215,
+        "R162",
+        "H8",
         "",
         "mount"
       ],
       "nearest_excluding_fixed_J1": [
-        5.03438,
-        5.03438,
-        "R115",
-        "H1",
+        3.96215,
+        3.96215,
+        "R162",
+        "H8",
         "",
         "mount"
       ]
@@ -42,19 +42,19 @@
     },
     "leg": {
       "nearest": [
-        2.20537,
-        2.58129,
-        "C11",
-        "SW7",
-        "2",
+        2.21667,
+        2.59259,
+        "C20",
+        "SW22",
+        "1",
         "leg"
       ],
       "nearest_excluding_fixed_J1": [
-        2.20537,
-        2.58129,
-        "C11",
-        "SW7",
-        "2",
+        2.21667,
+        2.59259,
+        "C20",
+        "SW22",
+        "1",
         "leg"
       ]
     }
@@ -65,7 +65,7 @@
   "usb_slots": 0,
   "led_to_own_resistor": {
     "minimum": 5.16951,
-    "median": 8.32833,
+    "median": 5.48309,
     "maximum": 11.25295,
     "count": 68
   },
@@ -76,14 +76,129 @@
       "R143"
     ],
     [
+      5.17433,
+      "LED150",
+      "R150"
+    ],
+    [
+      5.17433,
+      "LED161",
+      "R161"
+    ],
+    [
+      5.205,
+      "LED149",
+      "R149"
+    ],
+    [
+      5.205,
+      "LED152",
+      "R152"
+    ],
+    [
+      5.205,
+      "LED153",
+      "R153"
+    ],
+    [
+      5.205,
+      "LED155",
+      "R155"
+    ],
+    [
+      5.205,
+      "LED159",
+      "R159"
+    ],
+    [
+      5.205,
+      "LED162",
+      "R162"
+    ],
+    [
+      5.205,
+      "LED163",
+      "R163"
+    ],
+    [
+      5.205,
+      "LED164",
+      "R164"
+    ],
+    [
+      5.205,
+      "LED167",
+      "R167"
+    ],
+    [
+      5.205,
+      "LED168",
+      "R168"
+    ],
+    [
       5.21362,
       "LED166",
       "R166"
     ],
     [
+      5.23444,
+      "LED120",
+      "R120"
+    ],
+    [
       5.3413,
       "LED157",
       "R157"
+    ],
+    [
+      5.38387,
+      "LED102",
+      "R102"
+    ],
+    [
+      5.38387,
+      "LED103",
+      "R103"
+    ],
+    [
+      5.38387,
+      "LED104",
+      "R104"
+    ],
+    [
+      5.38387,
+      "LED105",
+      "R105"
+    ],
+    [
+      5.38387,
+      "LED106",
+      "R106"
+    ],
+    [
+      5.38387,
+      "LED109",
+      "R109"
+    ],
+    [
+      5.38387,
+      "LED110",
+      "R110"
+    ],
+    [
+      5.38387,
+      "LED111",
+      "R111"
+    ],
+    [
+      5.38387,
+      "LED112",
+      "R112"
+    ],
+    [
+      5.38387,
+      "LED113",
+      "R113"
     ],
     [
       5.40132,
@@ -211,39 +326,9 @@
       "R144"
     ],
     [
-      8.21663,
-      "LED149",
-      "R149"
-    ],
-    [
-      8.21663,
-      "LED150",
-      "R150"
-    ],
-    [
-      8.21663,
-      "LED152",
-      "R152"
-    ],
-    [
-      8.21663,
-      "LED153",
-      "R153"
-    ],
-    [
-      8.21663,
-      "LED155",
-      "R155"
-    ],
-    [
       8.30855,
       "LED134",
       "R134"
-    ],
-    [
-      8.34811,
-      "LED159",
-      "R159"
     ],
     [
       8.34811,
@@ -251,39 +336,9 @@
       "R160"
     ],
     [
-      8.34811,
-      "LED167",
-      "R167"
-    ],
-    [
-      8.34811,
-      "LED168",
-      "R168"
-    ],
-    [
       8.57142,
       "LED158",
       "R158"
-    ],
-    [
-      8.57142,
-      "LED161",
-      "R161"
-    ],
-    [
-      8.57142,
-      "LED162",
-      "R162"
-    ],
-    [
-      8.57142,
-      "LED163",
-      "R163"
-    ],
-    [
-      8.57142,
-      "LED164",
-      "R164"
     ],
     [
       8.57142,
@@ -301,64 +356,9 @@
       "R123"
     ],
     [
-      8.70955,
-      "LED109",
-      "R109"
-    ],
-    [
       8.71893,
       "LED125",
       "R125"
-    ],
-    [
-      8.82743,
-      "LED102",
-      "R102"
-    ],
-    [
-      8.82743,
-      "LED103",
-      "R103"
-    ],
-    [
-      8.82743,
-      "LED104",
-      "R104"
-    ],
-    [
-      8.82743,
-      "LED106",
-      "R106"
-    ],
-    [
-      8.84283,
-      "LED105",
-      "R105"
-    ],
-    [
-      8.84283,
-      "LED110",
-      "R110"
-    ],
-    [
-      8.84283,
-      "LED111",
-      "R111"
-    ],
-    [
-      8.84283,
-      "LED112",
-      "R112"
-    ],
-    [
-      8.84283,
-      "LED113",
-      "R113"
-    ],
-    [
-      9.0373,
-      "LED120",
-      "R120"
     ],
     [
       9.04426,
@@ -413,19 +413,19 @@
   ],
   "surface_to_switch_ring": [
     [
-      2.20537,
-      2.58129,
-      "C11",
-      "SW7",
-      "2",
-      "leg"
-    ],
-    [
       2.21667,
       2.59259,
       "C20",
       "SW22",
       "1",
+      "leg"
+    ],
+    [
+      2.25599,
+      2.63172,
+      "C11",
+      "SW7",
+      "2",
       "leg"
     ],
     [
@@ -517,14 +517,6 @@
       "leg"
     ],
     [
-      3.44409,
-      3.81983,
-      "R120",
-      "SW20",
-      "2",
-      "leg"
-    ],
-    [
       3.45298,
       3.8289,
       "R1",
@@ -565,46 +557,6 @@
       "leg"
     ],
     [
-      3.51565,
-      3.89158,
-      "R149",
-      "SW49",
-      "2",
-      "leg"
-    ],
-    [
-      3.51565,
-      3.89158,
-      "R150",
-      "SW50",
-      "2",
-      "leg"
-    ],
-    [
-      3.51565,
-      3.89158,
-      "R152",
-      "SW52",
-      "2",
-      "leg"
-    ],
-    [
-      3.51565,
-      3.89158,
-      "R153",
-      "SW53",
-      "2",
-      "leg"
-    ],
-    [
-      3.51565,
-      3.89158,
-      "R155",
-      "SW55",
-      "2",
-      "leg"
-    ],
-    [
       3.54275,
       3.91868,
       "R101",
@@ -639,32 +591,8 @@
     [
       3.58203,
       3.95775,
-      "R159",
-      "SW59",
-      "2",
-      "leg"
-    ],
-    [
-      3.58203,
-      3.95775,
       "R160",
       "SW60",
-      "2",
-      "leg"
-    ],
-    [
-      3.58203,
-      3.95775,
-      "R167",
-      "SW67",
-      "2",
-      "leg"
-    ],
-    [
-      3.58203,
-      3.95775,
-      "R168",
-      "SW68",
       "2",
       "leg"
     ],
@@ -687,38 +615,6 @@
     [
       3.62664,
       4.00229,
-      "R161",
-      "SW61",
-      "2",
-      "leg"
-    ],
-    [
-      3.62664,
-      4.00229,
-      "R162",
-      "SW62",
-      "2",
-      "leg"
-    ],
-    [
-      3.62664,
-      4.00229,
-      "R163",
-      "SW63",
-      "2",
-      "leg"
-    ],
-    [
-      3.62664,
-      4.00229,
-      "R164",
-      "SW64",
-      "2",
-      "leg"
-    ],
-    [
-      3.62664,
-      4.00229,
       "R165",
       "SW65",
       "2",
@@ -729,78 +625,6 @@
       4.31696,
       "C7",
       "SW7",
-      "2",
-      "leg"
-    ],
-    [
-      4.00305,
-      4.37874,
-      "R105",
-      "SW5",
-      "2",
-      "leg"
-    ],
-    [
-      4.00305,
-      4.37874,
-      "R110",
-      "SW10",
-      "2",
-      "leg"
-    ],
-    [
-      4.00305,
-      4.37874,
-      "R111",
-      "SW11",
-      "2",
-      "leg"
-    ],
-    [
-      4.00305,
-      4.37874,
-      "R112",
-      "SW12",
-      "2",
-      "leg"
-    ],
-    [
-      4.00305,
-      4.37874,
-      "R113",
-      "SW13",
-      "2",
-      "leg"
-    ],
-    [
-      4.04225,
-      4.41805,
-      "R102",
-      "SW2",
-      "2",
-      "leg"
-    ],
-    [
-      4.04225,
-      4.41805,
-      "R103",
-      "SW3",
-      "2",
-      "leg"
-    ],
-    [
-      4.04225,
-      4.41805,
-      "R104",
-      "SW4",
-      "2",
-      "leg"
-    ],
-    [
-      4.04225,
-      4.41805,
-      "R106",
-      "SW6",
       "2",
       "leg"
     ],
@@ -829,11 +653,11 @@
       "leg"
     ],
     [
-      4.2524,
-      4.6281,
-      "R109",
-      "SW9",
-      "2",
+      4.315,
+      4.69,
+      "C101",
+      "SW20",
+      "1",
       "leg"
     ],
     [
@@ -842,14 +666,6 @@
       "R108",
       "SW8",
       "2",
-      "leg"
-    ],
-    [
-      4.34475,
-      4.72027,
-      "C101",
-      "SW20",
-      "1",
       "leg"
     ],
     [
@@ -929,6 +745,22 @@
       5.07004,
       "R143",
       "SW43",
+      "1",
+      "leg"
+    ],
+    [
+      4.95528,
+      5.33049,
+      "R150",
+      "SW50",
+      "1",
+      "leg"
+    ],
+    [
+      4.95528,
+      5.33049,
+      "R161",
+      "SW61",
       "1",
       "leg"
     ],
@@ -1069,8 +901,8 @@
       "leg"
     ],
     [
-      5.72347,
-      6.09883,
+      5.8477,
+      6.22362,
       "C6",
       "SW7",
       "2",
@@ -1109,19 +941,91 @@
       "leg"
     ],
     [
-      6.29352,
-      6.66885,
-      "C101",
-      "SW6",
-      "1",
-      "leg"
-    ],
-    [
       6.31813,
       6.69396,
       "C17",
       "SW22",
       "1",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R102",
+      "SW2",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R103",
+      "SW3",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R104",
+      "SW4",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R105",
+      "SW5",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R106",
+      "SW6",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R109",
+      "SW9",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R110",
+      "SW10",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R111",
+      "SW11",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R112",
+      "SW12",
+      "2",
+      "leg"
+    ],
+    [
+      6.36853,
+      6.74408,
+      "R113",
+      "SW13",
+      "2",
       "leg"
     ],
     [
@@ -1181,10 +1085,98 @@
       "leg"
     ],
     [
+      6.56572,
+      6.94085,
+      "R120",
+      "SW20",
+      "2",
+      "leg"
+    ],
+    [
       6.5994,
       6.97476,
       "C102",
       "SW21",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R149",
+      "SW49",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R152",
+      "SW52",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R153",
+      "SW53",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R155",
+      "SW55",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R159",
+      "SW59",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R162",
+      "SW62",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R163",
+      "SW63",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R164",
+      "SW64",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R167",
+      "SW67",
+      "1",
+      "leg"
+    ],
+    [
+      6.65259,
+      7.0284,
+      "R168",
+      "SW68",
       "1",
       "leg"
     ],
@@ -1709,6 +1701,22 @@
       "leg"
     ],
     [
+      6.84245,
+      7.21813,
+      "C12",
+      "SW21",
+      "1",
+      "leg"
+    ],
+    [
+      6.87565,
+      7.25148,
+      "C101",
+      "SW6",
+      "1",
+      "leg"
+    ],
+    [
       6.87587,
       7.25147,
       "U5",
@@ -1794,9 +1802,9 @@
       "C22"
     ],
     [
-      0.64,
-      "C11",
-      "U1"
+      0.645,
+      "LED108",
+      "R5"
     ]
   ],
   "per_hole": [
@@ -1820,9 +1828,9 @@
         179.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.055,
-      "copper_edge_to_bore_mm": 2.43,
-      "nearest_uuid": "9d45b209-efca-44cc-a76c-d905c722de5b"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "d4b7dca6-99c3-4b07-9af4-728151ddb414"
     },
     {
       "ref": "SW24",
@@ -1844,9 +1852,9 @@
         126.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "93aaff42-39ef-4dc7-9cd4-343d345dc6e0"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "4b364f81-589e-43cf-b2d9-b5e4d669f2a8"
     },
     {
       "ref": "SW49",
@@ -1856,9 +1864,9 @@
         122.2,
         64.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.58,
-      "copper_edge_to_bore_mm": 3.955,
-      "nearest_uuid": "a1ecb686-9360-45b2-ba5c-4cc931bc61d4"
+      "copper_edge_to_ring_or_bore_mm": 1.9871,
+      "copper_edge_to_bore_mm": 2.36289,
+      "nearest_uuid": "4be91426-93e7-4016-94ef-7bbf3d378b45"
     },
     {
       "ref": "SW49",
@@ -1868,8 +1876,8 @@
         120.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "a6638c27-6d51-46dd-8e6d-2e493eef57d0"
     },
     {
@@ -1880,9 +1888,9 @@
         126.0,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "9e5a3a11-5181-4fe7-aec8-469594e0558f"
+      "copper_edge_to_ring_or_bore_mm": 1.90189,
+      "copper_edge_to_bore_mm": 1.90189,
+      "nearest_uuid": "77954978-c0ab-425f-b90a-4d4d2691744e"
     },
     {
       "ref": "SW35",
@@ -1916,9 +1924,9 @@
         145.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.125,
-      "copper_edge_to_bore_mm": 2.125,
-      "nearest_uuid": "b4f99927-8120-4542-8206-2a836c2f9f15"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "3a170964-b074-4c3f-8350-f2d51c377e7a"
     },
     {
       "ref": "SW67",
@@ -1928,9 +1936,9 @@
         141.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.1986,
-      "copper_edge_to_bore_mm": 2.57448,
-      "nearest_uuid": "f805c48f-86f5-4485-a44d-da86ca3789c9"
+      "copper_edge_to_ring_or_bore_mm": 6.89445,
+      "copper_edge_to_bore_mm": 7.27037,
+      "nearest_uuid": "af2417c5-40a5-475e-ba5a-5d1b3ee7697f"
     },
     {
       "ref": "SW67",
@@ -1940,9 +1948,9 @@
         139.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "410a1ffe-6b79-4897-9d9f-dccab57c228d"
+      "copper_edge_to_ring_or_bore_mm": 4.38218,
+      "copper_edge_to_bore_mm": 4.7581,
+      "nearest_uuid": "e589df39-18e5-4e86-8032-e9a7c53812c4"
     },
     {
       "ref": "SW30",
@@ -1976,8 +1984,8 @@
         25.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.54,
-      "copper_edge_to_bore_mm": 2.915,
+      "copper_edge_to_ring_or_bore_mm": 2.44,
+      "copper_edge_to_bore_mm": 2.815,
       "nearest_uuid": "24a50ad7-c5f0-4685-b218-6b88f3c374d2"
     },
     {
@@ -1988,9 +1996,9 @@
         164.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.2275,
-      "copper_edge_to_bore_mm": 2.2275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 1.895,
+      "copper_edge_to_bore_mm": 1.895,
+      "nearest_uuid": "359ac769-e782-4733-a3d8-c93f341e2642"
     },
     {
       "ref": "SW9",
@@ -2000,9 +2008,9 @@
         167.8,
         17.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.575,
-      "copper_edge_to_bore_mm": 2.95,
-      "nearest_uuid": "aa999ea8-e5fd-4eb2-bf48-bff2ce235b7f"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "92f99f11-3c00-4474-9293-d979e28c0f2c"
     },
     {
       "ref": "SW9",
@@ -2012,9 +2020,9 @@
         169.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7525,
-      "copper_edge_to_bore_mm": 4.1275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 3.42,
+      "copper_edge_to_bore_mm": 3.795,
+      "nearest_uuid": "758a5461-066c-4b17-bccb-cc8bbc608d42"
     },
     {
       "ref": "SW53",
@@ -2024,9 +2032,9 @@
         202.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "5002b07a-077d-45ff-97f7-af23d5065997"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "329ed7dc-6c83-4ab3-908b-516e00e82e5c"
     },
     {
       "ref": "SW53",
@@ -2072,9 +2080,9 @@
         27.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.19512,
-      "copper_edge_to_bore_mm": 2.57012,
-      "nearest_uuid": "552fd4c4-e509-47ec-8a53-f0969736e77b"
+      "copper_edge_to_ring_or_bore_mm": 2.09512,
+      "copper_edge_to_bore_mm": 2.47012,
+      "nearest_uuid": "c516d07a-0d90-49f4-bf90-fd231f1e23d2"
     },
     {
       "ref": "SW58",
@@ -2084,8 +2092,8 @@
         25.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "347c34ce-1bd1-4090-816b-69bcb890b92b"
     },
     {
@@ -2108,9 +2116,9 @@
         217.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.975,
-      "copper_edge_to_bore_mm": 2.35,
-      "nearest_uuid": "08cdfb56-37f2-4525-a2b8-de18255d37ce"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "2c965b08-5089-4688-908e-5f76e93a4ead"
     },
     {
       "ref": "SW26",
@@ -2120,8 +2128,8 @@
         215.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
+      "copper_edge_to_ring_or_bore_mm": 3.64397,
+      "copper_edge_to_bore_mm": 4.01965,
       "nearest_uuid": "1105bf67-82a4-4d5b-9f84-f09084d914df"
     },
     {
@@ -2132,9 +2140,9 @@
         50.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.125,
-      "copper_edge_to_bore_mm": 2.125,
-      "nearest_uuid": "a2110a71-9dea-456e-aadb-20fb4f2bae5d"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "2f07d0f4-3e0e-4c38-a609-223366bbac70"
     },
     {
       "ref": "SW59",
@@ -2144,9 +2152,9 @@
         46.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.29206,
-      "copper_edge_to_bore_mm": 3.66706,
-      "nearest_uuid": "e3af4480-2994-4bc7-b56c-d0fb82c13240"
+      "copper_edge_to_ring_or_bore_mm": 3.637,
+      "copper_edge_to_bore_mm": 4.012,
+      "nearest_uuid": "9a277342-31e2-46d6-bb47-98acb234cf7e"
     },
     {
       "ref": "SW59",
@@ -2156,9 +2164,9 @@
         44.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "9d337e0d-5cac-4692-8ec9-cff61f530750"
+      "copper_edge_to_ring_or_bore_mm": 4.38218,
+      "copper_edge_to_bore_mm": 4.7581,
+      "nearest_uuid": "10266877-7e0c-4516-b0d0-4399bd6654b4"
     },
     {
       "ref": "SW32",
@@ -2180,9 +2188,9 @@
         65.2,
         45.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.0,
-      "copper_edge_to_bore_mm": 2.375,
-      "nearest_uuid": "27d9127c-de06-43f1-bf9f-abb005df557d"
+      "copper_edge_to_ring_or_bore_mm": 2.03591,
+      "copper_edge_to_bore_mm": 2.41091,
+      "nearest_uuid": "e452b77a-1b8c-4118-827c-ae1afc7429e8"
     },
     {
       "ref": "SW32",
@@ -2192,8 +2200,8 @@
         63.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "2adf7af8-72b5-4617-86c6-e93f3ee35e30"
     },
     {
@@ -2204,9 +2212,9 @@
         240.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.87399,
-      "copper_edge_to_bore_mm": 1.87399,
-      "nearest_uuid": "fd649e33-65fb-489e-af95-7085b881469b"
+      "copper_edge_to_ring_or_bore_mm": 1.86149,
+      "copper_edge_to_bore_mm": 1.86149,
+      "nearest_uuid": "ede1d30f-c5e9-4d73-bb48-0de4ebd4bc6e"
     },
     {
       "ref": "SW13",
@@ -2216,9 +2224,9 @@
         243.8,
         17.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.975,
-      "copper_edge_to_bore_mm": 5.35,
-      "nearest_uuid": "08cdfb56-37f2-4525-a2b8-de18255d37ce"
+      "copper_edge_to_ring_or_bore_mm": 4.96,
+      "copper_edge_to_bore_mm": 5.335,
+      "nearest_uuid": "2c965b08-5089-4688-908e-5f76e93a4ead"
     },
     {
       "ref": "SW13",
@@ -2264,8 +2272,8 @@
         234.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.49,
-      "copper_edge_to_bore_mm": 3.865,
+      "copper_edge_to_ring_or_bore_mm": 3.39,
+      "copper_edge_to_bore_mm": 3.765,
       "nearest_uuid": "0797574f-430e-4bd9-8329-f401b4b44999"
     },
     {
@@ -2300,8 +2308,8 @@
         101.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.49,
-      "copper_edge_to_bore_mm": 3.865,
+      "copper_edge_to_ring_or_bore_mm": 3.39,
+      "copper_edge_to_bore_mm": 3.765,
       "nearest_uuid": "f23acc81-3b88-4201-81cc-18ba55de6ded"
     },
     {
@@ -2336,9 +2344,9 @@
         25.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.54,
-      "copper_edge_to_bore_mm": 2.915,
-      "nearest_uuid": "8de85239-3e6a-437c-bcc5-69a301d40a22"
+      "copper_edge_to_ring_or_bore_mm": 2.44,
+      "copper_edge_to_bore_mm": 2.815,
+      "nearest_uuid": "f34e0b78-eec4-452f-a75a-187fe17e0dd8"
     },
     {
       "ref": "SW14",
@@ -2372,9 +2380,9 @@
         259.0,
         17.9
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.61849,
-      "copper_edge_to_bore_mm": 3.99358,
-      "nearest_uuid": "3ce02685-05c1-42d7-93e7-38222ff16ac8"
+      "copper_edge_to_ring_or_bore_mm": 3.51849,
+      "copper_edge_to_bore_mm": 3.89358,
+      "nearest_uuid": "c0f8a0a0-3f4f-4de5-b6c7-7eff17e5c6a0"
     },
     {
       "ref": "SW28",
@@ -2408,9 +2416,9 @@
         253.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
-      "nearest_uuid": "42a8b0ee-9f81-4035-89d3-8a30ad17d02f"
+      "copper_edge_to_ring_or_bore_mm": 3.64397,
+      "copper_edge_to_bore_mm": 4.01965,
+      "nearest_uuid": "68f9d108-bfe3-4aab-bcb8-19aca6254410"
     },
     {
       "ref": "SW21",
@@ -2432,9 +2440,9 @@
         121.0,
         34.8
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.95192,
-      "copper_edge_to_bore_mm": 2.32692,
-      "nearest_uuid": "c58d1208-fea1-427a-a9d4-b6ce214e935c"
+      "copper_edge_to_ring_or_bore_mm": 2.26926,
+      "copper_edge_to_bore_mm": 2.64426,
+      "nearest_uuid": "f1855514-4840-4276-b6fd-e22797eaefb9"
     },
     {
       "ref": "SW21",
@@ -2446,7 +2454,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 1.81757,
       "copper_edge_to_bore_mm": 2.19257,
-      "nearest_uuid": "d58aadf4-2df2-4737-9635-83808b6acbf3"
+      "nearest_uuid": "0fd46081-6d7c-4f62-85e2-7cb5bf1b361d"
     },
     {
       "ref": "SW2",
@@ -2456,9 +2464,9 @@
         31.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "177afba0-6bb6-46a2-9df1-c790738297ba"
+      "copper_edge_to_ring_or_bore_mm": 2.27603,
+      "copper_edge_to_bore_mm": 2.27603,
+      "nearest_uuid": "fedd67e1-7eed-4633-8c4f-d08ee0349e8f"
     },
     {
       "ref": "SW2",
@@ -2480,8 +2488,8 @@
         36.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7,
-      "copper_edge_to_bore_mm": 4.075,
+      "copper_edge_to_ring_or_bore_mm": 3.6,
+      "copper_edge_to_bore_mm": 3.975,
       "nearest_uuid": "b48cf1ff-1fcd-40a9-97c7-fe2ba91a55cd"
     },
     {
@@ -2492,9 +2500,9 @@
         249.5,
         21.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.70159,
-      "copper_edge_to_bore_mm": 2.70159,
-      "nearest_uuid": "54c0948f-9ace-4735-827b-ebdc3e36a147"
+      "copper_edge_to_ring_or_bore_mm": 2.72509,
+      "copper_edge_to_bore_mm": 2.72509,
+      "nearest_uuid": "f66e6fbe-d59c-4c93-8576-ed257182e868"
     },
     {
       "ref": "SW37",
@@ -2528,9 +2536,9 @@
         158.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "1dd1ecba-a7f7-4d2b-be73-2acf1aeaace7"
+      "copper_edge_to_ring_or_bore_mm": 1.84156,
+      "copper_edge_to_bore_mm": 2.21656,
+      "nearest_uuid": "09b0db3a-c068-4475-b2b1-7139fb8db5e7"
     },
     {
       "ref": "SW45",
@@ -2540,9 +2548,9 @@
         50.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "aee8fdab-f70e-471a-91e8-c1e317c4fc09"
+      "copper_edge_to_ring_or_bore_mm": 2.365,
+      "copper_edge_to_bore_mm": 2.365,
+      "nearest_uuid": "62aca799-f23d-4f3f-985b-1fbd0cb11651"
     },
     {
       "ref": "SW45",
@@ -2552,9 +2560,9 @@
         46.2,
         64.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.56,
-      "copper_edge_to_bore_mm": 3.935,
-      "nearest_uuid": "6f15a3db-bae8-4ead-80f2-dd9a783ab55b"
+      "copper_edge_to_ring_or_bore_mm": 2.13845,
+      "copper_edge_to_bore_mm": 2.51344,
+      "nearest_uuid": "468037d1-cac2-497d-912f-8bc64a0e1d3a"
     },
     {
       "ref": "SW45",
@@ -2564,9 +2572,9 @@
         44.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
-      "nearest_uuid": "4fdbaf42-fd66-4ba9-9c9f-9689ff1ac0cf"
+      "copper_edge_to_ring_or_bore_mm": 4.18905,
+      "copper_edge_to_bore_mm": 4.56405,
+      "nearest_uuid": "468037d1-cac2-497d-912f-8bc64a0e1d3a"
     },
     {
       "ref": "SW10",
@@ -2576,9 +2584,9 @@
         183.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.2275,
-      "copper_edge_to_bore_mm": 2.2275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 1.895,
+      "copper_edge_to_bore_mm": 1.895,
+      "nearest_uuid": "359ac769-e782-4733-a3d8-c93f341e2642"
     },
     {
       "ref": "SW10",
@@ -2588,9 +2596,9 @@
         186.8,
         17.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.10663,
-      "copper_edge_to_bore_mm": 2.48163,
-      "nearest_uuid": "01335070-5ac7-4cdc-ad39-46f86ccc6f58"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "92f99f11-3c00-4474-9293-d979e28c0f2c"
     },
     {
       "ref": "SW10",
@@ -2600,9 +2608,9 @@
         188.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7525,
-      "copper_edge_to_bore_mm": 4.1275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 3.42,
+      "copper_edge_to_bore_mm": 3.795,
+      "nearest_uuid": "758a5461-066c-4b17-bccb-cc8bbc608d42"
     },
     {
       "ref": "SW17",
@@ -2626,7 +2634,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 3.04,
       "copper_edge_to_bore_mm": 3.415,
-      "nearest_uuid": "11f7139e-b49a-445e-ac8e-29378611a3be"
+      "nearest_uuid": "640c09e2-098b-4d8c-a8a3-c7b8b2ab991c"
     },
     {
       "ref": "SW17",
@@ -2636,8 +2644,8 @@
         44.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
+      "copper_edge_to_ring_or_bore_mm": 3.64397,
+      "copper_edge_to_bore_mm": 4.01965,
       "nearest_uuid": "9c5a5291-13b9-485a-bb8e-edd4f75ae19b"
     },
     {
@@ -2672,9 +2680,9 @@
         215.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "d4e7788a-c3b2-4c70-877e-37141840e7b7"
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
+      "nearest_uuid": "1113ede2-99aa-4953-a927-5f5cc6ff6759"
     },
     {
       "ref": "SW7",
@@ -2684,9 +2692,9 @@
         126.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.90922,
-      "copper_edge_to_bore_mm": 1.90922,
-      "nearest_uuid": "1f087018-a80d-4853-839a-7aefaad31136"
+      "copper_edge_to_ring_or_bore_mm": 1.82426,
+      "copper_edge_to_bore_mm": 1.82426,
+      "nearest_uuid": "c81bc943-7942-4af3-a9d2-99784c38a33f"
     },
     {
       "ref": "SW7",
@@ -2696,8 +2704,8 @@
         121.0,
         15.8
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.48881,
-      "copper_edge_to_bore_mm": 2.86469,
+      "copper_edge_to_ring_or_bore_mm": 2.40881,
+      "copper_edge_to_bore_mm": 2.78469,
       "nearest_uuid": "7e75cc21-214e-459d-a1c2-410470be9c4a"
     },
     {
@@ -2708,9 +2716,9 @@
         126.0,
         17.9
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.99106,
-      "copper_edge_to_bore_mm": 2.36673,
-      "nearest_uuid": "2759f644-e2ce-4723-ad80-c8e31cc51116"
+      "copper_edge_to_ring_or_bore_mm": 1.95,
+      "copper_edge_to_bore_mm": 2.325,
+      "nearest_uuid": "a932594f-98ea-4c36-b88e-3a754e6a07b4"
     },
     {
       "ref": "SW4",
@@ -2720,9 +2728,9 @@
         69.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "03ffe2d8-bb98-4940-886a-603d4c0ac59d"
+      "copper_edge_to_ring_or_bore_mm": 1.86854,
+      "copper_edge_to_bore_mm": 1.86854,
+      "nearest_uuid": "040b48fb-8ab1-46c9-b954-ef9be61f335c"
     },
     {
       "ref": "SW4",
@@ -2744,9 +2752,9 @@
         74.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.68,
-      "copper_edge_to_bore_mm": 4.055,
-      "nearest_uuid": "4aac0e56-7036-4ec4-b7c4-6d880b286958"
+      "copper_edge_to_ring_or_bore_mm": 3.46,
+      "copper_edge_to_bore_mm": 3.835,
+      "nearest_uuid": "9b4d73db-8787-482d-99de-471408ea42b7"
     },
     {
       "ref": "SW40",
@@ -2780,8 +2788,8 @@
         215.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "93c92bed-2e0c-4d59-9140-6bbe62fe75c4"
     },
     {
@@ -2792,9 +2800,9 @@
         221.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.225,
-      "copper_edge_to_bore_mm": 2.225,
-      "nearest_uuid": "7964b3bc-86a8-45b4-aebe-5bd805cb51e1"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "1179e639-61e9-40d0-ac4b-e5e19245723a"
     },
     {
       "ref": "SW64",
@@ -2804,9 +2812,9 @@
         217.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.45,
-      "copper_edge_to_bore_mm": 4.825,
-      "nearest_uuid": "07cb4720-579f-4500-997d-6b7372fc22d7"
+      "copper_edge_to_ring_or_bore_mm": 5.84278,
+      "copper_edge_to_bore_mm": 6.21778,
+      "nearest_uuid": "25cc2d43-f7fb-4742-a61a-d51e059662af"
     },
     {
       "ref": "SW64",
@@ -2816,9 +2824,9 @@
         215.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "07cb4720-579f-4500-997d-6b7372fc22d7"
+      "copper_edge_to_ring_or_bore_mm": 3.945,
+      "copper_edge_to_bore_mm": 4.32,
+      "nearest_uuid": "3dfa1866-ced6-4a8d-aca6-a35a99fe90d4"
     },
     {
       "ref": "SW1",
@@ -2852,8 +2860,8 @@
         17.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7,
-      "copper_edge_to_bore_mm": 4.075,
+      "copper_edge_to_ring_or_bore_mm": 3.6,
+      "copper_edge_to_bore_mm": 3.975,
       "nearest_uuid": "e8653873-9aec-45fd-bf33-605c815fcd5e"
     },
     {
@@ -2912,9 +2920,9 @@
         236.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.975,
-      "copper_edge_to_bore_mm": 2.35,
-      "nearest_uuid": "08cdfb56-37f2-4525-a2b8-de18255d37ce"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "2c965b08-5089-4688-908e-5f76e93a4ead"
     },
     {
       "ref": "SW27",
@@ -2924,8 +2932,8 @@
         234.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
+      "copper_edge_to_ring_or_bore_mm": 3.64397,
+      "copper_edge_to_bore_mm": 4.01965,
       "nearest_uuid": "8b5a2f61-778b-4acc-86ca-74c88f02e254"
     },
     {
@@ -2948,9 +2956,9 @@
         192.5,
         78.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.93379,
-      "copper_edge_to_bore_mm": 2.93379,
-      "nearest_uuid": "ab0e7233-d920-44d0-83af-26a501d1e447"
+      "copper_edge_to_ring_or_bore_mm": 2.62189,
+      "copper_edge_to_bore_mm": 2.62189,
+      "nearest_uuid": "c744b0fd-78d9-479d-baf8-b6132a4c21a6"
     },
     {
       "ref": "H9",
@@ -2996,9 +3004,9 @@
         177.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.18441,
-      "copper_edge_to_bore_mm": 2.55941,
-      "nearest_uuid": "be73ce9d-4526-4c5f-bc23-b6c40d42c34f"
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
+      "nearest_uuid": "51509d15-0278-4613-9185-3edbeb88d0f0"
     },
     {
       "ref": "SW33",
@@ -3008,9 +3016,9 @@
         88.0,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "59530f7b-9aec-4d35-89be-766b6b70334d"
+      "copper_edge_to_ring_or_bore_mm": 1.955,
+      "copper_edge_to_bore_mm": 1.955,
+      "nearest_uuid": "06e7b36d-0dcd-4ac6-8173-afd3ef2f1b50"
     },
     {
       "ref": "SW33",
@@ -3044,9 +3052,9 @@
         88.0,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.80267,
-      "copper_edge_to_bore_mm": 1.80267,
-      "nearest_uuid": "0e87b87b-af97-4d13-bbca-b7bab68d2ed9"
+      "copper_edge_to_ring_or_bore_mm": 1.90391,
+      "copper_edge_to_bore_mm": 1.90391,
+      "nearest_uuid": "86872197-fa0f-4dd2-8c3a-cbae4d2df6c6"
     },
     {
       "ref": "SW19",
@@ -3068,9 +3076,9 @@
         82.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.58448,
-      "copper_edge_to_bore_mm": 3.95948,
-      "nearest_uuid": "c2d546a4-3e04-40a7-adff-59a00d9de119"
+      "copper_edge_to_ring_or_bore_mm": 3.71,
+      "copper_edge_to_bore_mm": 4.085,
+      "nearest_uuid": "faabd062-32c7-4d6b-953c-19c2a933d7ba"
     },
     {
       "ref": "H6",
@@ -3080,8 +3088,8 @@
         78.5,
         78.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.785,
-      "copper_edge_to_bore_mm": 3.785,
+      "copper_edge_to_ring_or_bore_mm": 3.685,
+      "copper_edge_to_bore_mm": 3.685,
       "nearest_uuid": "867a76cc-898d-41cd-a4ff-94d17d70efca"
     },
     {
@@ -3092,9 +3100,9 @@
         50.0,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.39182,
-      "copper_edge_to_bore_mm": 2.39182,
-      "nearest_uuid": "c2795796-f684-4e04-a142-032c009d514d"
+      "copper_edge_to_ring_or_bore_mm": 2.365,
+      "copper_edge_to_bore_mm": 2.365,
+      "nearest_uuid": "0258b47b-5ac9-486a-b2a6-0ee1c72c0b24"
     },
     {
       "ref": "SW31",
@@ -3104,8 +3112,8 @@
         46.2,
         45.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.35,
-      "copper_edge_to_bore_mm": 3.725,
+      "copper_edge_to_ring_or_bore_mm": 3.25,
+      "copper_edge_to_bore_mm": 3.625,
       "nearest_uuid": "ac4e2ca6-022b-4cc2-93c2-82e59475c215"
     },
     {
@@ -3116,8 +3124,8 @@
         44.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "f95140bb-fd15-4736-9d25-c60d831cbb88"
     },
     {
@@ -3128,9 +3136,9 @@
         107.0,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.895,
-      "copper_edge_to_bore_mm": 1.895,
-      "nearest_uuid": "e6d24c12-efde-4022-9182-a15a0d705465"
+      "copper_edge_to_ring_or_bore_mm": 1.815,
+      "copper_edge_to_bore_mm": 1.815,
+      "nearest_uuid": "919c0285-43ca-450e-98bb-1ed755790853"
     },
     {
       "ref": "SW20",
@@ -3140,9 +3148,9 @@
         103.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.13,
-      "copper_edge_to_bore_mm": 2.505,
-      "nearest_uuid": "6f314655-bc47-4afb-a66e-f7a8b8cb680a"
+      "copper_edge_to_ring_or_bore_mm": 2.03945,
+      "copper_edge_to_bore_mm": 2.41445,
+      "nearest_uuid": "ca86005c-9a00-42ee-906e-9a9270a8db89"
     },
     {
       "ref": "SW20",
@@ -3152,8 +3160,8 @@
         101.1,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.59,
-      "copper_edge_to_bore_mm": 3.965,
+      "copper_edge_to_ring_or_bore_mm": 3.54,
+      "copper_edge_to_bore_mm": 3.915,
       "nearest_uuid": "8a0a3b98-c6ec-4c2b-b65a-c8a25b8a1af3"
     },
     {
@@ -3176,8 +3184,8 @@
         255.2,
         45.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 6.65,
-      "copper_edge_to_bore_mm": 7.025,
+      "copper_edge_to_ring_or_bore_mm": 6.55,
+      "copper_edge_to_bore_mm": 6.925,
       "nearest_uuid": "3b2604c8-df57-40ab-99b4-3bc7cb899c7f"
     },
     {
@@ -3188,8 +3196,8 @@
         253.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.49,
-      "copper_edge_to_bore_mm": 3.865,
+      "copper_edge_to_ring_or_bore_mm": 3.39,
+      "copper_edge_to_bore_mm": 3.765,
       "nearest_uuid": "a7645938-3e05-4f36-b283-8b3a2adb980c"
     },
     {
@@ -3200,9 +3208,9 @@
         69.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "8507ae30-aa88-4ad7-a4b1-2de1c3d4a6dc"
+      "copper_edge_to_ring_or_bore_mm": 2.365,
+      "copper_edge_to_bore_mm": 2.365,
+      "nearest_uuid": "a6279dab-8b31-401d-b57e-923969b0d0cf"
     },
     {
       "ref": "SW46",
@@ -3212,9 +3220,9 @@
         65.2,
         64.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.3225,
-      "copper_edge_to_bore_mm": 3.6975,
-      "nearest_uuid": "473c4136-3888-4da3-adeb-99a7d605bf59"
+      "copper_edge_to_ring_or_bore_mm": 3.66,
+      "copper_edge_to_bore_mm": 4.035,
+      "nearest_uuid": "9957e5cd-106f-4cd0-b839-bd6c48038e87"
     },
     {
       "ref": "SW46",
@@ -3224,9 +3232,9 @@
         63.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.62526,
-      "copper_edge_to_bore_mm": 4.00026,
-      "nearest_uuid": "d58547e4-746d-4829-a899-caa313242f42"
+      "copper_edge_to_ring_or_bore_mm": 3.63298,
+      "copper_edge_to_bore_mm": 4.0089,
+      "nearest_uuid": "7218d69a-66d6-4eb2-bd8c-36f1d2b8732b"
     },
     {
       "ref": "SW38",
@@ -3260,9 +3268,9 @@
         177.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "4fb2d9ae-6eb7-48d8-b77b-f2490dcd56c4"
+      "copper_edge_to_ring_or_bore_mm": 1.98995,
+      "copper_edge_to_bore_mm": 2.36495,
+      "nearest_uuid": "c6236e21-ea38-40ed-8816-b7eaa7b5b81a"
     },
     {
       "ref": "H5",
@@ -3272,9 +3280,9 @@
         21.5,
         78.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.79237,
-      "copper_edge_to_bore_mm": 2.79237,
-      "nearest_uuid": "552fd4c4-e509-47ec-8a53-f0969736e77b"
+      "copper_edge_to_ring_or_bore_mm": 2.69237,
+      "copper_edge_to_bore_mm": 2.69237,
+      "nearest_uuid": "c516d07a-0d90-49f4-bf90-fd231f1e23d2"
     },
     {
       "ref": "SW55",
@@ -3284,9 +3292,9 @@
         240.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "aa3f834e-17c6-403d-b5f6-d82a7934a9ab"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "ab3853d1-dd9c-4483-bca6-8e07f70fda53"
     },
     {
       "ref": "SW55",
@@ -3296,9 +3304,9 @@
         236.2,
         64.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.943,
-      "copper_edge_to_bore_mm": 4.318,
-      "nearest_uuid": "cef16725-6363-4502-8ddb-5aa1f3f1073a"
+      "copper_edge_to_ring_or_bore_mm": 3.945,
+      "copper_edge_to_bore_mm": 4.32,
+      "nearest_uuid": "d6ef4542-beff-4170-a281-ef921e0faabb"
     },
     {
       "ref": "SW55",
@@ -3308,8 +3316,8 @@
         234.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.74397,
-      "copper_edge_to_bore_mm": 4.11965,
+      "copper_edge_to_ring_or_bore_mm": 3.64397,
+      "copper_edge_to_bore_mm": 4.01965,
       "nearest_uuid": "d53a3a55-a1dd-4f62-ac14-74a9452131c7"
     },
     {
@@ -3332,9 +3340,9 @@
         148.8,
         17.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.89273,
-      "copper_edge_to_bore_mm": 2.26773,
-      "nearest_uuid": "f1590899-cb47-4376-9f73-0c23b102fd2b"
+      "copper_edge_to_ring_or_bore_mm": 1.85914,
+      "copper_edge_to_bore_mm": 2.23414,
+      "nearest_uuid": "e771c0f5-c9b9-4c16-8d4e-29e3908d470f"
     },
     {
       "ref": "SW8",
@@ -3356,9 +3364,9 @@
         183.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.225,
-      "copper_edge_to_bore_mm": 2.225,
-      "nearest_uuid": "9605f1d7-5a93-4b9a-8e7a-6fd41145580d"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "6cca7056-6501-448f-a76e-1f9d8e747cba"
     },
     {
       "ref": "SW62",
@@ -3368,9 +3376,9 @@
         179.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.15016,
-      "copper_edge_to_bore_mm": 4.52516,
-      "nearest_uuid": "be73ce9d-4526-4c5f-bc23-b6c40d42c34f"
+      "copper_edge_to_ring_or_bore_mm": 3.75418,
+      "copper_edge_to_bore_mm": 4.12918,
+      "nearest_uuid": "da81e4a0-22c9-4bf0-b6cf-cecbff2bb1d7"
     },
     {
       "ref": "SW62",
@@ -3380,9 +3388,9 @@
         177.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "2c9c020a-0029-4930-a065-83a9bea3e983"
+      "copper_edge_to_ring_or_bore_mm": 4.42809,
+      "copper_edge_to_bore_mm": 4.804,
+      "nearest_uuid": "37aafbc0-9315-494f-8505-629e89e501d0"
     },
     {
       "ref": "SW11",
@@ -3392,9 +3400,9 @@
         202.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.2275,
-      "copper_edge_to_bore_mm": 2.2275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 1.895,
+      "copper_edge_to_bore_mm": 1.895,
+      "nearest_uuid": "359ac769-e782-4733-a3d8-c93f341e2642"
     },
     {
       "ref": "SW11",
@@ -3406,7 +3414,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 1.96,
       "copper_edge_to_bore_mm": 2.335,
-      "nearest_uuid": "a8e449b3-0924-4f26-99fb-9e14fff42385"
+      "nearest_uuid": "b1032dd6-73f8-4bbe-8cf6-cdda3f374bd7"
     },
     {
       "ref": "SW11",
@@ -3416,9 +3424,9 @@
         207.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7525,
-      "copper_edge_to_bore_mm": 4.1275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 3.42,
+      "copper_edge_to_bore_mm": 3.795,
+      "nearest_uuid": "758a5461-066c-4b17-bccb-cc8bbc608d42"
     },
     {
       "ref": "SW65",
@@ -3440,9 +3448,9 @@
         236.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.45,
-      "copper_edge_to_bore_mm": 4.825,
-      "nearest_uuid": "2c32a760-ea5e-4240-be64-e7b2e68d7c49"
+      "copper_edge_to_ring_or_bore_mm": 4.35,
+      "copper_edge_to_bore_mm": 4.725,
+      "nearest_uuid": "4b071e34-4c98-45e4-9d38-41438c120117"
     },
     {
       "ref": "SW65",
@@ -3452,9 +3460,9 @@
         234.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "2c32a760-ea5e-4240-be64-e7b2e68d7c49"
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
+      "nearest_uuid": "4b071e34-4c98-45e4-9d38-41438c120117"
     },
     {
       "ref": "SW12",
@@ -3464,9 +3472,9 @@
         221.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.2275,
-      "copper_edge_to_bore_mm": 2.2275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 1.895,
+      "copper_edge_to_bore_mm": 1.895,
+      "nearest_uuid": "359ac769-e782-4733-a3d8-c93f341e2642"
     },
     {
       "ref": "SW12",
@@ -3478,7 +3486,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 3.72,
       "copper_edge_to_bore_mm": 4.095,
-      "nearest_uuid": "585603e8-4d89-4a54-9afc-3d9bfd6cf39e"
+      "nearest_uuid": "045addc6-ebd6-4db8-b340-8187b4b0b44a"
     },
     {
       "ref": "SW12",
@@ -3488,9 +3496,9 @@
         226.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7525,
-      "copper_edge_to_bore_mm": 4.1275,
-      "nearest_uuid": "d2622c66-1714-4475-a73b-f2ed2f5857b4"
+      "copper_edge_to_ring_or_bore_mm": 3.42,
+      "copper_edge_to_bore_mm": 3.795,
+      "nearest_uuid": "758a5461-066c-4b17-bccb-cc8bbc608d42"
     },
     {
       "ref": "H7",
@@ -3500,9 +3508,9 @@
         135.5,
         78.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.73901,
-      "copper_edge_to_bore_mm": 2.73901,
-      "nearest_uuid": "5d2020f0-ce07-4e5e-affc-c70064dad7f0"
+      "copper_edge_to_ring_or_bore_mm": 3.31906,
+      "copper_edge_to_bore_mm": 3.31906,
+      "nearest_uuid": "8743db75-a97a-4118-aedc-d898cfad4bff"
     },
     {
       "ref": "SW63",
@@ -3512,9 +3520,9 @@
         202.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.225,
-      "copper_edge_to_bore_mm": 2.225,
-      "nearest_uuid": "c9cd5f2f-93d2-4eee-b1ac-7678696aed6f"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "9b5dac2c-96e0-4bfa-971b-23dabb08eac6"
     },
     {
       "ref": "SW63",
@@ -3524,9 +3532,9 @@
         198.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.0537,
-      "copper_edge_to_bore_mm": 2.4287,
-      "nearest_uuid": "ab0e7233-d920-44d0-83af-26a501d1e447"
+      "copper_edge_to_ring_or_bore_mm": 1.9537,
+      "copper_edge_to_bore_mm": 2.3287,
+      "nearest_uuid": "eb0a626e-0e3d-48e7-a316-937700b194db"
     },
     {
       "ref": "SW63",
@@ -3536,9 +3544,9 @@
         196.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "6c52eb6c-b464-4281-a8b5-18730da082e2"
+      "copper_edge_to_ring_or_bore_mm": 3.92,
+      "copper_edge_to_bore_mm": 4.295,
+      "nearest_uuid": "4182cb4e-b341-4b39-a6cb-be8f67b988f2"
     },
     {
       "ref": "H3",
@@ -3548,9 +3556,9 @@
         192.5,
         21.5
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.675,
-      "copper_edge_to_bore_mm": 2.675,
-      "nearest_uuid": "f53d2a40-c2a8-4470-bc1b-061cd0850f82"
+      "copper_edge_to_ring_or_bore_mm": 2.665,
+      "copper_edge_to_bore_mm": 2.665,
+      "nearest_uuid": "027e3ef4-291e-4f8f-9e63-694d9f5cf484"
     },
     {
       "ref": "H1",
@@ -3572,9 +3580,9 @@
         88.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "81035416-a050-4ad1-9b91-26705bb933ec"
+      "copper_edge_to_ring_or_bore_mm": 1.935,
+      "copper_edge_to_bore_mm": 1.935,
+      "nearest_uuid": "9b4d73db-8787-482d-99de-471408ea42b7"
     },
     {
       "ref": "SW5",
@@ -3596,9 +3604,9 @@
         93.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7,
-      "copper_edge_to_bore_mm": 4.075,
-      "nearest_uuid": "8969669e-f104-41fe-8eb9-329304a7d8cc"
+      "copper_edge_to_ring_or_bore_mm": 3.46,
+      "copper_edge_to_bore_mm": 3.835,
+      "nearest_uuid": "9b4d73db-8787-482d-99de-471408ea42b7"
     },
     {
       "ref": "SW15",
@@ -3620,8 +3628,8 @@
         15.8,
         36.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.56393,
-      "copper_edge_to_bore_mm": 4.93893,
+      "copper_edge_to_ring_or_bore_mm": 4.46393,
+      "copper_edge_to_bore_mm": 4.83893,
       "nearest_uuid": "6c928c3e-faee-411b-a831-ecc528f536db"
     },
     {
@@ -3632,9 +3640,9 @@
         17.9,
         31.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.46,
-      "copper_edge_to_bore_mm": 2.835,
-      "nearest_uuid": "8de85239-3e6a-437c-bcc5-69a301d40a22"
+      "copper_edge_to_ring_or_bore_mm": 1.84156,
+      "copper_edge_to_bore_mm": 2.21656,
+      "nearest_uuid": "96dccb46-c14f-40d3-92c9-18a5c7148686"
     },
     {
       "ref": "SW23",
@@ -3692,9 +3700,9 @@
         65.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.75009,
-      "copper_edge_to_bore_mm": 3.12509,
-      "nearest_uuid": "f8714878-739a-44b5-8297-631e2af8eaf0"
+      "copper_edge_to_ring_or_bore_mm": 3.04,
+      "copper_edge_to_bore_mm": 3.415,
+      "nearest_uuid": "640c09e2-098b-4d8c-a8a3-c7b8b2ab991c"
     },
     {
       "ref": "SW18",
@@ -3706,7 +3714,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 2.42482,
       "copper_edge_to_bore_mm": 2.79982,
-      "nearest_uuid": "3cb43a50-0504-4276-9180-9aadbe8f66ee"
+      "nearest_uuid": "9ac8c4d2-2183-437c-869c-638df6bed19a"
     },
     {
       "ref": "SW29",
@@ -3728,8 +3736,8 @@
         15.8,
         55.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 5.04692,
-      "copper_edge_to_bore_mm": 5.42281,
+      "copper_edge_to_ring_or_bore_mm": 4.94692,
+      "copper_edge_to_bore_mm": 5.32281,
       "nearest_uuid": "24a50ad7-c5f0-4685-b218-6b88f3c374d2"
     },
     {
@@ -3740,8 +3748,8 @@
         17.9,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.46,
-      "copper_edge_to_bore_mm": 2.835,
+      "copper_edge_to_ring_or_bore_mm": 2.36,
+      "copper_edge_to_bore_mm": 2.735,
       "nearest_uuid": "24a50ad7-c5f0-4685-b218-6b88f3c374d2"
     },
     {
@@ -3764,8 +3772,8 @@
         17.0,
         84.2
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.57523,
-      "copper_edge_to_bore_mm": 3.95075,
+      "copper_edge_to_ring_or_bore_mm": 3.47523,
+      "copper_edge_to_bore_mm": 3.85075,
       "nearest_uuid": "347c34ce-1bd1-4090-816b-69bcb890b92b"
     },
     {
@@ -3800,8 +3808,8 @@
         255.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.95849,
-      "copper_edge_to_bore_mm": 2.33349,
+      "copper_edge_to_ring_or_bore_mm": 1.83349,
+      "copper_edge_to_bore_mm": 2.20849,
       "nearest_uuid": "ff634ef3-1d05-49ba-ae11-73d39973f74e"
     },
     {
@@ -3860,9 +3868,9 @@
         164.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.125,
-      "copper_edge_to_bore_mm": 2.125,
-      "nearest_uuid": "a687640f-eba5-42d9-962a-b94ed1275d66"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "06910c6c-48a6-480f-8062-e7fc7647307c"
     },
     {
       "ref": "SW68",
@@ -3872,9 +3880,9 @@
         160.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.35,
-      "copper_edge_to_bore_mm": 3.725,
-      "nearest_uuid": "f25ec01f-4705-44e5-ae01-d3a2c1dd87cc"
+      "copper_edge_to_ring_or_bore_mm": 3.72146,
+      "copper_edge_to_bore_mm": 4.09646,
+      "nearest_uuid": "d87cd5ed-bcac-4e10-8450-4a7b5ff9f4ef"
     },
     {
       "ref": "SW68",
@@ -3884,9 +3892,9 @@
         158.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "70856fe4-e013-4cdb-8bed-53c9eceb8265"
+      "copper_edge_to_ring_or_bore_mm": 4.41682,
+      "copper_edge_to_bore_mm": 4.79269,
+      "nearest_uuid": "2e0a3c68-7ee2-4fd4-b741-e108a0c456ee"
     },
     {
       "ref": "SW50",
@@ -3896,9 +3904,9 @@
         145.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "14fb4f88-7041-4cae-b4f7-fe89314aeb33"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "a2295361-37c5-4f8b-b424-4fe1de43166f"
     },
     {
       "ref": "SW50",
@@ -3920,9 +3928,9 @@
         139.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "d2992604-e6af-43d7-9c25-8dc44d2106a3"
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
+      "nearest_uuid": "01cf4c86-1bec-46b3-a9e5-f7dcf4c19c3b"
     },
     {
       "ref": "SW47",
@@ -3946,7 +3954,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 1.81437,
       "copper_edge_to_bore_mm": 2.19023,
-      "nearest_uuid": "9bd7ae8f-3a2c-47a3-8bda-b66cc8ca26d0"
+      "nearest_uuid": "a3e58516-a9cc-48a2-9d0d-d2e1812f2e01"
     },
     {
       "ref": "SW47",
@@ -3956,8 +3964,8 @@
         82.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "5f879145-8662-4122-8849-39ea8666fc2a"
     },
     {
@@ -3968,9 +3976,9 @@
         107.0,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "6a24f4e0-f0ef-40af-bf1c-35682fb84a5d"
+      "copper_edge_to_ring_or_bore_mm": 1.955,
+      "copper_edge_to_bore_mm": 1.955,
+      "nearest_uuid": "06e7b36d-0dcd-4ac6-8173-afd3ef2f1b50"
     },
     {
       "ref": "SW34",
@@ -3982,7 +3990,7 @@
       ],
       "copper_edge_to_ring_or_bore_mm": 1.81602,
       "copper_edge_to_bore_mm": 2.19102,
-      "nearest_uuid": "a6435818-ff6c-4f7f-ae87-0f6fc8f2a699"
+      "nearest_uuid": "e612f751-44aa-4225-938c-5f25f69afdab"
     },
     {
       "ref": "SW34",
@@ -3992,8 +4000,8 @@
         101.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.86,
-      "copper_edge_to_bore_mm": 3.235,
+      "copper_edge_to_ring_or_bore_mm": 2.76,
+      "copper_edge_to_bore_mm": 3.135,
       "nearest_uuid": "0de3ced7-f35d-4ccb-91b4-869f25779696"
     },
     {
@@ -4004,9 +4012,9 @@
         107.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "13a990fd-e1cc-498b-afa0-4a353f325e1c"
+      "copper_edge_to_ring_or_bore_mm": 1.935,
+      "copper_edge_to_bore_mm": 1.935,
+      "nearest_uuid": "9b4d73db-8787-482d-99de-471408ea42b7"
     },
     {
       "ref": "SW6",
@@ -4028,8 +4036,8 @@
         112.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.03876,
-      "copper_edge_to_bore_mm": 3.41403,
+      "copper_edge_to_ring_or_bore_mm": 2.93876,
+      "copper_edge_to_bore_mm": 3.31403,
       "nearest_uuid": "5b6c2ead-ac6d-4f74-b474-092990b11a21"
     },
     {
@@ -4040,9 +4048,9 @@
         50.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.4275,
-      "copper_edge_to_bore_mm": 2.4275,
-      "nearest_uuid": "048164b7-30f4-4bd3-a54d-fc96986c0769"
+      "copper_edge_to_ring_or_bore_mm": 2.27603,
+      "copper_edge_to_bore_mm": 2.27603,
+      "nearest_uuid": "6ab1527b-e332-4242-b80a-c806b10f70a6"
     },
     {
       "ref": "SW3",
@@ -4064,8 +4072,8 @@
         55.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.7,
-      "copper_edge_to_bore_mm": 4.075,
+      "copper_edge_to_ring_or_bore_mm": 3.6,
+      "copper_edge_to_bore_mm": 3.975,
       "nearest_uuid": "0cee05f5-df4c-4655-90b3-a58588e4a718"
     },
     {
@@ -4112,9 +4120,9 @@
         31.0,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.025,
-      "copper_edge_to_bore_mm": 2.025,
-      "nearest_uuid": "0308c100-53f5-4123-a0ed-d5b3e20ea059"
+      "copper_edge_to_ring_or_bore_mm": 1.9817,
+      "copper_edge_to_bore_mm": 1.9817,
+      "nearest_uuid": "d5b1f97a-b423-4f46-a5e9-b1bec5a7e5cc"
     },
     {
       "ref": "SW44",
@@ -4136,8 +4144,8 @@
         25.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.54,
-      "copper_edge_to_bore_mm": 2.915,
+      "copper_edge_to_ring_or_bore_mm": 2.44,
+      "copper_edge_to_bore_mm": 2.815,
       "nearest_uuid": "3de2f510-717e-4ffe-8352-c1d8fb03e38c"
     },
     {
@@ -4160,9 +4168,9 @@
         255.2,
         64.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.45,
-      "copper_edge_to_bore_mm": 4.825,
-      "nearest_uuid": "3e99c84c-edcf-4bca-8ee0-df518bfe9be4"
+      "copper_edge_to_ring_or_bore_mm": 4.35,
+      "copper_edge_to_bore_mm": 4.725,
+      "nearest_uuid": "212f0732-5479-4ec0-b3e7-6d6a269747d8"
     },
     {
       "ref": "SW56",
@@ -4172,9 +4180,9 @@
         253.1,
         69.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "3e99c84c-edcf-4bca-8ee0-df518bfe9be4"
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
+      "nearest_uuid": "212f0732-5479-4ec0-b3e7-6d6a269747d8"
     },
     {
       "ref": "SW36",
@@ -4220,9 +4228,9 @@
         107.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.225,
-      "copper_edge_to_bore_mm": 2.225,
-      "nearest_uuid": "eca74933-c7b1-42da-93ab-a8e5d79c4261"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "bfcac95b-e92a-4e84-b8c4-466055df0f47"
     },
     {
       "ref": "SW61",
@@ -4232,9 +4240,9 @@
         103.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.45,
-      "copper_edge_to_bore_mm": 4.825,
-      "nearest_uuid": "88fd2a67-8f79-4cb3-9d16-fa8439740527"
+      "copper_edge_to_ring_or_bore_mm": 5.23305,
+      "copper_edge_to_bore_mm": 5.60876,
+      "nearest_uuid": "6f725684-bdd8-489c-af29-e91c3da9b5e3"
     },
     {
       "ref": "SW61",
@@ -4244,9 +4252,9 @@
         101.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
-      "nearest_uuid": "88fd2a67-8f79-4cb3-9d16-fa8439740527"
+      "copper_edge_to_ring_or_bore_mm": 4.48409,
+      "copper_edge_to_bore_mm": 4.86002,
+      "nearest_uuid": "10559386-b698-468f-9b61-4178d91a1825"
     },
     {
       "ref": "SW25",
@@ -4268,9 +4276,9 @@
         198.2,
         26.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.96339,
-      "copper_edge_to_bore_mm": 2.33931,
-      "nearest_uuid": "93cc2135-5adf-46a4-8bb3-6d769aab13dc"
+      "copper_edge_to_ring_or_bore_mm": 1.96,
+      "copper_edge_to_bore_mm": 2.335,
+      "nearest_uuid": "2c965b08-5089-4688-908e-5f76e93a4ead"
     },
     {
       "ref": "SW25",
@@ -4304,9 +4312,9 @@
         65.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 3.29206,
-      "copper_edge_to_bore_mm": 3.66706,
-      "nearest_uuid": "4e2c7e76-5a29-427e-a973-c4e42e3c6111"
+      "copper_edge_to_ring_or_bore_mm": 3.25,
+      "copper_edge_to_bore_mm": 3.625,
+      "nearest_uuid": "5bb6f111-d780-48e3-99fd-063f871f7eb3"
     },
     {
       "ref": "SW60",
@@ -4316,8 +4324,8 @@
         63.1,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.35,
-      "copper_edge_to_bore_mm": 2.725,
+      "copper_edge_to_ring_or_bore_mm": 2.25,
+      "copper_edge_to_bore_mm": 2.625,
       "nearest_uuid": "89c3c8b7-1158-446f-8ede-fc40cca73332"
     },
     {
@@ -4352,9 +4360,9 @@
         196.1,
         50.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.33997,
-      "copper_edge_to_bore_mm": 2.71497,
-      "nearest_uuid": "aae08e55-34e4-42f4-aa43-7bb1b38b8677"
+      "copper_edge_to_ring_or_bore_mm": 1.84156,
+      "copper_edge_to_bore_mm": 2.21656,
+      "nearest_uuid": "d08a4799-49e1-4e7b-8007-e6fa9736ccf0"
     }
   ],
   "connected_own_pad_departure_items": 104,
@@ -4380,13 +4388,19 @@
     ],
     "3V3-LOCAL|locator": [
       1.7505,
-      "SW34",
+      "SW6",
       "",
       2
     ],
     "GND-USB-ROOT|locator": [
       3.45,
       "SW8",
+      "",
+      2
+    ],
+    "GND-INNER-BOTTOM|locator": [
+      1.7505,
+      "SW39",
       "",
       2
     ],
@@ -4410,13 +4424,19 @@
     ],
     "3V3-LOCAL|leg": [
       1.79959,
-      "SW34",
-      "1",
+      "SW6",
+      "2",
       2
     ],
     "GND-USB-ROOT|leg": [
-      9.39798,
+      9.38749,
       "SW8",
+      "1",
+      2
+    ],
+    "GND-INNER-BOTTOM|leg": [
+      1.79959,
+      "SW39",
       "1",
       2
     ],
@@ -4439,14 +4459,20 @@
       1
     ],
     "3V3-LOCAL|mount": [
-      26.59459,
+      23.30018,
       "H2",
       "",
       2
     ],
     "GND-USB-ROOT|mount": [
-      53.05141,
+      53.04686,
       "H3",
+      "",
+      2
+    ],
+    "GND-INNER-BOTTOM|mount": [
+      2.5005,
+      "H1",
       "",
       2
     ]
@@ -4472,13 +4498,19 @@
     ],
     "3V3-LOCAL|locator": [
       1.7505,
-      "SW34",
+      "SW6",
       "",
       2
     ],
     "GND-USB-ROOT|locator": [
       3.45,
       "SW8",
+      "",
+      2
+    ],
+    "GND-INNER-BOTTOM|locator": [
+      1.7505,
+      "SW39",
       "",
       2
     ],
@@ -4502,13 +4534,19 @@
     ],
     "3V3-LOCAL|leg": [
       2.1755,
-      "SW34",
-      "1",
+      "SW6",
+      "2",
       2
     ],
     "GND-USB-ROOT|leg": [
-      9.77298,
+      9.76256,
       "SW8",
+      "1",
+      2
+    ],
+    "GND-INNER-BOTTOM|leg": [
+      2.1755,
+      "SW39",
       "1",
       2
     ],
@@ -4531,14 +4569,20 @@
       1
     ],
     "3V3-LOCAL|mount": [
-      26.59459,
+      23.30018,
       "H2",
       "",
       2
     ],
     "GND-USB-ROOT|mount": [
-      53.05141,
+      53.04686,
       "H3",
+      "",
+      2
+    ],
+    "GND-INNER-BOTTOM|mount": [
+      2.5005,
+      "H1",
       "",
       2
     ]
@@ -4547,27 +4591,27 @@
     "mount": {
       "copper_edge_to_ring_or_bore_mm": {
         "minimum": 2.53381,
-        "median": 2.73302,
-        "maximum": 3.785,
+        "median": 2.69237,
+        "maximum": 3.685,
         "count": 9
       },
       "copper_edge_to_bore_mm": {
         "minimum": 2.53381,
-        "median": 2.73302,
-        "maximum": 3.785,
+        "median": 2.69237,
+        "maximum": 3.685,
         "count": 9
       }
     },
     "locator": {
       "copper_edge_to_ring_or_bore_mm": {
         "minimum": 1.78,
-        "median": 2.225,
+        "median": 2.235,
         "maximum": 2.4275,
         "count": 68
       },
       "copper_edge_to_bore_mm": {
         "minimum": 1.78,
-        "median": 2.225,
+        "median": 2.235,
         "maximum": 2.4275,
         "count": 68
       }
@@ -4575,13 +4619,13 @@
     "leg": {
       "copper_edge_to_ring_or_bore_mm": {
         "minimum": 1.81437,
-        "median": 2.44241,
+        "median": 2.44,
         "maximum": 8.16,
         "count": 136
       },
       "copper_edge_to_bore_mm": {
         "minimum": 2.19023,
-        "median": 2.81741,
+        "median": 2.815,
         "maximum": 8.535,
         "count": 136
       }
