@@ -1,8 +1,8 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "d2e6520655df9f5a6818b57e9ac749116abe6e5f082aa382b366b99840331347",
-    "Atelier65-PCB-fabrication.zip": "cafaf2c24f13f05a2e0faac780b5d9b13bb08f3ae013d15918e20238230e3d23",
-    "Atelier65-PCB-assembly.zip": "af8cc8914c48b5e1982e3c4777555ce9e0532ba57fbb1379a6f086cbbc5683c5",
+    "Atelier65-F446-1k.kicad_pcb": "c179201ac14cc9e498c6d39d5d269edd2ee8f0d40d83b49045171671bfa64bc9",
+    "Atelier65-PCB-fabrication.zip": "bf37ad3c963e4f2bfa235f035464cbdce8e332db1938193a155f473dbea819f4",
+    "Atelier65-PCB-assembly.zip": "6a17efa3b9fcfc1b625d190d25215618ade2fc732bf6988413646d950ac65449",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
     "purchasing.csv": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
@@ -93,7 +93,7 @@
         "Copper,L1,Top": 7678,
         "Copper,L2,Inr": 37362,
         "Copper,L3,Inr": 56892,
-        "Copper,L4,Bot": 52011,
+        "Copper,L4,Bot": 51997,
         "Legend,Bot": 13,
         "Legend,Top": 2043,
         "Paste,Top": 1110,

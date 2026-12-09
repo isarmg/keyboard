@@ -1,0 +1,20 @@
+{
+  "base_commit": "e3cfc330cf14132b1c522c1643086d8db6267b25",
+  "net": "USB_VBUS_SENSE",
+  "before": {
+    "length_mm": 13.92789,
+    "segments": 10,
+    "vias": 3
+  },
+  "after": {
+    "length_mm": 9.0379,
+    "segments": 9,
+    "vias": 3
+  },
+  "footprint_placements_unchanged": 269,
+  "drills_unchanged": 723,
+  "front_copper_unchanged": true,
+  "back_soldermask_unchanged": true,
+  "back_exposed_copper_symmetric_difference_mm2": 0.0,
+  "placement_and_bom_archive_match": true
+}
