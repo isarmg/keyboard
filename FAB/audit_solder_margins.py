@@ -106,6 +106,9 @@ def report(board_file, archive_file, extra_refs=()):
                             {key: row[key] for key in keys if key in row}
                             for row in observed if row[metric] == lowest]
                 summary["shared_openings"] = [row for row in rows if "shared_opening" in row]
+                selected = [row for row in rows if row["pad"].split(".", 1)[0] in extra_refs]
+                if selected:
+                    summary["requested_sites"] = selected
                 side[group] = summary
             sides[face] = side
 

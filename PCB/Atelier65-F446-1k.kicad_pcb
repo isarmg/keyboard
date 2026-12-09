@@ -21479,7 +21479,7 @@
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "7c6d32c3-05a6-4aef-8bad-075489c48ae0")
-		(at 259.5 82.5 180)
+		(at 261.95 81.5 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R166"
@@ -53200,6 +53200,14 @@
 		(uuid "49a488c7-eeaa-4c12-b24a-7705f7190436")
 	)
 	(segment
+		(start 255.68 79.19)
+		(end 259.13 79.19)
+		(width 0.45)
+		(layer "F.Cu")
+		(net "LED_5V_SW")
+		(uuid "4a421153-7787-4d1e-9ceb-61ca738daf06")
+	)
+	(segment
 		(start 230.65 90.69)
 		(end 230.65 81.25)
 		(width 0.45)
@@ -53606,6 +53614,14 @@
 		(layer "F.Cu")
 		(net "LED_5V_SW")
 		(uuid "672084d6-4596-4c23-9d66-ae4e3e2eff05")
+	)
+	(segment
+		(start 259.13 79.19)
+		(end 261.44 81.5)
+		(width 0.45)
+		(layer "F.Cu")
+		(net "LED_5V_SW")
+		(uuid "6798c359-c8bf-4a31-9819-846ceb6d2e26")
 	)
 	(segment
 		(start 161.41 5.9)
@@ -55726,14 +55742,6 @@
 		(layer "F.Cu")
 		(net "LED_5V_SW")
 		(uuid "fdafc1d2-0290-4aa9-811c-25b168a957e5")
-	)
-	(segment
-		(start 258.99 82.5)
-		(end 255.68 79.19)
-		(width 0.45)
-		(layer "F.Cu")
-		(net "LED_5V_SW")
-		(uuid "ff634ef3-1d05-49ba-ae11-73d39973f74e")
 	)
 	(segment
 		(start 208.36 6)
@@ -70756,20 +70764,20 @@
 		(uuid "d64b7bbe-b80a-4442-a647-339dbdf3fa5b")
 	)
 	(segment
-		(start 263.93 86.42)
-		(end 260.01 82.5)
+		(start 262.459999 81.5)
+		(end 263.93 82.97)
 		(width 0.13)
 		(layer "F.Cu")
 		(net "KEY_LED_A_66")
-		(uuid "07ed8f6a-6403-4f4e-b4ac-55fdba67ae79")
+		(uuid "170fe9a6-aebb-4f2d-9261-1ed1a1016728")
 	)
 	(segment
-		(start 263.93 87.2125)
-		(end 263.93 86.42)
+		(start 263.93 82.97)
+		(end 263.93 87.2125)
 		(width 0.13)
 		(layer "F.Cu")
 		(net "KEY_LED_A_66")
-		(uuid "62ac1ae1-829e-4575-8233-c293cce13fd4")
+		(uuid "c7dca188-b990-41f2-b9a4-18d7a539c3e7")
 	)
 	(segment
 		(start 129.9847 40.6)

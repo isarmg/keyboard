@@ -1,0 +1,291 @@
+{
+  "basis": "Nominal boundary-to-boundary distances in mm; hole openings use native pad mask polygons. Mechanical distances use the purchased body envelopes, 0.05 mm assembly allowance and the restored upper and base STEP solids. Solder fillets and assembly tolerances are not modelled.",
+  "shell_sha256": {
+    "upper": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223",
+    "base": "383e0d7f0fb042fa175d8994093c84a7a9627c9e00320f6243cee57ec87a555c"
+  },
+  "before": {
+    "board_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
+    "r166_pcb_xy_mm_deg": [
+      259.5,
+      82.5,
+      180.0
+    ],
+    "r166_package_and_lands_to_holes": {
+      "leg": {
+        "drill_wall_mm": 2.93311,
+        "hole": [
+          "SW66",
+          "1"
+        ],
+        "opening_mm": 2.55811,
+        "land": [
+          "SW66",
+          "1"
+        ]
+      },
+      "locator": {
+        "drill_wall_mm": 2.68,
+        "hole": [
+          "SW66",
+          ""
+        ]
+      },
+      "mount": {
+        "drill_wall_mm": 8.96708,
+        "hole": [
+          "H9",
+          ""
+        ]
+      },
+      "usb": {
+        "drill_wall_mm": 137.38239,
+        "hole": [
+          "J1",
+          "SH2"
+        ],
+        "opening_mm": 137.20683,
+        "land": [
+          "J1",
+          "SH2"
+        ]
+      },
+      "usb_guide": {
+        "drill_wall_mm": 138.91729,
+        "hole": [
+          "J1",
+          ""
+        ],
+        "opening_mm": 138.79687,
+        "land": [
+          "J1",
+          ""
+        ]
+      }
+    },
+    "r166_to_another_footprint_mask_opening": {
+      "mm": 2.55811,
+      "pad": [
+        "SW66",
+        "1"
+      ]
+    },
+    "r166_between_own_mask_openings_mm": 0.48,
+    "r166_to_its_emitter_package_and_lands_mm": 5.21362,
+    "r166_installed": {
+      "upper": {
+        "gap_mm": 1.825,
+        "overlap_mm3": 0
+      },
+      "base": {
+        "gap_mm": 1.4,
+        "overlap_mm3": 0
+      },
+      "nearest_switch": {
+        "item": "SW66",
+        "mm": 1.75
+      },
+      "nearest_other_smt": {
+        "item": "LED166",
+        "mm": 5.57473
+      },
+      "usb_mm": 137.73004
+    },
+    "trace_or_via_edge_to_holes": {
+      "KEY_LED_A_66": {
+        "leg": {
+          "drill_wall_mm": 4.17092,
+          "hole": [
+            "SW66",
+            "1"
+          ],
+          "opening_mm": 3.79544,
+          "land": [
+            "SW66",
+            "1"
+          ]
+        },
+        "locator": {
+          "drill_wall_mm": 2.03827,
+          "hole": [
+            "SW66",
+            ""
+          ]
+        },
+        "mount": {
+          "drill_wall_mm": 10.18045,
+          "hole": [
+            "H9",
+            ""
+          ]
+        },
+        "usb": {
+          "drill_wall_mm": 138.53595,
+          "hole": [
+            "J1",
+            "SH2"
+          ],
+          "opening_mm": 138.36045,
+          "land": [
+            "J1",
+            "SH2"
+          ]
+        },
+        "usb_guide": {
+          "drill_wall_mm": 140.07232,
+          "hole": [
+            "J1",
+            ""
+          ],
+          "opening_mm": 139.95196,
+          "land": [
+            "J1",
+            ""
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "board_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+    "r166_pcb_xy_mm_deg": [
+      261.95,
+      81.5,
+      180.0
+    ],
+    "r166_package_and_lands_to_holes": {
+      "leg": {
+        "drill_wall_mm": 5.50909,
+        "hole": [
+          "SW66",
+          "1"
+        ],
+        "opening_mm": 5.13318,
+        "land": [
+          "SW66",
+          "1"
+        ]
+      },
+      "locator": {
+        "drill_wall_mm": 4.0869,
+        "hole": [
+          "SW66",
+          ""
+        ]
+      },
+      "mount": {
+        "drill_wall_mm": 11.00019,
+        "hole": [
+          "H9",
+          ""
+        ]
+      },
+      "usb": {
+        "drill_wall_mm": 138.97142,
+        "hole": [
+          "J1",
+          "SH2"
+        ],
+        "opening_mm": 138.7962,
+        "land": [
+          "J1",
+          "SH2"
+        ]
+      },
+      "usb_guide": {
+        "drill_wall_mm": 140.51337,
+        "hole": [
+          "J1",
+          ""
+        ],
+        "opening_mm": 140.39326,
+        "land": [
+          "J1",
+          ""
+        ]
+      }
+    },
+    "r166_to_another_footprint_mask_opening": {
+      "mm": 5.0623,
+      "pad": [
+        "LED166",
+        "2"
+      ]
+    },
+    "r166_between_own_mask_openings_mm": 0.48,
+    "r166_to_its_emitter_package_and_lands_mm": 5.0623,
+    "r166_installed": {
+      "upper": {
+        "gap_mm": 0.825,
+        "overlap_mm3": 0
+      },
+      "base": {
+        "gap_mm": 1.4,
+        "overlap_mm3": 0
+      },
+      "nearest_switch": {
+        "item": "SW66",
+        "mm": 1.75
+      },
+      "nearest_other_smt": {
+        "item": "LED166",
+        "mm": 5.46815
+      },
+      "usb_mm": 139.3198
+    },
+    "trace_or_via_edge_to_holes": {
+      "KEY_LED_A_66": {
+        "leg": {
+          "drill_wall_mm": 6.74834,
+          "hole": [
+            "SW66",
+            "1"
+          ],
+          "opening_mm": 6.37253,
+          "land": [
+            "SW66",
+            "1"
+          ]
+        },
+        "locator": {
+          "drill_wall_mm": 2.4275,
+          "hole": [
+            "SW66",
+            ""
+          ]
+        },
+        "mount": {
+          "drill_wall_mm": 12.23769,
+          "hole": [
+            "H9",
+            ""
+          ]
+        },
+        "usb": {
+          "drill_wall_mm": 140.13169,
+          "hole": [
+            "J1",
+            "SH2"
+          ],
+          "opening_mm": 139.95656,
+          "land": [
+            "J1",
+            "SH2"
+          ]
+        },
+        "usb_guide": {
+          "drill_wall_mm": 141.67507,
+          "hole": [
+            "J1",
+            ""
+          ],
+          "opening_mm": 141.55503,
+          "land": [
+            "J1",
+            ""
+          ]
+        }
+      }
+    }
+  }
+}

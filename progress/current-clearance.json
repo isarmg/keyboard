@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
+  "pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
   "units": "mm",
   "surface_geometry": "Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and plated shield anchors. Unnumbered plated alignment rings on J1 are electrically isolated. Mechanical CAD measures the shield.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
@@ -101,12 +101,17 @@
   "usb_slots": 4,
   "usb_plated_guides": 2,
   "led_to_own_resistor": {
-    "minimum": 5.11683,
+    "minimum": 5.0623,
     "median": 5.42249,
     "maximum": 11.25295,
     "count": 70
   },
   "led_resistor_by_key": [
+    [
+      5.0623,
+      "LED166",
+      "R166"
+    ],
     [
       5.11683,
       "LED137",
@@ -136,11 +141,6 @@
       5.17433,
       "LED161",
       "R161"
-    ],
-    [
-      5.21362,
-      "LED166",
-      "R166"
     ],
     [
       5.23444,
@@ -484,14 +484,6 @@
       "leg"
     ],
     [
-      2.55811,
-      2.93311,
-      "R166",
-      "SW66",
-      "1",
-      "leg"
-    ],
-    [
       2.8157,
       3.19073,
       "U1",
@@ -824,6 +816,14 @@
       5.50826,
       "LED1",
       "SW30",
+      "1",
+      "leg"
+    ],
+    [
+      5.13318,
+      5.50909,
+      "R166",
+      "SW66",
       "1",
       "leg"
     ],
@@ -1312,14 +1312,6 @@
       7.08094,
       "R154",
       "SW54",
-      "2",
-      "leg"
-    ],
-    [
-      6.7224,
-      7.09832,
-      "R166",
-      "SW66",
       "2",
       "leg"
     ],
@@ -3983,9 +3975,9 @@
         259.0,
         88.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.03827,
-      "copper_edge_to_bore_mm": 2.03827,
-      "nearest_uuid": "07ed8f6a-6403-4f4e-b4ac-55fdba67ae79"
+      "copper_edge_to_ring_or_bore_mm": 2.4275,
+      "copper_edge_to_bore_mm": 2.4275,
+      "nearest_uuid": "c1cfd17e-22a8-4732-923f-c1048ca98922"
     },
     {
       "ref": "SW66",
@@ -3995,9 +3987,9 @@
         255.2,
         83.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.83349,
-      "copper_edge_to_bore_mm": 2.20849,
-      "nearest_uuid": "ff634ef3-1d05-49ba-ae11-73d39973f74e"
+      "copper_edge_to_ring_or_bore_mm": 2.63921,
+      "copper_edge_to_bore_mm": 3.01512,
+      "nearest_uuid": "4a421153-7787-4d1e-9ceb-61ca738daf06"
     },
     {
       "ref": "SW66",
@@ -4924,13 +4916,13 @@
     "locator": {
       "copper_edge_to_ring_or_bore_mm": {
         "minimum": 1.76917,
-        "median": 2.03991,
+        "median": 2.08328,
         "maximum": 2.4275,
         "count": 70
       },
       "copper_edge_to_bore_mm": {
         "minimum": 1.76917,
-        "median": 2.03991,
+        "median": 2.08328,
         "maximum": 2.4275,
         "count": 70
       }

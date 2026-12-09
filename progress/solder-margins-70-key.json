@@ -1,7 +1,7 @@
 {
   "before": {
-    "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
-    "fabrication_zip_sha256": "4fd8df6858f5dc8becde7cb0f509200779d5df35ccd158d910cd240a78fb82c3",
+    "pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
+    "fabrication_zip_sha256": "be56d3da6f8f426e5af49ee20bc7ae76f5b5179a1b156f58439007f7ec59459d",
     "units": "mm",
     "method": "External-layer Gerber and physical drill geometry. The drill-to-copper metric excludes the local island connected to the plated barrel; isolated islands could share a net through a different layer. Mask web is distance between finished artwork openings, not a measured manufactured part. Distances deduct twice the arc discretization bound.",
     "layers": {
@@ -34,7 +34,17 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.slot-1",
+              "drill_to_other_local_copper_mm": 1.98851,
+              "mask_web_mm": 1.98851,
+              "neighbor": [
+                "LED166.1"
+              ]
+            }
+          ]
         },
         "switch_leads": {
           "sites": 140,
@@ -53,26 +63,60 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.1",
+              "drill_to_other_local_copper_mm": 2.20749,
+              "mask_web_mm": 2.55818,
+              "neighbor": [
+                "R166.2"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "drill_to_other_local_copper_mm": 3.84738,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            }
+          ]
         },
         "changed_smt": {
           "sites": 2,
           "mask_web_mm": 0.479,
           "mask_web_mm_limiting": [
             {
-              "pad": "R137.1",
+              "pad": "R166.1",
               "neighbor": [
-                "R137.2"
+                "R166.2"
               ]
             },
             {
-              "pad": "R137.2",
+              "pad": "R166.2",
               "neighbor": [
-                "R137.1"
+                "R166.1"
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "R166.1",
+              "mask_web_mm": 0.479,
+              "neighbor": [
+                "R166.2"
+              ]
+            },
+            {
+              "pad": "R166.2",
+              "mask_web_mm": 0.479,
+              "neighbor": [
+                "R166.1"
+              ]
+            }
+          ]
         },
         "usb_c": {
           "sites": 18,
@@ -193,7 +237,17 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.slot-1",
+              "drill_to_other_local_copper_mm": 1.7495,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.2"
+              ]
+            }
+          ]
         },
         "switch_leads": {
           "sites": 140,
@@ -839,7 +893,25 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.1",
+              "drill_to_other_local_copper_mm": 2.1745,
+              "mask_web_mm": 2.80479,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "drill_to_other_local_copper_mm": 3.84738,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            }
+          ]
         },
         "usb_c": {
           "sites": 6,
@@ -948,8 +1020,8 @@
     }
   },
   "after": {
-    "pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
-    "fabrication_zip_sha256": "be56d3da6f8f426e5af49ee20bc7ae76f5b5179a1b156f58439007f7ec59459d",
+    "pcb_sha256": "853bfa10a4095478920574fc9f049f6443d79c42c6b003164fe71186ba228958",
+    "fabrication_zip_sha256": "8234d7996de9b477e06701ae4b3998573b881ca54b052730f4e6711efba661bf",
     "units": "mm",
     "method": "External-layer Gerber and physical drill geometry. The drill-to-copper metric excludes the local island connected to the plated barrel; isolated islands could share a net through a different layer. Mask web is distance between finished artwork openings, not a measured manufactured part. Distances deduct twice the arc discretization bound.",
     "layers": {
@@ -982,7 +1054,17 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.slot-1",
+              "drill_to_other_local_copper_mm": 1.98851,
+              "mask_web_mm": 1.98851,
+              "neighbor": [
+                "LED166.1"
+              ]
+            }
+          ]
         },
         "switch_leads": {
           "sites": 140,
@@ -1001,26 +1083,60 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.1",
+              "drill_to_other_local_copper_mm": 3.01449,
+              "mask_web_mm": 2.80479,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "drill_to_other_local_copper_mm": 3.84738,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            }
+          ]
         },
         "changed_smt": {
           "sites": 2,
           "mask_web_mm": 0.479,
           "mask_web_mm_limiting": [
             {
-              "pad": "R137.1",
+              "pad": "R166.1",
               "neighbor": [
-                "R137.2"
+                "R166.2"
               ]
             },
             {
-              "pad": "R137.2",
+              "pad": "R166.2",
               "neighbor": [
-                "R137.1"
+                "R166.1"
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "R166.1",
+              "mask_web_mm": 0.479,
+              "neighbor": [
+                "R166.2"
+              ]
+            },
+            {
+              "pad": "R166.2",
+              "mask_web_mm": 0.479,
+              "neighbor": [
+                "R166.1"
+              ]
+            }
+          ]
         },
         "usb_c": {
           "sites": 18,
@@ -1141,7 +1257,17 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.slot-1",
+              "drill_to_other_local_copper_mm": 1.7495,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.2"
+              ]
+            }
+          ]
         },
         "switch_leads": {
           "sites": 140,
@@ -1787,7 +1913,25 @@
               ]
             }
           ],
-          "shared_openings": []
+          "shared_openings": [],
+          "requested_sites": [
+            {
+              "pad": "SW66.1",
+              "drill_to_other_local_copper_mm": 2.1745,
+              "mask_web_mm": 2.80479,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "drill_to_other_local_copper_mm": 3.84738,
+              "mask_web_mm": 2.424,
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            }
+          ]
         },
         "usb_c": {
           "sites": 6,

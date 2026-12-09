@@ -4,26 +4,30 @@
 
 在提供 KiCad Python 和 Shapely 2 的环境中运行 `python3 progress/tools/audit_copper.py`，可从原生板重新测量 140 个轴脚的焊环、孔壁至布线铜边的最近距离，逐孔计算布线过孔与轴脚的钻孔净距，并将四条 USB 数据线投影到相邻地铜实际填充区。使用 `--reference-board 旧版.kicad_pcb` 可同时比较两个版本的 USB 铜线和过孔。两个测量文件均记录输入板的 SHA-256。[铜线及钻孔净距](current-clearance.json) · [USB 地铜投影](current-usb-reference.json)
 
-本轮以 `6b90d51` 的完整 70 键主板为基准，只调 R137 和第 21、37 键背光支线。R137 平移后直接接原 5 V 馈线，并转向让出 SW37 的手焊空间。四条 USB 数据线、两条晶振线和其余 268 个封装未动。[逐网布线对比](production-routing.json) · [焊接空间与机壳距离](backlight-setback.json)
+## 右下角 SW66 的手焊空间
 
-| 完整板 / 局部最小净距 | 修改前 | 修改后 |
+对照 `cc5f015`，只移动 R166，并重走它两侧的正面铜线。R166 的角度仍为 180°，0.45 mm 供电从孔的外侧接入。全板新增 2.021 mm 走线，没有增加过孔。四条 USB 数据线、两条晶振线和其余 268 个封装未动。[逐网比较](production-routing.json) · [R166 与焊环、机壳的距离](r166-setback.json)
+
+| 名义边到边距离（mm） | 原板 | 本板 |
 | --- | ---: | ---: |
-| 走线总长 / 贯通过孔 | 9,236.268 mm / 480 | 9,231.323 mm / 479 |
-| R137 本体及焊盘至最近轴脚阻焊开窗 | 3.548 mm | 6.528 mm |
-| 第 37 键背光支线至最近轴脚开窗 | 4.780 mm | 5.548 mm |
-| 第 21 键背光支线至最近轴脚开窗 / 本支线贯通过孔 | 3.181 mm / 6 | 3.181 mm / 5 |
-| R137 至最近无焊盘轴定位孔壁 | 3.463 mm | 2.200 mm |
-| R137 自身两焊盘开窗之间的阻焊桥 | 0.480 mm | 0.480 mm |
+| SW66 信号脚开窗至 R166 本体 / 焊盘的最近边 | 2.558 | 5.133 |
+| SW66 信号脚开窗至任意异网走线或过孔铜边 | 1.833 | 2.639 |
+| SW66 信号脚孔壁至任意异网走线或过孔铜边 | 2.208 | 3.015 |
+| SW66 中心定位孔壁至走线或过孔铜边 | 2.038 | 2.428 |
+| R166 与 LED166 的净距（按最大本体和焊盘外缘） | 5.214 | 5.062 |
+| R166 本体至上壳最近侧壁 | 1.825 | 0.825 |
 
-全长按同网、同层铜线中心线计；阻焊开窗、孔壁、封装分别测边到边距离。R137 与原上壳的标称间隙由 1.475 增至 1.595 mm，下壳为 1.400 mm；两处均无实体交叠。桥连与背面锡峰仍需用首件焊接验证。
+其余固定孔的布线净距均未减小。R166 与底壳、最近轴体的名义距离仍分别为 1.400、1.750 mm。机壳为冻结的上下壳实体；阻焊开窗来自图档，锡峰或实际桥连需用首件检查。[Gerber 阻焊核对](SOLDER-MARGINS.md)
 
 在具备 KiCad 10、Shapely 2 与 CadQuery 的环境复算：
 
 ```bash
-git show 6b90d51:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
+git show cc5f015:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
 python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.kicad_pcb --routing-report
-python3 progress/tools/backlight_setback.py --reference-board /tmp/atelier65-before.kicad_pcb
+python3 progress/tools/backlight_setback.py --reference-board /tmp/atelier65-before.kicad_pcb --resistor R166 --net KEY_LED_A_66 --output progress/r166-setback.json
 ```
+
+前一轮将 R137 移离 SW37 并简化第 21、37 键背光支线。[当次测量](backlight-setback.json) · [逐网比较原件](https://github.com/isarmg/keyboard/blob/cc5f0151476c7f32d87454cf61aab19b1c404566/progress/production-routing.json)
 
 此前更换 USB-C 母座的[逐网对比记录](https://github.com/isarmg/keyboard/blob/6b90d514e7a83e38be80cc3145bc0abe35845020/progress/production-routing.json)保留在原提交。
 

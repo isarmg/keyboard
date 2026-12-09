@@ -1,4 +1,4 @@
-"""Compare the two changed backlight branches and the R137 envelope against the unchanged enclosure."""
+"""Compare a backlight resistor and its branch routing against fixed holes and the enclosure."""
 import argparse
 from hashlib import sha256
 import json
@@ -54,27 +54,29 @@ def hole_gaps(data, geometries):
     return result
 
 
-def review(data, board_file, model_dir, shells):
+def review(data, board_file, model_dir, shells, resistor, nets):
+    key = resistor.lower()
+    emitter = "LED" + resistor[1:]
     native = k.LoadBoard(str(board_file))
     packages, switches = footprint_solids(native)
-    shape = packages.pop("R137")
+    shape = packages.pop(resistor)
     rect = shape.BoundingBox()
     usb = cq.Compound.makeCompound([part for _, part in located_usb_parts(
         native.FindFootprintByReference("J1"), model_dir / board_file.name)])
-    part = data["parts"]["R137"]
+    part = data["parts"][resistor]
     mask = union_all([poly(p["mask"]) for p in part["pads"]])
     other = min((mask.distance(poly(p["mask"])), name, p["num"])
-                for name, comp in data["parts"].items() if name != "R137"
+                for name, comp in data["parts"].items() if name != resistor
                 for p in comp["pads"] if p["mask"])
     return {"board_sha256": data["hash"],
-            "r137_pcb_xy_mm_deg": [*part["at"], part["angle"]],
-            "r137_package_and_lands_to_holes": hole_gaps(data, [(physical(part), 0)]),
-            "r137_to_another_footprint_mask_opening": {"mm": round(other[0], 5), "pad": [*other[1:]]},
-            "r137_between_own_mask_openings_mm": round(poly(part["pads"][0]["mask"]).distance(
+            f"{key}_pcb_xy_mm_deg": [*part["at"], part["angle"]],
+            f"{key}_package_and_lands_to_holes": hole_gaps(data, [(physical(part), 0)]),
+            f"{key}_to_another_footprint_mask_opening": {"mm": round(other[0], 5), "pad": [*other[1:]]},
+            f"{key}_between_own_mask_openings_mm": round(poly(part["pads"][0]["mask"]).distance(
                 poly(part["pads"][1]["mask"])), 5),
-            "r137_to_its_emitter_package_and_lands_mm": round(
-                physical(part).distance(physical(data["parts"]["LED137"])), 5),
-            "r137_installed": {**{name: {"gap_mm": skin.distance(shape, rect),
+            f"{key}_to_its_emitter_package_and_lands_mm": round(
+                physical(part).distance(physical(data["parts"][emitter])), 5),
+            f"{key}_installed": {**{name: {"gap_mm": skin.distance(shape, rect),
                                          "overlap_mm3": round(intersection_volume(shape, solid), 7)}
                                  for name, (solid, skin) in shells.items()},
                                "nearest_switch": nearest_part(shape, switches),
@@ -82,7 +84,7 @@ def review(data, board_file, model_dir, shells):
                                "usb_mm": round(shape.distance(usb), 5)},
             "trace_or_via_edge_to_holes": {net: hole_gaps(data, [(axis(t["a"], t["b"]), t["w"] / 2)
                                             for t in data["tracks"] if t["net"] == net])
-                                          for net in ("KEY_LED_A_21", "KEY_LED_A_37")}}
+                                          for net in nets}}
 
 
 def main():
@@ -90,6 +92,8 @@ def main():
     p.add_argument("--reference-board", required=True, type=Path)
     p.add_argument("--board", type=Path, default=ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
     p.add_argument("--output", type=Path, default=ROOT / "progress/backlight-setback.json")
+    p.add_argument("--resistor", default="R137", help="Reference of the backlight resistor to check.")
+    p.add_argument("--net", action="append", help="Anode branch(es) to measure (default: historically reviewed branches 21/37).")
     args = p.parse_args()
     files = {name: ROOT / f"MECHANICAL/STP/ATELIER65_{name.upper()}.stp" for name in ("upper", "base")}
     shells = {name: (solid, Skin(solid)) for name, file in files.items() for solid in [load_shape(file)]}
@@ -100,7 +104,8 @@ def main():
     with TemporaryDirectory() as temp:
         for label, path in (("before", args.reference_board), ("after", args.board)):
             info = geometry(path, Path(temp) / f"{label}.json")
-            result[label] = review(info, path, args.board.resolve().parent, shells)
+            result[label] = review(info, path, args.board.resolve().parent, shells, args.resistor,
+                                   args.net or ("KEY_LED_A_21", "KEY_LED_A_37"))
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
 
 
