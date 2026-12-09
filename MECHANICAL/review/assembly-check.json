@@ -23,5 +23,63 @@
   "c6_to_installed_upper_mm": 1.375682,
   "geometry_scope": "Nominal package envelopes and public-drawing USB connector. The port assembly rises vertically into the upper pocket with the base removed.",
   "assembly_path": "Vertical from the underside at final X/Y. Install the base afterwards.",
-  "connector_reference": "HK-TYCF-J7C-0165B, manufacturer A0-06-002-A/0"
+  "connector_reference": "HK-TYCF-J7C-0165B, manufacturer A0-06-002-A/0",
+  "reopened_step_files": {
+    "Bare-PCB": {
+      "solids": 1,
+      "extents_mm": [
+        260.6,
+        89.2,
+        0.8
+      ],
+      "sha256": "72c51e4129e64fb6d9d98941c28ca9e6cbc1a86926f6e2ab0c471623c76c9fd8"
+    },
+    "Populated-PCB": {
+      "solids": 211,
+      "extents_mm": [
+        260.6,
+        92.9,
+        5.12
+      ],
+      "sha256": "d12fb5b36236695040517e1f493634ef03cf480c4cbf266870a8fcf27fc93fc3"
+    },
+    "Assembly": {
+      "solids": 689,
+      "extents_mm": [
+        268.0,
+        97.0,
+        14.9
+      ],
+      "sha256": "3173f3322cf545ccc4bd6f50de8570ad925ea58e55057196ed8e623329c3d96a"
+    }
+  },
+  "minimum_smt_or_port_envelope_to_switch_model": {
+    "mm": 0.2,
+    "component": "C2",
+    "switch": "SW21"
+  },
+  "minimum_retainer_to_switch_mm": 0.325,
+  "port_to_pcb_intersection_mm3": {
+    "J1_shell": 0,
+    "J1_fork_left": 0,
+    "J1_fork_right": 0,
+    "J1_insert": 0,
+    "J1_tongue": 0,
+    "J1_contacts": 0,
+    "J1_retainer": 0
+  },
+  "usb_section_x_mm": 135.5,
+  "side_cutaway": {
+    "image": "Atelier65-side-cutaway.png",
+    "image_sha256": "32522a5d68a392c378518a38bcba44ae81256ddd7bdf5ce29b58dcd85432210e",
+    "source_assembly_sha256": "3173f3322cf545ccc4bd6f50de8570ad925ea58e55057196ed8e623329c3d96a",
+    "section_x_mm": 145.0,
+    "switches_on_section": [
+      "SW8",
+      "SW22",
+      "SW36",
+      "SW50",
+      "SW67"
+    ]
+  }
 }

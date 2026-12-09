@@ -10,6 +10,6 @@ KiCad 10.0.8 全板报告 0 个错误、0 个未连接，保留 185 个封装庭
 
 ## 整机侧剖
 
-上一版整机侧剖沿 X=145.00 mm 穿过五排轴体中心，可见上下壳、主板、轴体、轴心和键帽。当前 USB 接口见上图，完整装配几何见本版 STEP。[整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
+整机 STEP 沿 X=145.00 mm 剖开，切面穿过五排按键的轴心。银灰色为上下壳的加工截面，米白色为键帽，琥珀色为轴壳，青绿色为轴心，深绿色板面的黄褐色截面为主板基材。轴体、键帽和贴装器件采用标称装配几何。[整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
 
-![上一版五排按键的整机 CAD 侧剖](https://raw.githubusercontent.com/isarmg/keyboard/54277c7a035daefdf9e7011b3c508101edadaede/MECHANICAL/review/Atelier65-side-cutaway.png)
+![穿过五排按键轴心的整机 CAD 侧剖](MECHANICAL/review/Atelier65-side-cutaway.png)

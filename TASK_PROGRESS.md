@@ -3,9 +3,9 @@
 ## 当前主板和机壳
 
 - J1 改用虹康 HK-TYCF-J7C-0165B 裸母座，直接夹焊在 0.80 mm 键盘主板边缘。14 个电气端子使用 9 个焊盘位置，另有两个位于引脚侧的后伸接地固定耳。机壳上下两半捕获固定套外肩，USB 金属口面与后壁的设计偏差为 0.00 mm，首件验收为 ±0.10 mm。[厂家尺寸、焊盘和装配工序](MECHANICAL/USB/README.md) · [接口 CAD 剖面及两个根部固定耳](MECHANICAL/review/Atelier65-USB-port-section.png)
-- KiCad 10.0.8 检查四层主板，结果为 0 项错误、0 项未连接、0 项走线末端警告。仍有 185 项封装庭院投影警告。68 个按键、68 个独立背光、轴位和机壳固定孔已按基准核对。[KiCad DRC](PCB/drc.json) · [板级校验](PCB/verification.json) · [孔与布线净距](progress/current-clearance.json)
+- 使用 KiCad 10.0.8 和同版官方封装库检查四层主板，结果为 0 项错误、0 项未连接、0 项走线末端警告。仍有 185 项封装庭院投影警告。68 个按键、68 个独立背光、轴位和机壳固定孔已按基准核对。[KiCad DRC](PCB/drc.json) · [板级校验](PCB/verification.json) · [孔与布线净距](progress/current-clearance.json)
 - USB D+ 和 D− 主线分别为 6.325 mm 和 6.178 mm，均全程位于相邻内层地铜上方。接口分支在换层和焊盘避空附近的投影缺口已按层列出。[USB 地参考测量](progress/current-usb-reference.json)
-- 已导出机壳、固定套、裸板、贴装板和整机 STEP。按标称几何复核了主板从底面装入、底壳合拢、固定套挡肩定位，以及插头正反两个方向的壳体间隙。[整机装配校验](MECHANICAL/review/assembly-check.json) · [接口校验](MECHANICAL/review/USB-port-check.json) · [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
+- 已导出机壳、固定套、裸板、贴装板和整机 STEP。按标称几何复核了主板从底面装入、底壳合拢、固定套挡肩定位，以及插头正反两个方向的壳体间隙。重新读入整机 STEP 后，固定套到最近轴体的标称间隙为 0.325 mm。[整机装配校验](MECHANICAL/review/assembly-check.json) · [接口校验](MECHANICAL/review/USB-port-check.json) · [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
 
 ## 首件交付
 
