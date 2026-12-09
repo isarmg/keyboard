@@ -8,6 +8,7 @@ from .inspection.installation import (ANGLE_ERROR, BOARD_REGISTRATION, BOARD_THI
                                       STATIONS, board_boxes, fixture_poses, obround,
                                       shell_clearance, swept_box)
 from .inspection.geometry import rounded_rectangle
+from .inspection.usb_mount import mounting_ears, rear_wall_sections
 from .model.components import box
 from .inspection.files import AssemblyFiles, inspect_cli
 from .verify_assembly import (INTERFERENCE_LIMIT, compound, digest,
@@ -50,11 +51,13 @@ def measure(files=AssemblyFiles()):
     for name,pair in local_checks.items():
         record(name,pair)
     measured = {'width': size.xlen,'height':size.zlen, 'y':face_y}
-    plane = cq.Workplane('XZ',origin=(0,97,0)).newObject([case]).section().val()
-    openings = [w for w in plane.Wires() if abs(w.BoundingBox().xlen - design.USB.opening_width)<.1]
-    opening, = openings
-    extent, radii = rounded_rectangle(opening,design.USB.opening_width,design.USB.opening_height,
-                                      design.USB.opening_radius,'USB at Y97',('x','z'))
+    inspected_profiles = []
+    for y in (design.USB.inner_y+.01, (design.USB.inner_y+wall)/2, wall-.01):
+        cut = cq.Workplane('XZ',origin=(0,y,0)).newObject([case]).section().val()
+        opening, = [w for w in cut.Wires() if abs(w.BoundingBox().xlen-design.USB.opening_width)<.1]
+        extent, radii = rounded_rectangle(opening,design.USB.opening_width,design.USB.opening_height,
+                                          design.USB.opening_radius,f'USB at Y{y:.3f}',('x','z'))
+        inspected_profiles.append({'y_mm':round(y,6),'width_height_mm':extent,'corner_radii_mm':radii})
     # The shell gauge must enclose the installed metal and both moulded inserts.
     housed = compound(parts[k] for k in ('J1_shell','J1_insert','J1_tongue'))
     volumes['J1_outside_maximum_gauge'] = round(sum(
@@ -66,6 +69,8 @@ def measure(files=AssemblyFiles()):
     for label, dimensions, error in (
         ('nominal', (size.xlen,size.zlen,1.46,size.ymin,face_y),0.),
         ('purchasing_maximum', (9.01,3.21,1.40,face_y-8.65,face_y),0.),
+        ('purchasing_maximum_at_020_transverse',
+         (9.01+.040,3.21+.040,1.40,face_y-8.65-my,face_y+my),ANGLE_ERROR),
         ('purchasing_maximum_with_registration',
          (9.01+2*mx,3.21+2*mz,1.40,face_y-8.65-my,face_y+my),ANGLE_ERROR)):
         checks[label] = shell_clearance(dimensions,case,poses,angle_error=error)
@@ -88,14 +93,20 @@ def measure(files=AssemblyFiles()):
                   and f.BoundingBox().ymax < y_cut]
     root_y = max(root_faces)
     insert_gap = parts['J1_insert'].BoundingBox().ymin - root_y
+    ears = mounting_ears(files.board,pcb,parts)
+    covered = all(face['fork_section_on_land_at_050_mm2']>0
+                  for ear in ears.values() for face in ear.values())
     return {
-        'units': 'mm', 'pcb_sha256': digest(files.board), 'source_assembly_sha256': digest(source),
+        'finished_bore_sections':inspected_profiles,
+        'rear_wall_centerline_sections':rear_wall_sections(case,face_y),
+        'shield_mounting_ears':ears, 'units': 'mm', 'pcb_sha256': digest(files.board), 'source_assembly_sha256': digest(source),
         'housing_sha256': {p.name: digest(p) for p in (files.housing/'ATELIER65_UPPER.stp',files.housing/'ATELIER65_BASE.stp')},
         'socket_mpn': design.USB.mpn, 'gauge_source': 'Hongkang drawing A0-06-002-A/0; drawing envelope plus modeled shell corner radii.',
         'mouth_center_case_xyz': [round((size.xmin+size.xmax)/2,6),round(face_y,6),round((size.zmin+size.zmax)/2,6)],
         'rear_wall_y': round(wall,6), 'metal_mouth_to_wall_nominal': round(measured['y']-wall,6),
         'assembled_flush_acceptance': [-.10,.10], 'nominal_shell_w_h': [round(measured[k],6) for k in ('width','height')],
-        'rear_sidewall_through_opening_width_height': extent, 'four_profile_radii': radii,
+        'rear_sidewall_through_opening_width_height': inspected_profiles[1]['width_height_mm'],
+        'four_profile_radii': inspected_profiles[1]['corner_radii_mm'],
         'minimum_nominal_shell_to_upper_mm': round(shell.distance(case),6),
         'flat_base_rear_edge_y': round(base.BoundingBox().ymax,6), 'socket_shell_to_flat_base_minimum': round(shell.distance(base),6),
         'max_socket_envelope_to_nominal_flat_base_minimum': round(max_shell.distance(base),6),
@@ -116,7 +127,7 @@ def measure(files=AssemblyFiles()):
             'smt_placements':len(smt), 'shell_continuous_clearance':checks,
             'method':'Shell: enclosing midpoint-frame translations plus arc displacement. Board: outer contour bands. Board/SMT/tails: convex hull of endpoint bounds plus arc sagitta, pitch error and registration. The base is fitted later.'},
         'interference_mm3':volumes, 'intersection_limit_mm3': INTERFERENCE_LIMIT,
-        'status': 'pass' if max(volumes.values()) <= INTERFERENCE_LIMIT
+        'status': 'pass' if covered and max(volumes.values()) <= INTERFERENCE_LIMIT
                   and all(item['status']=='pass' for item in checks.values())
                   and abs(face_y-wall)<=.10 else 'interference',
         'scope':'Case nominal STEP is the smallest permitted finished bore; incoming shell must fit maximum silhouette, including untoleranced corners. Fixture offsets combine all dynamic errors including solder placement, flatness, part variant and setup; accepted longitudinal shell displacement includes assembled flush tolerance. Proof excludes burrs and loads. Actual cable overmolds, contact performance, fixture capability, load retention and flushness require first-article measurements.'

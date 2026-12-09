@@ -16,11 +16,16 @@ import math
 import os
 from pathlib import Path
 import re
+import sys
 from tempfile import TemporaryDirectory
 
 import pcbnew as k
 from shapely import STRtree, union_all
 from shapely.geometry import LineString, Point, Polygon, box
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from progress.tools.routing_metrics import line_interval
 
 
 DEFAULT_NETS = ('KEY_[0-9][0-9]', 'KEY_LED_A_[0-9][0-9]', 'CAPS_LED',
@@ -236,6 +241,72 @@ def simplify(board, layer, net, tracks, index, outline, reach):
     return removed, added, saved
 
 
+def overlapping_runs(tracks):
+    """Separate positive-length overlaps from ordinary endpoint-to-endpoint routing."""
+    run = []
+    frontier = None
+    for lo, hi, track in sorted(tracks, key=lambda row: row[:2]):
+        if frontier is not None and lo >= frontier:
+            if len(run) > 1:
+                yield run
+            run = []
+            frontier = None
+        run.append((lo, hi, track))
+        frontier = hi if frontier is None else max(frontier, hi)
+    if len(run) > 1:
+        yield run
+
+
+def deduplicate(board, patterns):
+    """Maintain maximum existing width and all original junction coordinates."""
+    groups = defaultdict(list)
+    report = {}
+    for t in board.GetTracks():
+        if (type(t) is not k.PCB_TRACK or t.IsLocked() or t.GetParentGroup() or t.HasSolderMask()
+                or t.GetTeardropsEnabled() or not t.GetNetname() or not any(fnmatchcase(t.GetNetname(), p) for p in patterns)):
+            continue
+        interval = line_interval(tuple(t.GetStart()), tuple(t.GetEnd()))
+        if interval:
+            line, (lo, hi) = interval
+            groups[t.GetNetname(), t.GetLayer(), line].append((lo, hi, t))
+
+    for (net, _, _), items in groups.items():
+        for run in overlapping_runs(items):
+            positions, originals = {}, {}
+            for lo, hi, t in run:
+                a, b = sorted((tuple(t.GetStart()), tuple(t.GetEnd())))
+                positions[lo], positions[hi] = a, b
+                originals[t.m_Uuid.AsString()] = t
+            old_length = sum(math.dist(positions[lo], positions[hi]) for lo, hi, _ in run)
+            unique_length = 0
+            added = 0
+            for lo, hi in pairwise(sorted(positions)):
+                covering = [(a, b, t) for a, b, t in run if a <= lo and b >= hi]
+                width = max(t.GetWidth() for _, _, t in covering)
+                a, b = positions[lo], positions[hi]
+                unique_length += math.dist(a, b)
+                existing = next((t for x, y, t in covering
+                                 if (x, y) == (lo, hi) and t.GetWidth() == width), None)
+                if existing is not None:
+                    del originals[existing.m_Uuid.AsString()]
+                    continue
+                template = next(t for _, _, t in covering if t.GetWidth() == width)
+                t = template.Duplicate()
+                t.SetStart(k.VECTOR2I(*a))
+                t.SetEnd(k.VECTOR2I(*b))
+                board.Add(t)
+                added += 1
+            for t in originals.values():
+                board.RemoveNative(t)
+            row = report.setdefault(net, {'removed_segments': 0, 'added_segments': 0, 'saved_mm': 0.})
+            row['removed_segments'] += len(originals)
+            row['added_segments'] += added
+            row['saved_mm'] += (old_length - unique_length) / 1e6
+    for row in report.values():
+        row['saved_mm'] = round(row['saved_mm'], 6)
+    return report
+
+
 def design(board, patterns, reach):
     all_tracks = list(board.GetTracks())
     plane_nets = {z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
@@ -271,6 +342,9 @@ def main():
     parser.add_argument('board', type=Path)
     parser.add_argument('--output', type=Path, help='new .kicad_pcb file; defaults to a sibling named -optimized')
     parser.add_argument('--net', action='append', help='eligible ordinary digital signal pattern (repeatable)')
+    parser.add_argument('--deduplicate', action='store_true',
+                        help='only remove coincident centerlines on matched nets on any copper layer; '
+                             'retain the existing copper width profile and all segment endpoints')
     parser.add_argument('--interactive', action='store_true',
                         help='choose which matching signal nets to optimize before writing the separate candidate')
     args = parser.parse_args()
@@ -302,8 +376,8 @@ def main():
         lengths = defaultdict(float)
         for t in board.GetTracks():
             n = t.GetNetname()
-            if (type(t) is k.PCB_TRACK and t.GetLayer() in OUTER and n
-                    and not PROTECTED.search(n) and any(fnmatchcase(n, p) for p in patterns)):
+            if (type(t) is k.PCB_TRACK and n and any(fnmatchcase(n, p) for p in patterns)
+                    and (args.deduplicate or (t.GetLayer() in OUTER and not PROTECTED.search(n)))):
                 lengths[n] += k.ToMM(t.GetLength())
         for n in sorted(lengths):
             print(f'{n:24} {lengths[n]:10.3f} mm')
@@ -316,7 +390,7 @@ def main():
             if unknown:
                 parser.error('unknown or ineligible nets: ' + ', '.join(sorted(unknown)))
             patterns = names
-    report = design(board, patterns, reach)
+    report = deduplicate(board, patterns) if args.deduplicate else design(board, patterns, reach)
     # Fill with the source project still attached, so its net classes and rules apply.
     with TemporaryDirectory(dir=out.parent) as temporary:
         stage = Path(temporary)
@@ -324,6 +398,7 @@ def main():
         if not k.SaveBoard(str(stage/out.name), board):
             raise OSError('KiCad could not write the candidate PCB')
         (stage/report_path.name).write_text(json.dumps({'source':src.name, 'width_units':'mm',
+            'mode': 'coincident-centerlines' if args.deduplicate else 'simplify',
             'obstacle_distance_ceiling_mm':reach, 'nets':report},indent=2)+'\n')
         for source, dest in companions:
             (stage/dest.name).write_bytes(source.read_bytes())

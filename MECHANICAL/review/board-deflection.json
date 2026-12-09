@@ -1,9 +1,9 @@
 {
-  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "upper_sha256": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
   "purchasing_sha256": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a",
   "native_model_sha256": {
-    "hardware_design.py": "464bf8426a0acfd1f6e32bf6da3ee4671a39b9dae60f8313563a03751e31db6a",
+    "hardware_design.py": "6c2e855ff3193e267bac0f0e74360159c118d14be62d48e802a746eae2b670bf",
     "MECHANICAL/model/components.py": "91fd87f6913593ac838125d4993af2476df033a117495e2e5dcd57192858bafc",
     "MECHANICAL/model/packages.py": "6b2f1118fd48f4c776e33fb098817ab2eb96ca0e14f688bd5223a1a893aea4bf"
   },

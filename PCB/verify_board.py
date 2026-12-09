@@ -17,7 +17,7 @@ import pcbnew as k
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import hardware_design as design
-from PCB.controller_circuit import check_controller_balls, check_controller_support
+from PCB.controller_circuit import check_controller_balls, check_controller_support, no_connect_name
 
 FIRMWARE = HERE.parent / "FIRMWARE" / "atelier65_f446_1k_backlight" / "keyboard.json"
 LAYERS = (k.F_Cu, k.In1_Cu, k.In2_Cu, k.B_Cu)
@@ -285,7 +285,7 @@ def check_lights(footprints, by_net):
     driver = pads_of(footprints["U5"])
     for pin, expected in {"1": "VBUS", "2": "GND", "3": "BL_EN", "5": "LED_5V_SW", "6": "LED_5V_SW"}.items():
         check(driver[pin].GetNetname() == expected, f"U5 pin {pin} must connect to {expected}")
-    check(not driver["4"].GetNetname(), "The load switch NC pin must remain unconnected")
+    check(driver["4"].GetNetname() == no_connect_name("U5", "4", "NC"), "The load switch NC pin must remain unconnected")
     for ref, value, expected_nets in (
         ("C101", "1uF", {"VBUS", "GND"}),
         ("C102", "100nF", {"LED_5V_SW", "GND"}),
@@ -407,6 +407,15 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
     mechanical_sites(parts, pin_map_path)
     result["direct_switches"], result["controller"] = direct_keys(parts, by_net, pin_map_path, firmware_path)
     result["controller"]["verified_support_components"] = check_controller_support(parts)
+    # An explicit KiCad NC marker assigns a separate logical net to its own pad.
+    # Functional GPIO/supply pad names are independently checked against the MCU pinout.
+    isolated = {name: pads for name, pads in by_net.items() if name.startswith("unconnected-(")}
+    routed = {t.GetNetname() for t in board.GetTracks()} | {
+        z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
+    expected_nc = result["controller"]["unused_balls"] + 2  # U3 and U5 each have one NC.
+    check(len(isolated) == expected_nc and all(len(pads) == 1 for pads in isolated.values())
+          and not isolated.keys() & routed, "No-connect pads must be isolated, named singletons")
+    result["netlist"] = {"functional_nets": len(by_net) - len(isolated), "isolated_no_connect_pads": len(isolated)}
     result["j1"] = check_port(parts["J1"], parts)
     result["front_fixture_points"] = fixture_points(parts)
     result["individual_backlight_emitters"] = check_lights(parts, by_net)
@@ -424,8 +433,11 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
 
 def drc_inputs(board):
     """The native DRC JSON identifies a board by name only. Bind all local design inputs by content."""
-    return {p.name: digest(p) for p in (board, board.with_suffix(".kicad_pro"), board.with_suffix(".kicad_dru"))
-            if p.is_file()}
+    names = [board.name, board.with_suffix(".kicad_pro").name, board.with_suffix(".kicad_dru").name,
+             board.with_suffix(".kicad_sch").name, "controller.kicad_sch", "keys-01-34.kicad_sch",
+             "keys-35-68.kicad_sch", "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table"]
+    return {name: digest(board.parent / name) for name in names}
+
 
 
 def drc_evidence(board, report_path, generate=False, cli="kicad-cli"):
@@ -436,10 +448,10 @@ def drc_evidence(board, report_path, generate=False, cli="kicad-cli"):
               "A separate JSON output path is required")
         with TemporaryDirectory(dir=report_path.parent) as temp:
             path = Path(temp) / "report.json"
-            subprocess.run([cli, "pcb", "drc", "--format", "json", "--severity-all",
+            subprocess.run([cli, "pcb", "drc", "--schematic-parity", "--format", "json", "--severity-all",
                             "--output", str(path), str(board)], check=True)
             check(inputs == drc_inputs(board), "DRC inputs changed during the run")
-            provenance = {"input_sha256": inputs, "report_sha256": digest(path)}
+            provenance = {"schematic_parity_enabled": True, "input_sha256": inputs, "report_sha256": digest(path)}
             temporary_stamp = Path(temp) / "provenance.json"
             temporary_stamp.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
             path.replace(report_path)
@@ -447,14 +459,14 @@ def drc_evidence(board, report_path, generate=False, cli="kicad-cli"):
     check(stamp.is_file(), f"Missing {stamp.name}. Use --generate-drc to create a bound DRC report")
     provenance = json.loads(stamp.read_text(encoding="utf-8"))
     report_bytes = report_path.read_bytes()
-    check(provenance["input_sha256"] == inputs
+    check(provenance.get("schematic_parity_enabled") is True and provenance["input_sha256"] == inputs
           and provenance["report_sha256"] == hashlib.sha256(report_bytes).hexdigest(),
           "DRC provenance does not match the board, project rules or report")
     report = json.loads(report_bytes)
     check({"error", "warning"} <= set(report["included_severities"]), "DRC omitted errors or warnings")
     check(Path(report["source"]).name == board.name, "DRC source filename differs")
     return {"drc_severities": dict(Counter(item["severity"] for item in report["violations"])),
-            "drc_unconnected": len(report["unconnected_items"]), "drc_source": provenance,
+            "drc_unconnected": len(report["unconnected_items"]), "drc_schematic_parity": len(report["schematic_parity"]), "drc_source": provenance,
             "drc_kicad_version": report["kicad_version"]}
 
 
@@ -490,7 +502,7 @@ def main():
     if args.output:
         args.output.write_text(report + "\n", encoding="utf-8")
     print(report)
-    return int(bool(result.get("drc_unconnected") or result.get("drc_severities", {}).get("error")))
+    return int(bool(result.get("drc_unconnected") or result.get("drc_schematic_parity") or result.get("drc_severities", {}).get("error")))
 
 
 if __name__ == "__main__":

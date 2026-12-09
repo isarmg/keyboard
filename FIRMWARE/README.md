@@ -4,7 +4,7 @@ STM32F446ZEJ6 使用 12 MHz HSE，68 个轴各接一条 GPIO。Fn + L 通过 PC1
 
 ## 当前镜像
 
-使用 QMK 提交 `261e936c14c7b732a2fd6c9bd2a5ac4f405a987f`、该提交所指的子模块、xPack Arm GNU Toolchain 15.2.1-1.1 和 GNU Make 4.4.1 在 Linux 重建。QMK strict lint 通过，重建的 56,492 字节 BIN 与仓库发布件逐字节相同，SHA-256 为 `db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285`。校验程序比较 ELF 的全部 Flash 装载内容、68 条 GPIO 和基础层、Fn 层各 68 个键位。[固定 QMK 版本](https://github.com/qmk/qmk_firmware/tree/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f) · [工具链](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v15.2.1-1.1)
+使用 QMK 提交 `261e936c14c7b732a2fd6c9bd2a5ac4f405a987f`、该提交所指的子模块、xPack Arm GNU Toolchain 15.2.1-1.1 和 GNU Make 4.4.1 在 Linux 重建。QMK strict lint 通过，重建的 56,508 字节 BIN 与仓库发布件逐字节相同，SHA-256 为 `72fdc8031a439188d7eb9e660a6520944fb8b8a0db36cfc7c1140fa470664d59`。校验程序比较 ELF 的全部 Flash 装载内容、68 条 GPIO 和基础层、Fn 层各 68 个键位。[固定 QMK 版本](https://github.com/qmk/qmk_firmware/tree/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f) · [工具链](https://github.com/xpack-dev-tools/arm-none-eabi-gcc-xpack/releases/tag/v15.2.1-1.1)
 
 | USB 描述符 | 发布件中的值 |
 | --- | --- |
@@ -16,9 +16,10 @@ STM32F446ZEJ6 使用 12 MHz HSE，68 个轴各接一条 GPIO。Fn + L 通过 PC1
 
 ## 重建与核验
 
-先准备指定版本的 QMK 工作树及其子模块，安装 QMK CLI、GNU Make 和 ARM 工具链。将环境变量 `QMK_HOME` 设为该工作树路径。以下命令从键盘仓库根目录执行。核验程序默认读取仓库中的 BIN 和当前 PCB 引脚表，并将结果写到 `FIRMWARE/verification.json`。
+先准备指定版本的 QMK 工作树及其子模块，在 Python 虚拟环境安装 QMK CLI，并准备 GNU Make 和 ARM 工具链。以下命令中的 Unicorn 用于执行发布 BIN 的 Cortex-M 指令。将环境变量 `QMK_HOME` 设为该工作树路径。以下命令从键盘仓库根目录执行。核验程序默认读取仓库中的 BIN 和当前 PCB 引脚表，并将结果写到 `FIRMWARE/verification.json`。
 
 ```sh
+python3 -m pip install unicorn==2.1.4
 python3 FIRMWARE/generate_keyboard.py
 mkdir -p "$QMK_HOME/keyboards/atelier65_f446_1k_backlight"
 cp -R FIRMWARE/atelier65_f446_1k_backlight/. "$QMK_HOME/keyboards/atelier65_f446_1k_backlight/"
@@ -29,6 +30,10 @@ cp -R FIRMWARE/atelier65_f446_1k_backlight/. "$QMK_HOME/keyboards/atelier65_f446
 )
 python3 FIRMWARE/verify_build.py --elf "$QMK_HOME/.build/atelier65_f446_1k_backlight_default.elf"
 ```
+
+## USB 挂起时的背光
+
+ChibiOS 在清空 USB 事件队列之后检查总线状态。若挂起中断在这两步之间到达，主循环会先进入休眠，挂起通知要等到主机唤醒后才能分发。固件在休眠入口直接拉低 PC10，保留 Fn + L 的用户选择。前一版镜像在这一时序下进入第一次休眠时 PC10 仍为高电平，新版在进入休眠前已拉低。ARM 回放同时核对配置前、已配置、挂起、恢复及总线复位时的 PC10 电平。实板 VBUS 电流另行测量。[QMK 主循环](https://github.com/qmk/qmk_firmware/blob/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f/tmk_core/protocol/chibios/chibios.c) · [回放程序](verify_suspend.py) · [核验记录](verification.json)
 
 ## 烧录和首件放行
 

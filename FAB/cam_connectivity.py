@@ -12,8 +12,10 @@ from shapely import STRtree, union_all
 from shapely.geometry import GeometryCollection, LineString, Point, Polygon
 
 if __package__:
+    from .design_population import NC_FILE, nc_order
     from .inspect_cam import ipc_records, need
 else:
+    from design_population import NC_FILE, nc_order
     from inspect_cam import ipc_records, need
 
 # Millimetres. Arc chords stay inside the circular shape by at most 0.5 micrometre.
@@ -153,6 +155,9 @@ def connectivity(fabrication, ipc_data):
     barrel_tree = STRtree(centers)
     drill_disks = STRtree(disks)
 
+    declared_nc = nc_order(fabrication.read(NC_FILE))
+    nc_names = set(declared_nc.values())
+    observed_nc = set()
     assigned = defaultdict(set)
     by_net = defaultdict(set)
     exposed = defaultdict(int)
@@ -182,17 +187,28 @@ def connectivity(fabrication, ipc_data):
             for layer in ((1, 4) if site.drill else (int(site.access),)):
                 need(masks[layer].covers(point), f"Mask blocks solderable terminal {site.ref}.{site.pin} on L{layer}")
                 exposed[layer] += 1
-        # Each explicitly unconnected pad is a separate electrical terminal.
-        net = (site.net, site.ref, site.pin) if site.net == "N/C" else (site.net,)
+        # A singleton is defined by its schematic flag and exact physical pad ID.
+        # Its exported native net name must survive D-356 alias expansion.
+        pin = site.ref, site.pin
+        if pin in declared_nc:
+            need(pin not in observed_nc and declared_nc[pin] == site.net, f"NC identity mismatch at {pin}: {site.net}")
+            observed_nc.add(pin)
+            net = ("N/C", *pin)
+        else:
+            need(site.net not in nc_names and site.net != "N/C" and not site.net.startswith("unconnected-("),
+                 f"Unexpected electrical terminal or barrel on an NC net at {pin}: {site.net}")
+            net = (site.net,)
         root = islands.root(node)
         assigned[root].add(net)
         by_net[net].add(root)
         ipc_sites += 1
+    need(observed_nc == set(declared_nc), f"Missing declared NC terminals: {set(declared_nc) - observed_nc}")
     shorts = [sorted(netset) for netset in assigned.values() if len(netset) > 1]
     opens = {k[0]: len(v) for k, v in by_net.items() if len(v) > 1}
     need(not shorts and not opens, f"CAM copper vs IPC electrical mismatch: shorts {shorts[:5]}, open nets {opens}")
     return {"copper_components_after_drilling_by_layer": counts, "plated_barrels": len(barrels),
             "ipc_sites_mapped": ipc_sites, "named_nets": sum(k[0] != "N/C" for k in by_net),
-            "isolated_no_connect_terminals": sum(k[0] == "N/C" for k in by_net),
+            "isolated_no_connect_terminals": len(observed_nc),
+            "isolated_terminal_ids": sorted(f"{ref}.{pin}" for ref, pin in observed_nc),
             "open_nets": opens, "shorted_nets": shorts, "exposed_terminal_centers_by_layer": dict(exposed),
             "arc_chord_error_mm": CHORD_ERROR, "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings."}

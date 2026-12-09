@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 IMAGE = "Atelier65-F446-1k-Backlight"
 
 
-def elf_symbol(image, expected):
+def elf_symbol(image, expected, *, address_only=False):
     if image[:7] != b"\x7fELF\x01\x01\x01" or struct.unpack_from("<H", image, 18)[0] != 40:
         raise ValueError("Expected a little-endian ARM ELF32 image")
     offset = struct.unpack_from("<I", image, 32)[0]
@@ -30,6 +30,8 @@ def elf_symbol(image, expected):
             name_end = image.index(0, strings + name)
             if image[strings + name:name_end] != expected.encode("ascii"):
                 continue
+            if address_only:
+                return addr
             _, _, _, base, file_start, *_ = sections[index]
             relative = file_start + addr - base
             return image[relative:relative + length]
@@ -115,6 +117,8 @@ def verify(elf, binary, map_path):
     require(elf_symbol(image, "direct_pins") == encoded, "Embedded direct pins differ from the PCB CSV")
     require(flash_bytes(image) == firmware, "BIN differs from ELF flash contents")
     verify_keymaps(image, code)
+    from verify_suspend import verify_suspend
+    suspend = verify_suspend(firmware, lambda name: elf_symbol(image, name, address_only=True))
     cfg = elf_symbol(image, "ConfigurationDescriptor")
     require(int.from_bytes(cfg[2:4], "little") == len(cfg), "Bad USB configuration descriptor size")
     require(cfg[5] and not (cfg[7] & 0x40) and cfg[8] * 2 == code["usb"]["max_power"] == 250,
@@ -163,6 +167,7 @@ def verify(elf, binary, map_path):
         "hid_interrupt_in_endpoints": endpoints,
         "initial_stack_pointer": f"0x{stack:08X}",
         "reset_vector": f"0x{entry:08X}",
+        "usb_suspend_replay": suspend,
         "bench_tested": False,
     }
 

@@ -7,7 +7,7 @@
 以下命令从本次优化前后的原生 KiCad 板复算逐网长度、过孔、贴装坐标、焊盘网络和六条受保护线路。计算中心线时，程序将同网、同层、共线的区段投影到整数纳米坐标，分别报告原生线段总和与去掉重合部分后的长度。器件至焊环的检查使用采购表里的封装最大尺寸，报告同时记录该表的 SHA-256。[逐网布线对比](production-routing.json)
 
 ```bash
-git show 39f71fa:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
+git show 318c363:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
 python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.kicad_pcb --routing-report
 ```
 
@@ -16,3 +16,5 @@ python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.k
 此前各轮的对比图、度量、候选板及实验脚本保留在本目录。对应基准提交和测量条件见[任务进度](../TASK_PROGRESS.md)。
 
 当前主板在 [PCB](../PCB)，生产包从该板直接导出。当前外壳从[原生几何源](../MECHANICAL/model)重建。复现命令见[项目说明](../README.md)。生成新的普通信号线优化候选可使用[布线工具](../PCB/optimize_routing.py)。
+
+在 KiCad 10 环境下，可执行 `python3 PCB/optimize_routing.py PCB/Atelier65-F446-1k.kicad_pcb --deduplicate --net LED_5V_SW --net 'KEY_LED_A_*'`，从指定网络的所有铜层生成共线去重候选。工具保留原有宽度轮廓和各段端点，输出独立板文件与逐网报告。去重后可用 KiCad DRC 识别原来被重叠铜线遮住的悬空线头。

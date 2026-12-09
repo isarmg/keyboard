@@ -71,7 +71,7 @@
     "center_z": 3.7,
     "opening_width": 9.26,
     "opening_height": 3.46,
-    "opening_radius": 1.61,
+    "opening_radius": 1.52,
     "mouth_width": 8.96,
     "side_clearance": 0.5,
     "root_clearance": 0.3,
@@ -118,7 +118,7 @@
     ]
   ],
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"
   }
 }

@@ -2,9 +2,9 @@
   "record_type": "CAD dimensional inspection of released STEP solids",
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
-    "Atelier65-Bare-PCB.step": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
+    "Atelier65-Bare-PCB.step": "b4fce88ed03e5134cf0680fb5ee60981e205c80de7145ebdc5ac87edc53d4e5d",
     "key-pin-map.csv": "bf76ea4bbaf26b0b3793be5a29ca8a61c15c69122b782e31c87ef9f1e67ee0ac"
   },
   "top_plane_z": 7.7,
@@ -5876,8 +5876,8 @@
           95.1
         ],
         "z_mm": [
-          3.58,
-          3.82
+          3.49,
+          3.91
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -5887,8 +5887,8 @@
           98.5
         ],
         "z_mm": [
-          3.58,
-          3.82
+          3.49,
+          3.91
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -5898,8 +5898,8 @@
           95.1
         ],
         "z_mm": [
-          3.58,
-          3.82
+          3.49,
+          3.91
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -5909,8 +5909,8 @@
           98.5
         ],
         "z_mm": [
-          3.58,
-          3.82
+          3.49,
+          3.91
         ],
         "wall_normal_angle_deg": 90.0
       }
@@ -6127,10 +6127,10 @@
     "width_mm": 9.26,
     "height_mm": 3.46,
     "corner_r_mm": [
-      1.61,
-      1.61,
-      1.61,
-      1.61
+      1.52,
+      1.52,
+      1.52,
+      1.52
     ],
     "mouth_center_xyz_mm": [
       135.5,

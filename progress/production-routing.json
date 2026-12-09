@@ -1,18 +1,9 @@
 {
-  "baseline_pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
-  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "final_board_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "baseline_pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "final_board_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
   "board": {
     "before": {
-      "planar_centerline_mm": 9126.7503,
-      "native_segments": 3699,
-      "through_vias": 488,
-      "microvias": 21,
-      "blind_or_buried_vias": 0,
-      "coincident_centerline_mm": 23.98525,
-      "unique_centerline_mm": 9102.76504
-    },
-    "after": {
       "planar_centerline_mm": 9018.68167,
       "native_segments": 3634,
       "through_vias": 475,
@@ -21,484 +12,25 @@
       "coincident_centerline_mm": 9.83797,
       "unique_centerline_mm": 9008.84371
     },
-    "planar_centerline_change_mm": -108.06862,
-    "unique_centerline_change_mm": -93.92134
+    "after": {
+      "planar_centerline_mm": 8929.04244,
+      "native_segments": 3582,
+      "through_vias": 465,
+      "microvias": 21,
+      "blind_or_buried_vias": 0,
+      "coincident_centerline_mm": 0,
+      "unique_centerline_mm": 8929.04244
+    },
+    "planar_centerline_change_mm": -89.63923,
+    "unique_centerline_change_mm": -79.80127
   },
   "by_changed_net": {
-    "3V3": {
-      "before_mm": 234.1874,
-      "after_mm": 234.11695,
-      "length_change_mm": -0.07046,
+    "KEY_01": {
+      "before_mm": 123.81349,
+      "after_mm": 122.9592,
+      "length_change_mm": -0.85428,
       "segments": [
-        296,
-        294
-      ],
-      "through_vias": [
-        50,
-        50
-      ]
-    },
-    "BL_EN": {
-      "before_mm": 35.60527,
-      "after_mm": 35.50527,
-      "length_change_mm": -0.1,
-      "segments": [
-        41,
-        40
-      ],
-      "through_vias": [
-        2,
-        2
-      ]
-    },
-    "BOOT0": {
-      "before_mm": 56.24602,
-      "after_mm": 55.1546,
-      "length_change_mm": -1.09142,
-      "segments": [
-        34,
-        34
-      ],
-      "through_vias": [
-        3,
-        3
-      ]
-    },
-    "CAPS_LED": {
-      "before_mm": 136.35269,
-      "after_mm": 127.20445,
-      "length_change_mm": -9.14824,
-      "segments": [
-        32,
-        27
-      ],
-      "through_vias": [
-        6,
-        6
-      ]
-    },
-    "GND": {
-      "before_mm": 177.65839,
-      "after_mm": 177.65839,
-      "length_change_mm": 0.0,
-      "segments": [
-        348,
-        356
-      ],
-      "through_vias": [
-        131,
-        131
-      ]
-    },
-    "KEY_02": {
-      "before_mm": 115.61066,
-      "after_mm": 115.14351,
-      "length_change_mm": -0.46716,
-      "segments": [
-        39,
-        39
-      ],
-      "through_vias": [
-        4,
-        4
-      ]
-    },
-    "KEY_03": {
-      "before_mm": 100.5209,
-      "after_mm": 96.99793,
-      "length_change_mm": -3.52297,
-      "segments": [
-        25,
-        22
-      ],
-      "through_vias": [
-        4,
-        4
-      ]
-    },
-    "KEY_04": {
-      "before_mm": 124.741,
-      "after_mm": 124.66703,
-      "length_change_mm": -0.07397,
-      "segments": [
-        31,
-        31
-      ],
-      "through_vias": [
-        5,
-        5
-      ]
-    },
-    "KEY_05": {
-      "before_mm": 106.49562,
-      "after_mm": 106.42315,
-      "length_change_mm": -0.07248,
-      "segments": [
-        30,
-        29
-      ],
-      "through_vias": [
-        4,
-        4
-      ]
-    },
-    "KEY_06": {
-      "before_mm": 91.01995,
-      "after_mm": 89.59652,
-      "length_change_mm": -1.42343,
-      "segments": [
-        34,
-        35
-      ],
-      "through_vias": [
-        3,
-        3
-      ]
-    },
-    "KEY_07": {
-      "before_mm": 110.29264,
-      "after_mm": 47.6621,
-      "length_change_mm": -62.63054,
-      "segments": [
-        42,
-        29
-      ],
-      "through_vias": [
-        4,
-        3
-      ]
-    },
-    "KEY_08": {
-      "before_mm": 15.3796,
-      "after_mm": 15.3796,
-      "length_change_mm": 0.0,
-      "segments": [
-        15,
-        13
-      ],
-      "through_vias": [
-        3,
-        2
-      ]
-    },
-    "KEY_14": {
-      "before_mm": 127.83327,
-      "after_mm": 127.4729,
-      "length_change_mm": -0.36037,
-      "segments": [
-        18,
-        15
-      ],
-      "through_vias": [
-        2,
-        1
-      ]
-    },
-    "KEY_26": {
-      "before_mm": 88.017,
-      "after_mm": 86.2827,
-      "length_change_mm": -1.7343,
-      "segments": [
-        28,
-        27
-      ],
-      "through_vias": [
-        2,
-        2
-      ]
-    },
-    "KEY_28": {
-      "before_mm": 123.43652,
-      "after_mm": 123.03059,
-      "length_change_mm": -0.40593,
-      "segments": [
-        25,
-        24
-      ],
-      "through_vias": [
-        4,
-        3
-      ]
-    },
-    "KEY_30": {
-      "before_mm": 121.51818,
-      "after_mm": 121.51818,
-      "length_change_mm": 0.0,
-      "segments": [
-        29,
-        29
-      ],
-      "through_vias": [
-        6,
-        4
-      ]
-    },
-    "KEY_32": {
-      "before_mm": 77.59878,
-      "after_mm": 76.24488,
-      "length_change_mm": -1.3539,
-      "segments": [
-        23,
-        23
-      ],
-      "through_vias": [
-        3,
-        3
-      ]
-    },
-    "KEY_47": {
-      "before_mm": 77.64719,
-      "after_mm": 77.06312,
-      "length_change_mm": -0.58407,
-      "segments": [
-        23,
-        21
-      ],
-      "through_vias": [
-        3,
-        3
-      ]
-    },
-    "KEY_55": {
-      "before_mm": 115.12527,
-      "after_mm": 115.12527,
-      "length_change_mm": -0.0,
-      "segments": [
-        31,
-        26
-      ],
-      "through_vias": [
-        6,
-        5
-      ]
-    },
-    "KEY_57": {
-      "before_mm": 153.96406,
-      "after_mm": 153.66591,
-      "length_change_mm": -0.29815,
-      "segments": [
-        37,
-        33
-      ],
-      "through_vias": [
-        5,
-        4
-      ]
-    },
-    "KEY_58": {
-      "before_mm": 141.31004,
-      "after_mm": 139.28908,
-      "length_change_mm": -2.02096,
-      "segments": [
-        38,
-        38
-      ],
-      "through_vias": [
-        5,
-        4
-      ]
-    },
-    "KEY_60": {
-      "before_mm": 99.32276,
-      "after_mm": 98.03905,
-      "length_change_mm": -1.2837,
-      "segments": [
-        46,
-        29
-      ],
-      "through_vias": [
-        6,
-        5
-      ]
-    },
-    "KEY_LED_A_08": {
-      "before_mm": 31.61838,
-      "after_mm": 12.73349,
-      "length_change_mm": -18.88489,
-      "segments": [
-        14,
-        7
-      ],
-      "through_vias": [
-        2,
-        0
-      ]
-    },
-    "KEY_LED_A_29": {
-      "before_mm": 11.59358,
-      "after_mm": 11.89358,
-      "length_change_mm": 0.3,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_49": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_52": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_53": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_55": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_59": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_62": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_63": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_64": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_67": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "KEY_LED_A_68": {
-      "before_mm": 6.37257,
-      "after_mm": 6.84892,
-      "length_change_mm": 0.47635,
-      "segments": [
-        2,
-        2
-      ],
-      "through_vias": [
-        0,
-        0
-      ]
-    },
-    "LED_5V_SW": {
-      "before_mm": 1426.40007,
-      "after_mm": 1421.48612,
-      "length_change_mm": -4.91395,
-      "segments": [
-        522,
-        525
-      ],
-      "through_vias": [
-        38,
-        38
-      ]
-    },
-    "SWCLK": {
-      "before_mm": 58.12371,
-      "after_mm": 56.1904,
-      "length_change_mm": -1.9333,
-      "segments": [
-        33,
-        27
-      ],
-      "through_vias": [
-        8,
-        7
-      ]
-    },
-    "SWDIO": {
-      "before_mm": 100.4848,
-      "after_mm": 99.81252,
-      "length_change_mm": -0.67227,
-      "segments": [
-        40,
+        44,
         36
       ],
       "through_vias": [
@@ -506,64 +38,265 @@
         3
       ]
     },
-    "USB_VBUS_SENSE": {
-      "before_mm": 14.00851,
-      "after_mm": 13.92789,
-      "length_change_mm": -0.08062,
+    "KEY_02": {
+      "before_mm": 115.14351,
+      "after_mm": 113.82929,
+      "length_change_mm": -1.31421,
       "segments": [
-        11,
-        10
+        39,
+        35
+      ],
+      "through_vias": [
+        4,
+        4
+      ]
+    },
+    "KEY_04": {
+      "before_mm": 124.66703,
+      "after_mm": 76.40757,
+      "length_change_mm": -48.25946,
+      "segments": [
+        31,
+        27
+      ],
+      "through_vias": [
+        5,
+        4
+      ]
+    },
+    "KEY_05": {
+      "before_mm": 106.42315,
+      "after_mm": 105.89954,
+      "length_change_mm": -0.5236,
+      "segments": [
+        29,
+        22
+      ],
+      "through_vias": [
+        4,
+        4
+      ]
+    },
+    "KEY_09": {
+      "before_mm": 35.45972,
+      "after_mm": 34.52337,
+      "length_change_mm": -0.93635,
+      "segments": [
+        18,
+        11
+      ],
+      "through_vias": [
+        1,
+        1
+      ]
+    },
+    "KEY_12": {
+      "before_mm": 93.33115,
+      "after_mm": 93.33115,
+      "length_change_mm": 0.0,
+      "segments": [
+        22,
+        20
       ],
       "through_vias": [
         3,
+        2
+      ]
+    },
+    "KEY_21": {
+      "before_mm": 26.89793,
+      "after_mm": 26.34003,
+      "length_change_mm": -0.5579,
+      "segments": [
+        16,
+        17
+      ],
+      "through_vias": [
+        1,
+        1
+      ]
+    },
+    "KEY_29": {
+      "before_mm": 131.30294,
+      "after_mm": 129.21121,
+      "length_change_mm": -2.09173,
+      "segments": [
+        34,
+        32
+      ],
+      "through_vias": [
+        6,
+        6
+      ]
+    },
+    "KEY_30": {
+      "before_mm": 121.51818,
+      "after_mm": 121.11848,
+      "length_change_mm": -0.39971,
+      "segments": [
+        29,
+        28
+      ],
+      "through_vias": [
+        4,
+        4
+      ]
+    },
+    "KEY_34": {
+      "before_mm": 36.81576,
+      "after_mm": 36.38634,
+      "length_change_mm": -0.42942,
+      "segments": [
+        18,
+        13
+      ],
+      "through_vias": [
+        3,
+        2
+      ]
+    },
+    "KEY_45": {
+      "before_mm": 114.17075,
+      "after_mm": 113.20127,
+      "length_change_mm": -0.96948,
+      "segments": [
+        35,
+        38
+      ],
+      "through_vias": [
+        6,
+        5
+      ]
+    },
+    "KEY_52": {
+      "before_mm": 69.14724,
+      "after_mm": 68.95983,
+      "length_change_mm": -0.18741,
+      "segments": [
+        27,
+        22
+      ],
+      "through_vias": [
+        5,
         3
       ]
     },
-    "VBUS": {
-      "before_mm": 59.05614,
-      "after_mm": 59.05114,
-      "length_change_mm": -0.005,
+    "KEY_53": {
+      "before_mm": 78.38807,
+      "after_mm": 77.04077,
+      "length_change_mm": -1.34731,
       "segments": [
-        87,
-        88
+        20,
+        19
       ],
       "through_vias": [
-        9,
-        9
+        1,
+        1
+      ]
+    },
+    "KEY_57": {
+      "before_mm": 153.66591,
+      "after_mm": 151.58117,
+      "length_change_mm": -2.08475,
+      "segments": [
+        33,
+        30
+      ],
+      "through_vias": [
+        4,
+        2
+      ]
+    },
+    "KEY_59": {
+      "before_mm": 176.89661,
+      "after_mm": 162.33623,
+      "length_change_mm": -14.56038,
+      "segments": [
+        43,
+        42
+      ],
+      "through_vias": [
+        5,
+        4
+      ]
+    },
+    "KEY_60": {
+      "before_mm": 98.03905,
+      "after_mm": 97.12547,
+      "length_change_mm": -0.91358,
+      "segments": [
+        29,
+        26
+      ],
+      "through_vias": [
+        5,
+        4
+      ]
+    },
+    "KEY_67": {
+      "before_mm": 58.73664,
+      "after_mm": 58.32474,
+      "length_change_mm": -0.41189,
+      "segments": [
+        11,
+        12
+      ],
+      "through_vias": [
+        2,
+        2
+      ]
+    },
+    "KEY_LED_A_08": {
+      "before_mm": 12.73349,
+      "after_mm": 12.52349,
+      "length_change_mm": -0.21,
+      "segments": [
+        7,
+        7
+      ],
+      "through_vias": [
+        0,
+        0
+      ]
+    },
+    "KEY_LED_A_22": {
+      "before_mm": 18.00258,
+      "after_mm": 17.99127,
+      "length_change_mm": -0.01131,
+      "segments": [
+        17,
+        17
+      ],
+      "through_vias": [
+        0,
+        0
+      ]
+    },
+    "LED_5V_SW": {
+      "before_mm": 1421.48612,
+      "after_mm": 1407.90967,
+      "length_change_mm": -13.57645,
+      "segments": [
+        525,
+        521
+      ],
+      "through_vias": [
+        38,
+        38
       ]
     }
   },
   "coincident_centerline_by_net_mm": {
-    "3V3": [
-      0.07046,
-      0
-    ],
-    "BL_EN": [
-      0.1,
-      0
-    ],
-    "BOOT0": [
-      0.95,
-      0
-    ],
     "KEY_LED_A_08": [
-      0,
-      0.21
+      0.21,
+      0
     ],
     "KEY_LED_A_22": [
       0.01131,
-      0.01131
-    ],
-    "LED_5V_SW": [
-      22.76786,
-      9.61665
-    ],
-    "USB_VBUS_SENSE": [
-      0.08062,
       0
     ],
-    "VBUS": [
-      0.005,
+    "LED_5V_SW": [
+      9.61665,
       0
     ]
   },
@@ -576,235 +309,16 @@
     "HSE_OUT": true
   },
   "placements": {
-    "changed": {
-      "R129": {
-        "at": [
-          [
-            8.5,
-            62.0
-          ],
-          [
-            8.5,
-            62.3
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R149": {
-        "at": [
-          [
-            130.45,
-            62.25
-          ],
-          [
-            129.3,
-            62.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R152": {
-        "at": [
-          [
-            187.45,
-            62.25
-          ],
-          [
-            186.3,
-            62.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R153": {
-        "at": [
-          [
-            206.45,
-            62.25
-          ],
-          [
-            205.3,
-            62.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R155": {
-        "at": [
-          [
-            244.45,
-            62.25
-          ],
-          [
-            243.3,
-            62.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R159": {
-        "at": [
-          [
-            54.45,
-            81.25
-          ],
-          [
-            53.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R162": {
-        "at": [
-          [
-            187.45,
-            81.25
-          ],
-          [
-            186.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R163": {
-        "at": [
-          [
-            206.45,
-            81.25
-          ],
-          [
-            205.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R164": {
-        "at": [
-          [
-            225.45,
-            81.25
-          ],
-          [
-            224.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R167": {
-        "at": [
-          [
-            149.45,
-            81.25
-          ],
-          [
-            148.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      },
-      "R168": {
-        "at": [
-          [
-            168.45,
-            81.25
-          ],
-          [
-            167.3,
-            81.25
-          ]
-        ],
-        "angle": [
-          0.0,
-          0.0
-        ],
-        "side": [
-          "F.Cu",
-          "F.Cu"
-        ]
-      }
-    },
+    "changed": {},
     "added": [],
     "removed": []
   },
   "pad_netlist": {
     "before": 740,
     "after": 740,
-    "same_pad_uuid_number_and_net": true
+    "same_pad_uuid_number_and_net": false,
+    "same_pad_uuid_number_and_connectivity": true,
+    "isolated_pads_with_native_nc_name_change": 39
   },
   "measurement": "Planar centerline summed over four copper layers. Unique centerline counts collinear copper once per layer and net, independent of track width; via barrels contribute zero planar length.",
   "oscillator_adjacent_ground_projection": {
@@ -850,82 +364,17 @@
     }
   },
   "design_notes": {
-    "baseline_commit": "39f71fa3a74ecf572af6573d93b5a9e25d652100",
-    "principal_routes": {
-      "KEY_07": "Route from the existing BGA escape across the board face and continue on B.Cu to the existing plated switch terminal.",
-      "KEY_LED_A_08": "Replace the detour and its two transitions with a continuous same-side route between resistor and LED.",
-      "power": "Apply wider tracks on eligible VBUS, ground and high-current switched LED feeder regions without changing the existing terminals or the number of pad-in-via connections."
+    "baseline_commit": "318c363d3c447be4041837adaf6ba16b0afdff93",
+    "schematic_paths_assigned_and_verified": 263,
+    "all_footprint_position_orientation_side_library_value_invariant": true,
+    "native_uuid_geometry_preserved_for_usb_hse_swd_clock": true,
+    "native_coordinates_and_padstack_of_all_filled_vias_and_microvias_preserved": true,
+    "courtyard_footprint_uuid_pairs_unchanged": 188,
+    "disconnected_end_copper_removed": {
+      "net": "LED_5V_SW",
+      "segments": 4,
+      "centerline_mm": 3.9598
     },
-    "placement_rationale": "R129 moves 0.30 mm toward positive PCB Y. The remaining ten 0402 resistors move 1.15 mm toward negative PCB X. The shifts increase case clearance under the already established insertion path; resistor values, orientation, side and the LED centres remain fixed.",
-    "power_width_changes": {
-      "VBUS": {
-        "segments": 3,
-        "retained_centerline_mm_widened": 2.376,
-        "sum_of_local_trace_resistance_reduction_mohm": 3.3752
-      },
-      "3V3": {
-        "segments": 0,
-        "retained_centerline_mm_widened": 0,
-        "sum_of_local_trace_resistance_reduction_mohm": 0
-      },
-      "GND": {
-        "segments": 25,
-        "retained_centerline_mm_widened": 20.6733,
-        "sum_of_local_trace_resistance_reduction_mohm": 33.0381
-      },
-      "LED_5V_SW": {
-        "segments": 2,
-        "retained_centerline_mm_widened": 11.9041,
-        "sum_of_local_trace_resistance_reduction_mohm": 8.4328
-      }
-    },
-    "backlight_feeder_dc_model": {
-      "method": "2-D centreline resistance on all 4 copper layers. Outer 35 \u00b5m, inner 15 \u00b5m, 20 \u00b0C copper resistivity 1.724e-8 \u03a9\u00b7m. Constant 1 mA per branch. U5 pins 5/6 share a source. Treat pad junctions and via barrels as ideal. Excludes U5 on-resistance, connector and ground return.",
-      "before": {
-        "sinks": 68,
-        "current_per_branch_mA": 1.0,
-        "total_current_mA": 68.0,
-        "maximum_copper_drop_mV": 16.89899,
-        "mean_copper_drop_mV": 11.43238,
-        "worst_resistor": "R108"
-      },
-      "after": {
-        "sinks": 68,
-        "current_per_branch_mA": 1.0,
-        "total_current_mA": 68.0,
-        "maximum_copper_drop_mV": 16.67299,
-        "mean_copper_drop_mV": 11.3147,
-        "worst_resistor": "R108"
-      }
-    },
-    "open_end_copper_removed": {
-      "LED_5V_SW": {
-        "stubs": 2,
-        "mm": 2.96274
-      },
-      "BOOT0": {
-        "stubs": 1,
-        "mm": 0.14142
-      }
-    },
-    "invariants": {
-      "unchanged_pad_uuid_number_net_assignments": 740,
-      "unchanged_footprint_count": 263,
-      "unchanged_footprint_side_orientation_library_id": true,
-      "all_other_footprint_centres_unchanged": true,
-      "unchanged_switch_and_mount_drilling_and_board_profile": true,
-      "protected_trace_via_uuid_and_geometry_equal": [
-        "USB_DP",
-        "USB_DN",
-        "PORT_DP",
-        "PORT_DN",
-        "HSE_IN",
-        "HSE_OUT"
-      ],
-      "microvia_and_selectively_filled_via_uuid_position_span_drill_fill_and_cap_equal": true,
-      "unchanged_routed_net_set": 159,
-      "unique_nonempty_footprint_pad_nets": 159
-    },
-    "courtyard_pairs_unchanged_from_native_baseline_drc": 188
+    "explicit_schematic_singleton_pads": 39
   }
 }

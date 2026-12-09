@@ -1,9 +1,84 @@
 {
+  "finished_bore_sections": [
+    {
+      "y_mm": 95.11,
+      "width_height_mm": [
+        9.26,
+        3.46
+      ],
+      "corner_radii_mm": [
+        1.52,
+        1.52,
+        1.52,
+        1.52
+      ]
+    },
+    {
+      "y_mm": 96.8,
+      "width_height_mm": [
+        9.26,
+        3.46
+      ],
+      "corner_radii_mm": [
+        1.52,
+        1.52,
+        1.52,
+        1.52
+      ]
+    },
+    {
+      "y_mm": 98.49,
+      "width_height_mm": [
+        9.26,
+        3.46
+      ],
+      "corner_radii_mm": [
+        1.52,
+        1.52,
+        1.52,
+        1.52
+      ]
+    }
+  ],
+  "rear_wall_centerline_sections": [
+    {
+      "y_mm": 95.75,
+      "lower_ligament_mm": 0.47,
+      "upper_ligament_mm": 2.27
+    },
+    {
+      "y_mm": 97.45,
+      "lower_ligament_mm": 1.97,
+      "upper_ligament_mm": 2.27
+    }
+  ],
+  "shield_mounting_ears": {
+    "SH1": {
+      "F.Cu": {
+        "minimum_fork_to_land_mm": 0.01,
+        "fork_section_on_land_at_050_mm2": 0.285529
+      },
+      "B.Cu": {
+        "minimum_fork_to_land_mm": 0.01,
+        "fork_section_on_land_at_050_mm2": 0.285529
+      }
+    },
+    "SH2": {
+      "F.Cu": {
+        "minimum_fork_to_land_mm": 0.01,
+        "fork_section_on_land_at_050_mm2": 0.285529
+      },
+      "B.Cu": {
+        "minimum_fork_to_land_mm": 0.01,
+        "fork_section_on_land_at_050_mm2": 0.285529
+      }
+    }
+  },
   "units": "mm",
-  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "source_assembly_sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
+  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "source_assembly_sha256": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
   "housing_sha256": {
-    "ATELIER65_UPPER.stp": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
     "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"
   },
   "socket_mpn": "HK-TYCF-J7C-0165B",
@@ -28,10 +103,10 @@
     3.46
   ],
   "four_profile_radii": [
-    1.61,
-    1.61,
-    1.61,
-    1.61
+    1.52,
+    1.52,
+    1.52,
+    1.52
   ],
   "minimum_nominal_shell_to_upper_mm": 0.15,
   "flat_base_rear_edge_y": 96.4,
@@ -116,9 +191,9 @@
     "residual_pitch_tolerance_deg": 0.035,
     "fixture_minimum_actual_pitch_deg": 0.0,
     "shell_registration_xyz_local_plus_minus_mm": [
-      0.02,
+      0.04,
       0.15,
-      0.02
+      0.04
     ],
     "board_and_SMT_registration_xyz_case_plus_minus_mm": [
       0.02,
@@ -161,63 +236,94 @@
       },
       "purchasing_maximum": {
         "status": "pass",
-        "clearance_lower_bound_mm": 0.052497,
-        "smallest_sampled_clearance_mm": 0.053444,
+        "clearance_lower_bound_mm": 0.077483,
+        "smallest_sampled_clearance_mm": 0.078357,
         "phases": [
           {
             "lower_bound_mm": 0.571442,
             "intervals": 1
           },
           {
-            "lower_bound_mm": 0.078491,
+            "lower_bound_mm": 0.110227,
             "intervals": 1
           },
           {
-            "lower_bound_mm": 0.054363,
-            "intervals": 7
+            "lower_bound_mm": 0.07876,
+            "intervals": 6
           },
           {
-            "lower_bound_mm": 0.052513,
-            "intervals": 42
+            "lower_bound_mm": 0.077483,
+            "intervals": 41
           },
           {
-            "lower_bound_mm": 0.052497,
+            "lower_bound_mm": 0.077558,
             "intervals": 13
           },
           {
-            "lower_bound_mm": 0.053757,
-            "intervals": 9
+            "lower_bound_mm": 0.078312,
+            "intervals": 7
           }
         ]
       },
-      "purchasing_maximum_with_registration": {
+      "purchasing_maximum_at_020_transverse": {
         "status": "pass",
-        "clearance_lower_bound_mm": 0.018264,
-        "smallest_sampled_clearance_mm": 0.023632,
+        "clearance_lower_bound_mm": 0.048995,
+        "smallest_sampled_clearance_mm": 0.054402,
         "phases": [
           {
             "lower_bound_mm": 0.416993,
             "intervals": 1
           },
           {
-            "lower_bound_mm": 0.039183,
+            "lower_bound_mm": 0.074068,
             "intervals": 1
           },
           {
-            "lower_bound_mm": 0.019117,
+            "lower_bound_mm": 0.049247,
+            "intervals": 8
+          },
+          {
+            "lower_bound_mm": 0.048995,
+            "intervals": 34
+          },
+          {
+            "lower_bound_mm": 0.049027,
+            "intervals": 20
+          },
+          {
+            "lower_bound_mm": 0.04917,
+            "intervals": 7
+          }
+        ]
+      },
+      "purchasing_maximum_with_registration": {
+        "status": "pass",
+        "clearance_lower_bound_mm": 0.023694,
+        "smallest_sampled_clearance_mm": 0.029103,
+        "phases": [
+          {
+            "lower_bound_mm": 0.41699,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.047105,
+            "intervals": 1
+          },
+          {
+            "lower_bound_mm": 0.024997,
             "intervals": 9
           },
           {
-            "lower_bound_mm": 0.018264,
-            "intervals": 37
+            "lower_bound_mm": 0.023694,
+            "intervals": 35
           },
           {
-            "lower_bound_mm": 0.018279,
-            "intervals": 21
+            "lower_bound_mm": 0.023706,
+            "intervals": 20
           },
           {
-            "lower_bound_mm": 0.019911,
-            "intervals": 9
+            "lower_bound_mm": 0.023737,
+            "intervals": 8
           }
         ]
       }

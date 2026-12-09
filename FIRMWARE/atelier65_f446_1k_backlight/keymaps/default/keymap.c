@@ -40,6 +40,11 @@ void keyboard_pre_init_user(void) {
     gpio_set_pin_output(BACKLIGHT_ENABLE_PIN);
 }
 
+void suspend_power_down_user(void) {
+    // ChibiOS may enter its suspend loop before dispatching the USB notification.
+    gpio_write_pin_low(BACKLIGHT_ENABLE_PIN);
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (keycode != BACKLIGHT_TOGGLE) {
         return true;

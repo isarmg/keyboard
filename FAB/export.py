@@ -13,6 +13,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pcbnew as pcb
 
+from design_population import NC_FILE, schematic_nc, switch_population
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -33,7 +35,7 @@ def write_csv(path, fields, rows):
         writer.writerows(rows)
 
 
-def write_bom(board, pos_path, dest):
+def write_bom(board, pos_path, dest, purchasing):
     fitted = {fp.GetReference(): fp for fp in board.GetFootprints()
               if not fp.IsDNP() and not fp.IsExcludedFromBOM()}
     with pos_path.open(newline="", encoding="utf-8-sig") as stream:
@@ -41,7 +43,7 @@ def write_bom(board, pos_path, dest):
     smt = Counter()
     covered = set()
     rows = []
-    with (SOURCES / "purchasing.csv").open(newline="", encoding="utf-8") as stream:
+    with purchasing.open(newline="", encoding="utf-8") as stream:
         for item in csv.DictReader(stream):
             references = [ref.strip() for ref in item["Designators"].split(",") if ref.strip() in fitted]
             if not references:
@@ -153,6 +155,14 @@ def group_archive(folder, destination):
 
 def export_orders(args, work):
     board = pcb.LoadBoard(str(args.board))
+    key_map = args.pin_map or args.board.with_name("key-pin-map.csv")
+    switch_refs = switch_population(board, key_map)
+    no_connects = schematic_nc(args.kicad_cli, args.schematic or args.board.with_suffix(".kicad_sch"))
+    for (ref, pin), name in no_connects.items():
+        footprint = board.FindFootprintByReference(ref)
+        pad = footprint.FindPadByNumber(pin) if footprint else None
+        if not pad or pad.GetNetname() != name:
+            raise ValueError(f"Schematic NC {ref}.{pin} is absent or has the wrong net on the source board")
     fab = work / "fabrication"
     gerber = fab / "Gerber"
     drill = fab / "Drill"
@@ -168,8 +178,10 @@ def export_orders(args, work):
            "--excellon-separate-th", "--excellon-oval-format", "route", "--generate-report",
            "--report-path", drill / "Drill-report.txt", "-o", str(drill) + "/")
     export("ipcd356", "-o", fab / "Atelier65-IPC-D-356.d356")
+    write_csv(fab / NC_FILE, ("Reference", "Pin", "Native net"),
+              ((ref, pin, name) for (ref, pin), name in sorted(no_connects.items())))
     spans, fill = write_fill_list(board, fab / "Atelier65-filled-vias.csv")
-    fab_notes = (SOURCES / "Fabrication-notes.txt").read_text(encoding="utf-8")
+    fab_notes = (args.sources / "Fabrication-notes.txt").read_text(encoding="utf-8")
     (fab / "Fabrication-notes.txt").write_text(fab_notes.format(fill_count=fill["total"]), encoding="utf-8")
 
     export("gerbers", "--layers", "F.Paste", "-o", str(assembly) + "/")
@@ -178,8 +190,8 @@ def export_orders(args, work):
         job.unlink()
     pos = assembly / "Atelier65-front-pos.csv"
     export("pos", "--side", "front", "--format", "csv", "--units", "mm", "--smd-only", "--exclude-dnp", "-o", pos)
-    front_count, switch_count = write_bom(board, pos, assembly / "Atelier65-BOM.csv")
-    notes = (SOURCES / "Assembly-notes.txt").read_text(encoding="utf-8")
+    front_count, switch_count = write_bom(board, pos, assembly / "Atelier65-BOM.csv", args.sources / "purchasing.csv")
+    notes = (args.sources / "Assembly-notes.txt").read_text(encoding="utf-8")
     (assembly / "Assembly-notes.txt").write_text(notes.format(front_count=front_count, switch_count=switch_count),
                                                  encoding="utf-8")
     shutil.copyfile(args.firmware, assembly / args.firmware.name)
@@ -193,6 +205,7 @@ def export_orders(args, work):
             layers.append(file_function[1])
     manifest = {"pcb_sha256": digest(args.board), "layers": layers, "plated_vias_by_layer": dict(spans),
                 "selective_filled_and_capped_vias": fill["total"], "leaded_switches": switch_count,
+                "switch_references": switch_refs, "key_pin_map_sha256": digest(key_map), "declared_no_connects": len(no_connects),
                 "front_placements": front_count, "manual_edge_receptacle": board.FindFootprintByReference("J1").GetValue(),
                 "soldered_contact_tails": 14, "electrical_padstacks": 9, "rear_shell_fork_sites": 2,
                 "fill_breakdown": fill, "firmware_sha256": digest(args.firmware), "archives": {}}
@@ -210,6 +223,9 @@ def export_orders(args, work):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
+    parser.add_argument("--pin-map", type=Path, help="Declared key assignments (default: key-pin-map.csv beside the board)")
+    parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
+    parser.add_argument("--sources", type=Path, default=SOURCES, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--output", type=Path, default=ROOT / "build/fab")

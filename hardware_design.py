@@ -44,7 +44,9 @@ class USBInterface:
     center_z: float = 3.70
     opening_width: float = 9.26
     opening_height: float = 3.46
-    opening_radius: float = 1.61
+    # Incoming 9.01 x 3.21 R1.40 maximum shell plus 0.125 normal clearance.
+    # Round 1.525 down to the drawing resolution while retaining the four flat limits.
+    opening_radius: float = 1.52
     mouth_width: float = 8.96
     side_clearance: float = 0.50
     root_clearance: float = 0.30

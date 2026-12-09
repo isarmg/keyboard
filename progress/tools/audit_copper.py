@@ -117,7 +117,7 @@ def main():
         print("Unique centerline change (mm)", routing["board"]["unique_centerline_change_mm"])
     return int(bool(clearance["failures"]) or (args.routing_report and
                (not all(routing["protected_conductors_equal"].values()) or
-                not routing["pad_netlist"]["same_pad_uuid_number_and_net"])))
+                not routing["pad_netlist"]["same_pad_uuid_number_and_connectivity"])))
 
 
 if __name__ == "__main__":

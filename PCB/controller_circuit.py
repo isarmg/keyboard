@@ -17,6 +17,10 @@ FIXED_NETS = {
 }
 
 
+def no_connect_name(ref, number, function):
+    return f"unconnected-({ref}-{function}-Pad{number})"
+
+
 def check_controller_balls(actual, switch_map):
     with PINOUT.open(newline="") as stream:
         pinout = {row["row"] + str(i): row[str(i)] for row in csv.DictReader(stream) for i in range(1, 13)}
@@ -29,9 +33,10 @@ def check_controller_balls(actual, switch_map):
             raise ValueError(f"{switch['switch']} uses the wrong U1 ball for {switch['gpio']}: {ball}")
         expected[ball] = switch["net"]
     for ball, net in expected.items():
+        net = net or no_connect_name("U1", ball, pinout[ball])
         if actual[ball] != net:
             raise ValueError(f"U1 {ball} ({pinout[ball]}) requires {net or 'no connection'}, found {actual[ball]}")
-    return {"ball_count": len(actual), "unused_balls": sum(not net for net in actual.values()),
+    return {"ball_count": len(actual), "unused_balls": sum(not net for net in expected.values()),
             "pinout_source": PINOUT_SOURCE, "pinout_sha256": sha256(PINOUT.read_bytes()).hexdigest()}
 
 
@@ -54,7 +59,7 @@ def check_controller_support(parts):
         if actual_value != value or sorted(p.GetNetname() for p in part.Pads()) != sorted([first, second]):
             raise ValueError(f"{ref} must be {value} between {first} and {second}")
     for ref, (mpn, pins) in {
-        "U3": ("TLV75533PDBVR", ["VBUS", "GND", "VBUS", "", "3V3"]),
+        "U3": ("TLV75533PDBVR", ["VBUS", "GND", "VBUS", no_connect_name("U3", "4", "NC"), "3V3"]),
         "Y1": ("ABM8-272-T3", ["HSE_IN", "GND", "HSE_OUT", "GND"]),
     }.items():
         part = parts[ref]

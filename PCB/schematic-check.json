@@ -1,0 +1,69 @@
+{
+  "status": "pass",
+  "kicad_version": "10.0.8",
+  "erc_violations": 0,
+  "erc_included_severities": [
+    "error",
+    "exclusion",
+    "warning"
+  ],
+  "erc_ignored_rule_keys": [
+    "footprint_filter",
+    "four_way_junction",
+    "simulation_model_issue",
+    "single_global_label"
+  ],
+  "parity": {
+    "components": 263,
+    "numbered_pins": 663,
+    "no_connect_pins": 39,
+    "connected_nets": 159,
+    "test_points": [
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9"
+    ],
+    "mechanical_only": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "H7",
+      "H8",
+      "H9"
+    ],
+    "component_and_pin_sha256": "88a7f65746511e3388dcba11e111c9a18fc492ed5237f4f7558d64c92942e30a"
+  },
+  "pdf_pages": 4,
+  "page_image_sha256_at_72dpi": [
+    "0842c0605baf40469654b510118e8ab7c2e08e468bae8d7982a4893cd22cd031",
+    "0d30bf4f0312a50165361e6220eb20a9e468ab5b15c065b3a43d1785943d55cf",
+    "7d0b95a8ed722a8a477e98f30440430e78947e4359fec7825acf73b14a48b9d2",
+    "8ab6b275fbdb9635e09d25e84a4eda99311f9e1d5a877afae2202a900d118f52"
+  ],
+  "pdf_sha256": "1ddc4018471ddbdf266254c5c556cdcf6a04f4fd6ced70c56eb8d98c01e8af29",
+  "inputs_sha256": {
+    "Atelier65-F446-1k.kicad_pcb": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+    "Atelier65-F446-1k.kicad_pro": "d65dd98148a69b265a28e5210558407802eb31781ac55d5e38f51a595b38f660",
+    "Atelier65-F446-1k.kicad_sch": "08c04103a5c2ac9efe4f3bdafeed7e1f040fa2e3f56651ee2f761ed8713b18c9",
+    "controller.kicad_sch": "4ce8093c30bad415231f5c502bbf1b41602cc76972d56f771e9d91ab252a5202",
+    "keys-01-34.kicad_sch": "5749acb78d383d635fb70a3f253729bf9e5836afffe346d2f2e9b0968a888979",
+    "keys-35-68.kicad_sch": "c10445d41a306bfa77a5a852c87091abd348fb89c1fa3ad320e4db0e23baca34",
+    "Atelier.kicad_sym": "fe8820294608d0091fae1beb3b2db1f2e3f8ba1fd6466ff13f7c961d0dd6ce76",
+    "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
+    "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
+    "Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
+    "Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
+    "Atelier.pretty/MountingHole_2.00mm_4mm_Seat.kicad_mod": "d5602ce2c3cfd2ae22a40506e4e1cd4576a5e70ec56c717ac8a43eace5ec5e6e",
+    "Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered.kicad_mod": "9746c381b8619caecd6404d81ba49078e7da99c2229acedf92f0a2ec72ff1536",
+    "Atelier.pretty/USB_C_HK_J7C_0165B_Straddle.kicad_mod": "74e1e5dad63d30a75b38877392d12e1d685afede6f963e03f475526971541519"
+  }
+}

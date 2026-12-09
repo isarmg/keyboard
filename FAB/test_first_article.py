@@ -20,15 +20,15 @@ def encoded(data):
 
 
 def board_inputs(finding="courtyards_overlap"):
-    files = {app.BOARD: b"pcb", app.PROJECT: b"settings", app.RULES: b"rules", app.PINS: b"pinout",
-             app.PURCHASING: b"parts and tolerances"}
+    files = {path: path.encode() for path in app.DRC_INPUTS}
+    files.update({app.PINS: b"pinout", app.PURCHASING: b"parts and tolerances"})
     raw = {"source": Path(app.BOARD).name, "included_severities": ["error", "warning", "exclusion"],
            "unconnected_items": [], "schematic_parity": [], "violations": [
                {"type": finding, "severity": "warning", "items": [{"description": "Footprint R1"}, {"description": "Footprint SW1"}]}]}
     files["PCB/drc.json"] = encoded(raw)
     sha = app.Snapshot(files).sha
-    provenance = {"input_sha256": {Path(p).name: sha[p] for p in (app.BOARD, app.PROJECT, app.RULES)},
-                  "report_sha256": sha["PCB/drc.json"]}
+    provenance = {"input_sha256": {Path(p).name: sha[p] for p in app.DRC_INPUTS},
+                  "report_sha256": sha["PCB/drc.json"], "schematic_parity_enabled": True}
     files["PCB/drc.json.provenance.json"] = encoded(provenance)
     files["PCB/verification.json"] = encoded({"drc_source": provenance, "drc_severities": {"warning": 1},
         "drc_unconnected": 0, "controller": {"pinout_sha256": sha[app.PINS], "ball_count": 144}})
@@ -73,9 +73,13 @@ class FirstArticle(unittest.TestCase):
     def test_valid_board_and_input_mutations(self):
         files = board_inputs()
         app.check_board(app.Snapshot(files))
-        for path in (app.PROJECT, app.RULES, app.PINS, app.BOARD, app.PURCHASING):
+        for path in (*app.DRC_INPUTS, app.PINS, app.PURCHASING):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.check_board(app.Snapshot({**files, path: files[path] + b"stale"}))
+        provenance = json.loads(files["PCB/drc.json.provenance.json"])
+        provenance["schematic_parity_enabled"] = False
+        with self.assertRaisesRegex(ValueError, "omitted schematic parity"):
+            app.check_board(app.Snapshot({**files, "PCB/drc.json.provenance.json": encoded(provenance)}))
         for path, report in [("progress/current-clearance.json", {"failures": ["collision"],
                                                                    "purchasing_sha256": app.Snapshot(files).sha[app.PURCHASING]}),
                              ("progress/current-usb-reference.json", {"protected_pair_geometry_unchanged": False}),

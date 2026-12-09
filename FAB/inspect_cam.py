@@ -112,6 +112,13 @@ def ipc_records(data):
     """IPC-D-356A coordinates and drills in ten-thousandths of an inch."""
     lines = data.splitlines()
     need(any(s.startswith("P  UNITS CUST 0") for s in lines) and lines[-1].startswith("999"), "IPC units or EOF")
+    aliases = {}
+    for line in lines:
+        if line.startswith("P  NNAME"):
+            short, long = line[8:].split(None, 1)
+            long = long.rstrip()
+            need(short not in aliases and long not in aliases.values(), f"Duplicate IPC net-name alias: {short} / {long}")
+            aliases[short] = long
     for s in lines:
         if s.startswith(("P  ", "999")):
             continue
@@ -120,10 +127,10 @@ def ipc_records(data):
         need(point and code in {"027", "307", "317", "327", "367"}, f"Unsupported IPC record: {s}")
         diameter = int(s[33:37]) if s[32] == "D" else 0
         link = re.search(r"L\d{2}L\d{2}", s)
-        yield IpcRecord(code, net, ref, pin, int(point[2]), int(point[3]), diameter, point[1], link[0] if link else "")
+        yield IpcRecord(code, aliases.get(net, net), ref, pin, int(point[2]), int(point[3]), diameter, point[1], link[0] if link else "")
 
 
-def ipc(board, data):
+def ipc(board, data, no_connects):
     """Match all terminals, via spans and accessibility records at the IPC file's own precision."""
     import pcbnew as pcb
 
@@ -156,8 +163,12 @@ def ipc(board, data):
 
     actual = Counter(ipc_records(data))
     equal_rows(actual, expected, "IPC net, terminal, XY, drill, access or span")
+    expected_nc = set(no_connects.values())
+    terminal_ids = {(site.ref, site.pin): site.net for site in actual if site.code in {"317", "327"} and site.ref != "VIA"}
+    for pin, name in no_connects.items():
+        need(terminal_ids.get(pin) == name, f"IPC does not reproduce explicit schematic NC {pin}: {name}")
     return {"records": actual.total(), "records_by_type": dict(sorted(Counter(k[0] for k in actual.elements()).items())),
-            "named_nets": len({k[1] for k in actual} - {"N/C"}), "coordinate_resolution_mm": .00254}
+            "named_nets": len({k[1] for k in actual} - {"N/C"} - expected_nc), "declared_no_connects": len(expected_nc), "coordinate_resolution_mm": .00254}
 
 
 def outline(board, data):

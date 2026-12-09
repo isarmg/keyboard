@@ -171,19 +171,21 @@ def chassis_page(upper, base, pcb):
         for item, color in ((upper,METAL), (base,BASE), (pcb,BOARD)):
             section(ax, item, plane, position, color)
     note(fig,.052,.166,["M1.6 × 0.35，上壳底孔 Ø1.25。","底壳通孔 Ø1.90，90° 沉头 Ø3.15。","支承台 Ø3.70，顶面 Z=3.30。"])
-    note(fig,.365,.166,["后壁通孔 9.26 × 3.46，孔角 R1.61。","PCB 槽宽 9.96，左右各留 0.50。","底板后缘 Y=96.40，接口口面 Y=98.50。"])
+    usb = design.USB
+    note(fig,.365,.166,[f"成品最小通孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，R{usb.opening_radius:.2f}。",
+                        "Ø2.50 刀具精铣，去毛刺；轮廓法向向外 0 至 0.03。","PCB 两侧各留 0.50；口面与外壁齐平。"])
     note(fig,.675,.166,["外侧出光孔 Ø2.00，内侧同心沉孔 Ø2.60。","孔肩 Z=5.50，基面 Z=4.20。","孔轴 X=21.50、Y=59.50。"])
     return fig
 
 
-def pcb_pads(ax, board, bounds):
+def pcb_pads(ax, board, bounds, *, include_ref=None):
     x0,x1,y0,y1 = bounds
     parts = {}
     for fp in board.GetFootprints():
         p = fp.GetPosition()
         x,y = design.pcb_to_case(k.ToMM(p.x),k.ToMM(p.y))
         ref = fp.GetReference()
-        if not (x0-2<x<x1+2 and y0-2<y<y1+2) or ref.startswith(("SW","H")):
+        if ref != include_ref and (not (x0-2<x<x1+2 and y0-2<y<y1+2) or ref.startswith(("SW","H"))):
             continue
         parts[ref] = (x,y)
         for pad in fp.Pads():
@@ -275,9 +277,9 @@ def clip_detail(upper):
     callout(ax,"卡台底面 Z=6.50",(outer-.20,design.CLIP_SEAT_Z),(outer+.70,7.15))
     ax = panel(fig,(.55,.13,.40,.22),(129.5,141.5,1.5,7.9),"USB-C 后侧壁通孔  ·  Y=97.00","XZ",True)
     section(ax,upper,"XZ",97.)
-    callout(ax,"R1.61",(139.75,4.86),(138.10,6.61),ACCENT)
+    callout(ax,f"R{design.USB.opening_radius:.2f}",(139.75,4.86),(138.10,6.61),ACCENT)
     note(fig,.07,.063,[f"绿色标线为凯华 KHA-PG1353S-001 图纸中的凸耳宽度 {switch.plate_lug_width:.2f}。平直段每端留 {margin:.2f}，含两端相切过渡总长约 {overall:.2f}。",
-                       "卡台成品厚度 1.20 ±0.03，USB-C 侧壁通孔 9.26 × 3.46。"])
+                       f"卡台成品厚度 1.20 ±0.03，USB-C 侧壁通孔 {design.USB.opening_width:.2f} × {design.USB.opening_height:.2f}。"])
     return fig
 
 
@@ -312,6 +314,59 @@ def stabilizer_ends(upper):
     return fig
 
 
+def usb_assembly_detail(upper, base, pcb, board):
+    """Section the housing and native connector STEP at the port and solder joints."""
+    from MECHANICAL.model.assembly import add_usb
+    from MECHANICAL.model.step import model_leaves
+
+    usb = design.USB
+    j1 = cq.Assembly(name="USB")
+    footprint = board.FindFootprintByReference("J1")
+    add_usb(j1, footprint, Path(board.GetFileName()))
+    socket = dict(model_leaves(j1))
+    colors = {"J1_shell":"#8c9caa", "J1_fork_left":"#bd6641", "J1_fork_right":"#bd6641",
+              "J1_insert":"#394755", "J1_tongue":"#394755", "J1_contacts":"#d3a647"}
+    local = [(region(upper,127,144,85,100), METAL), (region(base,127,144,85,100), BASE),
+             (region(pcb,127,144,85,100), BOARD)]
+    solids = local + [(shape,colors[name]) for name,shape in socket.items()]
+    fig = sheet("Atelier65  /  USB-C 装配剖面",
+                f"{usb.mpn}   ·   机壳、主板和母座 STEP 的同位剖切   ·   单位 mm")
+    ax = panel(fig,(.06,.49,.42,.30),(86.0,100.4,-.8,8.6),
+               f"沿插接方向  ·  X={usb.x:.2f}", "YZ", True)
+    for shape, color in solids:
+        section(ax,shape,"YZ",usb.x,color)
+    ax.axvline(usb.outer_y,ls="--",lw=.72,c=ACCENT)
+    callout(ax,"口面齐平",(usb.outer_y,usb.center_z),(96.4,7.9),ACCENT)
+    callout(ax,"平底板后缘",(usb.base_edge_y,1.30),(90.0,.45))
+    # Cut inside the tunnel where both the metal shell and the contact tongue are present.
+    middle_y = (2*usb.inner_y+usb.outer_y)/3
+    ax = panel(fig,(.55,.49,.40,.30),(129.0,142.,-.8,8.6),
+               f"成品侧壁孔  ·  Y={middle_y:.2f}","XZ",True)
+    for shape, color in solids:
+        section(ax,shape,"XZ",middle_y,color)
+    # The indicated point is on the upper-right quarter circle of the cut.
+    r = usb.opening_radius
+    dx = usb.opening_width/2 - r + r/math.sqrt(2)
+    dz = usb.opening_height/2 - r + r/math.sqrt(2)
+    callout(ax,f"R{r:.2f}",(usb.x+dx,usb.center_z+dz),(138.3,7.25),ACCENT)
+    ax = panel(fig,(.065,.10,.41,.29),(129.0,142.,86.6,94.3),
+               "焊端俯视  ·  F.Cu 焊盘与 J1 端子","XY",True)
+    board_top = design.PCB_SEAT_Z+design.BOARD_THICKNESS
+    section(ax,local[2][0],"XY",board_top-.02,BOARD)
+    pcb_pads(ax,board,(129.0,142.,86.6,94.3),include_ref="J1")
+    for name,shape in socket.items():
+        section(ax,shape,"XY",board_top+.05,colors[name])
+    for name, offset in (("J1_fork_left",-1.4),("J1_fork_right",.34)):
+        b = socket[name].BoundingBox()
+        callout(ax,"固定耳",((b.xmin+b.xmax)/2,b.ymin+.70),(b.xmin+offset,87.1),"white")
+    note(fig,.55,.365,[f"成品最小孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，孔角 R{r:.2f}。",
+                       "Ø2.50 刀具精铣，去毛刺后全孔法向向外 0 至 0.03。",
+                       "灰蓝为金属壳，深灰为绝缘体，黄色为端子。",
+                       "绿色为主板，棕色为接地固定耳。",
+                       f"PCB 侧壁单边留 {usb.side_clearance:.2f}，根部留 {usb.root_clearance:.2f}。"])
+    return fig
+
+
 def render(output, upper, base, pcb, board):
     pages = (
         (switches_page, (upper,), None),
@@ -327,6 +382,9 @@ def render(output, upper, base, pcb, board):
             if image:
                 fig.savefig(output / f"Atelier65-{image}.png", dpi=153)
             plt.close(fig)
+    fig = usb_assembly_detail(upper,base,pcb,board)
+    fig.savefig(output / "Atelier65-USB-port-section.png", dpi=153)
+    plt.close(fig)
     fig = clip_detail(upper)
     fig.savefig(output / "Atelier65-usb-and-clip-detail.png", dpi=153)
     plt.close(fig)

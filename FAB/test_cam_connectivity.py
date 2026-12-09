@@ -5,6 +5,8 @@ import unittest
 from zipfile import ZipFile
 
 from cam_connectivity import connectivity
+from design_population import NC_FILE, nc_order
+from inspect_cam import ipc_records
 
 
 class ModifiedArchive:
@@ -52,15 +54,35 @@ class ReleaseCopperTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "open nets.*KEY_01"):
             connectivity(changed, self.ipc)
 
-    def test_unlabelled_copper_bridge(self):
-        # The bridge has no net attribute: labels alone cannot flag this short.
-        left, right = self.resistor_pad_centers()
+    def bridge(self, left, right):
         gerber = self.package.read(self.top).decode()
         self.assertNotIn("%ADD999", gerber)
         gerber = gerber.replace("G04 APERTURE END LIST*", "%ADD999C,0.100000*%\nG04 APERTURE END LIST*")
         gerber = gerber.replace("M02*", f"%TD*%\n%LPD*%\nG01*\nD999*\n{left}D02*\n{right}D01*\nM02*")
+        return ModifiedArchive(self.package, self.top, gerber.encode())
+
+    def test_unlabelled_copper_bridge(self):
         with self.assertRaisesRegex(ValueError, r"shorts \[\["):
-            connectivity(ModifiedArchive(self.package, self.top, gerber.encode()), self.ipc)
+            connectivity(self.bridge(*self.resistor_pad_centers()), self.ipc)
+
+    def test_bridge_between_two_explicit_no_connects(self):
+        nc = nc_order(self.package.read(NC_FILE))
+        sites = [site for site in ipc_records(self.ipc) if (site.ref, site.pin) in nc]
+        _, left, right = min(((a.x - b.x)**2 + (a.y - b.y)**2, a, b)
+                             for i, a in enumerate(sites) for b in sites[i + 1:] if a.ref == b.ref)
+        coordinates = [f"X{p.x * 2540}Y{p.y * 2540}" for p in (left, right)]
+        with self.assertRaisesRegex(ValueError, r"shorts .*N/C"):
+            connectivity(self.bridge(*coordinates), self.ipc)
+
+    def test_swapped_explicit_nc_native_names(self):
+        # Keep both real pads, assembly file, IPC locations and all copper.
+        # Swapping the NNAME destinations must fail rather than merging a prefix.
+        aliases = re.findall(r"^(P  NNAME\S+ )(unconnected-\([^\r\n]+?\)) *$", self.ipc, re.M)
+        self.assertGreaterEqual(len(aliases), 2)
+        (a, first), (b, second) = aliases[:2]
+        changed = self.ipc.replace(a + first, a + second).replace(b + second, b + first)
+        with self.assertRaisesRegex(ValueError, "NC identity mismatch"):
+            connectivity(self.package, changed)
 
     def test_missing_soldermask_window(self):
         pad, _ = self.resistor_pad_centers()

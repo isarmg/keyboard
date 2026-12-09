@@ -7,12 +7,17 @@ from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 from types import MappingProxyType
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from PCB import verify_schematic as schematic
+
 BOARD = "PCB/Atelier65-F446-1k.kicad_pcb"
 ASSEMBLY = "MECHANICAL/review/Atelier65-Assembly.step"
 REVIEW = "MECHANICAL/review/"
@@ -21,6 +26,8 @@ BASE = "MECHANICAL/STP/ATELIER65_BASE.stp"
 PIN_MAP = "PCB/key-pin-map.csv"
 PINS = "PCB/stm32f446-ufbga144.csv"
 PROJECT, RULES = (str(Path(BOARD).with_suffix(suffix)) for suffix in (".kicad_pro", ".kicad_dru"))
+DRC_INPUTS = (BOARD, PROJECT, RULES, *("PCB/" + name for name in (
+    *schematic.SHEETS, "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table")))
 LAYOUT = "LAYOUT/Atelier65-Grid190-68-Front.svg"
 PURCHASING = "FAB/sources/purchasing.csv"
 FIRMWARE = "FIRMWARE/Atelier65-F446-1k-Backlight.bin"
@@ -29,6 +36,8 @@ PCBA_ZIP = "FAB/Atelier65-PCB-assembly.zip"
 ROUTING = "progress/production-routing.json"
 CONTENTS = (
     BOARD, PROJECT, RULES, PINS,
+    *("PCB/" + path for path in schematic.SOURCES if "PCB/" + path not in (BOARD, PROJECT)),
+    "PCB/" + schematic.PDF, "PCB/" + schematic.REPORT, "PCB/verify_schematic.py",
     "FAB/first-article.md", "FAB/README.md", FAB_ZIP,
     PCBA_ZIP, "FAB/verification.json", "FAB/release-check.json",
     PURCHASING, "FIRMWARE/README.md", "FIRMWARE/verification.json",
@@ -110,7 +119,8 @@ def checked_courtyards(raw, reviewed):
 def check_board(snapshot):
     pcb = snapshot.report("PCB/verification.json")
     provenance = snapshot.report("PCB/drc.json.provenance.json")
-    snapshot.named_hashes(provenance["input_sha256"], (BOARD, PROJECT, RULES))
+    snapshot.named_hashes(provenance["input_sha256"], DRC_INPUTS)
+    require(provenance.get("schematic_parity_enabled") is True, "Native board DRC omitted schematic parity")
     snapshot.match("PCB/drc.json", provenance["report_sha256"])
     require(pcb["drc_source"] == provenance, "PCB report disagrees with the DRC provenance")
     raw = snapshot.report("PCB/drc.json")
@@ -134,6 +144,23 @@ def check_board(snapshot):
     snapshot.match(BOARD, route["pcb_sha256"])
     if "drc_sha256" in route:
         snapshot.match("PCB/drc.json", route["drc_sha256"])
+
+
+def check_schematic(snapshot):
+    report = snapshot.report("PCB/" + schematic.REPORT)
+    require(report["inputs_sha256"] == {p: snapshot.sha["PCB/" + p] for p in schematic.SOURCES},
+            "Schematic verification inputs differ from the archived project")
+    snapshot.match("PCB/" + schematic.PDF, report["pdf_sha256"])
+    parity = report["parity"]
+    require(report["status"] == "pass" and report["erc_violations"] == 0
+            and {"warning", "error", "exclusion"} <= set(report["erc_included_severities"])
+            and report["pdf_pages"] == len(schematic.SHEETS) == len(report["page_image_sha256_at_72dpi"]),
+            "Incomplete four-page schematic or nonzero ERC findings")
+    require(parity["components"] == 263 and parity["numbered_pins"] == 663
+            and parity["no_connect_pins"] == 39 and parity["connected_nets"] == 159
+            and set(parity["test_points"]) == {f"TP{i}" for i in range(1, 10)}
+            and set(parity["mechanical_only"]) == {f"H{i}" for i in range(1, 10)},
+            "Schematic parity coverage differs from the direct-solder first article")
 
 
 def check_cam(snapshot):
@@ -210,6 +237,7 @@ def digital_inputs(snapshot):
                  "progress/current-clearance.json", "progress/current-usb-reference.json"):
         snapshot.match(BOARD, snapshot.report(path)["pcb_sha256"])
     check_board(snapshot)
+    check_schematic(snapshot)
     check_mechanical(snapshot)
     firmware = snapshot.report("FIRMWARE/verification.json")
     snapshot.match(FIRMWARE, firmware["binary_sha256"])
@@ -240,6 +268,7 @@ def bundle(output):
         sums = []
         with ZipFile(staged, "w") as archive:
             readme = ("Atelier65 首件交付\n\n从 FAB/first-article.md 开始，按工序填写实测记录。\n"
+                      "四页原理图见 PCB/Atelier65-schematic.pdf。KiCad 源文件、项目库表和验收记录均在 PCB 目录。\n"
                       "制板与贴装分别使用 FAB 下的两个 ZIP，CNC 工厂使用 MECHANICAL/STP 与加工检验图。\n"
                       "键帽 STEP 用于打样。3u 滑块及钢丝仍需供方图纸或样件，配样和试装要求见 MECHANICAL/KEYCAPS.md。\n"
                       f"样机固件使用 FEED:676D。原生主板 SHA-256 为 {board}。\n")

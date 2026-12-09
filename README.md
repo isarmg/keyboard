@@ -2,7 +2,7 @@
 
 68 键 GPIO 直连，STM32F446ZEJ6，独立白色背光，QMK 1 kHz，0.80 mm 四层主板。
 
-USB 2.0 Type-C 裸母座直接夹焊在主板上，金属口面与键盘外侧齐平。后侧壁按母座金属轮廓开 9.26 × 3.46 mm 通孔。侧壁限制横向偏移，引脚端自带的两个后伸金属耳焊在主板上，承担轴向插拔力。主板槽宽 9.96 mm，左右各留 0.50 mm，根部留 0.30 mm。平底板后缘与两侧保持齐直。接口以虹康 SHK-31604 为结构参考，采购裸座 **HK-TYCF-J7C-0165B**。[装配说明和厂家图纸](MECHANICAL/USB/README.md) · [KiCad 工程](PCB/Atelier65-F446-1k.kicad_pro)
+USB 2.0 Type-C 裸母座直接夹焊在主板上，金属口面与键盘外侧齐平。后侧壁按母座金属轮廓开 9.26 × 3.46 mm 通孔，四角为 R1.52 mm。侧壁限制横向偏移，引脚端自带的两个后伸金属耳焊在主板上，承担轴向插拔力。主板槽宽 9.96 mm，左右各留 0.50 mm，根部留 0.30 mm。平底板后缘与两侧保持齐直。接口以虹康 SHK-31604 为结构参考，采购裸座 **HK-TYCF-J7C-0165B**。[装配说明和厂家图纸](MECHANICAL/USB/README.md) · [KiCad 工程](PCB/Atelier65-F446-1k.kicad_pro)
 
 ![USB-C 装配纵剖、侧壁孔口横剖及主板上的两个根部固定耳](MECHANICAL/review/Atelier65-USB-port-section.png)
 
@@ -22,12 +22,17 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 
 直焊版整机的 PCB 正面至轴壳底为 1.40 mm。以板背贴底、轴座正面回流为候选结构，保持现有轴高可得到 3.20 mm；若让定位柱底与板背齐平，则为 2.50 mm。两种板位及轴脚插合深度见尺寸表。[正面热插拔的高度预算](MECHANICAL/CASE.md#正面热插拔的高度预算)
 
+现有直焊壳体厚 7.70 mm，含键帽总高 16.00 mm。原 3u 平衡器的钢丝槽下有 0.80 mm 铝材；7.50 mm 的试件方案和再减薄时的几何限制见[底壳尺寸评估](MECHANICAL/THICKNESS.md)。
+
 ## 主板与生产文件
 
 [下载首件交付包](FAB/Atelier65-first-article.zip)。包内有制板与贴装订单、上下壳加工图与 STEP、1u 和 3u 键帽样件 STEP、整机装配、固件、验收报告和待填写的首件工单。固件使用样机标识 `FEED:676D`。备料时先核对 3u 空格平衡器的滑块、钢丝与键帽三座尺寸。[首件工单](FAB/first-article.md) · [键帽与平衡器](MECHANICAL/KEYCAPS.md)
 
-11 只背光限流电阻重新摆位，以增加器件与铝壳的净距。68 路按键逐一对照固件、ST 原厂球位表和实际 PCB，四层 Gerber 用加工包中的实际钻孔重建连通性，并与 IPC-D-356 网表比对。[电气验收](PCB/verification.json) · [装配验收](MECHANICAL/review/assembly-check.json) · [生产包核对](FAB/release-check.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
+四页原理图包含接口与供电、STM32 引脚和两组按键。KiCad 10.0.8 已逐一核对 263 个封装、663 个编号电气焊盘和 39 个明确的空脚，原理图 ERC、板图对应检查都通过。[KiCad 原理图](PCB/Atelier65-F446-1k.kicad_sch) · [四页 PDF](PCB/Atelier65-schematic.pdf) · [核对记录](PCB/schematic-check.json)
 
+直焊版重新布了 17 路按键、两路背光支路和背光供电。相对上一版，同层同网的铜线去除重叠后缩短 79.80 mm，贯通过孔由 475 个减至 465 个。11 只背光限流电阻使用之前为避让铝壳调整的位置。加工包回读结果为 159 个具名网络全部导通、零短路，507 个钢网开口全部位于外露焊盘内。[逐网布线记录](progress/production-routing.json) · [生产包核对](FAB/release-check.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
+
+当前固件为 56,508 字节。已用生成的镜像重放 USB 挂起时序，确认首次休眠前会关断背光。首件需实测整板挂起电流、USB 插拔受力及 136 个直焊接点至铝底板的净距。[固件验证](FIRMWARE/verification.json) · [首件记录表](FAB/first-article.md)
 
 ## 整机侧剖
 

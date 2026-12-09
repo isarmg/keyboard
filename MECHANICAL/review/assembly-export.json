@@ -1,24 +1,25 @@
 {
   "units": "mm",
-  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "upper_sha256": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
   "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
   "purchasing_sha256": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a",
   "layout_svg_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
   "package_geometry": "Published supplier envelopes for all 176 SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
   "published_files_sha256": {
-    "Atelier65-Bare-PCB.step": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
-    "Atelier65-Populated-PCB.step": "926e5648b88ac98890b369bc8c154c49916b5fe1d36be784b94963906213397e",
-    "Atelier65-Assembly.step": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
+    "Atelier65-Assembly.step": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
+    "Atelier65-Bare-PCB.step": "b4fce88ed03e5134cf0680fb5ee60981e205c80de7145ebdc5ac87edc53d4e5d",
+    "Atelier65-Populated-PCB.step": "17e5a38660440768ef06451ffa093be506878346b53740f16567fa9667ee6ded",
+    "Atelier65-USB-port-section.png": "9ab04893d3b0c68cd8f96de7ee577ae37629977357921b4dd8cc7973333a2f44",
+    "Atelier65-case-machining.pdf": "2c682e036548c2f5992694a6757bd439654421a6f80ddc3764f07385e80c81d9",
+    "Atelier65-controller-pocket.png": "5d4290a804f872512909254d356d5d17389c60a7f29a8fe25d2ce9124dcce775",
     "Atelier65-keycap-1u.step": "9349c87157630dad50a242af6b566845ef316b2ff8b4524bef914f3e119baf54",
     "Atelier65-keycap-3u.step": "0f0e118631410047d65caf0a7759b349441202e4f736ab417413d9b45bf242fb",
-    "Atelier65-case-machining.pdf": "a7db7ae64b6df9b16f352f84c138c96bf9d4893d8572dc5f8045345e4316cee8",
-    "Atelier65-controller-pocket.png": "5d4290a804f872512909254d356d5d17389c60a7f29a8fe25d2ce9124dcce775",
     "Atelier65-keycap-geometry.png": "095c5c3cd15a5ab9da4fce4a618749275d39d1c76bcd48dfef66fb260d9575cc",
+    "Atelier65-side-cutaway.png": "6ecf4f23adb4046eff7f98dc45a667f81991d90a25918780770f1870fdcb9d49",
     "Atelier65-stabilizer-slots.png": "508da59c884f33103b73b786efd39520e5ac2b5976d851a88de8c844f143029a",
     "Atelier65-stabilizer-window.png": "297c549bb2461b546b900a0e232fa8866090169f4c7be514e3e2401504e962bd",
-    "Atelier65-usb-and-clip-detail.png": "d40f6312a84c458caa375ce2ce490c8db31251f6e69a2123f7bfc938c2453bd8",
-    "Atelier65-side-cutaway.png": "3a111e34c3a7b65049b5b06e482f628a46a57e88e22fa9c347934cbd7d02fbda"
+    "Atelier65-usb-and-clip-detail.png": "b945f41e1e8f37ebc5834db1bd518cc55b62619ffa8257f3ab0a97ce58b2d957"
   },
   "side_cutaway": {
     "cut_x_mm": 145.0,
@@ -47,7 +48,27 @@
       "Upper"
     ],
     "filename": "Atelier65-side-cutaway.png",
-    "source_assembly_sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
-    "image_sha256": "3a111e34c3a7b65049b5b06e482f628a46a57e88e22fa9c347934cbd7d02fbda"
+    "source_assembly_sha256": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
+    "image_sha256": "6ecf4f23adb4046eff7f98dc45a667f81991d90a25918780770f1870fdcb9d49"
+  },
+  "board_geometry_rebuild": {
+    "method": "Final board re-export through native assembly builder. All STEP entities except OCCT presentation and color records are identical, including all geometry, units, placements, assembly links and names.",
+    "results": {
+      "Atelier65-Bare-PCB.step": {
+        "geometry_and_placement_step_records": 94868,
+        "record_sha256": "d61aab40b63c3fe478b05113491657a4ddcbdd98ff9197320ce4ebc5583e541b",
+        "complete_data_matching": true
+      },
+      "Atelier65-Populated-PCB.step": {
+        "geometry_and_placement_step_records": 171875,
+        "record_sha256": "a48881738e8280c241011002d197bfe705f3059d074332073aaa162a98ca1c7d",
+        "complete_data_matching": false
+      },
+      "Atelier65-Assembly.step": {
+        "geometry_and_placement_step_records": 666206,
+        "record_sha256": "520256a4537913a172d45bcc0dedc55182dfbd110a0cc3ce30bac214f3d05b3d",
+        "complete_data_matching": false
+      }
+    }
   }
 }

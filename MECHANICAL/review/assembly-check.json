@@ -1,6 +1,6 @@
 {
-  "pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "upper_sha256": "0070ff00f84d0fac14b0149dab9f0308f32f12ed1b0174ad119e5a5ae3d460e3",
+  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "upper_sha256": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
   "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
   "units": "mm",
   "models": "Released STEP boundary representations. Switches and keycaps are nominal external models; SMT uses package envelopes with 0.05 mm allowance. No physical sample or solder meniscus measured.",
@@ -3729,7 +3729,7 @@
   ],
   "reopened_step_files": {
     "Bare-PCB": {
-      "sha256": "745e372408e078713a5ec49fa683ecf1b4ac258cf38a3cdab4036fde7a6ad225",
+      "sha256": "b4fce88ed03e5134cf0680fb5ee60981e205c80de7145ebdc5ac87edc53d4e5d",
       "solids": 1,
       "extents_mm": [
         260.6,
@@ -3738,7 +3738,7 @@
       ]
     },
     "Populated-PCB": {
-      "sha256": "926e5648b88ac98890b369bc8c154c49916b5fe1d36be784b94963906213397e",
+      "sha256": "17e5a38660440768ef06451ffa093be506878346b53740f16567fa9667ee6ded",
       "solids": 210,
       "extents_mm": [
         260.6,
@@ -3747,7 +3747,7 @@
       ]
     },
     "Assembly": {
-      "sha256": "3e696ad24921208c89bc2e210d6fac6f4781fdcf3ead0d21b142ab064aea6b71",
+      "sha256": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
       "solids": 629,
       "extents_mm": [
         268.0,
@@ -3777,7 +3777,7 @@
   },
   "touching_or_interfering_smt_to_case_mm3": {},
   "projected_courtyard_review": {
-    "native_drc_sha256": "02bc93d4daf552605dcc2b5d2216f2dc6a627cd6862c59680b9a718a5570a688",
+    "native_drc_sha256": "3430b913036be00046b22700a8a0db86d51042b2c3408347078ba4d267c80b82",
     "procedure": "Minimum Euclidean boundary distance of installed STEP geometry for every reported pair. A test point is an exposed front-copper disk at the actual PCB position with no populated body. Switch electrical blades are measured separately from the plastic housing, center guide and stem.",
     "pairs": 188,
     "counts": {

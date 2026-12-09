@@ -12,8 +12,11 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pcbnew as pcb
+from shapely.geometry import Point
 
-from cam_connectivity import connectivity
+from cam_connectivity import CHORD_ERROR, connectivity, image
+from design_population import NC_FILE, nc_order, schematic_nc, switch_population
+from stencil import inspect_stencil
 from inspect_cam import drills, equal_rows, ipc, need, outline, xy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,32 +80,6 @@ def plots(args, source, fabrication, assembly):
     return {"compared_gerber_lines": dict(sorted(compared.items())), "edge_cuts": outline(source, archived["Profile,NP"].decode()),
             "finished_thickness_mm": job["GeneralSpecs"]["BoardThickness"], "finish": job["GeneralSpecs"]["Finish"],
             "copper_um_top_to_bottom": [round(1000 * l["Thickness"]) for l in job["MaterialStackup"] if l["Type"] == "Copper"]}
-
-
-def paste(board, assembly):
-    data = member(assembly, ".gtp").decode()
-    need("%FSLAX46Y46*%" in data and "%MOMM*%" in data, "Unsupported paste file format")
-    expected = Counter()
-    for fp in board.GetFootprints():
-        for pad in fp.Pads():
-            if pad.IsOnLayer(pcb.F_Paste):
-                expected[fp.GetReference(), *xy(pad.GetPosition())] += 1
-            need(not pad.IsOnLayer(pcb.B_Paste), "Board also requires a bottom stencil")
-    actual = Counter()
-    ref = None
-    for line in data.splitlines():
-        if line.startswith("%TO.C,"):
-            ref = line[6:-2]
-        elif line == "%TD*%":
-            ref = None
-        elif line.startswith("X"):
-            m = re.fullmatch(r"X(-?\d+)Y(-?\d+)D03\*", line)
-            need(ref and m, f"Unsupported stencil operation {line}, ref={ref}")
-            actual[ref, int(m[1]), int(m[2])] += 1
-        elif line.startswith(("G36", "G37")):
-            raise ValueError("Stencil contains regions, requires polygon comparison")
-    equal_rows(actual, expected, "Stencil aperture position or reference")
-    return {"front_apertures": actual.total(), "front_components": len({k[0] for k in actual}), "bottom_apertures": 0}
 
 
 def assembly_data(board, package, purchasing):
@@ -207,8 +184,39 @@ def fill(board, fabrication):
         actual[row["Component"], row["Pad"], row["Net"], *(round(float(row[k]) * 1e6) for k in
                ("DrillX_mm", "DrillY_mm", "DrillDiam_mm")), row["Top"], row["Bottom"]] += 1
     equal_rows(actual, expected, "Selective fill list (owner, net, bore, coordinates, span)")
+    need(not unfilled_openings, f"Unfilled via drill intersects external solder land: {unfilled_openings[:3]}")
     return {"listed_sites": actual.total(), "drilled_J1_solder_lands": sum(v for k, v in actual.items() if k[0] == "J1"),
             "unlisted_via_drills_intersecting_external_pad_openings": unfilled_openings}
+
+
+def mounting_seats(board, bottom_copper, bottom_mask):
+    """The bottom aluminum bosses seat inside the PCB footprint's isolated circular courtyard."""
+    copper = image(bottom_copper)
+    exposed = copper.intersection(image(bottom_mask))
+    measurements = []
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        if not re.fullmatch(r"H\d+", ref):
+            continue
+        seat, = [item for item in fp.GraphicalItems() if item.GetLayer() == pcb.B_CrtYd
+                 and item.GetShapeStr() == "Circle"]
+        x, y = xy(seat.GetCenter())
+        need(xy(fp.GetPosition()) == (x, y), f"Mounting seat is off center at {ref}")
+        hole, = fp.Pads()
+        need(hole.GetAttribute() == pcb.PAD_ATTRIB_NPTH and xy(hole.GetPosition()) == (x, y)
+             and hole.GetDrillSize().x == hole.GetDrillSize().y == 2000000, f"Incorrect Ø2.00 mm unplated bore at {ref}")
+        center = Point(x / 1e6, y / 1e6)
+        radius = seat.GetRadius() / 1e6
+        need(radius >= 2.0, f"Bottom isolated mounting seat is smaller than Ø4.00 mm at {ref}")
+        gap = center.distance(copper) - radius
+        need(gap >= CHORD_ERROR, f"Bottom copper enters the mounting seat at {ref}, clearance {gap:.4f} mm")
+        measurements.append((gap, center.distance(exposed) - radius, ref))
+    need(len(measurements) == 9, "Expected nine isolated PCB mounting seats")
+    raw, _, land = min(measurements)
+    opening, opening_land = min((wet, ref) for _, wet, ref in measurements)
+    return {"inspected_mounting_seats": len(measurements), "reference": "bottom footprint seat perimeter, diameter >=4.00 mm",
+            "minimum_bottom_copper_clearance_mm": round(raw, 5), "limiting_seat": land,
+            "minimum_exposed_copper_clearance_mm": round(opening, 5), "limiting_exposed_seat": opening_land}
 
 
 def package_notes(board, fabrication, assembly, source_dir):
@@ -220,6 +228,13 @@ def package_notes(board, fabrication, assembly, source_dir):
         text = (source_dir / name).read_text(encoding="utf-8").format(**values)
         need(package.read(name).decode() == text, f"The ordered {name} differs from the source or population counts")
 
+    for switch in switches:
+        pattern = Counter((pad.GetNumber(), pad.GetAttribute(), pad.GetDrillSize().x, pad.GetDrillSize().y)
+                          for pad in switch.Pads())
+        need(pattern == Counter([("", pcb.PAD_ATTRIB_NPTH, 5000000, 5000000),
+                                 ("1", pcb.PAD_ATTRIB_PTH, 1200000, 1200000),
+                                 ("2", pcb.PAD_ATTRIB_PTH, 1200000, 1200000)]),
+             f"Direct-solder switch terminal/locating holes disagree with fabrication order at {switch.GetReference()}")
     socket = board.FindFootprintByReference("J1")
     expected_nets = {"A1_B12": "GND", "A4_B9": "VBUS", "A5": "CC1", "A6_B6": "PORT_DP", "A7": "PORT_DN",
                      "A9_B4": "VBUS", "A12_B1": "GND", "B5": "CC2", "B7": "PORT_DN", "SH1": "GND", "SH2": "GND"}
@@ -232,7 +247,8 @@ def package_notes(board, fabrication, assembly, source_dir):
         resistor = board.FindFootprintByReference(ref)
         need({p.GetNetname() for p in resistor.Pads()} == {cc, "GND"} and resistor.GetValue() == "5.1 kΩ",
              f"USB sink termination at {ref}")
-    return {"text_templates_match": True, "receptacle": socket.GetValue(), "contact_lands_top_bottom": side_counts,
+    return {"text_templates_match": True, "direct_solder_switches": len(switches), "open_switch_plated_lead_holes": 2 * len(switches),
+            "unplated_switch_locating_holes": len(switches), "receptacle": socket.GetValue(), "contact_lands_top_bottom": side_counts,
             "grounded_shell_anchors": sorted(p for p in lands if p.startswith("SH")), "independent_cc_pulldowns_ohm": 5100}
 
 
@@ -240,6 +256,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
     parser.add_argument("--fab", type=Path, default=ROOT / "FAB")
+    parser.add_argument("--pin-map", type=Path, help="Declared switch assignments (default: beside the board)")
+    parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
+    parser.add_argument("--sources", type=Path, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--output", type=Path, default=ROOT / "FAB/release-check.json")
@@ -247,7 +266,9 @@ def main():
     board = pcb.LoadBoard(str(args.board))
     fab_path = args.fab / "Atelier65-PCB-fabrication.zip"
     asm_path = args.fab / "Atelier65-PCB-assembly.zip"
-    source = args.fab / "sources/purchasing.csv"
+    source_dir = args.sources or (args.fab / "sources" if (args.fab / "sources").is_dir() else ROOT / "FAB/sources")
+    source = source_dir / "purchasing.csv"
+    key_map = args.pin_map or args.board.with_name("key-pin-map.csv")
     manifest = json.loads((args.fab / "verification.json").read_bytes())
     digests = {p.name: sha256(p.read_bytes()).hexdigest() for p in (args.board, fab_path, asm_path, args.firmware, source)}
     report = {"inputs_sha256": digests, "kicad": pcb.Version(), "checks": {}, "errors": {}, "open_items": []}
@@ -267,14 +288,27 @@ def main():
         return {"source_board_and_archives_match": True, "packaged_flash_image_matches": True}
 
     with ZipFile(fab_path) as fab, ZipFile(asm_path) as asm:
+        def check_population():
+            refs = switch_population(board, key_map)
+            need(manifest["switch_references"] == refs and manifest["leaded_switches"] == len(refs)
+                 and manifest["key_pin_map_sha256"] == sha256(key_map.read_bytes()).hexdigest(), "Wrong key population in manifest")
+            actual = nc_order(fab.read(NC_FILE))
+            expected = schematic_nc(args.kicad_cli, args.schematic or args.board.with_suffix(".kicad_sch"))
+            need(actual == expected and len(actual) == manifest["declared_no_connects"],
+                 "Fabrication NC declarations differ from the native schematic")
+            return {"switch_references": refs, "switch_count": len(refs), "schematic_no_connects": len(actual)}
+
         check("manifest", check_manifest, asm)
+        check("declared_population", check_population)
         check("gerber_and_outline", plots, args, board, fab, asm)
         check("excellon", drills, board, fab)
         ipc_data = member(fab, ".d356").decode()
-        check("ipc_d356", ipc, board, ipc_data)
+        check("ipc_d356", ipc, board, ipc_data, nc_order(fab.read(NC_FILE)))
         check("cam_connectivity", connectivity, fab, ipc_data)
         check("selective_fill", fill, board, fab)
-        check("stencil", paste, board, asm)
+        check("bottom_metal_seats", mounting_seats, board, member(fab, ".gbl"), member(fab, ".gbs"))
+        check("stencil", inspect_stencil, board, member(asm, ".gtp"), member(fab, ".gtl"), member(fab, ".gts"),
+              {row["Ref"] for row in csv_rows(member(asm, "-pos.csv"))}, asm.read("Assembly-notes.txt").decode())
         check("assembly", assembly_data, board, asm, source)
         check("order_instructions", package_notes, board, fab, asm, source.parent)
     assembly = report["checks"].get("assembly", {})
@@ -282,8 +316,6 @@ def main():
         report["open_items"].append("PCB BOM contains parts specified by value and package without a named manufacturer/MPN.")
     if assembly.get("probe_label_net_mismatches"):
         report["open_items"].append("Board test-point labels differ from their electrical net names; reconcile fixture instructions.")
-    if report["checks"].get("selective_fill", {}).get("unlisted_via_drills_intersecting_external_pad_openings"):
-        report["open_items"].append("Unfilled via drill(s) intersect an external pad opening. Review the assembly process.")
     report["file_comparison_passed"] = not report["errors"]
     report["scope"] = "Digital PCBA release comparison. Vendor process capability, physical first article and complete keyboard procurement are separate."
     args.output.parent.mkdir(parents=True, exist_ok=True)

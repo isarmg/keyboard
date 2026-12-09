@@ -1,9 +1,9 @@
 {
   "pin_map_sha256": "bf76ea4bbaf26b0b3793be5a29ca8a61c15c69122b782e31c87ef9f1e67ee0ac",
-  "binary_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
-  "elf_sha256": "84781f136fd8dc2091f9f0f6c3a7dc388d9169c40f8db6f2dc1c91065aa56019",
+  "binary_sha256": "72fdc8031a439188d7eb9e660a6520944fb8b8a0db36cfc7c1140fa470664d59",
+  "elf_sha256": "36545988227dfb59e5cedc336e1274534ac78ea64ccab4ab64e57992256fbeb7",
   "image_address": "0x08000000",
-  "binary_size_bytes": 56492,
+  "binary_size_bytes": 56508,
   "verified_direct_gpio_entries": 68,
   "verified_hid_interrupt_in_interval_ms": [
     1,
@@ -34,5 +34,14 @@
   ],
   "initial_stack_pointer": "0x20000400",
   "reset_vector": "0x0800811D",
+  "usb_suspend_replay": {
+    "method": "Cortex-M Thumb emulation of release image, simulated USB IRQ and RTOS sleep",
+    "backlight_gpio": "PC10",
+    "preconfiguration_toggle_ignored": true,
+    "low_at_first_sleep_before_suspend_notification": true,
+    "unconfigured_resume_off": true,
+    "configured_resume_restores_preference": true,
+    "bus_reset_off": true
+  },
   "bench_tested": false
 }
