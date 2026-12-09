@@ -11,6 +11,7 @@ import pcbnew
 
 import hardware_design as design
 from . import components
+from .base import COUNTERSINK_DIAMETER
 from .step import load_shape, model_leaves
 
 
@@ -138,8 +139,11 @@ def export_keyboard(board, upper, base, pcba, output):
 
         assembly.add(components.keycap(1), name='Keycap '+ref, loc=position,
                      color=cq.Color(.82, .83, .81))
+    screw = components.screw()
+    head_recess = COUNTERSINK_DIAMETER / 2 - 1.50
+    screw = screw.translate((0, 0, head_recess - screw.BoundingBox().zmin))
     for i, (x, y) in enumerate(design.screw_sites(), 1):
-        assembly.add(components.screw(), name=f'Case screw H{i}',
+        assembly.add(screw, name=f'Case screw H{i}',
                      loc=cq.Location((x, y, 0)), color=cq.Color(.64, .66, .69))
     assembly.export(str(output))
     return output

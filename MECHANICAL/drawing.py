@@ -171,14 +171,14 @@ def chassis_page(upper, base, pcb):
         for item, color in ((upper,METAL), (base,BASE), (pcb,BOARD)):
             section(ax, item, plane, position, color)
     from MECHANICAL.model import base as base_spec
-    from MECHANICAL.model.upper import CLAMP_BORE, PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z
+    from MECHANICAL.model.upper import PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z
     usb = design.USB
-    note(fig,.052,.195,["M1.6 × 0.35–6H，完整牙深 2.55–2.58。",
+    note(fig,.052,.195,["机壳审阅，紧固方案待定。",
                         f"Ø{PILOT_DIAMETER:.2f} 平底盲孔深 {PILOT_DEPTH:.2f}，底面 Z={PILOT_FLOOR_Z:.2f}。",
                         f"底壳 Ø{base_spec.BORE_DIAMETER:.2f} 通孔，Ø{base_spec.COUNTERSINK_DIAMETER:.2f} × 90° 沉头。",
                         f"螺钉孔无下圆台；PCB 背面名义 Z={design.PCB_SEAT_Z:.2f}。",
-                        f"上环光孔 Ø{CLAMP_BORE:.2f}（+0.05/0），螺牙入口 Z={design.PCB_POCKET_Z:.2f}。",
-                        "上壳外圈下基准至已锁钉尖 5.95–6.25。",
+                        f"上壳盲孔入口 Z={design.PCB_POCKET_Z:.2f}。",
+                        "原 M1.6 × 6 沉头螺钉会碰盲底。",
                         "锁紧扭矩按首件试验确定。"],spacing=.026)
     note(fig,.365,.195,[f"导向孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，R{usb.opening_radius:.2f}，深 {usb.guide_depth:.2f}。",
                         f"导向中心 Z={usb.center_z:.2f}，内缘 Y={usb.guide_end_y:.2f}。",
@@ -191,7 +191,7 @@ def chassis_page(upper, base, pcb):
                         f"孔肩 Z={design.INDICATOR.ceiling_z:.2f}，基面 Z={design.PCB_POCKET_Z:.2f}。",
                         "灯孔轴 X=21.50、Y=59.50。",
                         f"平底厚 {design.BASE_TOP:.2f}，周圈止口 Z={design.BASE_RECESS_Z:.2f}。",
-                        "外圈止口贴合，紧固时不夹持 PCB。",
+                        f"下壳边缘 Z={design.BASE_RIM_TOP:.2f}，上壳止口 Z={design.BASE_RECESS_Z:.2f}。",
                         "开关及焊点的 210 处底板浅槽见第 4 页。"],spacing=.026)
     return fig
 
@@ -335,7 +335,7 @@ def bottom_row_page(upper, base, pcb):
     note(fig,.065,.175,[f"70 个中心柱避让 Ø{relief.post_diameter:.2f}，140 个焊点避让 Ø{relief.solder_diameter:.2f}。",
                          f"均由底板内面 Z={design.BASE_TOP:.2f} 铣深 {relief.depth:.2f}，槽底 Z={relief.floor_z:.2f}，槽底不另倒圆。"])
     note(fig,.55,.175,[f"主板背面 Z={design.PCB_SEAT_Z:.2f}，正面 Z={design.BOARD_TOP_Z:.2f}。",
-                        "外圈止口闭合，底壳不夹持主板。"])
+                        "底壳无 PCB 支承圆台。"])
     note(fig,.065,.050,[f"空格、PgUp、PgDn 的轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}。底板外面连续。"])
     return fig
 

@@ -874,23 +874,10 @@
   ],
   "minimum_post_tip_z_mm": 1.6,
   "scope": "Insulation films are user-made and are not represented in these dimensions. The 0.20 mm relative excursion is a first-article limit, not an FEA prediction.",
-  "base_closure": {
-    "base_rim_top_z_mm": 1.0,
-    "upper_stop_z_mm": 1.0,
-    "nominal_axial_gap_mm": 0.0,
-    "rim_bearing_area_mm2": 801.195994,
-    "lower_pcb_support_bosses": 0,
-    "nominal_radial_gap_at_rear_mm": 0.1,
-    "finished_flush_acceptance_mm": [
-      -0.03,
-      0.03
-    ]
-  },
+  "bottom_pcb_support_bosses": 0,
   "inputs_sha256": {
-    "ATELIER65_UPPER.stp": "e822e2b92b580874f370b1dd8acb292c3f57ad35674d4fc6cfc129ec3c2732aa",
-    "ATELIER65_BASE.stp": "c8b30c31c237c6c9247f7ac9bc65459f712d86ecd5eb2de4af596283cf0fbb71",
-    "Atelier65-Bare-PCB.step": "83ba81646ee202f3cc8eb68da17a93c5d4ee8bea0a421e10aed1d851228dabf8",
-    "key-pin-map.csv": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2"
-  },
-  "verification": "CAD, current STEP and PCB; physical measurements pending."
+    "Atelier65-Upper.stp": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223",
+    "Atelier65-Base.stp": "383e0d7f0fb042fa175d8994093c84a7a9627c9e00320f6243cee57ec87a555c",
+    "Atelier65-F446-1k.kicad_pcb": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc"
+  }
 }

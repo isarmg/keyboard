@@ -467,6 +467,9 @@ def put(archive, name, data):
 
 
 def bundle(output):
+    hold = ROOT / REVIEW / "fit-review.json"
+    if hold.exists() and json.loads(hold.read_bytes())["status"] == "review_only_do_not_manufacture":
+        raise ValueError("70-key fabrication on hold: resolve mechanical conflicts in MECHANICAL/review/fit-review.json")
     if output.suffix.lower() != ".zip":
         raise ValueError("Use a .zip filename for the first-article package")
     if output.resolve() in {(ROOT / name).resolve() for name in CONTENTS}:

@@ -2,9 +2,9 @@
 
 | 交付 | 内容 |
 | --- | --- |
-| [整套首件工单与交付包](Atelier65-first-article.zip) | 制板、贴装、CNC、装配 STEP、键帽样件、固件与本版云端验收记录。解压后从 START-HERE.txt 开始 |
+| [机壳尺寸复核](../MECHANICAL/review/BASELINE-REVIEW.md) | 完整机械首件暂停；旧整机首件 ZIP 撤回 |
 | [制板包](Atelier65-PCB-fabrication.zip) | 四层 Gerber X2、板框、PTH/NPTH、两组激光盲孔、填孔坐标、IPC-D-356、原理图逐脚空接清单和板厂说明 |
-| [贴装包](Atelier65-PCB-assembly.zip) | BOM、181 个正面回流坐标、正面钢网、J1 的 12 盘编号针序图、单排回流及四只屏蔽脚焊接工艺、正/背绝缘膜 DXF、70 个插件轴位及固件 |
+| [贴装包](Atelier65-PCB-assembly.zip) | BOM、181 个正面回流坐标、正面钢网、J1 的 12 盘编号针序图、单排回流及四只屏蔽脚焊接工艺、70 个插件轴位及固件 |
 | [上壳和底壳](../MECHANICAL/CASE.md) | 70 个 R1.00 轴位、九组螺钉座、后侧壁 USB 轮廓通孔及加工检验图 |
 | [版本校验](verification.json) | 主板、固件、制板包及贴装包 SHA-256 |
 
@@ -18,7 +18,7 @@ J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘
 
 ## 从源文件生成生产包
 
-从仓库根目录执行以下命令。使用能导入 KiCad 10 `pcbnew` 的 Python 3，并将同版 `kicad-cli` 加入 PATH。正式包验货另需 Gerbonara、Shapely 和 ezdxf，以回读实际交付的 CAM 和绝缘膜切割轮廓。
+从仓库根目录执行以下命令。使用能导入 KiCad 10 `pcbnew` 的 Python 3，并将同版 `kicad-cli` 加入 PATH。正式包验货另需 Gerbonara 和 Shapely，以回读实际交付的 CAM。
 
 ```sh
 python3 FAB/export.py --output build/fab

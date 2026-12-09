@@ -13,8 +13,8 @@ PLATE_FRONT = 3.60
 DECK_BOUNDS = (5.00, 266.00, 5.00, 95.00)
 DECK_RADIUS = 0.90
 FASTENER_KEEP_OUT_DIAMETER = 3.70
-BORE_DIAMETER = 1.90
-COUNTERSINK_DIAMETER = 3.15
+BORE_DIAMETER = 2.20
+COUNTERSINK_DIAMETER = 4.00
 # A 90-degree countersink gains one radius per mm of depth.
 COUNTERSINK_DEPTH = (COUNTERSINK_DIAMETER - BORE_DIAMETER) / 2
 
@@ -53,8 +53,7 @@ def build_base(board_path=DEFAULT_BOARD):
         bore = cq.Solid.makeCylinder(BORE_DIAMETER / 2, design.BASE_TOP - COUNTERSINK_DEPTH,
                                      cq.Vector(x, y, COUNTERSINK_DEPTH))
         holes.append(seat.fuse(bore))
-    # The outer rim stops on the upper shell at Z1.00; closing the case does
-    # not push on the PCB through its screw clearance holes.
+    # Keep the 84ef4d7 Z0.90 rim datum; omit the nine PCB support bosses.
     xmin, xmax, ymin, ymax = DECK_BOUNDS
     deck_box = cq.Solid.makeBox(xmax - xmin, ymax - ymin,
                                 design.BASE_TOP - design.BASE_RIM_TOP + 0.02,

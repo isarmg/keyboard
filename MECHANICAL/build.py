@@ -11,8 +11,8 @@ from tempfile import TemporaryDirectory
 import cadquery as cq
 
 import hardware_design as design
-from .model.base import build_base
-from .model.upper import CLAMP_BORE, CLAMP_DIAMETER, PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z, build_upper
+from .model.base import BORE_DIAMETER, COUNTERSINK_DIAMETER, build_base
+from .model.upper import PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z, build_upper
 
 
 def sha(path):
@@ -31,7 +31,7 @@ def nominal_dimensions():
         "drawing_datums": {"case_bottom_z": 0, "base_floor_z": design.BASE_TOP,
                            "base_pcb_support_boss_count": 0,
                            "pcb_bottom_z": design.PCB_SEAT_Z, "pcb_top_z": design.BOARD_TOP_Z,
-                           "base_recess_z": design.BASE_RECESS_Z,
+                           "base_recess_z": design.BASE_RECESS_Z, "base_rim_top_z": design.BASE_RIM_TOP,
                            "pcb_back_to_floor_mm": round(design.PCB_SEAT_Z - design.BASE_TOP, 4),
                            "board_room_ceiling_z": design.PCB_POCKET_Z, "clip_bearing_z": design.CLIP_SEAT_Z,
                            "plate_top_z": design.STOCK_TOP},
@@ -50,9 +50,9 @@ def nominal_dimensions():
                 "guide_end_y": design.USB.guide_end_y,
                 "entry_to_hard_stop_mm": round(design.USB.outer_y-design.USB.stop_y, 4)},
         "screw_centres_xy": design.screw_sites(),
-        "screw_holes": {"thread": "M1.6 x 0.35-6H", "finished_full_thread_depth_mm": [2.55, 2.58],
-                        "upper_pad_outside_diameter_mm": CLAMP_DIAMETER,
-                        "upper_pad_clearance_bore_mm": CLAMP_BORE, "clamp_face_z_mm": design.BOARD_TOP_Z,
+        "screw_holes": {"nominal_pilot_geometry_only": True,
+                        "base_through_diameter_mm": BORE_DIAMETER,
+                        "base_countersink_diameter_mm": COUNTERSINK_DIAMETER,
                         "thread_entry_z_mm": design.PCB_POCKET_Z,
                         "pilot_diameter_mm": PILOT_DIAMETER, "pilot_depth_mm": PILOT_DEPTH,
                         "pilot_floor_z_mm": PILOT_FLOOR_Z,
