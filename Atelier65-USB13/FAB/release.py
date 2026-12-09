@@ -78,9 +78,9 @@ def family(board, mapping):
         keys = list(csv.DictReader(source))
     led_refs = {f.GetReference() for f in board.GetFootprints() if f.GetValue() == "LTW-C191DS5"}
     need(led_refs == {"LED" + str(100 + int(k[2:])) for k in refs}, "Expected a dedicated white LED at each switch")
-    need(len(refs) == 13 and all(float(row["width_u"]) == 1 for row in keys)
-         and any(row["switch"] == "SW33" and row["base"] == "Space" for row in keys),
-         "Expected thirteen 1U keys with SW33 as Space")
+    need(len(refs) == 12 and all(float(row["width_u"]) == 1 for row in keys)
+         and any(row["switch"] == "SW18" and row["base"] == "Space" for row in keys),
+         "Expected twelve 1U keys with SW33 as Space")
     socket = board.FindFootprintByReference("J1")
     need(socket and socket.GetValue() == "PTCFW-H22A-132" and
          socket.GetFPIDAsString() == "Atelier:USB_C_YWF_PTCFW_H22A_132", "Not a YWF USB13 board")
@@ -212,7 +212,7 @@ def validate_cam(cli, native, board, work, isolated, purchase):
         need(set(spans) == {"Plated,1,2,Blind", "Plated,3,4,Blind", "Plated,1,4,PTH", "NonPlated,1,4,NPTH"},
              "Missing or unexpected drill span")
         x0, y0, x1, y1 = checks["gerbers"]["edge_cuts"]["centerline_bounds_mm"]
-        need(abs(x1-x0-95) < .001 and abs(y1-y0-59.80) < .001, "Native profile differs from the named USB13 order size")
+        need(abs(x1-x0-76) < .001 and abs(y1-y0-59.80) < .001, "Native profile differs from the named USB13 order size")
         return checks
 
 

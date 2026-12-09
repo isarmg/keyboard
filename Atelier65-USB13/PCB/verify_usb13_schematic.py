@@ -1,4 +1,4 @@
-"""Verify the USB13 native hierarchy, all physical pads and the first-article circuit.
+"""Verify the USB12 native hierarchy, all physical pads and the first-article circuit.
 
 Usage: /usr/bin/python3 verify_usb13_schematic.py [--project-dir PCB] [--pdf FILE]
 Requires KiCad 10 with its pcbnew Python module. Does not rewrite a board or schematic.
@@ -31,7 +31,7 @@ def check_netlist(root, board):
     numbered = [((f.GetReference(), p.GetNumber()), p.GetNetname()) for f in board.GetFootprints()
                 for p in f.Pads() if p.GetNumber()]
     pads = dict(numbered)
-    require(len(pads) == len(numbered), "USB13 expects each numbered PCB land exactly once")
+    require(len(pads) == len(numbered), "USB12 expects each numbered PCB land exactly once")
     footprints = {f.GetReference(): f for f in board.GetFootprints()}
     require(len(footprints) == len(list(board.GetFootprints())), "Duplicate footprint reference")
     components = {c.get("ref"): c for c in root.findall("components/comp")}
@@ -78,10 +78,10 @@ def check_interfaces(components, nodes, project):
     with (project / "key-pin-map.csv").open(encoding="utf-8", newline="") as stream:
         keys = list(csv.DictReader(stream))
     refs = {row["switch"] for row in keys}
-    require(len(keys) == len(refs) == 13 and refs == {r for r in components if r.startswith("SW")}, "Expected 13 switches")
-    require(len({row["ball"] for row in keys}) == 13, "Duplicate MCU key ball")
+    require(len(keys) == len(refs) == 12 and refs == {r for r in components if r.startswith("SW")}, "Expected 12 switches")
+    require(len({row["ball"] for row in keys}) == 12, "Duplicate MCU key ball")
     require({r for r in components if r.startswith("LED")} ==
-            {"LED1"} | {f"LED{100 + int(r[2:])}" for r in refs}, "13 key LEDs and one Caps indicator required")
+            {"LED1"} | {f"LED{100 + int(r[2:])}" for r in refs}, "12 key LEDs and one Caps indicator required")
     for row in keys:
         ref, net = row["switch"], row["net"]
         n = int(ref[2:])

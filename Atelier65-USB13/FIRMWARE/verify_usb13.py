@@ -1,4 +1,4 @@
-"""Check the shipped USB13 ARM image and replay its behavior; no hardware is accessed."""
+"""Check the USB12 ARM image and replay its behavior; no hardware is accessed."""
 
 import argparse
 import csv
@@ -21,8 +21,8 @@ from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm_const import UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0
 
 PINNED = "dd43959ae5c08d8a28d38a1acf7b04e86b14a344"
-UID = bytes.fromhex("6e7d5c23a1139b40")
-CODE = {"Tab": 0x2b, "Win": 0xe3, "Shift": 0xe1, "Fn": 0x5221, "Caps": 0x39,
+UID = bytes.fromhex("6e7d5c23a1129b42")
+CODE = {"Win": 0xe3, "Shift": 0xe1, "Fn": 0x5221, "Caps": 0x39,
         "V": 0x19, "Esc": 0x29, "Enter": 0x28, "1": 0x1e, "C": 0x06,
         "Space": 0x2c, "Del": 0x4c, "Backspace": 0x2a}
 
@@ -32,30 +32,28 @@ def read_layout(root, pin_map):
     vial = json.loads((root / "keymaps/default/vial.json").read_bytes())
     with pin_map.open(encoding="utf-8-sig", newline="") as f:
         switches = list(csv.DictReader(f))
-    require(len(switches) == 13 and {k["base"] for k in switches} == set(CODE), "13 switch legends")
+    require(len(switches) == 12 and {k["base"] for k in switches} == set(CODE), "12 switch legends")
     require({k["gpio"] for k in switches}.isdisjoint({"PA9","PA11","PA12","PA13","PA14","PC2","PC10","PH0","PH1"})
-            and len({k["gpio"] for k in switches}) == 13, "Reserved or duplicate direct input")
+            and len({k["gpio"] for k in switches}) == 12, "Reserved or duplicate direct input")
     require(board["indicators"] == {"caps_lock":"C2"}, "Host Caps indicator must drive PC2")
-    direct = [[None] * 5 for _ in range(3)]
+    direct = [[None] * 4 for _ in range(3)]
     positions, layout = {}, []
     keydefs = [[], [], []]
     for k in sorted(switches, key=lambda v: (int(v["matrix_row"]), int(v["matrix_col"]))):
         r, c = int(k["matrix_row"]), int(k["matrix_col"])
         w, name = int(k["width_u"]), k["base"]
-        require(0 <= r < 3 and 0 <= c < 5 and direct[r][c] is None, "Matrix position")
-        require((w == 3 if name == "Space" else w == 1)
-                and float(k["native_x_mm"]) == 69 + 19*c
+        require(0 <= r < 3 and 0 <= c < 4 and direct[r][c] is None, "Matrix position")
+        require(w == 1
+                and float(k["native_x_mm"]) == 107 + 19*c
                 and float(k["native_y_mm"]) == 12 + 19*r, "Physical position")
         label = f"{r},{c}"
-        if w != 1:
-            keydefs[r].append({"w": w})
         keydefs[r].append(label)
-        layout.append({"label": name, "matrix": [r,c], "x": c - (w-1)//2, "y": r, "w": w})
+        layout.append({"label": name, "matrix": [r,c], "x": c, "y": r, "w": w})
         direct[r][c] = k["gpio"][1:]
         positions[name] = (r,c)
     require(direct == board["matrix_pins"]["direct"] and layout == board["layouts"]["LAYOUT"]["layout"],
             "QMK direct GPIO/layout differs from PCB key-pin-map.csv")
-    require(vial["matrix"] == {"rows": 3, "cols": 5} and vial["layouts"]["keymap"] == keydefs
+    require(vial["matrix"] == {"rows": 3, "cols": 4} and vial["layouts"]["keymap"] == keydefs
             and vial["productId"] == "0x677D" and vial["vendorId"] == "0xFEED",
             "Vial layout differs from PCB or prototype USB identity")
     return direct, positions, vial
@@ -73,7 +71,7 @@ def test_rollover(blob, symbol, keys):
         cpu.reg_write(UC_ARM_REG_PC,cpu.reg_read(UC_ARM_REG_LR))
     pc=symbol("send_nkro") & ~1
     board.cpu.hook_add(UC_HOOK_CODE,capture,begin=pc,end=pc)
-    names=("Tab","V","Esc","Enter","1","C","Space")
+    names=("V","Esc","Enter","1","C","Space","Del")
     held=set()
     for down, sequence in ((True,names),(False,names[::-1])):
         for name in sequence:
@@ -142,7 +140,7 @@ def test_vial(blob, symbol, definition, keys):
                 "Host Caps status must write the matching level to PC2")
     expect_tap(board,keys["V"],CODE["V"])
     changes = ((1, keys["1"], 0x41), (0, keys["Space"], 0x422c),
-               (2, keys["C"], 0x50), (3, keys["Tab"], 0x3a))
+               (2, keys["C"], 0x50), (3, keys["Win"], 0x3a))
     for layer, pos, code in changes:
         board.command(5,layer,*pos,code>>8,code&255)
         require(board.key(layer,*pos) == code, "Write/read Raw HID")
@@ -155,7 +153,7 @@ def test_vial(blob, symbol, definition, keys):
     expect_tap(cold, keys["1"],CODE["1"])
     cold.reports.clear()
     cold.event(*keys["Space"],True); cold.advance(35); cold.event(*keys["Space"],False)
-    require(cold.reports == [hid_report((CODE["Space"],)),hid_report()], "3u space tap")
+    require(cold.reports == [hid_report((CODE["Space"],)),hid_report()], "1u space tap")
     for delay in (15,3500):
         cold.event(*keys["Space"],True); cold.advance(delay)
         expect_tap(cold,keys["C"],0x50)
@@ -184,12 +182,12 @@ def main():
     require(flash_bytes(image)==binfile,"ELF flash does not match BIN")
     require(elf_symbol(image,"direct_pins")==b"".join(struct.pack("<I",pal_line(pin)) for row in direct for pin in row),
             "Flash GPIO table differs from PCB")
-    km=[0]*30
+    km=[0]*24
     for name,(r,c) in positions.items():
-        km[r*5+c]=CODE[name]; km[15+r*5+c]=0x7e00 if name=="V" else 1
-    require(elf_symbol(image,"keymaps")==struct.pack("<30H",*km),"Flash default keymap")
+        km[r*4+c]=CODE[name]; km[12+r*4+c]=0x7e00 if name=="V" else 1
+    require(elf_symbol(image,"keymaps")==struct.pack("<24H",*km),"Flash default keymap")
     device,config=elf_symbol(image,"DeviceDescriptor"),elf_symbol(image,"ConfigurationDescriptor")
-    require(struct.unpack_from("<HHH",device,8)==(0xfeed,0x677d,0x0020),"Prototype device identity/version")
+    require(struct.unpack_from("<HHH",device,8)==(0xfeed,0x677d,0x0030),"Prototype device identity/version")
     require(int.from_bytes(config[2:4],"little")==len(config) and config[4]==3 and config[8]*2==250,
             "Configuration descriptor")
     ds=list(descriptors(config)); eps=[(d[2],int.from_bytes(d[4:6],"little"),d[6]) for d in ds if d[1]==5]
@@ -200,16 +198,16 @@ def main():
     report={"vial_qmk_commit":PINNED,"flash_address":"0x08000000","binary_bytes":len(binfile),
             "binary_sha256":digest(binfile),"elf_sha256":digest(image),"pin_map_sha256":digest(pins.read_bytes()),
             "pcb_sha256":digest((pins.parent/"Atelier65-USB13.kicad_pcb").read_bytes()),
-            "usb_device":{"vid":"0xFEED","pid":"0x677D","bcdDevice":"0x0020","interrupt_endpoints":[
+            "usb_device":{"vid":"0xFEED","pid":"0x677D","bcdDevice":"0x0030","interrupt_endpoints":[
                 {"address":hex(a),"max_packet_bytes":b,"interval_ms":t} for a,b,t in eps],"configured_max_ma":250},
             "nkro_simultaneous_ordinary_keys":test_rollover(binfile,symbol,positions),
-            "gpio_count":len(positions),"matrix_rows":3,"matrix_cols":5,"space_width_u":3,"backlight_enable_pin":"PC10","caps_indicator_pin":"PC2",
+            "gpio_count":len(positions),"matrix_rows":3,"matrix_cols":4,"space_width_u":1,"backlight_enable_pin":"PC10","caps_indicator_pin":"PC2",
             "vial_replay":test_vial(binfile,symbol,vial,positions),"usb_suspend_replay":verify_suspend(binfile,symbol),
             "verified_elf_flash_image_matches_bin":True, "hardware_tested":False}
     if args.write_report:
         (HERE/"verification.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     else:
         require(report==json.loads((HERE/"verification.json").read_bytes()),"Checked-in verification record differs")
-    print(f"USB13 OK: {len(binfile)} bytes, 13 GPIO, four layers, Fn+V, Raw HID, suspend and cold-reset replay.")
+    print(f"USB12 OK: {len(binfile)} bytes, 12 GPIO, four layers, Fn+V, Raw HID, suspend and cold-reset replay.")
 if __name__=="__main__":
     main()

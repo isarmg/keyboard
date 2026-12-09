@@ -2,7 +2,7 @@
 #include QMK_KEYBOARD_H
 #include "usb_device_state.h"
 
-_Static_assert(STM32_HCLK == 90000000U, "USB13 power budget assumes 90 MHz HCLK");
+_Static_assert(STM32_HCLK == 90000000U, "USB12 power budget assumes 90 MHz HCLK");
 _Static_assert(STM32_PLL48CLK == 48000000U, "USB full-speed timebase must be 48 MHz");
 
 enum custom_keycodes { BACKLIGHT_TOGGLE = QK_KB_0 };
@@ -11,14 +11,14 @@ static bool backlight_enabled;
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [BASE] = LAYOUT(
-        KC_TAB, KC_LGUI, KC_LSFT, MO(FN), KC_CAPS,
-        KC_V,   KC_ESC,  KC_ENT,  KC_1,   KC_C,
-        KC_SPC,                  KC_DEL, KC_BSPC
+        KC_LGUI, KC_LSFT, MO(FN), KC_CAPS,
+        KC_ESC,  KC_ENT,  KC_1,   KC_C,
+        KC_SPC,  KC_V,    KC_DEL, KC_BSPC
     ),
     [FN] = LAYOUT(
-        _______,          _______, _______, _______, _______,
-        BACKLIGHT_TOGGLE, _______, _______, _______, _______,
-        _______,                            _______, _______
+        _______, _______,          _______, _______,
+        _______, _______,          _______, _______,
+        _______, BACKLIGHT_TOGGLE, _______, _______
     ),
 };
 

@@ -2,47 +2,47 @@
   "design_input_sha256": {
     "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
-    "Atelier65-USB13.kicad_pcb": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
-    "Atelier65-USB13.kicad_pro": "e07010f0ec921145dea44d8e8bfe62059f4f21cbe1b7ec135cb5ed54964eac3e",
-    "Atelier65-USB13.kicad_sch": "e6096c4ddd781a17918cc0ded2502b9523a8e3ab9c4a1af61a44a14fd1eb8a70",
-    "controller.kicad_sch": "4ba289c64ae2b187bfee39e85f37155b1fbb758aa8a1a82fa35302e5fcbc404e",
+    "Atelier65-USB13.kicad_pcb": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+    "Atelier65-USB13.kicad_pro": "d4834e9e8553a59d9dfad352eaddd1371c2f943b7e41ed760642c8fac32e5fd1",
+    "Atelier65-USB13.kicad_sch": "4acf0d6d8f0ba648608a3a1d185ff3e327438da9feff865ef4d13b5c88cb89e9",
+    "controller.kicad_sch": "5683b11c0cd2532d910866cbdb6b16da7b5eca9d31f57fc07e29b68b9c8a57b9",
     "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
-    "keys.kicad_sch": "e30d2f753a18608fc4c54354707b5382a38d670d5bd6da4cd95d471fde51d5fd",
+    "keys.kicad_sch": "a21b92c5eab5668c5678fa36d43b47a42df981a12ebba04ef44e0e9b5e5ca3c7",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
   },
-  "board_sha256": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
-  "drc_json_sha256": "ecb2b928fd71dfeccab0d08ae737ce37208860fe1b2b97794378671981adf23b",
-  "keys": 13,
-  "white_backlights": 13,
+  "board_sha256": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+  "drc_json_sha256": "409910e1dde3d4d1ccbb4ab371a9e613a8f8987c17c6d4c2f131d2dcdb554cf3",
+  "keys": 12,
+  "white_backlights": 12,
   "dedicated_caps_indicator": "LED1 / PC2",
   "caps_indicator_pcb_xy_mm": [
     116.5,
     40.5
   ],
   "boot1_pull_down": "R7 / 10k",
-  "physical_footprints": 92,
+  "physical_footprints": 89,
   "copper_layers": 4,
   "finished_thickness_mm": 0.8,
   "outline_mm": [
-    95.0,
+    76.0,
     59.8
   ],
   "mount_holes_native_xy_mm": {
     "H1": [
-      62.1,
-      21.5
+      116.5,
+      15.5
     ],
     "H2": [
-      151.9,
-      21.5
+      154.5,
+      16.0
     ],
     "H3": [
-      62.1,
-      61.9
+      116.5,
+      60.0
     ],
     "H4": [
-      151.9,
-      61.9
+      154.5,
+      60.0
     ]
   },
   "adopted_connector": "PTCFW-H22A-132",
@@ -96,7 +96,7 @@
     "USB_DN": 5
   },
   "via_counts": {
-    "F.Cu to B.Cu": 245,
+    "F.Cu to B.Cu": 227,
     "F.Cu to In1.Cu": 4,
     "In2.Cu to B.Cu": 5
   },

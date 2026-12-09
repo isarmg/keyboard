@@ -42,7 +42,7 @@ for (const k of keys) {
   el("prefix").add(new Option(k.legend, k.ref));
   const b = document.createElement("button");
   b.type = "button";
-  b.className = k.width === 3 ? "key spacebar" : "key";
+  b.className = "key";
   b.onclick = () => {
     if (!busy) {
       selected = k;
@@ -99,7 +99,7 @@ function draw() {
     b.classList.toggle("prefix-key", isPrefix);
     b.setAttribute("aria-pressed", String(selected === k));
   }
-  el("state").textContent = data ? "已连接 · USB13 / 13 键" : "未连接 · USB13 出厂布局预览";
+  el("state").textContent = data ? "已连接 · USB12 / 12 键" : "未连接 · USB12 出厂布局预览";
   el("connect").textContent = data ? "断开键盘" : "连接键盘";
   el("selection").textContent = fn ? prefix.legend + " + " + selected.legend : selected.legend;
   el("hint").textContent = fn

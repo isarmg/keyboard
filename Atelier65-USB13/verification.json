@@ -1,22 +1,21 @@
 {
-  "board_sha256": "3887b5a4b3db5201f5cbc2d90d7399791bf25541663b032aeeafc31be22957df",
-  "mechanical_review_only": true,
-  "baseline": "88f9968",
-  "pcb_routes_preserved": 1840,
-  "pcb_footprints_preserved": 92,
+  "pcb_sha256": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
   "reports": {
-    "PCB/verification.json": "f3eb3010e97b1a6f10fd6385d109cdc607a11dd752fb6bb11fba15f4c266987b",
-    "MECHANICAL/case-check.json": "1dfc880f38e6a23422cbb8e8d33acdcedc510a16f40837f72fa63272007f6d6e",
-    "MECHANICAL/revision-check.json": "eef6eeb88f767afcb481302a6e9e9423200e93abe67a9b45289f892ce380dc85"
+    "FAB/verification.json": "7d3c785d262f7eda04af1b8f535cb1e0fe3cef45bfd2c6167e7caec22829bea0",
+    "FIRMWARE/verification.json": "5b58207a7450f9e2408b7218f0787b65a83bbf53b689f1a2aa80fbe98a5d685f",
+    "MECHANICAL/case-check.json": "d9213fd2269cfd54e655e397c67d728dce3866d90b941ee795033738af04c3f6",
+    "MECHANICAL/revision-check.json": "46998e8524da60a7c329a2239654cb009129a99841c0a67d6700f74a20ee1315",
+    "PCB/verification.json": "63b8575812b78f0fc4918d6f6c03e3cf44c5f27e3d91a9174502341d9fa1a547",
+    "Windows/ui-check.json": "6e6486f6dc1ada4c39f73ad57bb36bd66a86d8eb7d99adb7aef2f80b63102fcd",
+    "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78"
   },
-  "windows_browser_protocol_tests_passed": 5,
-  "not_yet_built": [
-    "firmware BIN/ELF",
-    "Windows EXE",
-    "fab and assembly order ZIPs"
-  ],
-  "not_validated": [
-    "CNC and live physical first article",
-    "Windows live USB and firmware emulation"
-  ]
+  "representations": {
+    "assembly": "188 visible solids independently displayed, nominal collisions none",
+    "electrical": "0 DRC errors, 0 ERC errors, 0 unrouted, 0 parity; 79 courtyard warnings",
+    "native_cam": "verified on KiCad 10; manufacturing first article pending",
+    "usb": "horizontal; X 0.000 mm, Z -0.300 mm relative to shell centre",
+    "windows": "cross-built and tested in Chrome/ARM emulation, native USB pending"
+  },
+  "source_base": "04f26ef061c734d521950f332d962b6084db60a6",
+  "variant": "12 standard 1U keys, 3×4"
 }

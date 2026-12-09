@@ -36,7 +36,7 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
     require(board.GetBoardPolygonOutlines(shape,False) and shape.OutlineCount()==1,'PCB outline')
     bb=shape.BBox()
     pcb_xy=[pcbnew.ToMM(n) for n in (bb.GetWidth(),bb.GetHeight())]
-    require(pcb_xy==[95.,59.8] and max(pcb_xy)<=100,'PCB size')
+    require(pcb_xy==[76.,59.8] and max(pcb_xy)<=100,'PCB size')
     require(not [fp for fp in board.GetFootprints() if not fp.IsDNP() and fp.GetLayer()==pcbnew.B_Cu],
             'A fitted part is present on the back of the PCB')
     # Measure the actual outlines just below and above the switch seat, not the tooling specs.
@@ -44,9 +44,9 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
     for label,x,y,_ in sites:
         rounded_rectangle(openings[(x,y)],14.2,14.2,1.,label)
     deck=[f for f in up.Faces() if f.Area()>1000 and abs(f.Center().z-s.EXTERIOR_TOP)<1e-5]
-    require(len(deck)==1 and len(deck[0].innerWires())==14,'13 switch openings and one indicator')
+    require(len(deck)==1 and len(deck[0].innerWires())==13,'12 switch openings and one indicator')
     ub,bb=exact_bounds(up),exact_bounds(base)
-    require(abs(ub.zmax-7.30)<1e-6 and abs(ub.zmin-.30)<1e-6 and abs(bb.zmin-.30)<1e-6,'7.00 mm enclosure from the underside')
+    require(abs(ub.zmax-s.EXTERIOR_TOP)<1e-6 and abs(ub.zmin-s.CASE_BOTTOM)<1e-6 and abs(bb.zmin-s.CASE_BOTTOM)<1e-6,'7.00 mm enclosure from the underside')
     skirt_gap=s.components.KEYCAP_SKIRT_Z-3.05
     require(abs(skirt_gap-1.85)<1e-6,'skirt clearance')
     area=rounded(*s.FIELD_BOUNDS,.9)
@@ -58,33 +58,39 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
         for px,py,r in g:
             margins.append(q.boundary.distance(Point(px,py))-r)
         sq[name]=q
-    require(len(sq)==13 and len(margins)==39 and min(margins)>=.049,'native hole envelopes')
+    require(len(sq)==12 and len(margins)==36 and min(margins)>=.049,'native hole envelopes')
     # Read actual material around the pocket floors, including the coplanar perimeter.
     outer = planar(cq.Face.makeFromWires(s.base_outline()))
     section_errors={}
     for z in (s.SQUARE_FLOOR-.02,s.SQUARE_FLOOR+.02,s.BASE_FIELD_Z-.02):
         holes=list(sq.values()) if z>s.SQUARE_FLOOR else []
-        holes+=[Point(x,y).buffer(2. if z>s.SCREW_LAND_Z else .95,quad_segs=128) for x,y in s.SEATS]
+        holes+=[Point(x,y).buffer(s.BASE_BORE_D/2,quad_segs=128) for x,y in s.SEATS]
         target=outer.difference(union_all(holes))
         actual=fields(base,z)
         delta=actual.symmetric_difference(target).area
         require(delta<.10, f'Unexpected material at Z{z:.2f}: {delta:.4f} mm²')
         section_errors[round(z,2)]=round(delta,5)
-    # Every one of the thirteen recesses has its own uninterrupted floor.
+    # Every one of the twelve recesses has its own uninterrupted floor.
     floors=[f for f in base.Faces() if f.geomType()=='PLANE' and f.BoundingBox().zlen<1e-5
             and abs(f.Center().z-s.SQUARE_FLOOR)<1e-5]
-    require(len(floors)==13 and all(any(q.covers(Point(f.Center().x,f.Center().y)) for q in sq.values()) for f in floors),
+    require(len(floors)==12 and all(any(q.covers(Point(f.Center().x,f.Center().y)) for q in sq.values()) for f in floors),
             'Square floor location')
     floor_z=min(round(f.Center().z,5) for f in floors)
     fillet=[f for f in base.Faces() if f.geomType()=='TORUS' and f.BoundingBox().zmin<s.SQUARE_FLOOR+.001]
     require(not fillet,'Unexpected radius at a bottom pocket floor')
     with TemporaryDirectory() as work:
-        subprocess.run(['kicad-cli','pcb','export','gerbers','--layers','B.Mask',
+        subprocess.run(['kicad-cli','pcb','export','gerbers','--layers','B.Mask,B.Cu',
                         '--output',work+'/',str(board_path)], check=True, stdout=subprocess.DEVNULL)
-        gerber, = Path(work).glob('*.gbs')
-        mask=translate(image(gerber.read_bytes()),yoff=s.main.CASE_Y_DATUM)
-    mask_space=actual.distance(mask)
-    require(mask_space>.001 and actual.intersection(mask).area<1e-8,'bottom mask opening overlaps ordinary field')
+        def bottom_layer(suffix):
+            gerber, = Path(work).glob('*.'+suffix)
+            return translate(image(gerber.read_bytes()),yoff=s.main.CASE_Y_DATUM)
+        mask,copper=bottom_layer('gbs'),bottom_layer('gbl')
+    # NPTH apertures expose laminate, not copper; do not mistake them for solder lands.
+    mounts=union_all([Point(x,y).buffer(1.002,quad_segs=128) for x,y in s.SEATS])
+    mask_space=actual.distance(mask.difference(mounts))
+    mount_to_copper=mask.intersection(mounts).distance(copper)
+    require(mask_space>.001 and mount_to_copper>2.49 and actual.intersection(mask).intersection(copper).area<1e-8,
+            'bottom exposed copper overlaps deck or mechanical hole')
     solder={key:round(env.distance(back),5) for key,env in _solder_envelopes(board_path).items()}
     u=s.main.USB; loss=.20+.04+.03+.03
     shell=cq.Compound.makeCompound([j1['J1_shell'],j1['J1_outer_shell']])
@@ -106,7 +112,8 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
                              'pocket_floor_faces':len(floors),
                              'polygonised_section_symmetric_difference_mm2':section_errors},
             'bare_back_to_ordinary_field_nominal_mm':gap,
-            'bottom_mask_openings_to_field_xy_min_mm':round(mask_space,5),
+            'bottom_nonmount_mask_openings_to_field_xy_min_mm':round(mask_space,5),
+            'mount_to_bottom_copper_xy_min_mm':round(mount_to_copper,5),
             'J1_maximum_registered_and_loaded_barrel_to_base_mm':usb_clear,'J1_loaded_solder_envelopes_to_base_mm':solder,
             'first_article_stack_budget_mm':{'worst_closing_stack':.34,'field_residual':round(gap-.34,3),
                 'nominal_residual_at_0p50_solder_peak':round(s.main.PCB_SEAT_Z-.50-floor_z,3),

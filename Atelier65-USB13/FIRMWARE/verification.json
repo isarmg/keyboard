@@ -1,0 +1,71 @@
+{
+  "vial_qmk_commit": "dd43959ae5c08d8a28d38a1acf7b04e86b14a344",
+  "flash_address": "0x08000000",
+  "binary_bytes": 63548,
+  "binary_sha256": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
+  "elf_sha256": "5b146dca87a5018f3cb199103f7d7d0a9414f172cea7cf9d2b19a0381b0f4408",
+  "pin_map_sha256": "bbc809695887f28a32076f833168b19a11e8fc9c5c6c7203d139b70e0812463c",
+  "pcb_sha256": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+  "usb_device": {
+    "vid": "0xFEED",
+    "pid": "0x677D",
+    "bcdDevice": "0x0030",
+    "interrupt_endpoints": [
+      {
+        "address": "0x81",
+        "max_packet_bytes": 8,
+        "interval_ms": 1
+      },
+      {
+        "address": "0x82",
+        "max_packet_bytes": 32,
+        "interval_ms": 1
+      },
+      {
+        "address": "0x2",
+        "max_packet_bytes": 32,
+        "interval_ms": 1
+      },
+      {
+        "address": "0x83",
+        "max_packet_bytes": 32,
+        "interval_ms": 1
+      }
+    ],
+    "configured_max_ma": 250
+  },
+  "nkro_simultaneous_ordinary_keys": 7,
+  "gpio_count": 12,
+  "matrix_rows": 3,
+  "matrix_cols": 4,
+  "space_width_u": 1,
+  "backlight_enable_pin": "PC10",
+  "caps_indicator_pin": "PC2",
+  "vial_replay": {
+    "protocol": 6,
+    "uid_wire_hex": "6e7d5c23a1129b42",
+    "layers": 4,
+    "embedded_definition_read": true,
+    "physical_unlock": "Esc + Backspace",
+    "fn_v_gpio_toggled": true,
+    "host_caps_pc2_replayed": true,
+    "remap_persists_after_cold_boot": true,
+    "tap_hold_test_ms": [
+      15,
+      35,
+      3500
+    ],
+    "factory_reset_replayed": true
+  },
+  "usb_suspend_replay": {
+    "method": "Cortex-M Thumb emulation of release image, simulated USB IRQ and RTOS sleep",
+    "backlight_gpio": "PC10",
+    "preconfiguration_toggle_ignored": true,
+    "low_at_first_sleep_before_suspend_notification": true,
+    "unconfigured_resume_off": true,
+    "configured_resume_restores_preference": true,
+    "bus_reset_off": true
+  },
+  "verified_elf_flash_image_matches_bin": true,
+  "hardware_tested": false
+}

@@ -12,7 +12,7 @@ import pcbnew
 
 from export_assembly import bounds, export_assembly
 from export_flat import export_flat
-from case_parts import CASE_BOTTOM
+from case_parts import CASE_BOTTOM, SWITCH_SEAT_Z
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -51,10 +51,10 @@ def build(board_file, pin_map, mechanical, output):
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
     rows = list(csv.DictReader(pin_map.read_text(encoding="utf-8-sig").splitlines()))
     switches = {row["switch"]: row for row in rows}
-    if len(rows) != len(switches) or len(switches) != 13:
-        raise ValueError("Expected exactly 13 distinct physical switches")
+    if len(rows) != len(switches) or len(switches) != 12:
+        raise ValueError("Expected exactly 12 distinct physical switches")
     if {row["width_u"] for row in rows} != {"1"} or "SW33" not in switches:
-        raise ValueError("Expected 13 one-unit keycaps")
+        raise ValueError("Expected 12 one-unit keycaps")
 
     def model(part):
         return load_shape(mechanical / f"{PREFIX}{part}.stp")
@@ -90,9 +90,9 @@ def build(board_file, pin_map, mechanical, output):
         legs = [(pad.GetNumber(), px - x, py - y) for pad in fp.Pads()
                 if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
                 for px, py in (main.case_position(pad),)]
-        switch = components.switch(fp.GetOrientationDegrees(), legs).translate((x, y, design.STOCK_TOP))
+        switch = components.switch(fp.GetOrientationDegrees(), legs).translate((x, y, SWITCH_SEAT_Z))
         keys.append((ref, switch, (.30, .34, .38)))
-        cap = components.keycap(1).translate((x, y, design.STOCK_TOP))
+        cap = components.keycap(1).translate((x, y, SWITCH_SEAT_Z))
         keys.append((f"Keycap {ref}", cap, (.82, .83, .81)))
 
     upper, shell_base = model(UPPER), model(BASE)
@@ -105,6 +105,13 @@ def build(board_file, pin_map, mechanical, output):
         raise ValueError("Expected four USB13 case fasteners")
     housing = [("Upper", upper, (.56, .58, .60)), ("Base", shell_base, (.41, .43, .45))]
     interference = check_housing(pcb_parts + keys, upper, shell_base)
+    # Upper pilots are modelled before tapping; ignore the intentional thread overlap.
+    for name,screw,_ in screws:
+        collides=sum(screw.intersect(part).Volume() for _,part,*_ in pcb_parts + keys
+                     if nearby(bounds(screw),bounds(part)))
+        collides+=screw.intersect(shell_base).Volume()
+        if collides > 1e-6:
+            interference[name] = {"pcb_parts_or_base_mm3":collides}
     mated = shell_base.intersect(upper).Volume()
     if mated > 1e-5:
         interference["Base"] = {"upper": mated}

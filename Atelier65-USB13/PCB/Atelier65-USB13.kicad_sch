@@ -7,7 +7,7 @@
 	(title_block
 		(title "USB interface, power and service")
 		(company "Atelier65")
-		(comment 1 "USB13 • 13 soldered switches • left 3U first article")
+		(comment 1 "USB12 • twelve 1U keys • 3×4 first article")
 	)
 	(lib_symbols
 		(symbol "Atelier:C"
@@ -2237,7 +2237,7 @@
 		)
 		(uuid "61680c80-afbc-532d-b2d3-a63f6def0397")
 	)
-	(text "Atelier65 USB13   /   USB interface and power"
+	(text "Atelier65 USB12   /   USB interface and power"
 		(exclude_from_sim no)
 		(at 21.59 20.32 0)
 		(effects

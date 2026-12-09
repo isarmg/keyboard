@@ -1,15 +1,14 @@
 [
-  {"ref": "SW4", "legend": "Tab", "row": 0, "col": 0, "width": 1, "base": 43},
-  {"ref": "SW5", "legend": "Win", "row": 0, "col": 1, "width": 1, "base": 227},
-  {"ref": "SW6", "legend": "Shift", "row": 0, "col": 2, "width": 1, "base": 225},
-  {"ref": "SW7", "legend": "Fn", "row": 0, "col": 3, "width": 1, "base": 21025},
-  {"ref": "SW8", "legend": "Caps", "row": 0, "col": 4, "width": 1, "base": 57},
-  {"ref": "SW18", "legend": "V", "row": 1, "col": 0, "width": 1, "base": 25},
-  {"ref": "SW19", "legend": "Esc", "row": 1, "col": 1, "width": 1, "base": 41},
-  {"ref": "SW20", "legend": "Enter", "row": 1, "col": 2, "width": 1, "base": 40},
-  {"ref": "SW21", "legend": "1", "row": 1, "col": 3, "width": 1, "base": 30},
-  {"ref": "SW22", "legend": "C", "row": 1, "col": 4, "width": 1, "base": 6},
-  {"ref": "SW33", "legend": "Space", "row": 2, "col": 1, "width": 1, "base": 44},
-  {"ref": "SW35", "legend": "Del", "row": 2, "col": 3, "width": 1, "base": 76},
-  {"ref": "SW36", "legend": "Backspace", "row": 2, "col": 4, "width": 1, "base": 42}
+  {"ref": "SW6", "legend": "Win", "row": 0, "col": 0, "width": 1, "base": 227},
+  {"ref": "SW7", "legend": "Shift", "row": 0, "col": 1, "width": 1, "base": 225},
+  {"ref": "SW8", "legend": "Fn", "row": 0, "col": 2, "width": 1, "base": 21025},
+  {"ref": "SW5", "legend": "Caps", "row": 0, "col": 3, "width": 1, "base": 57},
+  {"ref": "SW20", "legend": "Esc", "row": 1, "col": 0, "width": 1, "base": 41},
+  {"ref": "SW21", "legend": "Enter", "row": 1, "col": 1, "width": 1, "base": 40},
+  {"ref": "SW22", "legend": "1", "row": 1, "col": 2, "width": 1, "base": 30},
+  {"ref": "SW19", "legend": "C", "row": 1, "col": 3, "width": 1, "base": 6},
+  {"ref": "SW18", "legend": "Space", "row": 2, "col": 0, "width": 1, "base": 44},
+  {"ref": "SW35", "legend": "V", "row": 2, "col": 1, "width": 1, "base": 25},
+  {"ref": "SW36", "legend": "Del", "row": 2, "col": 2, "width": 1, "base": 76},
+  {"ref": "SW33", "legend": "Backspace", "row": 2, "col": 3, "width": 1, "base": 42}
 ]

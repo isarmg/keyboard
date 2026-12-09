@@ -1,10 +1,10 @@
-# USB13 固件
+# USB12 固件
 
-USB13 必须使用由本目录源码构建的专用 BIN，不要刷 70 键主板固件。它识别 13 路直连开关，空格对应 SW33。
+USB12 使用与本目录源码一致的 [专用 BIN](Atelier65-USB13.bin)，不要刷 70 键主板固件。它识别 12 路直连开关，空格对应 SW18。
 
-- 按住 **Fn + V** 切换 13 颗白色背光；上电和 USB 挂起时熄灭。琥珀色 Caps 指示灯由主机单独控制。
-- 有四层可编程键位。原 Fn 是临时层；空格等普通键可设成点按原键、按住切层。使用 [USB13 Windows 配置器](../Windows/README.md) 或 Vial。Vial 要求物理解锁时，同时按住 **Esc + Backspace** 约 5 秒。
-- USB 原型标识为 `FEED:677D`，bcdDevice `0x0020`；Vial 6，UID 线上字节为 `6e 7d 5c 23 a1 13 9b 40`。此 VID/PID 供原型使用。
+- 按住 **Fn + V** 切换 12 颗白色背光；上电和 USB 挂起时熄灭。琥珀色 Caps 指示灯由主机单独控制。
+- 有四层可编程键位。原 Fn 是临时层；空格等普通键可设成点按原键、按住切层。使用 [USB12 Windows 配置器](../Windows/README.md) 或 Vial。Vial 要求物理解锁时，同时按住 **Esc + Backspace** 约 5 秒。
+- USB 原型标识为 `FEED:677D`，bcdDevice `0x0030`；Vial 6，UID 线上字节为 `6e 7d 5c 23 a1 12 9b 42`。此 VID/PID 供原型使用。
 - Boot 键盘 IN `0x81`，Raw HID IN/OUT `0x82/0x02`，NKRO 共享 IN `0x83`（报告 ID 6），均声明 1 ms 中断轮询。按键的实际延迟需用样机测量。
 
 ## 首次烧录
@@ -27,4 +27,4 @@ python3 Atelier65-USB13/FIRMWARE/verify_usb13.py
 cmp "$QMK_HOME/.build-usb13/atelier65_usb13_default.bin" Atelier65-USB13/FIRMWARE/Atelier65-USB13.bin
 ```
 
-核验程序从 ELF 重构 BIN，逐个比对 PCB 的 13 路 GPIO、出厂键码和描述符，再在模拟 Cortex-M 上逐帧验证 7 个普通键同时按下、逐一释放，以及按键、改键、冷启动、恢复出厂、灯控与挂起流程。正式发布前应进行独立双构建，核对两次生成的 BIN、ELF 逐字节一致。[实物首件表](../FAB/YWF-first-article.md)另记录两向枚举、13 键、NKRO、Caps、挂起电流与断电后恢复。
+核验程序从 ELF 重构 BIN，逐个比对 PCB 的 12 路 GPIO、出厂键码和描述符，再在模拟 Cortex-M 上逐帧验证 7 个普通键同时按下、逐一释放，以及按键、改键、冷启动、恢复出厂、灯控与挂起流程。正式发布前应进行独立双构建，核对两次生成的 BIN、ELF 逐字节一致。[实物首件表](../FAB/YWF-first-article.md)另记录两向枚举、12 键、NKRO、Caps、挂起电流与断电后恢复。

@@ -1,7 +1,7 @@
 // VIA's 16-bit dynamic keymap values are sent big endian in 32-byte Raw HID reports.
 export const deviceFilter = { vendorId: 0xfeed, productId: 0x677d, usagePage: 0xff60, usage: 0x61 };
-const uid = [0x6e, 0x7d, 0x5c, 0x23, 0xa1, 0x13, 0x9b, 0x40];
-const rows = 3, columns = 5;
+const uid = [0x6e, 0x7d, 0x5c, 0x23, 0xa1, 0x12, 0x9b, 0x42];
+const rows = 3, columns = 4;
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 const range = (x, max) => Number.isInteger(x) && x >= 0 && x < max;
 
@@ -62,7 +62,7 @@ export class Keyboard {
     const id = await this.send(0xfe, 0);
     if (id.length !== 32 || new DataView(id.buffer, id.byteOffset, id.byteLength).getUint32(0, true) !== 6 ||
         !same(uid, [...id.slice(4, 12)]))
-      throw new Error("请选择已刷入 Atelier65 USB13 Vial 固件的键盘。");
+      throw new Error("请选择已刷入 Atelier65 USB12 Vial 固件的键盘。");
     const layer = await this.send(0x11);
     if (layer[0] !== 0x11 || layer[1] !== 4)
       throw new Error("固件未提供此版工具需要的四个键位层。");
@@ -88,8 +88,7 @@ export class Keyboard {
     return {map};
   }
   async setKey(layer, row, col, code) {
-    if (!range(layer, this.layers) || !range(row, rows) || !range(col, columns) || !range(code, 65536) ||
-        (row === 2 && (col === 0 || col === 2)))
+    if (!range(layer, this.layers) || !range(row, rows) || !range(col, columns) || !range(code, 65536))
       throw new Error("键位或键码超出范围。");
     const args = [layer, row, col, code >> 8, code & 255];
     const written = await this.send(0x05, ...args);

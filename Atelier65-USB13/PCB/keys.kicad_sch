@@ -5,9 +5,9 @@
 	(uuid "fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef")
 	(paper "A3" portrait)
 	(title_block
-		(title "Direct inputs and backlights / 13-key first article")
+		(title "Direct inputs and backlights / 12-key first article")
 		(company "Atelier65")
-		(comment 1 "USB13 • 13 soldered switches • left 3U first article")
+		(comment 1 "USB12 • twelve 1U keys • 3×4 first article")
 	)
 	(lib_symbols
 		(symbol "Atelier:LED"
@@ -452,7 +452,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Direct key inputs and backlights   /   13-key first article"
+	(text "Direct key inputs and backlights   /   12-key first article"
 		(exclude_from_sim no)
 		(at 13.97 17.78 0)
 		(effects
@@ -476,454 +476,6 @@
 		(uuid "832fc153-81bf-59c4-9cb2-4ea4fd15de77")
 	)
 	(rectangle
-		(start 15.24 36.83)
-		(end 144.78 73.66)
-		(stroke
-			(width 0.13)
-			(type default)
-			(color 110 130 140 1)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "fd99df62-42fa-5302-8305-d40abc0e21bb")
-	)
-	(text "04   Tab   /   PA8  ·  E12"
-		(exclude_from_sim no)
-		(at 20.32 43.18 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "440c9ab4-efd8-567a-8b86-58b9b63ee3b0")
-	)
-	(junction
-		(at 74.93 67.31)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3609505e-51dc-5fad-a3c9-e13bf25d9896")
-	)
-	(wire
-		(pts
-			(xy 74.93 67.31) (xy 99.06 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c8a88b8f-9804-55de-b5b0-71c56faaa605")
-	)
-	(wire
-		(pts
-			(xy 69.85 67.31) (xy 74.93 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "564c34d9-61f1-5b42-a16e-f44179abd8c1")
-	)
-	(wire
-		(pts
-			(xy 82.55 50.8) (xy 86.36 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "70872b69-e91a-50da-8d7d-df0df546ab4c")
-	)
-	(wire
-		(pts
-			(xy 72.39 50.8) (xy 68.58 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7ed375e1-e45f-5a69-8726-cad3d7c0eac0")
-	)
-	(wire
-		(pts
-			(xy 59.69 67.31) (xy 55.88 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "980df7fc-59d7-5851-8e96-2e32b6e70f7a")
-	)
-	(wire
-		(pts
-			(xy 109.22 67.31) (xy 113.03 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0b8dfe6-2ad6-5f19-8446-81e891838565")
-	)
-	(wire
-		(pts
-			(xy 74.93 67.31) (xy 74.93 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77acbb80-9bf5-5527-a43d-9e4256cb79f7")
-	)
-	(global_label "LED_5V_SW"
-		(shape bidirectional)
-		(at 55.88 67.31 180)
-		(effects
-			(font
-				(size 0.92 0.92)
-			)
-			(justify right)
-		)
-		(uuid "5bd1f1b7-7c17-5d68-b208-79257487704f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 55.88 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "KEY_LED_A_04"
-		(shape bidirectional)
-		(at 74.93 63.5 0)
-		(effects
-			(font
-				(size 0.92 0.92)
-			)
-			(justify left)
-		)
-		(uuid "fe07a850-7d89-5c4d-bcc1-9b7f5428d246")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 74.93 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 86.36 50.8 0)
-		(effects
-			(font
-				(size 0.92 0.92)
-			)
-			(justify left)
-		)
-		(uuid "d4d5f5d1-342c-5666-b741-024b0e948b86")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "KEY_04"
-		(shape bidirectional)
-		(at 68.58 50.8 180)
-		(effects
-			(font
-				(size 0.92 0.92)
-			)
-			(justify right)
-		)
-		(uuid "15df2897-aa29-58e2-8fdf-921f1f1b05d0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 68.58 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 113.03 67.31 0)
-		(effects
-			(font
-				(size 0.92 0.92)
-			)
-			(justify left)
-		)
-		(uuid "e7c6ab77-a387-5a1d-a7be-07fdda8b0d57")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 113.03 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Atelier:R")
-		(at 64.77 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "591267b5-85a8-5358-abb5-1905bafc7fda")
-		(property "Reference" "R104"
-			(at 64.77 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Value" "2.7k"
-			(at 64.77 65.405 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 64.77 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 64.77 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "d7d14642-7483-5e5b-85e9-bfb7ce64447f")
-		)
-		(pin "1"
-			(uuid "25753c7d-aab6-55dc-ad53-0fbc2aea034f")
-		)
-		(instances
-			(project "Atelier65-USB13"
-				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
-					(reference "R104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Atelier:Switch")
-		(at 77.47 50.8 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a19ac4f2-ab77-5474-ade2-202c2061b51b")
-		(property "Reference" "SW4"
-			(at 77.47 46.609 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Value" "CPG1353S01D01-07"
-			(at 77.47 48.514 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
-			(at 77.47 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 77.47 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 77.47 50.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0d06f5a5-5afd-5e53-8305-01aa90c4aa73")
-		)
-		(pin "2"
-			(uuid "f19226a1-6e02-5a7b-a611-7b6314c3b7c5")
-		)
-		(instances
-			(project "Atelier65-USB13"
-				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
-					(reference "SW4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Atelier:LED")
-		(at 104.14 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "05b66df8-294d-5e5d-b07f-4afc2aa48d59")
-		(property "Reference" "LED104"
-			(at 104.14 62.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Value" "LTW-C191DS5"
-			(at 104.14 64.135 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 104.14 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 104.14 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "868aaa94-8c50-581f-9ad1-30e14715191e")
-		)
-		(pin "1"
-			(uuid "75597a21-70db-51f0-b0a7-2699d1082b67")
-		)
-		(instances
-			(project "Atelier65-USB13"
-				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
-					(reference "LED104")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(rectangle
 		(start 151.13 36.83)
 		(end 280.67 73.66)
 		(stroke
@@ -936,7 +488,7 @@
 		)
 		(uuid "cceb2618-54ea-5b6c-88eb-e0493ca6987d")
 	)
-	(text "05   Win   /   PC8  ·  F11"
+	(text "05   Caps   /   PC8  ·  F11"
 		(exclude_from_sim no)
 		(at 156.21 43.18 0)
 		(effects
@@ -1384,7 +936,7 @@
 		)
 		(uuid "0c9bec0b-1f85-5cd0-9cba-d6d3483146c6")
 	)
-	(text "06   Shift   /   PC7  ·  F12"
+	(text "06   Win   /   PC7  ·  F12"
 		(exclude_from_sim no)
 		(at 20.32 85.09 0)
 		(effects
@@ -1832,7 +1384,7 @@
 		)
 		(uuid "eced0243-1cf5-574c-8987-bf8aaf2f1afd")
 	)
-	(text "07   Fn   /   PC6  ·  G12"
+	(text "07   Shift   /   PC6  ·  G12"
 		(exclude_from_sim no)
 		(at 156.21 85.09 0)
 		(effects
@@ -2280,7 +1832,7 @@
 		)
 		(uuid "c5095dbf-3e1d-5091-8630-aa34e319874a")
 	)
-	(text "08   Caps   /   PG8  ·  G11"
+	(text "08   Fn   /   PG8  ·  G11"
 		(exclude_from_sim no)
 		(at 20.32 127 0)
 		(effects
@@ -2728,7 +2280,7 @@
 		)
 		(uuid "0b7024ac-ce1e-5bc1-8638-c73ef2070693")
 	)
-	(text "18   V   /   PD7  ·  A9"
+	(text "18   Space   /   PD7  ·  A9"
 		(exclude_from_sim no)
 		(at 156.21 127 0)
 		(effects
@@ -3176,7 +2728,7 @@
 		)
 		(uuid "c5b1b9f0-6a68-5633-a7f0-46966c3da638")
 	)
-	(text "19   Esc   /   PG12  ·  B8"
+	(text "19   C   /   PG12  ·  B8"
 		(exclude_from_sim no)
 		(at 20.32 168.91 0)
 		(effects
@@ -3624,7 +3176,7 @@
 		)
 		(uuid "a8042128-52b8-5dea-a37c-6bbf8b64882c")
 	)
-	(text "20   Enter   /   PD6  ·  A8"
+	(text "20   Esc   /   PD6  ·  A8"
 		(exclude_from_sim no)
 		(at 156.21 168.91 0)
 		(effects
@@ -4072,7 +3624,7 @@
 		)
 		(uuid "2531eae1-3c34-5249-ae22-04377543983d")
 	)
-	(text "21   1   /   PC13  ·  A1"
+	(text "21   Enter   /   PC13  ·  A1"
 		(exclude_from_sim no)
 		(at 20.32 210.82 0)
 		(effects
@@ -4520,7 +4072,7 @@
 		)
 		(uuid "14f92294-9474-52a5-8773-b2988c8d6321")
 	)
-	(text "22   C   /   PA0  ·  J2"
+	(text "22   1   /   PA0  ·  J2"
 		(exclude_from_sim no)
 		(at 156.21 210.82 0)
 		(effects
@@ -4968,7 +4520,7 @@
 		)
 		(uuid "a58b26f0-233a-5150-8b42-7a5c7f1414b4")
 	)
-	(text "33   Space (3U)   /   PB9  ·  B5"
+	(text "33   Backspace   /   PB9  ·  B5"
 		(exclude_from_sim no)
 		(at 20.32 252.73 0)
 		(effects
@@ -5416,7 +4968,7 @@
 		)
 		(uuid "60e1490f-60aa-51f2-9b60-e946c30dda8a")
 	)
-	(text "35   Del   /   PF4  ·  E3"
+	(text "35   V   /   PF4  ·  E3"
 		(exclude_from_sim no)
 		(at 156.21 252.73 0)
 		(effects
@@ -5864,7 +5416,7 @@
 		)
 		(uuid "571505d1-aec3-58a3-aea5-e93733f5bc8b")
 	)
-	(text "36   Backspace   /   PC0  ·  H1"
+	(text "36   Del   /   PC0  ·  H1"
 		(exclude_from_sim no)
 		(at 20.32 294.64 0)
 		(effects
@@ -6299,7 +5851,7 @@
 			)
 		)
 	)
-	(text "Only SW33 is electrical under the 3U Space key. Its two stabilizers are mechanical."
+	(text "All twelve physical positions use one 1U key and one direct switch input."
 		(exclude_from_sim no)
 		(at 15.24 335.28 0)
 		(effects

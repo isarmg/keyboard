@@ -179,7 +179,7 @@ func (w *browserWindow) close() {
 }
 
 func showError(msg string) {
-	title, _ := syscall.UTF16PtrFromString("Atelier65 USB13 键盘配置")
+	title, _ := syscall.UTF16PtrFromString("Atelier65 USB12 键盘配置")
 	text, _ := syscall.UTF16PtrFromString(msg)
 	messageBox.Call(0, uintptr(unsafe.Pointer(text)), uintptr(unsafe.Pointer(title)), 0x10)
 	runtime.KeepAlive(text)

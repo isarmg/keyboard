@@ -1,17 +1,17 @@
 {
   "method": "Reopened STEP solids in case coordinates; nominal rigid parts, mm",
   "step_sha256": {
-    "Atelier65-USB13-1U-Keycap.stp": "5657814cd471247e69f6743410f9a5b1101f78cc8826f7a0d679e21e857e4db8",
-    "Atelier65-USB13-Base.stp": "8cf151678ca759978c9d22a30dc8d46e5cf66ea78c2da07149e0606cbedd34ba",
-    "Atelier65-USB13-Upper.stp": "f9211b0d3c1a6c2299f230a983498387ccb6a0660eb9031a3ad5d1b8ebdd8af8"
+    "Atelier65-USB13-1U-Keycap.stp": "658e4f6e91a96a9a40620b54eb3794a5dce2e9438d7aba3815205f4e49798f47",
+    "Atelier65-USB13-Base.stp": "cf8b1e28dea8e2085aed444dfdf67af39991e1514cd1278ecd07e28e07e2b489",
+    "Atelier65-USB13-Upper.stp": "bf5818cc1550155d597b2044a83f473c5221d95d40a29961eb70d3785617183c"
   },
   "native_pcb_outline_mm": [
-    95.0,
+    76.0,
     59.8
   ],
-  "exterior_top_z_mm": 7.3,
-  "switch_seat_z_mm": 7.3,
-  "case_bottom_z_mm": 0.3,
+  "exterior_top_z_mm": 7.05,
+  "switch_seat_z_mm": 7.05,
+  "case_bottom_z_mm": 0.05,
   "case_height_mm": 7.0,
   "original_switch_opening_xy_radius_mm": [
     14.2,
@@ -20,7 +20,7 @@
   ],
   "fully_pressed_cap_skirt_to_deck_mm": 1.85,
   "switch_reliefs": {
-    "count": 13,
+    "count": 12,
     "square_xy_radius_mm": [
       14.2,
       14.2,
@@ -29,16 +29,8 @@
     "flat_floor_z_mm": 1.3,
     "depth_mm": 0.5,
     "min_native_post_and_solder_envelope_xy_margin_mm": 0.05,
-    "minimum_stock_under_switch_pocket_mm": 1.0,
+    "minimum_stock_under_switch_pocket_mm": 1.25,
     "square_centres_xy_mm": {
-      "SW4": [
-        69.55,
-        87.65
-      ],
-      "SW5": [
-        88.55,
-        87.65
-      ],
       "SW6": [
         107.55,
         87.65
@@ -51,13 +43,9 @@
         145.55,
         87.65
       ],
-      "SW18": [
-        68.45,
-        69.0
-      ],
-      "SW19": [
-        87.45,
-        69.0
+      "SW5": [
+        164.55,
+        87.65
       ],
       "SW20": [
         106.45,
@@ -71,8 +59,12 @@
         145.0,
         68.45
       ],
-      "SW33": [
-        87.45,
+      "SW19": [
+        163.45,
+        69.0
+      ],
+      "SW18": [
+        106.45,
         50.0
       ],
       "SW35": [
@@ -82,17 +74,22 @@
       "SW36": [
         144.45,
         50.0
+      ],
+      "SW33": [
+        163.45,
+        50.0
       ]
     },
-    "pocket_floor_faces": 13,
+    "pocket_floor_faces": 12,
     "polygonised_section_symmetric_difference_mm2": {
       "1.28": 0.00581,
-      "1.32": 0.00889,
-      "1.78": 0.01236
+      "1.32": 0.00865,
+      "1.78": 0.00865
     }
   },
   "bare_back_to_ordinary_field_nominal_mm": 0.3,
-  "bottom_mask_openings_to_field_xy_min_mm": 0.75,
+  "bottom_nonmount_mask_openings_to_field_xy_min_mm": 0.75,
+  "mount_to_bottom_copper_xy_min_mm": 2.5005,
   "J1_maximum_registered_and_loaded_barrel_to_base_mm": 0.24,
   "J1_loaded_solder_envelopes_to_base_mm": {
     "locator_left": 0.26,
@@ -116,46 +113,52 @@
   "caps_to_indicator_aperture_xy_clearance_mm": 2.49708,
   "screw_centres": [
     [
-      62.1,
-      78.5
+      116.5,
+      84.5
     ],
     [
-      151.9,
-      78.5
+      154.5,
+      84.0
     ],
     [
-      62.1,
-      38.1
+      116.5,
+      40.0
     ],
     [
-      151.9,
-      38.1
+      154.5,
+      40.0
     ]
   ],
   "lower_support_bosses": 0,
   "base_deck_top_mm": 1.8,
   "perimeter_seat_z_mm": 1.8,
-  "perimeter_contact_area_mm2": 513.621,
+  "perimeter_contact_area_mm2": 432.304,
   "pcb_front_lip_insertion_clearance_lower_bound_mm": 0.255,
   "pcb_z_mm": [
     2.1,
     2.9
   ],
-  "screw_head_to_datum_mm": 0.075,
-  "seated_screw_tip_z_mm": 6.375,
-  "nominal_pilot_entry_to_screw_tip_mm": 2.575,
-  "screw_tip_to_blind_floor_mm": 0.275,
-  "upper_roof_over_pilot_mm": 0.65,
+  "minimum_tip_to_blind_floor_mm": 0.105,
+  "minimum_thread_engagement_mm": 1.78,
+  "minimum_screw_pcb_radial_clearance_mm": 0.075,
+  "minimum_screw_base_radial_clearance_mm": 0.09,
+  "upper_roof_over_pilot_mm": 0.62,
+  "usb_entry_x_centre_offset_mm": 0.0,
+  "usb_entry_z_centre_offset_mm": -0.3,
   "usb_tongue_setback_mm": 1.65,
   "usb_to_case_clearance_mm": {
     "upper": 0.84648,
     "base": 0.635
   },
+  "usb_to_switch_clearance_mm": {
+    "SW7": 0.48,
+    "SW8": 0.48
+  },
   "keycap_dimensions_xy_mm": [
     17.0,
     17.0
   ],
-  "keycap_positions": 13,
+  "keycap_positions": 12,
   "minimum_adjacent_keycap_gap_mm": 2.0,
   "pending": "Verify soldered-switch board location and flex under load, screw threads and torque, key travel and return, plug insertion/load and acoustics on the first article."
 }

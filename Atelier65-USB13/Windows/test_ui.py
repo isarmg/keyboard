@@ -1,4 +1,4 @@
-"""Run the USB13 web UI against its compiled ARM firmware through an emulated USB device."""
+"""Run the USB12 web UI against its compiled ARM firmware through an emulated USB device."""
 import sys
 from functools import cache
 import argparse
@@ -72,36 +72,36 @@ def run(browser, output, binary, elf, screenshot):
         page.goto(ORIGIN)
 
         key = lambda ref: page.locator(f'button[aria-label^="{ref} ·"]')
-        expect(page.locator(".key")).to_have_count(13)
+        expect(page.locator(".key")).to_have_count(12)
         expect(page.locator("#selection")).to_have_text("Fn + V")
         expect(page.locator("#code")).to_have_value(str(0x7e00))
         expect(page.locator("#save")).to_be_disabled()
-        rect = key("SW33").bounding_box()
-        unit = key("SW4").bounding_box()
+        rect = key("SW18").bounding_box()
+        unit = key("SW6").bounding_box()
         assert abs(rect["width"] - unit["width"]) <= 1
-        assert abs(rect["x"] - key("SW5").bounding_box()["x"]) <= 1
+        assert abs(rect["x"] - key("SW6").bounding_box()["x"]) <= 1
         page.click("#connect")
-        expect(page.locator("#state")).to_contain_text("USB13 / 13 键")
+        expect(page.locator("#state")).to_contain_text("USB12 / 12 键")
         if screenshot:
             page.screenshot(path=screenshot, full_page=True)
-        key("SW21").click()
+        key("SW22").click()
         page.select_option("#code", "58")
         page.click("#save")
         expect(page.locator("#message")).to_contain_text("读回核对")
-        assert sim.key(1,1,3) == 58
-        page.select_option("#prefix", "SW33")
-        key("SW22").click()
+        assert sim.key(1,1,2) == 58
+        page.select_option("#prefix", "SW18")
+        key("SW19").click()
         page.select_option("#code", "80")
         page.click("#save")
         expect(page.locator("#message")).to_contain_text("读回核对")
-        assert sim.key(0,2,1) == 0x422c and sim.key(2,1,4) == 80
+        assert sim.key(0,2,0) == 0x422c and sim.key(2,1,3) == 80
         page.click("#connect")
         sim = Replay(firmware, symbol, bytes(sim.cpu.mem_read(SECTOR, SECTOR_SIZE)))
         page.click("#connect")
         expect(page.locator("#code")).to_have_value("80")
         page.click("#clear-prefix")
         expect(page.locator("#message")).to_contain_text("清除")
-        assert sim.key(0,2,1) == 44 and sim.key(2,1,4) == 1
+        assert sim.key(0,2,0) == 44 and sim.key(2,1,3) == 1
         page.click("#reset")
         expect(page.locator("#message")).to_contain_text("恢复并重新读取")
         assert tuple(sim.key(l,k["row"],k["col"]) for l in range(4) for k in keys) == initial
