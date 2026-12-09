@@ -22,6 +22,8 @@ J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘
 
 USB‑C 供电检测的 R5/R6 支路在背面汇合，再沿原路径送往 MCU。检测网由 13.93 mm 缩短至 9.04 mm，不移动器件，不改 USB 数据线及焊盘。详见[布线差异](../progress/vbus-sense-route.json)。
 
+普通数字信号 KEY_41、KEY_46、SWDIO、BOOT0 的多余线段已合并，少 10 段；不加过孔，不改焊盘或 USB 差分线。[走线对照](../progress/ordinary-route-cleanup.json)
+
 ## 从源文件生成生产包
 
 从仓库根目录执行以下命令。使用能导入 KiCad 10 `pcbnew` 的 Python 3，并将同版 `kicad-cli` 加入 PATH。正式包验货另需 Gerbonara 和 Shapely，以回读实际交付的 CAM。

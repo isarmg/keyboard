@@ -1,0 +1,38 @@
+{
+  "source": "Atelier65-F446-1k.kicad_pcb",
+  "width_units": "mm",
+  "mode": "simplify",
+  "obstacle_distance_ceiling_mm": 4.4,
+  "nets": {
+    "KEY_46": {
+      "before_mm": 84.444599,
+      "removed_segments": 2,
+      "added_segments": 1,
+      "saved_mm": 0.0,
+      "after_mm": 84.444599
+    },
+    "SWDIO": {
+      "before_mm": 99.812523,
+      "removed_segments": 4,
+      "added_segments": 2,
+      "saved_mm": 0.0,
+      "after_mm": 99.812523
+    },
+    "BOOT0": {
+      "before_mm": 55.154599,
+      "removed_segments": 3,
+      "added_segments": 2,
+      "saved_mm": 0.0,
+      "after_mm": 55.154599
+    },
+    "KEY_41": {
+      "before_mm": 111.240988,
+      "removed_segments": 8,
+      "added_segments": 2,
+      "saved_mm": 0.228457,
+      "after_mm": 111.012531
+    }
+  },
+  "base_commit": "04f26ef061c734d521950f332d962b6084db60a6",
+  "solder_clearance_comparison": "No regression at measured J1 and switch sites, both sides."
+}
