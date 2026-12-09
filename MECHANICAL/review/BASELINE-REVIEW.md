@@ -17,3 +17,5 @@
 - 整机 STEP 已用 FreeCAD 回读，656 个零件特征可见。
 
 [上壳 STEP](../STP/ATELIER65_UPPER.stp) · [底壳 STEP](../STP/ATELIER65_BASE.stp) · [整机 STEP](Atelier65-Assembly.step) · [测量与 SHA-256](fit-review.json)
+
+[彩色平铺整机 STEP（ZIP）](Atelier65-70-key-flat-color.zip)：单模型、无装配树，适用于普通整机 STEP 打开为空白时。与本页的整机审阅模型保持同一几何。
