@@ -1,7 +1,7 @@
 {
-  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
   "units": "mm",
-  "surface_geometry": "Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle measured at its exposed lands on both board faces. Fixed receptacle shell is checked in mechanical CAD.",
+  "surface_geometry": "Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and four plated shell anchors. Mechanical CAD measures the shield.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
   "surface_to_hole": {
     "mount": {
@@ -57,12 +57,30 @@
         "1",
         "leg"
       ]
+    },
+    "usb": {
+      "nearest": [
+        1.944,
+        2.105,
+        "LED107",
+        "J1",
+        "SH3",
+        "usb"
+      ],
+      "nearest_excluding_fixed_J1": [
+        1.944,
+        2.105,
+        "LED107",
+        "J1",
+        "SH3",
+        "usb"
+      ]
     }
   },
   "switch_solder_lands": 140,
   "locators": 70,
   "mounts": 9,
-  "usb_slots": 0,
+  "usb_slots": 4,
   "led_to_own_resistor": {
     "minimum": 5.11698,
     "median": 5.46338,
@@ -1028,14 +1046,6 @@
       "C26",
       "SW22",
       "1",
-      "leg"
-    ],
-    [
-      6.1761,
-      6.55198,
-      "J1",
-      "SW7",
-      "2",
       "leg"
     ],
     [
@@ -2734,9 +2744,9 @@
         126.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.7875,
-      "copper_edge_to_bore_mm": 1.7875,
-      "nearest_uuid": "3de40dad-b3f0-4a02-81b8-62e78d6fa9be"
+      "copper_edge_to_ring_or_bore_mm": 1.83683,
+      "copper_edge_to_bore_mm": 1.83683,
+      "nearest_uuid": "a20fc29f-0b0c-5a48-b47f-4c4b79dc4b77"
     },
     {
       "ref": "SW7",
@@ -2746,9 +2756,9 @@
         121.0,
         15.8
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.40881,
-      "copper_edge_to_bore_mm": 2.78469,
-      "nearest_uuid": "7e75cc21-214e-459d-a1c2-410470be9c4a"
+      "copper_edge_to_ring_or_bore_mm": 1.88,
+      "copper_edge_to_bore_mm": 2.255,
+      "nearest_uuid": "2d06945b-ba74-5a36-9b49-ac9a3c707aa0"
     },
     {
       "ref": "SW7",
@@ -2758,9 +2768,9 @@
         126.0,
         17.9
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.95,
-      "copper_edge_to_bore_mm": 2.325,
-      "nearest_uuid": "a932594f-98ea-4c36-b88e-3a754e6a07b4"
+      "copper_edge_to_ring_or_bore_mm": 1.81993,
+      "copper_edge_to_bore_mm": 2.19524,
+      "nearest_uuid": "632fbca8-115d-50b6-b97d-280730e48564"
     },
     {
       "ref": "SW4",
@@ -3406,9 +3416,9 @@
         145.0,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.84087,
-      "copper_edge_to_bore_mm": 1.84087,
-      "nearest_uuid": "3d767a48-9491-49fa-a31d-9942163183eb"
+      "copper_edge_to_ring_or_bore_mm": 1.76917,
+      "copper_edge_to_bore_mm": 1.76917,
+      "nearest_uuid": "042e0f8e-6da7-5790-b38f-618adaeaf4d2"
     },
     {
       "ref": "SW8",
@@ -3418,9 +3428,9 @@
         148.8,
         17.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 1.85914,
-      "copper_edge_to_bore_mm": 2.23414,
-      "nearest_uuid": "2cd16fc3-f62f-43ef-b500-0f07978ac204"
+      "copper_edge_to_ring_or_bore_mm": 1.81,
+      "copper_edge_to_bore_mm": 2.185,
+      "nearest_uuid": "22fd9ee1-250d-5cdd-8e1b-4a6c517e6dc8"
     },
     {
       "ref": "SW8",
@@ -3430,9 +3440,9 @@
         150.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 4.0,
-      "copper_edge_to_bore_mm": 4.375,
-      "nearest_uuid": "45fa5d93-54f6-4ff2-b1be-731b66e4c04d"
+      "copper_edge_to_ring_or_bore_mm": 1.81,
+      "copper_edge_to_bore_mm": 2.185,
+      "nearest_uuid": "933e7733-6bda-55f1-a131-8d678b6b7ea6"
     },
     {
       "ref": "SW62",
@@ -3469,6 +3479,54 @@
       "copper_edge_to_ring_or_bore_mm": 4.42809,
       "copper_edge_to_bore_mm": 4.804,
       "nearest_uuid": "37aafbc0-9315-494f-8505-629e89e501d0"
+    },
+    {
+      "ref": "J1",
+      "pin": "SH1",
+      "family": "usb",
+      "xy": [
+        131.18,
+        10.325
+      ],
+      "copper_edge_to_ring_or_bore_mm": 1.22,
+      "copper_edge_to_bore_mm": 1.395,
+      "nearest_uuid": "030d6b5a-4de2-5987-b03f-048415c3fbfe"
+    },
+    {
+      "ref": "J1",
+      "pin": "SH2",
+      "family": "usb",
+      "xy": [
+        139.82,
+        10.325
+      ],
+      "copper_edge_to_ring_or_bore_mm": 1.22,
+      "copper_edge_to_bore_mm": 1.395,
+      "nearest_uuid": "864b5c3d-39e1-5690-b33a-41747d389cf5"
+    },
+    {
+      "ref": "J1",
+      "pin": "SH3",
+      "family": "usb",
+      "xy": [
+        129.68,
+        6.365
+      ],
+      "copper_edge_to_ring_or_bore_mm": 2.67536,
+      "copper_edge_to_bore_mm": 4.0525,
+      "nearest_uuid": "030d6b5a-4de2-5987-b03f-048415c3fbfe"
+    },
+    {
+      "ref": "J1",
+      "pin": "SH4",
+      "family": "usb",
+      "xy": [
+        141.32,
+        6.365
+      ],
+      "copper_edge_to_ring_or_bore_mm": 2.67536,
+      "copper_edge_to_bore_mm": 4.08946,
+      "nearest_uuid": "864b5c3d-39e1-5690-b33a-41747d389cf5"
     },
     {
       "ref": "SW11",
@@ -4114,9 +4172,9 @@
         112.9,
         12.0
       ],
-      "copper_edge_to_ring_or_bore_mm": 2.93876,
-      "copper_edge_to_bore_mm": 3.31403,
-      "nearest_uuid": "5b6c2ead-ac6d-4f74-b474-092990b11a21"
+      "copper_edge_to_ring_or_bore_mm": 1.88035,
+      "copper_edge_to_bore_mm": 2.25535,
+      "nearest_uuid": "7e66ad95-3ba4-556c-a72f-7d57f0616ab5"
     },
     {
       "ref": "SW3",
@@ -4479,7 +4537,7 @@
       "nearest_uuid": "d08a4799-49e1-4e7b-8007-e6fa9736ccf0"
     }
   ],
-  "connected_own_pad_departure_items": 97,
+  "connected_own_pad_departure_items": 107,
   "same_net_unrelated_in_clearance": [],
   "zone_setback_by_fill_and_hole_type": {
     "GND-BOTTOM|locator": [
@@ -4490,7 +4548,7 @@
     ],
     "VBUS-LOCAL|locator": [
       1.7505,
-      "SW7",
+      "SW8",
       "",
       3
     ],
@@ -4589,6 +4647,18 @@
       "H1",
       "",
       2
+    ],
+    "VBUS-LOCAL|usb": [
+      0.63,
+      "J1",
+      "SH2",
+      3
+    ],
+    "3V3-LOCAL|usb": [
+      3.25,
+      "J1",
+      "SH1",
+      2
     ]
   },
   "zone_to_drill_wall": {
@@ -4600,7 +4670,7 @@
     ],
     "VBUS-LOCAL|locator": [
       1.7505,
-      "SW7",
+      "SW8",
       "",
       3
     ],
@@ -4699,6 +4769,18 @@
       "H1",
       "",
       2
+    ],
+    "VBUS-LOCAL|usb": [
+      0.78,
+      "J1",
+      "SH1",
+      3
+    ],
+    "3V3-LOCAL|usb": [
+      3.4,
+      "J1",
+      "SH1",
+      2
     ]
   },
   "routing_setback_per_hole": {
@@ -4718,13 +4800,13 @@
     },
     "locator": {
       "copper_edge_to_ring_or_bore_mm": {
-        "minimum": 1.78,
+        "minimum": 1.76917,
         "median": 2.03991,
         "maximum": 2.4275,
         "count": 70
       },
       "copper_edge_to_bore_mm": {
-        "minimum": 1.78,
+        "minimum": 1.76917,
         "median": 2.03991,
         "maximum": 2.4275,
         "count": 70
@@ -4732,16 +4814,30 @@
     },
     "leg": {
       "copper_edge_to_ring_or_bore_mm": {
-        "minimum": 1.81757,
-        "median": 2.38441,
+        "minimum": 1.81,
+        "median": 2.25,
         "maximum": 8.16,
         "count": 140
       },
       "copper_edge_to_bore_mm": {
-        "minimum": 2.19257,
-        "median": 2.75984,
+        "minimum": 2.185,
+        "median": 2.625,
         "maximum": 8.535,
         "count": 140
+      }
+    },
+    "usb": {
+      "copper_edge_to_ring_or_bore_mm": {
+        "minimum": 1.22,
+        "median": 1.94768,
+        "maximum": 2.67536,
+        "count": 4
+      },
+      "copper_edge_to_bore_mm": {
+        "minimum": 1.395,
+        "median": 2.72375,
+        "maximum": 4.08946,
+        "count": 4
       }
     }
   },
@@ -4751,24 +4847,24 @@
     "foreign_copper_to_switch_ring": 1.78,
     "routing_to_locator": 1.75,
     "routing_to_mount": 2.5,
-    "foreign_routing_to_USB_slot_wall": 1.0
+    "foreign_routing_to_USB_shell_pad": 1.0
   },
   "failures": [],
   "routing_via_drills": {
     "basis": "Finished via bore to finished component bore, XY shortest distance; all nets included.",
     "minimum_by_family": {
       "leg": {
-        "ref": "SW22",
+        "ref": "SW7",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "27a31711-929d-4309-9f34-a9f58fae976b",
-        "via_net": "KEY_52",
+        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
+        "via_net": "KEY_07",
         "via_xy_mm": [
-          139.2,
-          31.93
+          123.0,
+          17.745
         ],
-        "via_drill_mm": 0.15,
-        "drill_wall_to_drill_wall_mm": 2.30441
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 2.08981
       },
       "locator": {
         "ref": "SW21",
@@ -4795,6 +4891,19 @@
         ],
         "via_drill_mm": 0.2,
         "drill_wall_to_drill_wall_mm": 5.45977
+      },
+      "usb": {
+        "ref": "J1",
+        "pad": "SH1",
+        "family": "usb",
+        "via_uuid": "0d1765bc-1ed3-5b2a-97ef-34b0b32e3c71",
+        "via_net": "GND",
+        "via_xy_mm": [
+          132.3,
+          11.43
+        ],
+        "via_drill_mm": 0.22,
+        "drill_wall_to_drill_wall_mm": 0.97405
       }
     },
     "per_hole": [
@@ -5764,27 +5873,27 @@
         "ref": "SW7",
         "pad": "1",
         "family": "leg",
-        "via_uuid": "c2641786-c7b1-4f34-b2d5-5c215b15e062",
-        "via_net": "VBUS",
+        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
+        "via_net": "KEY_07",
         "via_xy_mm": [
-          120.955,
-          20.4
+          123.0,
+          17.745
         ],
-        "via_drill_mm": 0.15,
-        "drill_wall_to_drill_wall_mm": 3.92522
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 2.08981
       },
       {
         "ref": "SW7",
         "pad": "2",
         "family": "leg",
-        "via_uuid": "7023068c-ae89-4bd9-ba70-fbadf8c8a304",
-        "via_net": "3V3",
+        "via_uuid": "5be33cad-2806-599a-a702-2edd5356a7ad",
+        "via_net": "KEY_07",
         "via_xy_mm": [
-          126.63,
-          21.0
+          123.0,
+          17.745
         ],
-        "via_drill_mm": 0.15,
-        "drill_wall_to_drill_wall_mm": 2.48837
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 2.304
       },
       {
         "ref": "SW4",
@@ -6552,6 +6661,58 @@
         ],
         "via_drill_mm": 0.2,
         "drill_wall_to_drill_wall_mm": 7.60431
+      },
+      {
+        "ref": "J1",
+        "pad": "SH1",
+        "family": "usb",
+        "via_uuid": "0d1765bc-1ed3-5b2a-97ef-34b0b32e3c71",
+        "via_net": "GND",
+        "via_xy_mm": [
+          132.3,
+          11.43
+        ],
+        "via_drill_mm": 0.22,
+        "drill_wall_to_drill_wall_mm": 0.97405
+      },
+      {
+        "ref": "J1",
+        "pad": "SH2",
+        "family": "usb",
+        "via_uuid": "59e07d17-008a-4ce1-a399-5d075e5d0048",
+        "via_net": "3V3",
+        "via_xy_mm": [
+          139.76,
+          12.88
+        ],
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 1.88078
+      },
+      {
+        "ref": "J1",
+        "pad": "SH3",
+        "family": "usb",
+        "via_uuid": "6c2ccc20-3e13-4027-8820-146bb364706b",
+        "via_net": "GND",
+        "via_xy_mm": [
+          127.4875,
+          7.07
+        ],
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 1.7425
+      },
+      {
+        "ref": "J1",
+        "pad": "SH4",
+        "family": "usb",
+        "via_uuid": "59e07d17-008a-4ce1-a399-5d075e5d0048",
+        "via_net": "3V3",
+        "via_xy_mm": [
+          139.76,
+          12.88
+        ],
+        "via_drill_mm": 0.2,
+        "drill_wall_to_drill_wall_mm": 5.32952
       },
       {
         "ref": "SW11",
@@ -7647,5 +7808,5 @@
       }
     ]
   },
-  "purchasing_sha256": "83a788e2a0df433bcda98a19283a6370f24bf3cc79c6b28f28b887465834b752"
+  "purchasing_sha256": "1a633cfec545a32d4aff3dee4e4cc5d7a60c541fcbd03c9d2df31849563a7f46"
 }

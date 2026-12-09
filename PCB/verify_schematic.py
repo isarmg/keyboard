@@ -22,7 +22,7 @@ BOARD = NAME + ".kicad_pcb"
 SHEETS = (NAME + ".kicad_sch", "controller.kicad_sch", "keys-01-34.kicad_sch", "keys-35-70.kicad_sch")
 LOCAL_FOOTPRINTS = tuple("Atelier.pretty/" + name + ".kicad_mod" for name in (
     "C_0402_1005Metric_CompactSilk", "Crystal_SMD_3225-4Pin_CompactSilk", "MountingHole_2.00mm_4mm_Seat",
-    "SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered", "USB_C_HK_J7C_0165B_Straddle"))
+    "SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered", "USB_C_KRCONN_TCR31_16121602_01"))
 SOURCES = (BOARD, NAME + ".kicad_pro", *SHEETS, "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table", *LOCAL_FOOTPRINTS)
 PDF = "Atelier65-schematic.pdf"
 REPORT = "schematic-check.json"
@@ -45,6 +45,63 @@ def read_netlist(cli, project):
     destination = project / "netlist.xml"
     native(cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", destination, project / SHEETS[0])
     return ET.parse(destination).getroot()
+
+
+def usb_interface(result, receptacle):
+    """Prove both orientations terminate at independent Rd and the MCU USB FS pins."""
+    import pcbnew
+
+    # KRCONN TCR31-16121602-01, component-side land pattern (sheet 1).
+    # Each of the four wide power/ground lands accepts two metal solder tails.
+    connector_pins = {
+        "A1_B12": "GND", "A4_B9": "VBUS", "A5": "CC1", "A6": "PORT_DP", "A7": "PORT_DN", "A8": None,
+        "B8": None, "B7": "PORT_DN", "B6": "PORT_DP", "B5": "CC2", "A9_B4": "VBUS", "A12_B1": "GND",
+        "SH1": "GND", "SH2": "GND", "SH3": "GND", "SH4": "GND",
+    }
+    require(result["J1"][0] == "TCR31-16121602-01", "Expected KRCONN TCR31-16121602-01")
+    require(result["J1"][3] == connector_pins, "J1 pin labels disagree with the released receptacle drawing")
+    # The component-side manufacturer's drawing shows the mouth downward.
+    # Our installed connector faces negative board Y, rotating it through 180°.
+    order = ("A12_B1", "A9_B4", "B5", "B6", "B7", "B8", "A8", "A7", "A6", "A5", "A4_B9", "A1_B12")
+    offsets = (-3.20, -2.40, -1.75, -1.25, -.75, -.25, .25, .75, 1.25, 1.75, 2.40, 3.20)
+    board_axis = receptacle.GetPosition().x
+    row = sorted((pad for pad in receptacle.Pads() if pad.GetNumber() in order), key=lambda p: p.GetPosition().x)
+    require(tuple(p.GetNumber() for p in row) == order and len({p.GetPosition().y for p in row}) == 1 and
+            all(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.IsOnLayer(pcbnew.F_Cu) and
+                p.GetPosition().x - board_axis == pcbnew.FromMM(offset) for p, offset in zip(row, offsets)),
+            "J1 front-copper tail order or pitch disagrees with the drawing")
+    anchors = {p.GetNumber(): p for p in receptacle.Pads() if p.GetNumber() in ("SH1", "SH2", "SH3", "SH4")}
+    # Finished slot sizes are the project's first-article dimensions. The
+    # centres and the electrical land row come from the component drawing.
+    for left, right, dims in (("SH1", "SH2", (.65, .90)), ("SH3", "SH4", (.70, 1.65))):
+        require(anchors[left].GetPosition().x < board_axis < anchors[right].GetPosition().x and
+                all(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and p.IsOnLayer(pcbnew.F_Cu) and
+                    p.IsOnLayer(pcbnew.B_Cu) and p.GetDrillShape() == pcbnew.PAD_DRILL_SHAPE_OBLONG and
+                    (p.GetDrillSize().x, p.GetDrillSize().y) == tuple(pcbnew.FromMM(d) for d in dims)
+                    for p in (anchors[left], anchors[right])),
+                f"Incorrect plated mounting or handedness for J1 shell anchors {left} and {right}")
+    require(anchors["SH1"].GetPosition().y > anchors["SH3"].GetPosition().y and
+            anchors["SH2"].GetPosition().y > anchors["SH4"].GetPosition().y,
+            "J1 front and rear shell anchors are reversed")
+    for ref, net in (("R1", "CC1"), ("R2", "CC2")):
+        value = result[ref][0].lower().replace(" ", "").replace("ω", "")
+        require(value in ("5.1k", "5k1") and set(result[ref][3].values()) == {net, "GND"},
+                f"{ref} must present independent 5.1 kOhm Rd from {net} to ground")
+    protector = {"6": "PORT_DP", "1": "USB_DP", "4": "PORT_DN", "3": "USB_DN", "5": "VBUS", "2": "GND"}
+    require(result["U4"][0] == "USBLC6-2P6" and result["U4"][3] == protector,
+            "USB differential pair does not use the expected two USBLC6 channels")
+    require(result["U1"][3]["B12"] == "USB_DP" and result["U1"][3]["C12"] == "USB_DN",
+            "Incorrect STM32F446 OTG-FS differential pair")
+    return {"receptacle": result["J1"][0],
+            "drawing": "https://datasheet.lcsc.com/datasheet/pdf/8beb4e0c92854d0ef9ced1bfba0c16bc.pdf",
+            "lcsc": "C55613534", "contact_tails": 16, "electrical_lands": 12,
+            "grounded_rear_plated_slots": ["SH1", "SH2"], "grounded_front_plated_slots": ["SH3", "SH4"],
+            "project_finished_slot_mm": {"rear": [.65, .90], "front": [.70, 1.65]},
+            "front_copper_lands_left_to_right": list(order), "land_offsets_mm": list(offsets),
+            "isolated_terminals": ["A8", "B8"],
+            "pins": connector_pins, "rd_ohms": {"CC1": 5100, "CC2": 5100},
+            "esd": {"part": result["U4"][0], "pins": protector},
+            "stm32_usb_fs_balls": {"D+": "B12", "D-": "C12"}}
 
 
 def compare_netlist(xml, board_path):
@@ -93,6 +150,11 @@ def compare_netlist(xml, board_path):
         fp = footprints[ref]
         value = comp.findtext("value")
         require(value == fp.GetValue(), f"{ref} value {value!r} differs from board {fp.GetValue()!r}")
+        if ref == "J1":
+            for key, ordered in (("MPN", "TCR31-16121602-01"), ("LCSC", "C55613534")):
+                require(fp.HasField(key) and fp.GetFieldText(key) == ordered and
+                        comp.findtext(f"fields/field[@name='{key}']") == ordered,
+                        f"J1 schematic and board must specify {key} {ordered}")
         require(footprint == fp.GetFPID().GetUniStringLibId(), f"{ref} footprint differs from {footprint}")
         lib = comp.find("libsource")
         symbol_pins = libpins[(lib.attrib["lib"], lib.attrib["part"])]
@@ -129,6 +191,7 @@ def compare_netlist(xml, board_path):
             "switch_centers_mm": {r: [pcbnew.ToMM(c) for c in footprints[r].GetPosition()]
                                   for r in sorted(result) if r.startswith("SW")},
             "mechanical_only": sorted(r for r, part in result.items() if not part[3]),
+            "usb_type_c": usb_interface(result, footprints["J1"]),
             "component_and_pin_sha256": hexdigest(json.dumps(result, sort_keys=True, ensure_ascii=False).encode())}
 
 

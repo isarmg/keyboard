@@ -1,0 +1,473 @@
+{
+  "status": "pass",
+  "pass": true,
+  "board_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "model_sha256": "0db2de7bffcd07fe681493d4c7cfe3301ae5df9c76cba9e2015627aafdc6f521",
+  "manufacturer": "KRCONN TCR31-16121602-01, Rev. B, section A-A and recommended PCB layout",
+  "model": "Dimensioned reconstruction; stock component installed directly",
+  "tongue_tip_setback_from_case_mm": 1.75,
+  "exposed_tongue_in_front_of_shield_mm": 2.45,
+  "tolerance_case": {
+    "finished_slot_width_and_length_mm": 0.05,
+    "tab_width_and_length_mm": 0.05,
+    "relative_tail_or_tab_to_its_land_or_slot_each_xy_axis_mm": 0.05,
+    "flat_tail_protrusion_from_rear_shell_mm": [
+      0.75,
+      1.05
+    ]
+  },
+  "front_copper_world_z_mm": 2.9,
+  "back_copper_world_z_mm": 2.1,
+  "mounted_axis_world_z_mm": 2.9,
+  "axis_below_enclosure_midplane_mm": 0.75,
+  "stock_steel_bottom_world_z_mm": 1.32,
+  "stock_steel_top_world_z_mm": 4.78,
+  "solder_tails": {
+    "A1": {
+      "land": "A1_B12",
+      "net": "GND",
+      "mating_contact_xz_offset_mm": [
+        2.75,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 3.36,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A12": {
+      "land": "A12_B1",
+      "net": "GND",
+      "mating_contact_xz_offset_mm": [
+        -2.75,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -3.36,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A4": {
+      "land": "A4_B9",
+      "net": "VBUS",
+      "mating_contact_xz_offset_mm": [
+        1.25,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 2.56,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A5": {
+      "land": "A5",
+      "net": "CC1",
+      "mating_contact_xz_offset_mm": [
+        0.75,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 1.75,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A6": {
+      "land": "A6",
+      "net": "PORT_DP",
+      "mating_contact_xz_offset_mm": [
+        0.25,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 1.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A7": {
+      "land": "A7",
+      "net": "PORT_DN",
+      "mating_contact_xz_offset_mm": [
+        -0.25,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 0.75,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A8": {
+      "land": "A8",
+      "net": "unconnected-(J1-SBU1-PadA8)",
+      "mating_contact_xz_offset_mm": [
+        -0.75,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 0.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "A9": {
+      "land": "A9_B4",
+      "net": "VBUS",
+      "mating_contact_xz_offset_mm": [
+        -1.25,
+        0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -2.56,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B1": {
+      "land": "A12_B1",
+      "net": "GND",
+      "mating_contact_xz_offset_mm": [
+        -2.75,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -3.04,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B12": {
+      "land": "A1_B12",
+      "net": "GND",
+      "mating_contact_xz_offset_mm": [
+        2.75,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 3.04,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B4": {
+      "land": "A9_B4",
+      "net": "VBUS",
+      "mating_contact_xz_offset_mm": [
+        -1.25,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -2.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B5": {
+      "land": "B5",
+      "net": "CC2",
+      "mating_contact_xz_offset_mm": [
+        -0.75,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -1.75,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B6": {
+      "land": "B6",
+      "net": "PORT_DP",
+      "mating_contact_xz_offset_mm": [
+        -0.25,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -1.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B7": {
+      "land": "B7",
+      "net": "PORT_DN",
+      "mating_contact_xz_offset_mm": [
+        0.25,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -0.75,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B8": {
+      "land": "B8",
+      "net": "unconnected-(J1-SBU2-PadB8)",
+      "mating_contact_xz_offset_mm": [
+        0.75,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": -0.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    },
+    "B9": {
+      "land": "A4_B9",
+      "net": "VBUS",
+      "mating_contact_xz_offset_mm": [
+        1.25,
+        -0.32
+      ],
+      "mean_area_on_land_mm2": 0.108,
+      "solder_tail_x_mm": 2.25,
+      "end_y_mm": -9.0,
+      "width_mm": 0.18,
+      "bottom_above_front_copper_mm": 0.0,
+      "nominal_contact_overlap_xy_mm": [
+        0.18,
+        0.6
+      ],
+      "minimum_projected_overlap_xy_mm": [
+        0.13,
+        0.4
+      ]
+    }
+  },
+  "conductor_pairs_without_solid_overlap": 120,
+  "front_stakes": {
+    "left": {
+      "native_pad": "SH3",
+      "net": "GND",
+      "blades": 1,
+      "center_local_xy_mm": [
+        -5.82,
+        -5.34
+      ],
+      "supplier_recommended_finished_slot_mm": [
+        0.6,
+        1.5
+      ],
+      "project_finished_slot_mm": [
+        0.7,
+        1.65
+      ],
+      "nominal_steel_section_xy_mm": [
+        0.3,
+        1.2
+      ],
+      "nominal_steel_to_slot_wall_mm": 0.150804,
+      "nominal_copper_ring_minimum_mm": 0.1349,
+      "radial_clearance_at_max_steel_min_slot_and_xy_displacement_mm": 0.020205,
+      "insertion_from_front_copper_mm": 0.65,
+      "depth_above_pcb_back_mm": 0.15
+    },
+    "right": {
+      "native_pad": "SH4",
+      "net": "GND",
+      "blades": 1,
+      "center_local_xy_mm": [
+        5.82,
+        -5.34
+      ],
+      "supplier_recommended_finished_slot_mm": [
+        0.6,
+        1.5
+      ],
+      "project_finished_slot_mm": [
+        0.7,
+        1.65
+      ],
+      "nominal_steel_section_xy_mm": [
+        0.3,
+        1.2
+      ],
+      "nominal_steel_to_slot_wall_mm": 0.150804,
+      "nominal_copper_ring_minimum_mm": 0.1349,
+      "radial_clearance_at_max_steel_min_slot_and_xy_displacement_mm": 0.020205,
+      "insertion_from_front_copper_mm": 0.65,
+      "depth_above_pcb_back_mm": 0.15
+    }
+  },
+  "rear_stakes": {
+    "left": {
+      "native_pad": "SH1",
+      "net": "GND",
+      "blades": 1,
+      "center_local_xy_mm": [
+        -4.32,
+        -8.95
+      ],
+      "supplier_recommended_finished_slot_mm": [
+        0.6,
+        0.8
+      ],
+      "project_finished_slot_mm": [
+        0.65,
+        0.9
+      ],
+      "nominal_steel_section_xy_mm": [
+        0.3,
+        0.4
+      ],
+      "nominal_steel_to_slot_wall_mm": 0.157237,
+      "nominal_copper_ring_minimum_mm": 0.149959,
+      "radial_clearance_at_max_steel_min_slot_and_xy_displacement_mm": 0.029584,
+      "insertion_from_front_copper_mm": 0.6,
+      "depth_above_pcb_back_mm": 0.2
+    },
+    "right": {
+      "native_pad": "SH2",
+      "net": "GND",
+      "blades": 1,
+      "center_local_xy_mm": [
+        4.32,
+        -8.95
+      ],
+      "supplier_recommended_finished_slot_mm": [
+        0.6,
+        0.8
+      ],
+      "project_finished_slot_mm": [
+        0.65,
+        0.9
+      ],
+      "nominal_steel_section_xy_mm": [
+        0.3,
+        0.4
+      ],
+      "nominal_steel_to_slot_wall_mm": 0.157237,
+      "nominal_copper_ring_minimum_mm": 0.149959,
+      "radial_clearance_at_max_steel_min_slot_and_xy_displacement_mm": 0.029584,
+      "insertion_from_front_copper_mm": 0.6,
+      "depth_above_pcb_back_mm": 0.2
+    }
+  },
+  "physical_acceptance": "Check copper wetting, finished plated slots, tab fill, placement against the 0.05-mm relative tolerance budget, stock shield strength and two-orientation USB enumeration on the first article."
+}

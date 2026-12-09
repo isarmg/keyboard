@@ -9,10 +9,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 from hardware_design import CLIP_SEAT_Z, PCB_SEAT_Z, PIN_MAP, STOCK_TOP, pcb_to_case
+from MECHANICAL.inspection.base_reliefs import pocket_floors
 from MECHANICAL.inspection import enclosure, keybed
+from MECHANICAL.inspection.fasteners import screw_stack_measurements
 from MECHANICAL.model import base as base_spec
 from MECHANICAL.model import upper as upper_spec
-from MECHANICAL.inspection.geometry import circular_edges, solid
+from MECHANICAL.inspection.geometry import circular_edges, near, require, solid
 
 
 def inspect(stp, bare_board, key_map):
@@ -20,6 +22,9 @@ def inspect(stp, bare_board, key_map):
     base_path = stp / 'ATELIER65_BASE.stp'
     paths = (upper_path, base_path, bare_board)
     upper, base, board = (solid(p) for p in paths)
+    shell_bottom = min(upper.BoundingBox().zmin, base.BoundingBox().zmin)
+    shell_top = max(upper.BoundingBox().zmax, base.BoundingBox().zmax)
+    require(near(shell_bottom, 0.) and near(shell_top, STOCK_TOP), 'Enclosure exterior Z limits')
     upper_faces = upper.Faces()
     board_rings = circular_edges(board)
     installed = board.translate((*pcb_to_case(0, 0), PCB_SEAT_Z))
@@ -30,12 +35,17 @@ def inspect(stp, bare_board, key_map):
     result = {
         'record_type': 'CAD dimensional inspection of released STEP solids',
         'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths, key_map)},
-        'top_plane_z': STOCK_TOP, 'switch_clip_ledge_z': CLIP_SEAT_Z,
+        'exterior_z_interval_mm': [round(shell_bottom, 6), round(shell_top, 6)],
+        'finished_case_thickness_mm': round(shell_top - shell_bottom, 6),
+        'top_plane_z': round(shell_top, 6), 'switch_clip_ledge_z': CLIP_SEAT_Z,
         'plate_at_switch_clips': round(STOCK_TOP - CLIP_SEAT_Z, 5),
         'switch_apertures': apertures, 'quarter_arcs_measured': sum(len(a['four_corner_radii_mm']) for a in apertures),
         'clip_shoulder_pairs': shoulders,
         'controller_lower_switch_rounds': lower_corners, 'controller_pocket': controller,
         **enclosure.walls(upper, base, installed, upper_faces),
+        'fastener_stack': screw_stack_measurements(upper, base),
+        'base_reliefs': pocket_floors(base, board_rings),
+        'base_closure_gap': enclosure.base_closure_gap(upper, base),
         'screw_positions_aligned_to_pcb': screws, 'base_boss_od': base_spec.BOSS_DIAMETER, 'base_boss_seat_z': PCB_SEAT_Z,
         'base_through_bore': base_spec.BORE_DIAMETER, 'base_countersink_major_diameter': base_spec.COUNTERSINK_DIAMETER, 'base_countersink_angle_deg': 90,
         'upper_tap': 'M1.6 x 0.35', 'upper_pilot_diameter': upper_spec.PILOT_DIAMETER, 'upper_pilot_floor_z': upper_spec.PILOT_FLOOR_Z,

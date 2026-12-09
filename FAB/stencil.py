@@ -30,7 +30,8 @@ def inspect_stencil(board, top_paste, top_copper, top_mask, placement_refs, asse
         ref = footprint.GetReference()
         for pad in footprint.Pads():
             need(not pad.IsOnLayer(pcb.B_Paste), "A second stencil is required for bottom paste")
-            if ref in placement_refs and pad.IsOnLayer(pcb.F_Cu) and pad.GetNumber():
+            if (ref in placement_refs and pad.GetAttribute() == pcb.PAD_ATTRIB_SMD
+                    and pad.IsOnLayer(pcb.F_Cu) and pad.GetNumber()):
                 x, y = xy(pad.GetPosition())
                 expected[ref, x, y] += 1
                 names[ref, x, y] = f"{ref}.{pad.GetNumber()}"

@@ -36,13 +36,13 @@ def board_inputs(finding="courtyards_overlap"):
                 "details": [{"components": ["SW1", "R1"], "minimum_mm": .24}]}
     files[app.REVIEW + "assembly-check.json"] = encoded({"projected_courtyard_review": reviewed})
     files["progress/current-clearance.json"] = encoded({"failures": [], "purchasing_sha256": sha[app.PURCHASING]})
-    files["progress/current-usb-reference.json"] = encoded({"protected_pair_geometry_unchanged": True})
-    renumbered = {"from": "R169", "to": "R10", "physical_uuid": "same physical part"}
+    files["progress/current-usb-reference.json"] = encoded(
+        {"baseline_sha256": app.BASELINE_70_STRADDLE, "protected_pair_geometry_unchanged": False})
+    protected = dict(USB_DP=True, USB_DN=True, HSE_IN=True, HSE_OUT=True, PORT_DP=False, PORT_DN=False)
     files[app.ROUTING] = encoded({"final_board_sha256": sha[app.BOARD], "pcb_sha256": sha[app.BOARD],
-        "expected_68_to_70_change": {"matches_expected_change": True, "errors": [], "renumbered_footprint": renumbered},
-        "placements": {"added": ["LED169", "LED170", "R169", "R170", "SW69", "SW70"], "removed": [],
-                       "changed": {}, "renumbered": [renumbered]},
-        "pad_netlist": {"same_pad_uuid_number_and_connectivity": False}})
+        "baseline_pcb_sha256": app.BASELINE_70_STRADDLE, "protected_conductors_equal": protected,
+        "receptacle_change": {"current_mpn": app.design.USB.mpn, "unchanged_other_references": 268},
+        "placements": {"added": [], "removed": [], "changed": {}, "renumbered": []}})
     return files
 
 
@@ -87,13 +87,13 @@ class FirstArticle(unittest.TestCase):
             app.check_board(app.Snapshot({**files, "PCB/drc.json.provenance.json": encoded(provenance)}))
         for path, report in [("progress/current-clearance.json", {"failures": ["collision"],
                                                                    "purchasing_sha256": app.Snapshot(files).sha[app.PURCHASING]}),
-                             ("progress/current-usb-reference.json", {"protected_pair_geometry_unchanged": False}),
+                             ("progress/current-usb-reference.json", {"protected_pair_geometry_unchanged": True, "baseline_sha256": app.BASELINE_70_STRADDLE}),
                              (app.ROUTING, {"pcb_sha256": app.Snapshot(files).sha[app.BOARD], "final_board_sha256": "stale"})]:
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.check_board(app.Snapshot({**files, path: encoded(report)}))
         route = json.loads(files[app.ROUTING])
-        route["placements"]["added"][2] = "R10"
-        with self.assertRaisesRegex(ValueError, "two new key channels"):
+        route["placements"]["added"].append("R10")
+        with self.assertRaisesRegex(ValueError, "placement or component change"):
             app.check_board(app.Snapshot({**files, app.ROUTING: encoded(route)}))
 
     def test_warning_and_reviewed_pair_must_match(self):
@@ -124,19 +124,68 @@ class FirstArticle(unittest.TestCase):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "digest|stale"):
                 app.check_mechanical(app.Snapshot({**files, path: b"another revision"}))
 
+    def test_exchanged_film_or_inverted_adhesive_is_rejected(self):
+        files = {path: path.encode() for path in (*app.FILM_FILES, app.BOARD)}
+        sha = app.Snapshot(files).sha
+        sides = {}
+        for side, stem in app.FILM_NAMES.items():
+            z0 = app.design.BOARD_TOP_Z if side == "Top" else app.design.PCB_SEAT_Z - .10
+            sides[side] = {
+                "adhesive_normal_in_assembly_z": -1 if side == "Top" else 1,
+                "reopened_step_z_mm": [z0, z0 + .10], "minimum_toleranced_gap_mm": .18, "holes": 2,
+                **{ext + "_sha256": sha[app.REVIEW + stem + "." + ext] for ext in ("step", "dxf")},
+            }
+        report = {"status": "pass", "units": "mm", "permanent_thickness_with_adhesive_mm": .10,
+                  "board_sha256": sha[app.BOARD], "sides": sides}
+        files[app.FILM_REPORT] = encoded(report)
+        app.check_films(app.Snapshot(files))
+        top = app.REVIEW + app.FILM_NAMES["Top"] + ".dxf"
+        bottom = app.REVIEW + app.FILM_NAMES["Bottom"] + ".dxf"
+        with self.assertRaisesRegex(ValueError, "digest"):
+            app.check_films(app.Snapshot({**files, top: files[bottom]}))
+        sides["Bottom"]["adhesive_normal_in_assembly_z"] = -1
+        with self.assertRaisesRegex(ValueError, "Bottom film"):
+            app.check_films(app.Snapshot({**files, app.FILM_REPORT: encoded(report)}))
+
+    def test_rejects_previous_case_or_a_connector_on_the_wrong_axis(self):
+        design = app.design
+        center = [design.USB.x, design.USB.outer_y, design.USB.center_z]
+        housing = {"top_plane_z": design.STOCK_TOP, "base_boss_seat_z": design.PCB_SEAT_Z,
+                   "usb_sidewall_through_profile": {"flat_deck_top_z_mm": design.BASE_TOP, "mouth_center_xyz_mm": center}}
+        machining = {"plate_top_z": design.STOCK_TOP, "pcb_bottom_z": design.PCB_SEAT_Z, "case_bottom_z": 0}
+        usb = {"socket_mpn": design.USB.mpn, "system_entry_xyz_mm": center}
+        app.check_case_datums(housing, machining, usb)
+        with self.assertRaisesRegex(ValueError, "design heights"):
+            app.check_case_datums({**housing, "top_plane_z": 7.70}, {**machining, "plate_top_z": 7.70}, usb)
+        with self.assertRaisesRegex(ValueError, "mounted design"):
+            app.check_case_datums(housing, machining, {**usb, "system_entry_xyz_mm": [*center[:2], center[2] - .35]})
+
     def test_passing_cam_claim_cannot_override_extraction(self):
         zip_data = BytesIO()
         with ZipFile(zip_data, "w") as archive:
             archive.writestr("board.d356", "from actual nested ZIP")
         files = {p: b"test" for p in (app.BOARD, app.FIRMWARE, app.PCBA_ZIP, app.PURCHASING)}
         files[app.FAB_ZIP] = zip_data.getvalue()
+        drawing = "Atelier65-USB-soldering.pdf"
+        names = {side: stem + ".dxf" for side, stem in app.FILM_NAMES.items()}
+        film_checks = {side: {"dxf": name, "sha256": sha256(name.encode()).hexdigest()}
+                       for side, name in names.items()}
+        assembly = BytesIO()
+        with ZipFile(assembly, "w") as archive:
+            archive.writestr(drawing, b"original drawing")
+            for name in names.values():
+                archive.writestr(name, name.encode())
+        files[app.PCBA_ZIP] = assembly.getvalue()
         sha = app.Snapshot(files).sha
+        files[app.REVIEW + drawing] = b"original drawing"
+        files.update({app.REVIEW + name: name.encode() for name in names.values()})
         archives = {Path(p).name: sha[p] for p in (app.FAB_ZIP, app.PCBA_ZIP)}
         files["FAB/verification.json"] = encoded({"archives": archives, "firmware_sha256": sha[app.FIRMWARE]})
         cam = {"open_nets": {}, "shorted_nets": [], "ipc_sites_mapped": 3, "named_nets": 2}
         files["FAB/release-check.json"] = encoded({"file_comparison_passed": True, "errors": {}, "open_items": [],
             "inputs_sha256": {Path(p).name: digest for p, digest in sha.items()},
-            "checks": {"cam_connectivity": cam, "ipc_d356": {"named_nets": 2}}})
+            "checks": {"insulation_patterns": {"sides": film_checks}, "cam_connectivity": cam, "ipc_d356": {"named_nets": 2},
+                       "order_instructions": {"usb_soldering_drawing_sha256": sha256(b"original drawing").hexdigest()}}})
 
         def altered_result(archive, ipc_data):
             self.assertEqual(ipc_data, "from actual nested ZIP")

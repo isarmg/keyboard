@@ -45,6 +45,8 @@ def write_bom(board, pos_path, dest, purchasing):
     rows = []
     with purchasing.open(newline="", encoding="utf-8") as stream:
         for item in csv.DictReader(stream):
+            if None in item or None in item.values():
+                raise ValueError(f"Malformed purchasing CSV columns at {item.get('Designators')}")
             references = [ref.strip() for ref in item["Designators"].split(",") if ref.strip() in fitted]
             if not references:
                 continue
@@ -74,6 +76,23 @@ def write_bom(board, pos_path, dest, purchasing):
         raise ValueError(f"Placement/BOM difference: placement only {placed - smt}, BOM only {smt - placed}")
     write_csv(dest, BOM_FIELDS, rows)
     return sum(placed.values()), sum(bool(re.fullmatch(r"SW\d+", ref)) for ref in fitted)
+
+
+def set_receptacle_pickup(board, pos_path):
+    """Use the controlled short-shell pickup point for placement."""
+    socket = board.FindFootprintByReference("J1")
+    if socket.GetFPIDAsString() != "Atelier:USB_C_KRCONN_TCR31_16121602_01":
+        raise ValueError("No pickup definition for the selected USB receptacle")
+    with pos_path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.DictReader(source)
+        fields = reader.fieldnames
+        rows = list(reader)
+    [row] = [r for r in rows if r["Ref"] == "J1"]
+    # Project teaching point on the metal cover, 4.25 mm behind the tongue tip.
+    angle = socket.GetOrientation()
+    row["PosX"] = f"{float(row['PosX']) + 6.00 * angle.Sin():.6f}"
+    row["PosY"] = f"{float(row['PosY']) - 6.00 * angle.Cos():.6f}"
+    write_csv(pos_path, fields, ([r[field] for field in fields] for r in rows))
 
 
 def exposed_pads(board):
@@ -125,25 +144,9 @@ def write_fill_list(board, dest):
         reason = "Solder-mask opening intersects drill" if owners else "Board-specified filled and copper-capped via"
         rows.append(hole(ref, number, via.GetNetname(), point, diameter, top, bottom, reason))
     rows.sort()
-    routing_count = len(rows)
-
-    # J1's interconnects are drilled pads, not via objects. Its four single-sided tails have no drill.
-    socket = board.FindFootprintByReference("J1")
-    if not socket or socket.GetFPIDAsString() != "Atelier:USB_C_HK_J7C_0165B_Straddle":
-        raise ValueError("Update USB drill instructions for the selected edge receptacle")
-    usb_holes = []
-    for pad in socket.Pads():
-        drill = pad.GetDrillSize()
-        if drill.x:
-            if drill.x != drill.y or pad.GetAttribute() != pcb.PAD_ATTRIB_PTH:
-                raise ValueError(f"Expected round plated interconnect at J1 {pad.GetNumber()}")
-            usb_holes.append(hole("J1", pad.GetNumber(), pad.GetNetname(), pad.GetPosition(), drill.x,
-                                  "F.Cu", "B.Cu", "Interconnect under double-sided USB solder land"))
-    if len(usb_holes) != 7:
-        raise ValueError(f"Expected seven drilled lands in HK-TYCF-J7C-0165B, found {len(usb_holes)}")
-    rows.extend(sorted(usb_holes, key=lambda entry: float(entry[3])))
+    # Through-hole component terminals and shell anchors stay open for insertion.
     write_csv(dest, FILL_FIELDS, rows)
-    return spans, {"routing_vias": routing_count, "port_lands": len(usb_holes), "total": len(rows)}
+    return spans, {"routing_vias": len(rows), "port_lands": 0, "total": len(rows)}
 
 
 def group_archive(folder, destination):
@@ -190,11 +193,19 @@ def export_orders(args, work):
         job.unlink()
     pos = assembly / "Atelier65-front-pos.csv"
     export("pos", "--side", "front", "--format", "csv", "--units", "mm", "--smd-only", "--exclude-dnp", "-o", pos)
+    set_receptacle_pickup(board, pos)
     front_count, switch_count = write_bom(board, pos, assembly / "Atelier65-BOM.csv", args.sources / "purchasing.csv")
     notes = (args.sources / "Assembly-notes.txt").read_text(encoding="utf-8")
     (assembly / "Assembly-notes.txt").write_text(notes.format(front_count=front_count, switch_count=switch_count),
                                                  encoding="utf-8")
+    films = {}
+    for side in ("front", "back"):
+        name = f"Atelier65-insulation-{side}.dxf"
+        pattern = args.insulation_dir / name
+        shutil.copyfile(pattern, assembly / name)
+        films[name] = digest(pattern)
     shutil.copyfile(args.firmware, assembly / args.firmware.name)
+    shutil.copyfile(args.usb_soldering, assembly / "Atelier65-USB-soldering.pdf")
 
     layers = []
     for plot in sorted(gerber.iterdir()):
@@ -203,11 +214,18 @@ def export_orders(args, work):
             if not file_function:
                 raise ValueError(f"Missing X2 layer function in {plot.name}")
             layers.append(file_function[1])
+    socket = board.FindFootprintByReference("J1")
+    usb_lands = sum(p.GetAttribute() == pcb.PAD_ATTRIB_SMD and p.IsOnLayer(pcb.F_Cu) and not p.GetNumber().startswith("SH")
+                    for p in socket.Pads())
+    shell_slots = sum(p.GetAttribute() == pcb.PAD_ATTRIB_PTH for p in socket.Pads())
+    if socket.GetFPIDAsString() != "Atelier:USB_C_KRCONN_TCR31_16121602_01" or (usb_lands, shell_slots) != (12, 4):
+        raise ValueError("Expected the KRCONN TCR31-16121602-01 with 12 separate contact lands and four plated anchors")
     manifest = {"pcb_sha256": digest(args.board), "layers": layers, "plated_vias_by_layer": dict(spans),
                 "selective_filled_and_capped_vias": fill["total"], "leaded_switches": switch_count,
                 "switch_references": switch_refs, "key_pin_map_sha256": digest(key_map), "declared_no_connects": len(no_connects),
-                "front_placements": front_count, "manual_edge_receptacle": board.FindFootprintByReference("J1").GetValue(),
-                "soldered_contact_tails": 14, "electrical_padstacks": 9, "rear_shell_fork_sites": 2,
+                "front_placements": front_count, "insulation_patterns_sha256": films, "surface_mount_receptacle": socket.GetValue(),
+                "soldered_contact_tails": 16, "electrical_padstacks": usb_lands, "grounded_shell_anchors": shell_slots,
+                "front_oblong_plated_slots": 2, "rear_oblong_plated_slots": 2,
                 "fill_breakdown": fill, "firmware_sha256": digest(args.firmware), "archives": {}}
     for folder in (fab, assembly):
         archive = work / f"Atelier65-PCB-{folder.name}.zip"
@@ -227,6 +245,10 @@ def main():
     parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
     parser.add_argument("--sources", type=Path, default=SOURCES, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
+    parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review",
+                        help="Released front and back insulation patterns and their independent geometry report")
+    parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf",
+                        help="Controlled soldering and inspection drawing for J1")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--output", type=Path, default=ROOT / "build/fab")
     args = parser.parse_args()

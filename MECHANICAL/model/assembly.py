@@ -75,32 +75,43 @@ def add(assembly, name, shape, rgb):
     assembly.add(shape, name=name, color=cq.Color(*rgb))
 
 
-def add_usb(assembly, footprint, board_path):
-    """Place the library STEP relative to the receptacle footprint origin at the copper surface."""
+def located_usb_parts(footprint, board_path):
+    """Register the factory receptacle to the same datum as the native footprint."""
     lib_model, = footprint.Models()
-    # This straddle connector's STEP uses the footprint origin and millimetres.
-    for label, vector, expected in (('offset', lib_model.m_Offset, 0),
-                                    ('rotation', lib_model.m_Rotation, 0),
-                                    ('scale', lib_model.m_Scale, 1)):
+    # Read the model offset once, exactly as it is used by the native board view.
+    standoff = design.USB.mount_standoff
+    for label, vector, expected in (('offset', lib_model.m_Offset, (0, 0, standoff)),
+                                    ('rotation', lib_model.m_Rotation, (0, 0, 0)),
+                                    ('scale', lib_model.m_Scale, (1, 1, 1))):
         values = (vector.x, vector.y, vector.z)
-        if any(abs(value - expected) > 1e-9 for value in values):
+        if any(abs(value - target) > 1e-7 for value, target in zip(values,expected)):
             raise ValueError(f'{footprint.GetReference()} needs a model transform for '
-                             f'{label} {values}. Its straddle STEP assumes {label} '
-                             f'{(expected,) * 3}.')
+                             f'{label} {values}. Its dedicated STEP assumes {label} '
+                             f'{expected}.')
     path = Path(str(lib_model.m_Filename).replace('${KIPRJMOD}', str(board_path.parent)))
+    if path.name != design.USB.step_filename:
+        raise ValueError(f'J1 requires the production {design.USB.mpn} STEP; got {path.name}')
     if not path.is_file():
-        path = ROOT / 'PCB/3D' / path.name
+        raise FileNotFoundError(f'Receptacle model referenced by {board_path}: {path}')
     source = cq.Assembly.importStep(str(path))
     x, y = case_position(footprint)
     front = footprint.GetLayer() == pcbnew.F_Cu
     at_z = design.PCB_SEAT_Z + (design.BOARD_THICKNESS if front else 0)
-    colors = {'J1_shell': SHIELD, 'J1_fork_left': SHIELD, 'J1_fork_right': SHIELD,
-              'J1_contacts': (.89, .71, .28)}
     for name, shape in model_leaves(source):
+        shape = shape.translate((0, 0, lib_model.m_Offset.z))
         if not front:
             shape = shape.rotate(ORIGIN, (1, 0, 0), 180)
         shape = shape.rotate(ORIGIN, Z_AXIS, footprint.GetOrientationDegrees())
-        add(assembly, name, shape.translate((x, y, at_z)), colors.get(name, PLASTIC))
+        yield name, shape.translate((x, y, at_z))
+
+
+def add_usb(assembly, footprint, board_path):
+    colors = {'J1_shell': SHIELD, 'J1_outer_shell': (.49, .56, .63),
+              'J1_fork_left': SHIELD, 'J1_fork_right': SHIELD, 'J1_housing': PLASTIC,
+              'J1_front_left': SHIELD, 'J1_front_right': SHIELD,
+              'J1_contacts': (.89, .71, .28), 'J1_midplate': SHIELD}
+    for name, shape in located_usb_parts(footprint, board_path):
+        add(assembly, name, shape, colors[name])
 
 
 def export_keyboard(board, upper, base, pcba, output):
@@ -145,13 +156,17 @@ def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
 
     pcba = cq.Assembly(name='Atelier65 Populated PCB')
     add(pcba, 'PCB', bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z)), PCB_GREEN)
+    from .insulation import build_films
+    film_colors = {'Top insulation film': (.82, .56, .16), 'Bottom insulation film': (.19, .57, .69)}
+    for name, film in build_films(board_path).items():
+        add(pcba, name, film, film_colors[name])
     switch_refs = switch_references()
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
         name = str(fp.GetFPID().GetLibItemName())
         if fp.IsDNP() or ref in switch_refs or name.startswith(('MountingHole_', 'TestPoint_')):
             continue
-        if name == 'USB_C_HK_J7C_0165B_Straddle':
+        if ref == 'J1':
             add_usb(pcba, fp, board_path)
             continue
         body = components.surface_mount(ref, name)

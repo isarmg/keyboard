@@ -4,6 +4,7 @@ from math import dist, gcd, hypot
 
 PROTECTED = ("USB_DP", "USB_DN", "PORT_DP", "PORT_DN", "HSE_IN", "HSE_OUT")
 BASELINE_68 = "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da"
+BASELINE_70_STRADDLE = "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a"
 
 
 def line_interval(a, b):
@@ -124,6 +125,28 @@ def expansion_68_to_70(before, after):
             "renumbered_footprint": {"from": "R169", "to": "R10", "physical_uuid": old["R169"]["uuid"]},
             "reassigned_controller_balls": {pad: list(nets) for pad, nets in changed_balls.items()},
             "added_footprints": {ref: {"prototype": proto, "pads": pads} for ref, (proto, pads) in new_parts.items()}}
+
+
+def compare_receptacle(before, after):
+    """Identify the replaced J1 and verify the rest of the populated assembly against its predecessor."""
+    old, new = (board['parts'] for board in (before, after))
+    a, b = old['J1'], new['J1']
+    others = (set(old) | set(new)) - {'J1'}
+    changed = []
+    for ref in sorted(others):
+        if ref not in old or ref not in new:
+            changed.append(ref)
+            continue
+        left, right = old[ref], new[ref]
+        pinouts = [sorted((p["uuid"], p["num"], p["net"]) for p in part["pads"]) for part in (left, right)]
+        if any(left[k] != right[k] for k in ("uuid", "fpid", "value", "at", "angle", "side")) or pinouts[0] != pinouts[1]:
+            changed.append(ref)
+    if (before["hash"] != BASELINE_70_STRADDLE or a["uuid"] != b["uuid"]
+            or a["value"] == b["value"] or a["fpid"] == b["fpid"] or changed):
+        raise ValueError(f"Unexpected component or placement change during J1 replacement: {changed}")
+    return {"previous_mpn": a["value"], "current_mpn": b["value"], "unchanged_other_references": len(others),
+            "pin_nets": {p["num"]: p["net"] for p in b["pads"] if p["num"]}}
+
 
 
 def compare_placements(before, after):

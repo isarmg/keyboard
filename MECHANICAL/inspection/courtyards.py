@@ -50,7 +50,7 @@ def check(parts, board_path, drc_path):
             blades = []
             for solid in parts[switch].Solids():
                 b = solid.BoundingBox()
-                if b.zmin < design.PCB_SEAT_Z and max(b.xlen,b.ylen) < 1.:
+                if abs(b.zlen-3.0) < 2e-5 and max(b.xlen,b.ylen) < 1.:
                     blades.append(solid)
                 else:
                     plastic.append(solid)

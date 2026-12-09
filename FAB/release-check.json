@@ -1,16 +1,37 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-    "Atelier65-PCB-fabrication.zip": "b70cffd3fd2496a144f90de1c2375bec0a8bb580d1f34f4fd22aef7ecea28ac6",
-    "Atelier65-PCB-assembly.zip": "045e233b43fd2b7dc342497bd6daacda611b24582fd32af079a16379141e6744",
+    "Atelier65-F446-1k.kicad_pcb": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+    "Atelier65-PCB-fabrication.zip": "4e1df0b8c7e024f49f2e672a41f8fe748e445dd6fc24cbe68412f580ada19325",
+    "Atelier65-PCB-assembly.zip": "62a4d7d5c2a851c3fa6394452da88e7f18abf3c9973ce3ddc452a49072be596d",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
-    "purchasing.csv": "83a788e2a0df433bcda98a19283a6370f24bf3cc79c6b28f28b887465834b752"
+    "purchasing.csv": "1a633cfec545a32d4aff3dee4e4cc5d7a60c541fcbd03c9d2df31849563a7f46"
   },
   "kicad": "10.0.8",
   "checks": {
     "manifest": {
       "source_board_and_archives_match": true,
       "packaged_flash_image_matches": true
+    },
+    "insulation_patterns": {
+      "drawing_view": "case XY as viewed from the component side",
+      "adhesive_toward_pcb": true,
+      "total_thickness_including_adhesive_nominal_mm": 0.1,
+      "sides": {
+        "Top": {
+          "dxf": "Atelier65-insulation-front.dxf",
+          "sha256": "145ff061bb140f00ab20041274092b7a403e8c4b81dd7114820806a7dcd7cb29",
+          "closed_cut_contours": 254,
+          "cut_area_mm2": 17793.942,
+          "adhesive_normal_in_assembly_z": -1
+        },
+        "Bottom": {
+          "dxf": "Atelier65-insulation-back.dxf",
+          "sha256": "60d858d83e84bcd7289e0c676cfd1b128957cb88c9cf9d0eea5084f012887eb5",
+          "closed_cut_contours": 218,
+          "cut_area_mm2": 19484.881,
+          "adhesive_normal_in_assembly_z": 1
+        }
+      }
     },
     "declared_population": {
       "switch_references": [
@@ -86,24 +107,24 @@
         "SW70"
       ],
       "switch_count": 70,
-      "schematic_no_connects": 37
+      "schematic_no_connects": 39
     },
     "gerber_and_outline": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 7589,
-        "Copper,L2,Inr": 37279,
-        "Copper,L3,Inr": 57379,
-        "Copper,L4,Bot": 51969,
+        "Copper,L1,Top": 7701,
+        "Copper,L2,Inr": 37325,
+        "Copper,L3,Inr": 56974,
+        "Copper,L4,Bot": 51894,
         "Legend,Bot": 13,
         "Legend,Top": 2043,
-        "Paste,Top": 1090,
-        "Profile,NP": 810,
-        "Soldermask,Bot": 554,
-        "Soldermask,Top": 1688
+        "Paste,Top": 1110,
+        "Profile,NP": 818,
+        "Soldermask,Bot": 567,
+        "Soldermask,Top": 1717
       },
       "edge_cuts": {
         "closed_loops": 1,
-        "lines": 392,
+        "lines": 396,
         "arcs": 2,
         "centerline_bounds_mm": [
           5.2,
@@ -129,6 +150,7 @@
         "Plated,3,4,Blind": 10
       },
       "total": 724,
+      "routed_slots": 4,
       "coordinate_resolution_mm": 0.001,
       "routing_via_tools": [
         {
@@ -140,14 +162,26 @@
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.15,
-          "hits": 186,
+          "hits": 185,
           "smallest_nominal_ring_mm": 0.1
         },
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.2,
-          "hits": 290,
+          "hits": 292,
           "smallest_nominal_ring_mm": 0.1
+        },
+        {
+          "span": "Plated,1,4,PTH",
+          "bore_mm": 0.22,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.13
+        },
+        {
+          "span": "Plated,1,4,PTH",
+          "bore_mm": 0.25,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.15
         },
         {
           "span": "Plated,1,4,PTH",
@@ -164,30 +198,32 @@
       ]
     },
     "ipc_d356": {
-      "records": 1273,
+      "records": 1281,
       "records_by_type": {
         "027": 21,
         "307": 21,
         "317": 624,
-        "327": 528,
+        "327": 536,
         "367": 79
       },
       "named_nets": 163,
-      "declared_no_connects": 37,
+      "declared_no_connects": 39,
       "coordinate_resolution_mm": 0.00254
     },
     "cam_connectivity": {
       "copper_components_after_drilling_by_layer": {
-        "4": 371,
-        "1": 661,
-        "2": 373,
+        "4": 369,
+        "1": 663,
+        "2": 372,
         "3": 373
       },
       "plated_barrels": 645,
-      "ipc_sites_mapped": 1173,
+      "ipc_sites_mapped": 1181,
       "named_nets": 163,
-      "isolated_no_connect_terminals": 37,
+      "isolated_no_connect_terminals": 39,
       "isolated_terminal_ids": [
+        "J1.A8",
+        "J1.B8",
         "U1.B2",
         "U1.C10",
         "U1.C3",
@@ -229,49 +265,268 @@
       "open_nets": {},
       "shorted_nets": [],
       "exposed_terminal_centers_by_layer": {
-        "1": 673,
-        "4": 149
+        "1": 680,
+        "4": 144
       },
       "arc_chord_error_mm": 0.0005,
       "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings."
     },
     "selective_fill": {
-      "listed_sites": 31,
-      "drilled_J1_solder_lands": 7,
+      "listed_sites": 24,
+      "component_insertion_holes_filled": 0,
       "unlisted_via_drills_intersecting_external_pad_openings": []
     },
-    "bottom_metal_seats": {
+    "metal_seats": {
       "inspected_mounting_seats": 9,
-      "reference": "bottom footprint seat perimeter, diameter >=4.00 mm",
-      "minimum_bottom_copper_clearance_mm": 1.5005,
-      "limiting_seat": "H6",
-      "minimum_exposed_copper_clearance_mm": 4.28753,
-      "limiting_exposed_seat": "H3"
+      "seats": {
+        "H1": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 4.4045,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 2.5895,
+            "radial_clearance_to_exposed_copper_mm": 4.21945,
+            "clearance_to_other_mask_opening_mm": 4.21945,
+            "clearance_to_silkscreen_mm": 4.50573,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H2": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 3.69277,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 1.87777,
+            "radial_clearance_to_exposed_copper_mm": 4.47203,
+            "clearance_to_other_mask_opening_mm": 4.47203,
+            "clearance_to_silkscreen_mm": 7.63228,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H3": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 3.64681,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 1.83181,
+            "radial_clearance_to_exposed_copper_mm": 4.47203,
+            "clearance_to_other_mask_opening_mm": 4.47203,
+            "clearance_to_silkscreen_mm": 7.00974,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H4": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 6.28703,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 4.47203,
+            "radial_clearance_to_exposed_copper_mm": 4.47203,
+            "clearance_to_other_mask_opening_mm": 4.47203,
+            "clearance_to_silkscreen_mm": 7.63228,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H5": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 3.69187,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 1.87687,
+            "radial_clearance_to_exposed_copper_mm": 4.47203,
+            "clearance_to_other_mask_opening_mm": 4.47203,
+            "clearance_to_silkscreen_mm": 5.25479,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H6": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 5.21879,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 3.40379,
+            "radial_clearance_to_exposed_copper_mm": 4.47203,
+            "clearance_to_other_mask_opening_mm": 4.47203,
+            "clearance_to_silkscreen_mm": 7.00974,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H7": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 5.35408,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 3.53908,
+            "radial_clearance_to_exposed_copper_mm": 4.1682,
+            "clearance_to_other_mask_opening_mm": 4.1682,
+            "clearance_to_silkscreen_mm": 4.61893,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H8": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 3.62141,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 1.80641,
+            "radial_clearance_to_exposed_copper_mm": 4.1682,
+            "clearance_to_other_mask_opening_mm": 4.1682,
+            "clearance_to_silkscreen_mm": 4.61893,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        },
+        "H9": {
+          "minimum_axis_to_copper_by_layer_mm": {
+            "F.Cu": 4.84386,
+            "In1.Cu": 3.5,
+            "In2.Cu": 3.5,
+            "B.Cu": 3.5
+          },
+          "F": {
+            "max_clamp_od_mm": 3.63,
+            "radial_clearance_to_copper_mm": 3.02886,
+            "radial_clearance_to_exposed_copper_mm": 4.27458,
+            "clearance_to_other_mask_opening_mm": 4.27458,
+            "clearance_to_silkscreen_mm": 4.51086,
+            "own_mask_opening_max_radius_mm": 1.0005
+          },
+          "B": {
+            "max_clamp_od_mm": 3.73,
+            "radial_clearance_to_copper_mm": 1.635,
+            "radial_clearance_to_exposed_copper_mm": 4.42203,
+            "clearance_to_other_mask_opening_mm": 4.42203,
+            "clearance_to_silkscreen_mm": null,
+            "own_mask_opening_max_radius_mm": 1.0005
+          }
+        }
+      },
+      "maximum_center_displacement_before_outer_copper_contact_mm": 1.635,
+      "limiting_seat_and_face": [
+        "H1",
+        "B"
+      ],
+      "geometry_chord_error_mm": 0.0005,
+      "basis": "Nominal CAM copper relative to the maximum finished clamp diameters. Subtract PCB-to-case registration and fabrication tolerances from the radial clearance."
     },
     "stencil": {
-      "front_apertures": 515,
-      "front_components": 180,
+      "front_apertures": 527,
+      "front_components": 181,
       "bottom_apertures": 0,
       "foil_nominal_mm": 0.1,
       "foil_tolerance_mm": 0.005,
       "minimum_aperture_area_ratio_at_maximum_foil": 0.95035,
       "limiting_area_ratio_land": "U1.A1",
-      "minimum_web_mm": 0.22,
+      "minimum_web_mm": 0.2,
       "limiting_web_lands": [
-        "U4.1",
-        "U4.2"
+        "J1.A1_B12",
+        "J1.A4_B9"
       ],
-      "apertures_within_exposed_top_copper": 515,
+      "apertures_within_exposed_top_copper": 527,
       "curve_chord_error_mm": 0.0005
     },
     "assembly": {
       "fitted_designators": 251,
       "process_counts": {
-        "SMT": 180,
-        "Post-reflow edge solder": 1,
+        "SMT": 181,
         "Through-hole": 70
       },
-      "front_placements": 180,
+      "front_placements": 181,
       "excluded_from_population": [
         "H1",
         "H2",
@@ -292,7 +547,7 @@
         "TP8",
         "TP9"
       ],
-      "designators_with_purchasing_datasheet_link": 180,
+      "designators_with_purchasing_datasheet_link": 181,
       "purchasing_groups_without_fixed_mpn_or_manufacturer": [],
       "designators_without_fixed_mpn_or_manufacturer": 0,
       "probe_points": {
@@ -337,18 +592,75 @@
     },
     "order_instructions": {
       "text_templates_match": true,
+      "usb_soldering_drawing_sha256": "8e16dcdbd133c952d54844369c75ed703c520aa7337b52f3c6a4ef472c0b2cea",
       "direct_solder_switches": 70,
       "open_switch_plated_lead_holes": 140,
       "unplated_switch_locating_holes": 70,
-      "receptacle": "HK-TYCF-J7C-0165B",
+      "receptacle": "TCR31-16121602-01",
       "contact_lands_top_bottom": [
-        7,
-        7
+        12,
+        0
       ],
-      "grounded_shell_anchors": [
-        "SH1",
-        "SH2"
-      ],
+      "soldered_contact_tails": 16,
+      "shared_two_tail_lands": 4,
+      "open_grounded_shell_slots": {
+        "SH1": {
+          "x_mm": 131.18,
+          "y_mm": 10.45,
+          "finished_slot_mm": [
+            0.65,
+            0.9
+          ],
+          "width_and_length_tolerance_mm": 0.05,
+          "minimum_nominal_external_ring_mm": {
+            "F.Cu": 0.14885,
+            "B.Cu": 0.14885
+          },
+          "radial_registration_and_etch_budget_at_maximum_slot_mm": 0.12385
+        },
+        "SH2": {
+          "x_mm": 139.82,
+          "y_mm": 10.45,
+          "finished_slot_mm": [
+            0.65,
+            0.9
+          ],
+          "width_and_length_tolerance_mm": 0.05,
+          "minimum_nominal_external_ring_mm": {
+            "F.Cu": 0.14885,
+            "B.Cu": 0.14885
+          },
+          "radial_registration_and_etch_budget_at_maximum_slot_mm": 0.12385
+        },
+        "SH3": {
+          "x_mm": 129.68,
+          "y_mm": 6.84,
+          "finished_slot_mm": [
+            0.7,
+            1.65
+          ],
+          "width_and_length_tolerance_mm": 0.05,
+          "minimum_nominal_external_ring_mm": {
+            "F.Cu": 0.13386,
+            "B.Cu": 0.13386
+          },
+          "radial_registration_and_etch_budget_at_maximum_slot_mm": 0.10886
+        },
+        "SH4": {
+          "x_mm": 141.32,
+          "y_mm": 6.84,
+          "finished_slot_mm": [
+            0.7,
+            1.65
+          ],
+          "width_and_length_tolerance_mm": 0.05,
+          "minimum_nominal_external_ring_mm": {
+            "F.Cu": 0.13386,
+            "B.Cu": 0.13386
+          },
+          "radial_registration_and_etch_budget_at_maximum_slot_mm": 0.10886
+        }
+      },
       "independent_cc_pulldowns_ohm": 5100
     }
   },

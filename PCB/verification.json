@@ -1,8 +1,8 @@
 {
-  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "routing_items": 4139,
+  "routing_items": 4173,
   "backside_footprints": 0,
   "profile": {
     "bounds_mm": [
@@ -12,13 +12,14 @@
       94.4
     ],
     "stabilizer_slots": 0,
-    "slot_width_mm": 9.96,
-    "slot_root_y_pcb_mm": 10.400000000000006,
-    "slot_corner_radius_mm": 0.5
+    "slot_width_mm": 9.94,
+    "slot_root_y_pcb_mm": 9.9,
+    "slot_shoulder_y_pcb_mm": 9.75,
+    "slot_shoulder_corner_radius_mm": 0.3
   },
   "drilling": {
     "vias_by_span": {
-      "through": 477,
+      "through": 480,
       "L1-L2": 11,
       "L3-L4": 10
     },
@@ -40,17 +41,17 @@
   },
   "netlist": {
     "functional_nets": 163,
-    "isolated_no_connect_pads": 37
+    "isolated_no_connect_pads": 39
   },
   "j1": {
-    "mpn": "HK-TYCF-J7C-0165B",
-    "electrical_lands": 9,
-    "metal_terminals": 14,
+    "mpn": "TCR31-16121602-01",
+    "electrical_lands": 12,
+    "metal_terminals": 16,
     "rear_shell_mount_sites": 2,
-    "slot_width_mm": 9.96,
+    "front_shell_mount_sites": 2,
+    "slot_width_mm": 9.94,
     "nominal_each_side_mm": 0.5,
-    "nominal_root_gap_mm": 0.3,
-    "filled_plated_interconnects_in_dual_face_lands": 7
+    "nominal_root_gap_mm": 0.3
   },
   "front_fixture_points": {
     "TP1": {
@@ -119,17 +120,17 @@
   },
   "individual_backlight_emitters": 70,
   "inner_ground_pour_mm2": {
-    "In1.Cu": 16109.497,
-    "In2.Cu": 15133.587
+    "In1.Cu": 16109.122,
+    "In2.Cu": 15155.13
   },
   "historical_comparison": {
-    "file": "Atelier65-F446-1k.kicad_pcb",
-    "source_pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-    "outline_edges_removed": 33,
-    "outline_edges_added": 1,
+    "file": "predecessor.kicad_pcb",
+    "source_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+    "outline_edges_removed": 7,
+    "outline_edges_added": 11,
     "switch_and_mount_drills_match": true
   },
-  "source_pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "source_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
   "reference_board": "checkpoint",
   "switch_and_case_mount_drills_match_source": true,
   "drc_severities": {
@@ -140,18 +141,18 @@
   "drc_source": {
     "schematic_parity_enabled": true,
     "input_sha256": {
-      "Atelier65-F446-1k.kicad_pcb": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+      "Atelier65-F446-1k.kicad_pcb": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
       "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
-      "Atelier65-F446-1k.kicad_dru": "40bc97c99e9023aaefe303bfcc439849225f5a10107eda531a217f5983ffc729",
-      "Atelier65-F446-1k.kicad_sch": "8011ef1277914995d04113e469d8a32219668f8b9b1f646e0ea8d657080ffbd4",
+      "Atelier65-F446-1k.kicad_dru": "7f4e95bb1e952499687521bccd0b213940dc6903fde33b9db7cb43836368065b",
+      "Atelier65-F446-1k.kicad_sch": "1a8ef565f95cf9cc15af82e1e00442bbbe7f1e8cde11f247e482071a24c4776a",
       "controller.kicad_sch": "d6401631a04eb5af673786849aa6a9aed0085db6c0d4242215173d6fd612d9e6",
       "keys-01-34.kicad_sch": "746c93b7d88ea4f93523418b7b022096131a3c7814e24449b7572f377b7e2d05",
       "keys-35-70.kicad_sch": "11265e4aede92f14cee6a0c3000a7143fc116d7a274d8d17c82de1fd95328e56",
-      "Atelier.kicad_sym": "f8f6bed78812e08d3aa41d29606365754eed0d6c962943898b9ad673f305c190",
+      "Atelier.kicad_sym": "f237c6183c3af92a8bd09e6fb7233aaf892fd92749201debfceece7a3cb64a2d",
       "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
       "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840"
     },
-    "report_sha256": "f5f8e07993789546c3a2bb9440d87938059263b89838c2726fddbb10ca082654"
+    "report_sha256": "7bcebd3e00b795f7ffd9f348f1f7d08d965dc9e2cead7e67e0d760851b01a006"
   },
   "drc_kicad_version": "10.0.8"
 }

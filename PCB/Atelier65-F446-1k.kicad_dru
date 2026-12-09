@@ -1,9 +1,14 @@
 (version 1)
-
-# Direct edge-solder lands of the HK straddle receptacle, on both faces.
-(rule "USB straddle solder land routed-edge setback"
-  (condition "(A.memberOfFootprint('J1') && A.Type == 'Pad') || (B.memberOfFootprint('J1') && B.Type == 'Pad')")
-  (constraint edge_clearance (min 0.20mm)))
+(rule "KRCONN rear shell annulus to local board shoulder"
+ (condition "B.memberOfFootprint('J1') && (B.Pad_Number == 'SH1' || B.Pad_Number == 'SH2')")
+ (constraint edge_clearance (min 0.10mm)))
+(rule "KRCONN front shield annulus along board opening"
+ (condition "B.memberOfFootprint('J1') && (B.Pad_Number == 'SH3' || B.Pad_Number == 'SH4')")
+ (constraint edge_clearance (min 0.15mm)))
+# Twelve SMD lands are tangent to the routed connector shoulder in the supplier's drawing.
+(rule "KRCONN electrical lands terminate at central root"
+ (condition "A.Layer == 'Edge.Cuts' && A.Start_X > 131.669mm && A.Start_X < 131.671mm && A.End_X > 139.329mm && A.End_X < 139.331mm && A.Start_Y > 9.899mm && A.Start_Y < 9.901mm && A.End_Y > 9.899mm && A.End_Y < 9.901mm && B.memberOfFootprint('J1') && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+ (constraint edge_clearance (min -0.001mm)))
 
 # Switch bodies are above the surface-mount parts in the verified mechanical
 # stack. Limit the 2D courtyard exceptions to the actual projected pairs.

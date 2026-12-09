@@ -97,7 +97,7 @@ def blade_measurement(blade, number, center, bore_r, tangent, board, floor):
     cx, cy = center
     axis_error = math.hypot(b.center.x-cx, b.center.y-cy)
     farthest = max(math.hypot(v.X - cx, v.Y - cy) for v in corners)
-    require(near(axis_error, 0) and farthest < bore_r and b.zmin < board.zmin < board.zmax < b.zmax,
+    require(near(axis_error, 0) and farthest < bore_r and near(b.zmin, board.zmin) and board.zmin < board.zmax < b.zmax,
             f'Pin {number} does not span its bore at {center}')
     gap = floor.distance(blade, b)
     require(gap > 0, f'Pin {number} reaches the base at {center}')
@@ -130,7 +130,7 @@ def inspect(assembly, footprints, switches, base_skin):
         angles[angle] += 1
         sin, cos = math.sin(math.radians(angle)), math.cos(math.radians(angle))
         pieces = assembly[ref].Solids()
-        blades = [s for s in pieces if s.BoundingBox().zmin < board.zmin and max(s.BoundingBox().xlen, s.BoundingBox().ylen) < 1]
+        blades = [s for s in pieces if near(s.BoundingBox().zlen, 3.0) and max(s.BoundingBox().xlen, s.BoundingBox().ylen) < 1]
         require(len(blades) == 2, f'{ref} should have two electrical blades')
         post, = [s for s in pieces if near(s.BoundingBox().xlen, 4.80) and near(s.BoundingBox().ylen, 4.80)]
         body, = [s for s in pieces if near(s.BoundingBox().xlen, 15.) and near(s.BoundingBox().ylen, 15.)]
@@ -168,6 +168,20 @@ def inspect(assembly, footprints, switches, base_skin):
                         **clip_interface(ref, body, roof_outline, plate_holes, seats)})
     require(len(results) == design.KEY_COUNT, 'Incomplete PG1353 inspection')
     pins = [pin for row in results for pin in row['pins']]
+    # Length growth sweeps each measured solid by at most the manufacturer's
+    # positive length tolerance. Distance to any base feature can decrease by
+    # no more than that growth, including when a nearby boss is the closest face.
+    lead_gap = min(p['distance_to_base_mm'] for p in pins)
+    post_gap = min(row['center_post_to_base_mm'] for row in results)
+    longest_lead_gap = round(lead_gap - .20 - .10, 6)
+    longest_post_gap = round(post_gap - .10 - .10, 6)
+    require(min(longest_lead_gap, longest_post_gap) > 0,
+            'A maximum-length bare switch pin or locating post can contact the base')
+    # Each witness is below the board and sees the actual flat floor. The sum
+    # is the available vertical budget for a finished pin and its solder peak.
+    total_heights = [p['exposed_below_board_mm'] + p['distance_to_base_mm'] for p in pins]
+    require(all(near(height, board.zmin - design.BASE_RELIEFS.floor_z) for height in total_heights),
+            'A switch pin does not face its machined solder relief floor')
     # KHA-PG1353S-001 title block: 14.50 ±0.20. The moulded body is
     # explicitly 13.95 ±0.05. CASE.md specifies 14.20 ±0.02 and 1.20 ±0.03.
     largest_opening = design.SWITCH.opening + .02
@@ -184,8 +198,13 @@ def inspect(assembly, footprints, switches, base_skin):
             'footprint_rotation_counts': dict(sorted(angles.items())), 'switches': results,
             'nominal_minima_mm': {
                 'pin_to_finished_hole_wall': min(p['minimum_hole_wall_clearance_mm'] for p in pins),
-                'electrical_pin_to_base': min(p['distance_to_base_mm'] for p in pins),
-                'center_post_to_base': min(r['center_post_to_base_mm'] for r in results)},
+                'electrical_pin_to_base': lead_gap,
+                'center_post_to_base': post_gap},
+            'longest_part_clearance_to_base_mm': {
+                'housing_shoulder_to_underside_tolerance_plus': .10, 'electrical_lead_length_tolerance_plus': .20, 'electrical_lead_lower_bound': longest_lead_gap,
+                'center_post_length_tolerance_plus': .10, 'center_post_lower_bound': longest_post_gap,
+                'finished_pin_and_solder_total_height_budget_below_nominal_pcb': round(min(total_heights), 6),
+                'scope': 'Measured pocket floors, PCB and installed switch positions. Deduct required electrical separation, assembly variation, load deflection and measurement uncertainty from the finished pin-and-solder budget.'},
             'clip_tolerance_limits': {
                 'smallest_centered_lug_overlap_per_side_mm': round(smallest_centered_overlap, 4),
                 'maximum_lateral_body_float_per_side_mm': round(max_lateral_float, 4),

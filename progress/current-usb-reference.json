@@ -1,7 +1,7 @@
 {
-  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-  "baseline_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "protected_pair_geometry_unchanged": true,
+  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "baseline_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "protected_pair_geometry_unchanged": false,
   "measurements": {
     "USB_DP": [
       {
@@ -25,25 +25,25 @@
       {
         "trace_layer": "F.Cu",
         "adjacent_reference_layer": "In1.Cu",
-        "length_mm": 3.05264,
-        "length_outside_adjacent_ground_mm": 0.1905,
-        "length_over_adjacent_ground_mm": 2.86214
+        "length_mm": 5.630285,
+        "length_outside_adjacent_ground_mm": 1.012467,
+        "length_over_adjacent_ground_mm": 4.617818
+      },
+      {
+        "trace_layer": "B.Cu",
+        "adjacent_reference_layer": "In2.Cu",
+        "length_mm": 2.5,
+        "length_outside_adjacent_ground_mm": 0.661,
+        "length_over_adjacent_ground_mm": 1.839
       }
     ],
     "PORT_DN": [
       {
         "trace_layer": "F.Cu",
         "adjacent_reference_layer": "In1.Cu",
-        "length_mm": 3.139086,
-        "length_outside_adjacent_ground_mm": 0.658623,
-        "length_over_adjacent_ground_mm": 2.480464
-      },
-      {
-        "trace_layer": "B.Cu",
-        "adjacent_reference_layer": "In2.Cu",
-        "length_mm": 2.990488,
-        "length_outside_adjacent_ground_mm": 0.950369,
-        "length_over_adjacent_ground_mm": 2.040118
+        "length_mm": 6.39396,
+        "length_outside_adjacent_ground_mm": 0.0,
+        "length_over_adjacent_ground_mm": 6.39396
       }
     ]
   },

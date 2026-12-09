@@ -12,9 +12,13 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pcbnew as pcb
-from shapely.geometry import Point
+from shapely.geometry import LineString, Point
+from shapely.ops import polygonize_full
+from gerbonara import GerberFile
+from gerbonara.graphic_objects import Flash
+from gerbonara.utils import MM
 
-from cam_connectivity import CHORD_ERROR, connectivity, image
+from cam_connectivity import CHORD_ERROR, connectivity, holes, image, paint, polygon
 from design_population import NC_FILE, nc_order, schematic_nc, switch_population
 from stencil import inspect_stencil
 from inspect_cam import drills, equal_rows, ipc, need, outline, xy
@@ -88,6 +92,7 @@ def assembly_data(board, package, purchasing):
     parts = {}
     with purchasing.open(encoding="utf-8-sig", newline="") as stream:
         for group in csv.DictReader(stream):
+            need(None not in group and None not in group.values(), "Malformed purchasing CSV columns")
             for ref in group["Designators"].split(","):
                 ref = ref.strip()
                 need(ref not in parts, f"Duplicate purchasing reference {ref}")
@@ -129,6 +134,11 @@ def assembly_data(board, package, purchasing):
              f"Placement value or package {ref}")
         angle_error = (float(row["Rot"]) - fp.GetOrientationDegrees() + 180) % 360 - 180
         a, b = xy(fp.GetPosition())
+        if ref == "J1":
+            # The supplier drawing marks a Ø2.50 pickup surface. Its center is
+            # 4.25 mm behind the tongue tip and 6.00 mm behind the outer wall.
+            a += 6_000_000 * fp.GetOrientation().Sin()
+            b -= 6_000_000 * fp.GetOrientation().Cos()
         need(abs(angle_error) < 1e-6 and abs(float(row["PosX"]) * 1e6 - a) < 0.51
              and abs(float(row["PosY"]) * 1e6 - b) < 0.51, f"Position or angle of {ref}")
     need(placed == smt, f"SMT placements omitted {smt - placed}")
@@ -145,7 +155,6 @@ def assembly_data(board, package, purchasing):
 def fill(board, fabrication):
     expected, actual = Counter(), Counter()
     exposed = {pcb.F_Cu: [], pcb.B_Cu: []}
-    socket = board.FindFootprintByReference("J1")
     for fp in board.GetFootprints():
         for pad in fp.Pads():
             for layer, mask in ((pcb.F_Cu, pcb.F_Mask), (pcb.B_Cu, pcb.B_Mask)):
@@ -153,11 +162,6 @@ def fill(board, fabrication):
                     poly = pcb.SHAPE_POLY_SET()
                     pad.TransformShapeToPolygon(poly, layer, pad.GetSolderMaskExpansion(mask), 1000, pcb.ERROR_OUTSIDE)
                     exposed[layer].append((poly.BBox(), poly, fp.GetReference(), pad.GetNumber()))
-    for pad in socket.Pads():
-        drill = pad.GetDrillSize().x
-        if drill:
-            expected["J1", pad.GetNumber(), pad.GetNetname(), *xy(pad.GetPosition()), drill, "F.Cu", "B.Cu"] += 1
-
     unfilled_openings = []
     for via in board.GetTracks():
         if not isinstance(via, pcb.PCB_VIA):
@@ -185,15 +189,27 @@ def fill(board, fabrication):
                ("DrillX_mm", "DrillY_mm", "DrillDiam_mm")), row["Top"], row["Bottom"]] += 1
     equal_rows(actual, expected, "Selective fill list (owner, net, bore, coordinates, span)")
     need(not unfilled_openings, f"Unfilled via drill intersects external solder land: {unfilled_openings[:3]}")
-    return {"listed_sites": actual.total(), "drilled_J1_solder_lands": sum(v for k, v in actual.items() if k[0] == "J1"),
+    return {"listed_sites": actual.total(), "component_insertion_holes_filled": 0,
             "unlisted_via_drills_intersecting_external_pad_openings": unfilled_openings}
 
 
-def mounting_seats(board, bottom_copper, bottom_mask):
-    """The bottom aluminum bosses seat inside the PCB footprint's isolated circular courtyard."""
-    copper = image(bottom_copper)
-    exposed = copper.intersection(image(bottom_mask))
-    measurements = []
+SEAT_LAYERS = {
+    "F.Cu": ".gtl", "In1.Cu": ".g1", "In2.Cu": ".g2", "B.Cu": ".gbl",
+    "F.Mask": ".gts", "B.Mask": ".gbs", "F.Silkscreen": ".gto", "B.Silkscreen": ".gbo",
+}
+
+
+def mounting_seats(board, plots):
+    """Measure copper and surface finishes relative to the finished metal clamps."""
+    shapes = {layer: image(data) for layer, data in plots.items()}
+    parts = {}
+    bare = {}
+    for face in ("F", "B"):
+        mask = shapes[face + ".Mask"]
+        parts[face] = list(mask.geoms) if mask.geom_type == "MultiPolygon" else [mask]
+        bare[face] = shapes[face + ".Cu"].intersection(mask)
+
+    measurements = {}
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if not re.fullmatch(r"H\d+", ref):
@@ -207,19 +223,114 @@ def mounting_seats(board, bottom_copper, bottom_mask):
              and hole.GetDrillSize().x == hole.GetDrillSize().y == 2000000, f"Incorrect Ø2.00 mm unplated bore at {ref}")
         center = Point(x / 1e6, y / 1e6)
         radius = seat.GetRadius() / 1e6
-        need(radius >= 2.0, f"Bottom isolated mounting seat is smaller than Ø4.00 mm at {ref}")
-        gap = center.distance(copper) - radius
-        need(gap >= CHORD_ERROR, f"Bottom copper enters the mounting seat at {ref}, clearance {gap:.4f} mm")
-        measurements.append((gap, center.distance(exposed) - radius, ref))
+        need(radius >= 2.0, f"Isolated mounting seat is smaller than Ø4.00 mm at {ref}")
+        copper = {}
+        for layer in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
+            # Enclosure limits are radial. Subtract the maximum arc chord error.
+            copper[layer] = center.distance(shapes[layer]) - CHORD_ERROR
+            need(copper[layer] >= radius, f"{layer} copper enters the mounting seat at {ref}")
+        record = {"minimum_axis_to_copper_by_layer_mm": {k: round(d, 5) for k, d in copper.items()}}
+        for face, clamp_radius in (("F", 3.63 / 2), ("B", 3.73 / 2)):
+            own = [opening for opening in parts[face] if opening.covers(center)]
+            need(len(own) == 1, f"Missing isolated NPTH mask opening at {ref} on {face}")
+            other_opening = min(center.distance(p) for p in parts[face] if p is not own[0])
+            silk = shapes[face + ".Silkscreen"]
+            ink = None if silk.is_empty else center.distance(silk) - CHORD_ERROR - clamp_radius
+            need(ink is None or ink >= 0, f"Legend ink under {face} metal clamp at {ref}")
+            copper_margin = copper[face + ".Cu"] - clamp_radius
+            record[face] = {
+                "max_clamp_od_mm": 2 * clamp_radius,
+                "radial_clearance_to_copper_mm": round(copper_margin, 5),
+                "radial_clearance_to_exposed_copper_mm": round(center.distance(bare[face]) - CHORD_ERROR - clamp_radius, 5),
+                "clearance_to_other_mask_opening_mm": round(other_opening - CHORD_ERROR - clamp_radius, 5),
+                "clearance_to_silkscreen_mm": None if ink is None else round(ink, 5),
+                "own_mask_opening_max_radius_mm": round(max(center.distance(Point(point))
+                        for point in own[0].exterior.coords) + CHORD_ERROR, 5),
+            }
+        measurements[ref] = record
     need(len(measurements) == 9, "Expected nine isolated PCB mounting seats")
-    raw, _, land = min(measurements)
-    opening, opening_land = min((wet, ref) for _, wet, ref in measurements)
-    return {"inspected_mounting_seats": len(measurements), "reference": "bottom footprint seat perimeter, diameter >=4.00 mm",
-            "minimum_bottom_copper_clearance_mm": round(raw, 5), "limiting_seat": land,
-            "minimum_exposed_copper_clearance_mm": round(opening, 5), "limiting_exposed_seat": opening_land}
+    margin, ref, face = min((row[face]["radial_clearance_to_copper_mm"], ref, face)
+                            for ref, row in measurements.items() for face in ("F", "B"))
+    return {"inspected_mounting_seats": len(measurements), "seats": dict(sorted(measurements.items())),
+            "maximum_center_displacement_before_outer_copper_contact_mm": margin,
+            "limiting_seat_and_face": [ref, face], "geometry_chord_error_mm": CHORD_ERROR,
+            "basis": "Nominal CAM copper relative to the maximum finished clamp diameters. "
+                     "Subtract PCB-to-case registration and fabrication tolerances from the radial clearance."}
 
 
-def package_notes(board, fabrication, assembly, source_dir):
+def usb_footprint(board, fabrication):
+    """Check all lands against KRCONN C-DWG-TCR31-01 Rev B, rotated for rear-edge entry."""
+    socket = board.FindFootprintByReference("J1")
+    need(socket.GetValue() == "TCR31-16121602-01"
+         and socket.GetFPIDAsString() == "Atelier:USB_C_KRCONN_TCR31_16121602_01",
+         "Wrong KRCONN short-shell receptacle or footprint")
+    # The drawing shows the opening at the foot of the page. On this board the
+    # mating cable comes from decreasing KiCad Y. Read the rotated row left-to-right.
+    row = (
+        ("A12_B1", "GND", -3.20), ("A9_B4", "VBUS", -2.40), ("B5", "CC2", -1.75),
+        ("B6", "PORT_DP", -1.25), ("B7", "PORT_DN", -.75),
+        ("B8", "unconnected-(J1-SBU2-PadB8)", -.25), ("A8", "unconnected-(J1-SBU1-PadA8)", .25),
+        ("A7", "PORT_DN", .75), ("A6", "PORT_DP", 1.25), ("A5", "CC1", 1.75),
+        ("A4_B9", "VBUS", 2.40), ("A1_B12", "GND", 3.20),
+    )
+    for pin, net, offset in row:
+        pad = socket.FindPadByNumber(pin)
+        need(pad and pad.GetNetname() == net and pad.GetAttribute() == pcb.PAD_ATTRIB_SMD
+             and all(pad.IsOnLayer(layer) for layer in (pcb.F_Cu, pcb.F_Mask, pcb.F_Paste))
+             and not pad.IsOnLayer(pcb.B_Cu), f"USB front contact or net at {pin}")
+        bounds = pad.GetBoundingBox()
+        need(tuple(pad.GetPosition()) == (round((135.50 + offset) * 1e6), 10375000)
+             and (bounds.GetWidth(), bounds.GetHeight()) == (600000 if "_" in pin else 300000, 950000),
+             f"USB solder-land position or size at {pin}")
+    anchors = {
+        "SH1": (131.18, 10.45, .65, .90), "SH2": (139.82, 10.45, .65, .90),
+        "SH3": (129.68, 6.84, .70, 1.65), "SH4": (141.32, 6.84, .70, 1.65),
+    }
+    measures = {}
+    bores = holes(fabrication)
+    edge_stroke = image(member(fabrication, ".gm1"))
+    faces = {face: GerberFile.from_string(member(fabrication, ext).decode())
+             for face, ext in (("F.Cu", ".gtl"), ("B.Cu", ".gbl"))}
+    for pin, (x, y, width, length) in anchors.items():
+        pad = socket.FindPadByNumber(pin)
+        need(pad and pad.GetAttribute() == pcb.PAD_ATTRIB_PTH and pad.GetNetname() == "GND"
+             and all(pad.IsOnLayer(layer) for layer in (pcb.F_Cu, pcb.B_Cu, pcb.F_Mask, pcb.B_Mask))
+             and not pad.IsOnLayer(pcb.F_Paste), f"USB shell-anchor grounding or process at {pin}")
+        hole = pad.GetEffectiveHoleShape()
+        half_travel = (length - width) / 2
+        endpoints = {(round(x*1e6), round((y+t)*1e6)) for t in (-half_travel, half_travel)}
+        need(hole.GetWidth() == round(width * 1e6) and {tuple(hole.GetStart()),tuple(hole.GetEnd())} == endpoints,
+             f"USB plated slot diameter, endpoints or orientation at {pin}")
+        # Measure the plated opening from delivered Excellon, the copper land from
+        # its X2 pad flash and the board edge from the plotted milling artwork.
+        [bore] = [geom for site, geom, span, plated in bores
+                  if plated and tuple(span) == (1, 2, 3, 4) and site.distance(Point(x, -y)) <= .001]
+        ring = {}
+        for face, plot in faces.items():
+            [flash] = [obj for obj in plot.objects if isinstance(obj, Flash)
+                       and obj.attrs.get(".P") == ("J1", pin)]
+            stamp = paint((p.polarity_dark, polygon(p)) for p in flash.to_primitives(MM))
+            need(stamp.covers(bore), f"{face} pad does not enclose full {pin} plated slot")
+            # Subtract chords at both boundaries. The edge stroke itself is a
+            # conservative limit because the mechanical profile is its centerline.
+            ring[face] = round(min(bore.distance(stamp.boundary), bore.distance(edge_stroke))
+                               - 2 * CHORD_ERROR, 5)
+        # Maximum finished width/length both grow by .05, increasing radius .025.
+        # Quote the remaining budget for registration and copper etching separately.
+        need(min(ring.values()) > .025, f"Maximum-size plated slot breaks out of pad at {pin}")
+        measures[pin] = {"x_mm": x, "y_mm": y, "finished_slot_mm": [width, length],
+                         "width_and_length_tolerance_mm": .05, "minimum_nominal_external_ring_mm": ring,
+                         "radial_registration_and_etch_budget_at_maximum_slot_mm": round(min(ring.values()) - .025, 5)}
+    need(len(list(socket.Pads())) == len(row) + len(anchors), "Unexpected USB lands or anchors")
+    return {"receptacle": socket.GetValue(), "contact_lands_top_bottom": [len(row), 0],
+            "soldered_contact_tails": 16, "shared_two_tail_lands": 4,
+            "open_grounded_shell_slots": measures}
+
+
+def package_notes(board, fabrication, assembly, source_dir, soldering_drawing):
+    work_drawing = assembly.read("Atelier65-USB-soldering.pdf")
+    need(work_drawing.startswith(b"%PDF-") and work_drawing == soldering_drawing.read_bytes(),
+         "Assembly order does not include the current J1 soldering drawing")
     filled = csv_rows(member(fabrication, "-filled-vias.csv"))
     pos = csv_rows(member(assembly, "-pos.csv"))
     switches = [fp for fp in board.GetFootprints() if re.fullmatch(r"SW\d+", fp.GetReference()) and not fp.IsDNP()]
@@ -235,21 +346,61 @@ def package_notes(board, fabrication, assembly, source_dir):
                                  ("1", pcb.PAD_ATTRIB_PTH, 1200000, 1200000),
                                  ("2", pcb.PAD_ATTRIB_PTH, 1200000, 1200000)]),
              f"Direct-solder switch terminal/locating holes disagree with fabrication order at {switch.GetReference()}")
-    socket = board.FindFootprintByReference("J1")
-    expected_nets = {"A1_B12": "GND", "A4_B9": "VBUS", "A5": "CC1", "A6_B6": "PORT_DP", "A7": "PORT_DN",
-                     "A9_B4": "VBUS", "A12_B1": "GND", "B5": "CC2", "B7": "PORT_DN", "SH1": "GND", "SH2": "GND"}
-    lands = {p.GetNumber(): p.GetNetname() for p in socket.Pads()}
-    need(lands == expected_nets, "Edge connector lands or nets differ from the assembly drawing")
-    contacts = [p for p in socket.Pads() if p.GetNumber() not in {"SH1", "SH2"}]
-    side_counts = [sum(p.IsOnLayer(layer) for p in contacts) for layer in (pcb.F_Cu, pcb.B_Cu)]
-    need(side_counts == [7, 7], "Edge connector does not have seven tail lands on each face")
     for ref, cc in (("R1", "CC1"), ("R2", "CC2")):
         resistor = board.FindFootprintByReference(ref)
         need({p.GetNetname() for p in resistor.Pads()} == {cc, "GND"} and resistor.GetValue() == "5.1 kΩ",
              f"USB sink termination at {ref}")
-    return {"text_templates_match": True, "direct_solder_switches": len(switches), "open_switch_plated_lead_holes": 2 * len(switches),
-            "unplated_switch_locating_holes": len(switches), "receptacle": socket.GetValue(), "contact_lands_top_bottom": side_counts,
-            "grounded_shell_anchors": sorted(p for p in lands if p.startswith("SH")), "independent_cc_pulldowns_ohm": 5100}
+    return {"text_templates_match": True, "usb_soldering_drawing_sha256": sha256(work_drawing).hexdigest(),
+            "direct_solder_switches": len(switches), "open_switch_plated_lead_holes": 2 * len(switches),
+            "unplated_switch_locating_holes": len(switches), **usb_footprint(board, fabrication), "independent_cc_pulldowns_ohm": 5100}
+
+
+def insulation(package, manifest, directory, board_hash):
+    """Bind the two cutting patterns to the checked film geometry for this very board."""
+    import ezdxf
+    from ezdxf import units
+    from ezdxf.path import make_path
+
+    report = json.loads((directory / "insulation-check.json").read_bytes())
+    need(report["status"] == "pass" and report["board_sha256"] == board_hash,
+         "Insulating film inspection failed or is from a different board")
+    patterns = {}
+    for face, side in (("Top", "front"), ("Bottom", "back")):
+        name = f"Atelier65-insulation-{side}.dxf"
+        data = package.read(name)
+        digest = sha256(data).hexdigest()
+        need(data == (directory / name).read_bytes() and manifest["insulation_patterns_sha256"][name] == digest
+             and report["sides"][face]["dxf_sha256"] == digest, f"Wrong {face} insulation cutting pattern")
+        document = ezdxf.read(io.StringIO(data.decode("utf-8-sig")))
+        curves = list(document.modelspace().query('*[layer=="CUT"]'))
+        need(document.units == units.MM and curves, f"Missing metric cutting contours for {face}")
+        paths = []
+        for curve in curves:
+            need(curve.dxftype() in {"LWPOLYLINE", "LINE", "CIRCLE", "ARC"},
+                 f"Unexpected {curve.dxftype()} on the {face} film cutting layer")
+            path = make_path(curve)
+            coords = [(round(v.x, 7), round(v.y, 7)) for v in path.flattening(.001)]
+            paths.append(LineString(coords))
+        loops, cuts, dangles, invalid = polygonize_full(paths)
+        row = report["sides"][face]
+        need(loops.geoms and all(v.is_empty for v in (cuts, dangles, invalid)),
+             f"Open or invalid insulation toolpath on {face}")
+        sheet = max(loops.geoms, key=lambda v: v.area)
+        # Nested cut contours enclose scrap. The largest polygon has their whole
+        # outlines as holes even when native arcs were split into separate paths.
+        need(len(sheet.interiors) == row["holes"] and len(loops.geoms) == row["holes"] + 1,
+             f"{face} film contour count differs from its inspection")
+        need(abs(sheet.area - row["reopened_cut_area_mm2"]) <= .001 * sheet.length,
+             f"{face} film area differs from its inspected shape")
+        normal = -1 if face == "Top" else 1
+        need(row["adhesive_normal_in_assembly_z"] == normal
+             and report["permanent_thickness_with_adhesive_mm"] == .10,
+             f"Wrong adhesive face or permanent laminate thickness on {face}")
+        patterns[face] = {"dxf": name, "sha256": digest, "closed_cut_contours": len(loops.geoms),
+                          "cut_area_mm2": round(sheet.area, 3), "adhesive_normal_in_assembly_z": normal}
+    need(patterns["Top"]["sha256"] != patterns["Bottom"]["sha256"], "Front and back use the same film cutting file")
+    return {"drawing_view": "case XY as viewed from the component side", "adhesive_toward_pcb": True,
+            "total_thickness_including_adhesive_nominal_mm": .100, "sides": patterns}
 
 
 def main():
@@ -260,6 +411,8 @@ def main():
     parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
     parser.add_argument("--sources", type=Path, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
+    parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review")
+    parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--output", type=Path, default=ROOT / "FAB/release-check.json")
     args = parser.parse_args()
@@ -299,6 +452,7 @@ def main():
             return {"switch_references": refs, "switch_count": len(refs), "schematic_no_connects": len(actual)}
 
         check("manifest", check_manifest, asm)
+        check("insulation_patterns", insulation, asm, manifest, args.insulation_dir, digests[args.board.name])
         check("declared_population", check_population)
         check("gerber_and_outline", plots, args, board, fab, asm)
         check("excellon", drills, board, fab)
@@ -306,11 +460,11 @@ def main():
         check("ipc_d356", ipc, board, ipc_data, nc_order(fab.read(NC_FILE)))
         check("cam_connectivity", connectivity, fab, ipc_data)
         check("selective_fill", fill, board, fab)
-        check("bottom_metal_seats", mounting_seats, board, member(fab, ".gbl"), member(fab, ".gbs"))
+        check("metal_seats", mounting_seats, board, {k: member(fab, v) for k, v in SEAT_LAYERS.items()})
         check("stencil", inspect_stencil, board, member(asm, ".gtp"), member(fab, ".gtl"), member(fab, ".gts"),
               {row["Ref"] for row in csv_rows(member(asm, "-pos.csv"))}, asm.read("Assembly-notes.txt").decode())
         check("assembly", assembly_data, board, asm, source)
-        check("order_instructions", package_notes, board, fab, asm, source.parent)
+        check("order_instructions", package_notes, board, fab, asm, source.parent, args.usb_soldering)
     assembly = report["checks"].get("assembly", {})
     if assembly.get("designators_without_fixed_mpn_or_manufacturer"):
         report["open_items"].append("PCB BOM contains parts specified by value and package without a named manufacturer/MPN.")

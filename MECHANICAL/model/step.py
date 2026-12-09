@@ -1,5 +1,14 @@
 """Shape loading and component placements shared by assembly export and CAD sectioning."""
 import cadquery as cq
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
+
+
+def exact_bounds(shape):
+    """Measure the original surfaces even if a prior orthographic view tessellated this shape."""
+    bounds = Bnd_Box()
+    BRepBndLib.AddOptimal_s(shape.wrapped, bounds, False, False)
+    return cq.BoundBox(bounds)
 
 
 def load_shape(value):

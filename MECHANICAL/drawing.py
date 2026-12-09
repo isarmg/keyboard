@@ -70,9 +70,9 @@ def panel(fig, box, limits, title, plane="XY", grid=False):
     return ax
 
 
-def note(fig, x, y, lines):
+def note(fig, x, y, lines, spacing=.038):
     for i, line in enumerate(lines):
-        fig.text(x, y-i*.038, line, size=10, color=INK)
+        fig.text(x, y-i*spacing, line, size=10, color=INK)
 
 
 def shape_patch(ax, outside, holes, color, stroke=INK, width=.55, opacity=1):
@@ -149,7 +149,7 @@ def switches_page(upper):
     callout(ax, "R1.00 ±0.03", (151.81,56.81), (147,59.25), ACCENT)
     switch = design.SWITCH
     overall, margin = clip_lengths()
-    note(fig, .52, .385, ["轴孔对边 14.20 ±0.02，四角 R1.00 ±0.03。", "轴卡扣处板厚 1.20 ±0.03，底面 Z=6.50。",
+    note(fig, .52, .385, ["轴孔对边 14.20 ±0.02，四角 R1.00 ±0.03。", f"轴卡扣处板厚 {design.STOCK_TOP - design.CLIP_SEAT_Z:.2f} ±0.03，底面 Z={design.CLIP_SEAT_Z:.2f}。",
                            f"凯华图 KHA-PG1353S-001 同侧两凸耳外跨 {switch.plate_lug_span:.2f}，单耳宽 {switch.plate_lug_width:.2f}。",
                            f"70 轴全深平直段 {switch.clip_land_length:.2f}，相对两凸耳每端名义余量 {margin:.2f}。",
                            f"单侧退让 {switch.clip_relief:.2f}，含两端 R{switch.shoulder_radius:.2f} 过渡总长约 {overall:.2f}。",
@@ -158,7 +158,7 @@ def switches_page(upper):
 
 
 def chassis_page(upper, base, pcb):
-    fig = sheet("Atelier65  /  合壳、侧壁与指示灯", "装配剖面采用上下壳和裸 PCB 的 STEP 实体。灰色为机壳，绿色为主板。")
+    fig = sheet("Atelier65  /  合壳、侧壁与指示灯", f"成品机壳高 {design.STOCK_TOP:.2f} mm，以外底面为 Z0。灰色为上下壳 STEP 截面，绿色为主板。")
     ax = panel(fig, (.05,.54,.90,.30), (-2,273,-2,101), "底板沉头孔与支承台")
     section(ax, base, "XY", .03, BASE)
     for i,(x,y) in enumerate(design.screw_sites(), 1):
@@ -170,11 +170,28 @@ def chassis_page(upper, base, pcb):
         ax = panel(fig, box, limits, title, plane)
         for item, color in ((upper,METAL), (base,BASE), (pcb,BOARD)):
             section(ax, item, plane, position, color)
-    note(fig,.052,.166,["M1.6 × 0.35，上壳底孔 Ø1.25。","底壳通孔 Ø1.90，90° 沉头 Ø3.15。","支承台 Ø3.70，顶面 Z=3.30。"])
+    from MECHANICAL.model.upper import CLAMP_BORE, CLAMP_DIAMETER, PILOT_DEPTH, PILOT_FLOOR_Z
     usb = design.USB
-    note(fig,.365,.166,[f"成品最小通孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，R{usb.opening_radius:.2f}。",
-                        "Ø2.50 刀具精铣，去毛刺；轮廓法向向外 0 至 0.03。","PCB 两侧各留 0.50；口面与外壁齐平。"])
-    note(fig,.675,.166,["外侧出光孔 Ø2.00，内侧同心沉孔 Ø2.60。","孔肩 Z=5.50，基面 Z=4.20。","孔轴 X=21.50、Y=59.50。"])
+    note(fig,.052,.195,["M1.6 × 0.35–6H，完整牙深 2.55–2.58。",
+                        f"Ø1.25 平底盲孔深 {PILOT_DEPTH:.2f}，底面 Z={PILOT_FLOOR_Z:.2f}。",
+                        "底壳 Ø1.90 通孔，Ø3.15 × 90° 沉头。",
+                        f"Ø3.70 下台顶 Z={design.PCB_SEAT_Z:.2f}，Ø{CLAMP_DIAMETER:.2f} 上环底 Z={design.BOARD_TOP_Z:.2f}。",
+                        f"上环光孔 Ø{CLAMP_BORE:.2f}（+0.05/0），螺牙入口 Z={design.PCB_POCKET_Z:.2f}。",
+                        "上壳外圈下基准至已锁钉尖 5.95–6.25。",
+                        "锁紧扭矩按首件试验确定。"],spacing=.026)
+    note(fig,.365,.195,[f"导向孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，R{usb.opening_radius:.2f}，深 {usb.guide_depth:.2f}。",
+                        f"承托孔 {usb.receiver_width:.2f} × {usb.receiver_height:.2f}，R{usb.receiver_radius:.2f}。",
+                        f"导向中心 Z={usb.center_z:.2f}，承托中心 Z={usb.receiver_center_z:.2f}。",
+                        f"成品承托孔各加工面偏差 ±{usb.machined_profile_tolerance:.2f}。",
+                        f"底板 USB 浅腔敞向直后缘 Y={usb.base_edge_y:.2f}。",
+                        f"腔底 Z={usb.bottom_pocket_floor_z:.2f}，底角 R{usb.bottom_pocket_floor_radius:.2f}，",
+                        f"俯视内角 R{usb.bottom_pocket_plan_radius:.2f}，两个敞口外棱 R0.30。"],spacing=.026)
+    note(fig,.675,.195,["外侧出光孔 Ø2.00，内侧同心沉孔 Ø2.60。",
+                        f"孔肩 Z={design.INDICATOR.ceiling_z:.2f}，基面 Z={design.PCB_POCKET_Z:.2f}。",
+                        "灯孔轴 X=21.50、Y=59.50。",
+                        f"平底厚 {design.BASE_TOP:.2f}，周圈止口 Z={design.BASE_RECESS_Z:.2f}。",
+                        f"止口名义余量 {design.BASE_RECESS_Z-design.BASE_TOP:.2f}。",
+                        "开关及焊点的 210 处底板浅槽见第 4 页。"],spacing=.026)
     return fig
 
 
@@ -214,14 +231,15 @@ def controller_page(upper, pcb, board):
     cx,cy = (x0+x1)/2, (y0+y1)/2
     solid = region(upper,106,158,57,99)
     board_local = region(pcb,106,158,57,99)
+    cut_z = spec.inspection_z
     fig = sheet("Atelier65  /  主控腔与四个轴座",
-                "Z=5.70 平面切过上壳。第二图按同一整机坐标叠加 KiCad 原生正面焊盘，橙色标出 C1、C26 和 C102。")
+                f"Z={cut_z:.2f} 平面切过上壳。第二图按同一整机坐标叠加 KiCad 原生正面焊盘，橙色标出 C1、C26 和 C102。")
     limits = (106.5,156.5,58.,98.)
     picks = {ref:(x,y) for ref,x,y,_ in design.key_sites() if ref in spec.switches}
     for pos, title, draw_pads in [((.058,.407,.413,.427), "上壳实际开口与四个轴心",False),
                                   ((.538,.407,.413,.427), "同一截面与主板正面焊盘",True)]:
         ax = panel(fig,pos,limits,title,grid=True)
-        section(ax,solid,"XY",5.70)
+        section(ax,solid,"XY",cut_z)
         if draw_pads:
             parts = pcb_pads(ax,board,limits)
         else:
@@ -251,11 +269,12 @@ def clip_detail(upper):
     lug_half = switch.plate_lug_span / 2
     overall, margin = clip_lengths()
     solid = region(upper,cx-10,cx+10,cy-10,cy+10)
+    cut_z = design.CLIP_SEAT_Z - .12
     fig = sheet("Atelier65  /  轴卡扣槽与 USB 侧壁",
                 "灰色区域取自本版上壳 STEP。卡扣槽的平直段、单侧退让及肩部半径适用于全部 70 个轴位。")
     ax = panel(fig,(.07,.50,.44,.275),(cx-8.1,cx+8.1,wall-1.5,outer+1.8),
-               "SW36 卡扣槽  ·  Z=6.38",grid=True)
-    section(ax,solid,"XY",6.38)
+               f"SW36 卡扣槽  ·  Z={cut_z:.2f}",grid=True)
+    section(ax,solid,"XY",cut_z)
     dimension(ax,(cx-half,outer+.66),(cx+half,outer+.66),f"全深段 {switch.clip_land_length:.2f}",(cx,outer+.70))
     ax.plot([cx-half,cx-half],[outer,outer+.68],color=ACCENT,lw=.6)
     ax.plot([cx+half,cx+half],[outer,outer+.68],color=ACCENT,lw=.6)
@@ -268,105 +287,134 @@ def clip_detail(upper):
         ax.plot([endpoint, endpoint], [wall-.35,wall-1.03], lw=.6, color=BOARD)
     ax = panel(fig,(.59,.50,.32,.275),(cx+half-.60,cx+half+1.55,wall-.4,outer+.48),
                "右肩放大  ·  两段相切圆弧",grid=True)
-    section(ax,solid,"XY",6.38)
+    section(ax,solid,"XY",cut_z)
     ax.plot([cx+half-.55,cx+half+1.45],[wall,wall],color=BOARD,lw=.75,ls="--")
     dimension(ax,(cx+half-.32,wall),(cx+half-.32,outer),f"{switch.clip_relief:.2f}",(cx+half-.14,wall+.16))
     callout(ax,"R0.50 / R0.50",(cx+half+.43,wall+.25),(cx+half+.55,outer+.30),ACCENT)
     ax = panel(fig,(.08,.13,.38,.22),(cy+4,cy+11,4.0,8.15),"卡台轴向剖面  ·  X=145.00","YZ",True)
     section(ax,solid,"YZ",cx)
-    callout(ax,"卡台底面 Z=6.50",(outer-.20,design.CLIP_SEAT_Z),(outer+.70,7.15))
+    callout(ax,f"卡台底面 Z={design.CLIP_SEAT_Z:.2f}",(outer-.20,design.CLIP_SEAT_Z),(outer+.70,design.CLIP_SEAT_Z+.65))
     ax = panel(fig,(.55,.13,.40,.22),(129.5,141.5,1.5,7.9),"USB-C 后侧壁通孔  ·  Y=97.00","XZ",True)
     section(ax,upper,"XZ",97.)
-    callout(ax,f"R{design.USB.opening_radius:.2f}",(139.75,4.86),(138.10,6.61),ACCENT)
+    port = design.USB
+    corner_offset = port.opening_radius * (1 - 1 / math.sqrt(2))
+    leader = (port.x + port.opening_width/2 - corner_offset, port.center_z + port.opening_height/2 - corner_offset)
+    callout(ax,f"R{port.opening_radius:.2f}",leader,(138.10,port.center_z+2.91),ACCENT)
     note(fig,.07,.063,[f"绿色标线为凯华 KHA-PG1353S-001 图纸中的凸耳宽度 {switch.plate_lug_width:.2f}。平直段每端留 {margin:.2f}，含两端相切过渡总长约 {overall:.2f}。",
                        f"卡台成品厚度 1.20 ±0.03，USB-C 侧壁通孔 {design.USB.opening_width:.2f} × {design.USB.opening_height:.2f}。"])
     return fig
 
 
-def bottom_row_page(upper, base, pcb):
+def bottom_row_page(upper, base, pcb, films):
     keys = {ref: (x, y) for ref, x, y, _ in design.key_sites()}
     refs = (("SW69", "Space"), ("SW61", "PgUp"), ("SW70", "PgDn"))
     centers = [keys[ref] for ref, _ in refs]
     cy = centers[0][1]
-    left, right = centers[0][0] - 12, centers[-1][0] + 12
-    limits = (left, right, cy-10.8, cy+10.8)
-    fig = sheet("Atelier65  /  底排三个独立轴位",
-                "沿同一组轴心剖切上壳、主板与底壳。坐标与尺寸单位均为 mm。")
-    top = panel(fig, (.08,.59,.84,.23), limits, "上壳顶面开口与轴心", grid=True)
-    section(top, upper, "XY", design.STOCK_TOP-.01)
-    for (ref, label), (x, y) in zip(refs, centers):
-        top.plot(x, y, "+", color=BOARD, ms=7)
-        top.text(x, y+2.8, f"{label}  /  {ref}", ha="center", color=INK, size=8)
-    middle = panel(fig, (.08,.32,.84,.20), limits, "主板钻孔  ·  PCB 实体截面", grid=True)
-    section(middle, pcb, "XY", design.PCB_SEAT_Z+design.BOARD_THICKNESS/2, color=BOARD)
-    under = panel(fig, (.08,.105,.84,.115), (left,right,-.6,8.7),
-                  f"穿过三个轴心的横剖  ·  Y={cy:.2f}", "XZ", True)
-    for body, color in ((base,BASE),(pcb,BOARD),(upper,METAL)):
-        section(under,body,"XZ",cy,color)
-    spacing = [centers[i+1][0]-centers[i][0] for i in range(2)]
-    note(fig,.08,.038,[f"轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}，相邻轴距 {spacing[0]:.2f} / {spacing[1]:.2f}。主板与平底壳连续穿过底排。"])
+    left, right = centers[0][0] - 11, centers[-1][0] + 11
+    limits = (left, right, cy-10, cy+10)
+    fig = sheet("Atelier65  /  底排三个轴位与底壳避让",
+                "上壳、裸板、底壳和两层绝缘膜取同一组装配坐标。单位 mm。")
+    for (position, title, shape, color, z) in (
+            ((.065,.56,.425,.24),"上壳轴孔与轴心",upper,METAL,design.STOCK_TOP-.01),
+            ((.55,.56,.39,.24),"主板焊孔与定位孔",pcb,BOARD,design.PCB_SEAT_Z+.40),
+            ((.065,.234,.425,.23),"底板浅槽开口  ·  顶面下 0.04",base,BASE,design.BASE_TOP-.04)):
+        ax = panel(fig,position,limits,title,grid=True)
+        section(ax,shape,"XY",z,color)
+        if shape is upper:
+            for (ref,label),(x,y) in zip(refs,centers):
+                ax.plot(x,y,"+",color=BOARD,ms=5)
+                ax.text(x,y+2.5,f"{ref} {label}",ha="center",size=7,color=INK)
+
+    cut = panel(fig,(.55,.25,.39,.20),(left,right,-.5,8.1),
+                f"底板、膜与主板的横剖  ·  Y={cy:.2f}","XZ",True)
+    section(cut,base,"XZ",cy,BASE)
+    section(cut,pcb,"XZ",cy,BOARD)
+    for name, color in (("Top insulation film","#d3a53c"),("Bottom insulation film","#52a4b8")):
+        section(cut,films[name],"XZ",cy,color,stroke=color,width=.3)
+    section(cut,upper,"XZ",cy)
+    relief = design.BASE_RELIEFS
+    note(fig,.065,.175,[f"70 个中心柱避让 Ø{relief.post_diameter:.2f}，140 个焊点避让 Ø{relief.solder_diameter:.2f}。",
+                         f"均由底板内面 Z={design.BASE_TOP:.2f} 铣深 {relief.depth:.2f}，槽底 Z={relief.floor_z:.2f}，底角 R{relief.floor_radius:.2f}。"])
+    note(fig,.55,.175,[f"主板背面 Z={design.PCB_SEAT_Z:.2f}，正面 Z={design.BOARD_TOP_Z:.2f}。",
+                        "两膜各厚 0.10（含胶）。黄色为正面、蓝色为背面，膜孔为实际裁切轮廓。"])
+    note(fig,.065,.050,[f"空格、PgUp、PgDn 的轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}。底板外面连续。"])
     return fig
+
+
+def placed_usb(board):
+    from MECHANICAL.model.assembly import located_usb_parts
+
+    return dict(located_usb_parts(board.FindFootprintByReference("J1"),Path(board.GetFileName())))
 
 
 def usb_assembly_detail(upper, base, pcb, board):
     """Section the housing and native connector STEP at the port and solder joints."""
-    from MECHANICAL.model.assembly import add_usb
-    from MECHANICAL.model.step import model_leaves
+    from MECHANICAL.model.step import exact_bounds
 
     usb = design.USB
-    j1 = cq.Assembly(name="USB")
     footprint = board.FindFootprintByReference("J1")
-    add_usb(j1, footprint, Path(board.GetFileName()))
-    socket = dict(model_leaves(j1))
-    colors = {"J1_shell":"#8c9caa", "J1_fork_left":"#bd6641", "J1_fork_right":"#bd6641",
-              "J1_insert":"#394755", "J1_tongue":"#394755", "J1_contacts":"#d3a647"}
+    socket = placed_usb(board)
+    colors = {"J1_shell":"#a9b6c1", "J1_outer_shell":"#6e8290",
+              "J1_fork_left":"#bd6641", "J1_fork_right":"#bd6641",
+              "J1_front_left":"#9870a1", "J1_front_right":"#9870a1",
+              "J1_housing":"#394755", "J1_midplate":"#b9a99b", "J1_contacts":"#d3a647"}
     local = [(region(upper,127,144,85,100), METAL), (region(base,127,144,85,100), BASE),
              (region(pcb,127,144,85,100), BOARD)]
     solids = local + [(shape,colors[name]) for name,shape in socket.items()]
-    fig = sheet("Atelier65  /  USB-C 装配剖面",
-                f"{usb.mpn}   ·   机壳、主板和母座 STEP 的同位剖切   ·   单位 mm")
-    ax = panel(fig,(.06,.49,.42,.30),(86.0,100.4,-.8,8.6),
-               f"沿插接方向  ·  X={usb.x:.2f}", "YZ", True)
+    lip_y = exact_bounds(socket["J1_shell"]).ymax
+    tongue_y = exact_bounds(socket["J1_housing"]).ymax
+    if not lip_y < tongue_y < usb.outer_y:
+        raise ValueError("The exposed tongue and both housing datums must be behind the aluminum exterior")
+    stop_faces = [face for face in socket["J1_housing"].Faces()
+                  if exact_bounds(face).ylen < 1e-5 and abs(face.Center().y-usb.stop_y) < .01]
+    if not stop_faces:
+        raise ValueError("Cannot locate the half-shell mating stop on the actual receptacle model")
+    stop_y = max(stop_faces,key=lambda face:face.Area()).Center().y
+    nose = (tongue_y + lip_y) / 2
+    covered = lip_y - .20
+    fig = sheet("Atelier65  /  手机式半包 USB-C 装配剖面",
+                f"{usb.mpn}   ·   机壳、主板和按厂图重构的 16 触点母座的同位实体剖切   ·   单位 mm")
+    ax = panel(fig,(.055,.548,.43,.292),(86.0,100.5,-.6,8.1),
+               f"穿过舌心的纵剖  ·  X={usb.x:.2f}", "YZ", True)
     for shape, color in solids:
         section(ax,shape,"YZ",usb.x,color)
-    ax.axvline(usb.outer_y,ls="--",lw=.72,c=ACCENT)
-    callout(ax,"口面齐平",(usb.outer_y,usb.center_z),(96.4,7.9),ACCENT)
-    callout(ax,"平底板后缘",(usb.base_edge_y,1.30),(90.0,.45))
-    # Cut inside the tunnel where both the metal shell and the contact tongue are present.
-    middle_y = (2*usb.inner_y+usb.outer_y)/3
-    ax = panel(fig,(.55,.49,.40,.30),(129.0,142.,-.8,8.6),
-               f"成品侧壁孔  ·  Y={middle_y:.2f}","XZ",True)
-    for shape, color in solids:
-        section(ax,shape,"XZ",middle_y,color)
-    # The indicated point is on the upper-right quarter circle of the cut.
-    r = usb.opening_radius
-    dx = usb.opening_width/2 - r + r/math.sqrt(2)
-    dz = usb.opening_height/2 - r + r/math.sqrt(2)
-    callout(ax,f"R{r:.2f}",(usb.x+dx,usb.center_z+dz),(138.3,7.25),ACCENT)
-    ax = panel(fig,(.065,.10,.41,.29),(129.0,142.,86.6,94.3),
-               "焊端俯视  ·  F.Cu 焊盘与 J1 端子","XY",True)
-    board_top = design.PCB_SEAT_Z+design.BOARD_THICKNESS
+    ax.axvline(usb.outer_y,ls="--",lw=.7,c=ACCENT)
+    callout(ax,"机壳入口",(usb.outer_y,5.1),(97.2,7.45),ACCENT)
+    callout(ax,"舌尖",(tongue_y,usb.center_z),(94.8,6.65),"#394755")
+    callout(ax,"内罩前缘",(lip_y,usb.center_z-1.45),(91.2,.4))
+    callout(ax,"插合止面",(stop_y,usb.center_z+.83),(88.05,6.65))
+    for bounds, y, title in [
+        ((.515,.548,.43,.292),nose,"裸露舌片与铝孔"),
+        ((.055,.158,.43,.272),covered,"内罩、增强罩与舌片")]:
+        ax = panel(fig,bounds,(129.0,142.,-.6,8.1),f"{title}  ·  Y={y:.2f}","XZ",True)
+        for shape, color in solids:
+            section(ax,shape,"XZ",y,color)
+        ax.plot(usb.x,usb.center_z,"+",ms=5,c=ACCENT)
+    foot_bounds = exact_bounds(cq.Compound.makeCompound(
+        [socket[name] for name in ("J1_front_left","J1_front_right","J1_fork_left","J1_fork_right")]))
+    contact_bounds = exact_bounds(socket["J1_contacts"])
+    pad_bounds=(foot_bounds.xmin-1.1,foot_bounds.xmax+1.1,contact_bounds.ymin-1.3,foot_bounds.ymax+1.2)
+    ax = panel(fig,(.515,.158,.43,.272),pad_bounds,
+               "焊端俯视  ·  16 个触点 / 单排 12 盘 / 4 个壳脚","XY",True)
+    board_top = design.BOARD_TOP_Z
     section(ax,local[2][0],"XY",board_top-.02,BOARD)
-    pcb_pads(ax,board,(129.0,142.,86.6,94.3),include_ref="J1")
+    pcb_pads(ax,board,pad_bounds,include_ref="J1")
     for name,shape in socket.items():
-        section(ax,shape,"XY",board_top+.05,colors[name])
-    for name, offset in (("J1_fork_left",-1.4),("J1_fork_right",.34)):
-        b = socket[name].BoundingBox()
-        callout(ax,"固定耳",((b.xmin+b.xmax)/2,b.ymin+.70),(b.xmin+offset,87.1),"white")
-    note(fig,.55,.365,[f"成品最小孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，孔角 R{r:.2f}。",
-                       "Ø2.50 刀具精铣，去毛刺后全孔法向向外 0 至 0.03。",
-                       "灰蓝为金属壳，深灰为绝缘体，黄色为端子。",
-                       "绿色为主板，棕色为接地固定耳。",
-                       f"PCB 侧壁单边留 {usb.side_clearance:.2f}，根部留 {usb.root_clearance:.2f}。"])
+        section(ax,shape,"XY",board_top+usb.mount_standoff+.03,colors[name])
+    note(fig,.06,.101,[f"外壁 Y={usb.outer_y:.2f}。舌尖退入 {usb.outer_y-tongue_y:.2f}，内罩前缘退入 {usb.outer_y-lip_y:.2f}，插合中心 Z={usb.center_z:.2f}。",
+                        f"厂图标示舌尖至止面 4.45。壳外面至止面实测 {usb.outer_y-stop_y:.2f}，首件插合深度验收 6.00–6.40。",
+                        "灰蓝为双层金属罩，深灰为舌片，金色为端子，绿色为 PCB，棕色为后固定脚，紫色为前槽脚。"])
     return fig
 
 
 def render(output, upper, base, pcb, board):
+    from MECHANICAL.model.insulation import build_films
+    films = build_films(Path(board.GetFileName()))
     pages = (
         (switches_page, (upper,), None),
         (chassis_page, (upper, base, pcb), None),
         (controller_page, (upper, pcb, board), "controller-pocket"),
-        (bottom_row_page, (upper, base, pcb), "bottom-row"),
+        (bottom_row_page, (upper, base, pcb, films), "bottom-row"),
     )
     with PdfPages(output / "Atelier65-case-machining.pdf") as document:
         for make_figure, args, image in pages:
@@ -378,6 +426,10 @@ def render(output, upper, base, pcb, board):
     fig = usb_assembly_detail(upper,base,pcb,board)
     fig.savefig(output / "Atelier65-USB-port-section.png", dpi=153)
     plt.close(fig)
+    from MECHANICAL.detail_drawing import export_details
+    export_details(upper, output)
+    from MECHANICAL.usb_solder_drawing import export_soldering
+    export_soldering(pcb, board, output)
     fig = clip_detail(upper)
     fig.savefig(output / "Atelier65-usb-and-clip-detail.png", dpi=153)
     plt.close(fig)

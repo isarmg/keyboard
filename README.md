@@ -2,7 +2,7 @@
 
 268 × 97 mm，70 个独立 GPIO，0.80 mm 四层主板，USB 2.0，1 kHz 键盘轮询。70 枚 1u 键帽沿用 iOS G4 圆角外形、垂直侧壁和 19 mm 轴距。
 
-**底排从左到右**为 Ctrl、Fn、Win、Alt、空格、PgUp、PgDn、Home、End、右 Alt、右 Ctrl、←、↓、→。新空格位于 PCB X=88 mm，原空格中心 X=107 mm 改作 PgUp，X=126 mm 为 PgDn。三处均使用相同的直焊轴、轴孔和单颗背光，底板在这一区域为连续平面。[正面布局](LAYOUT/Atelier65-Grid190-70-Front.svg) · [底排实物模型剖面](MECHANICAL/review/Atelier65-bottom-row.png)
+**底排从左到右**为 Ctrl、Fn、Win、Alt、空格、PgUp、PgDn、Home、End、右 Alt、右 Ctrl、←、↓、→。新空格位于 PCB X=88 mm，原空格中心 X=107 mm 改作 PgUp，X=126 mm 为 PgDn。三处均使用相同的直焊轴、轴孔和单颗背光，底板按三根轴柱中心分别铣避位槽。[正面布局](LAYOUT/Atelier65-Grid190-70-Front.svg) · [底排实物模型剖面](MECHANICAL/review/Atelier65-bottom-row.png)
 
 ## Windows 改键与 Fn 组合
 
@@ -22,10 +22,10 @@
 
 ![根据整机 STEP 生成的侧面彩色剖视](MECHANICAL/review/Atelier65-side-cutaway.png)
 
-## 机壳和减薄余量
+## 7.30 mm 机壳首件
 
-现行壳体厚 **7.70 mm**，含键帽名义总高 **16.00 mm**。上壳按裸 USB-C 母座金属轮廓开孔，口面与后壁齐平，两个根部耳焊在主板上。底板后缘齐直，接口两侧 PCB 各留 0.50 mm。主控区使用一个 33.20 × 33.20 mm 的 R5 铣槽。各轴孔四角 R1.00，卡扣肩为 R0.50。[USB 装配剖面](MECHANICAL/review/Atelier65-USB-port-section.png) · [主控区实体剖面](MECHANICAL/review/Atelier65-controller-pocket.png) · [机壳尺寸](MECHANICAL/CASE.md)
+本版机壳从铝底外表面至定位板顶面高 **7.30 mm**，比上一版的 7.70 mm 减薄 **0.40 mm**。70 枚键帽静止时的名义总高为 **15.60 mm**。0.80 mm 主板正面 Z=2.90、背面 Z=2.10，与开关电气脚的标称最低点齐平。精睿 TCR31-16121602-01 直接回流到主板，16 条端子焊尾共用 12 个正面铜盘。舌片中心位于正面铜标高 Z=2.90，比侧壁中线低 0.75 mm。首件须分别实测母座与 SW7、SW8 的间隙。机壳自身提供插头导向和侧向承托，底板外轮廓齐直。[USB 装配剖面](MECHANICAL/review/Atelier65-USB-port-section.png) · [机壳加工尺寸](MECHANICAL/CASE.md)
 
-原 3u 钢丝槽已经取消。下一件减薄样壳建议评估 **7.30 mm**。按最长轴柱、最长裸焊脚和最大 USB 外形计算，至平底分别余 0.20、0.40、0.195 mm。须把实际锡峰、板翘和螺钉沉入量计入公差。更薄方案需要给柱、焊脚和 USB 壳局部避让。[各候选厚度及螺钉计算](MECHANICAL/THICKNESS.md)
+主板正反各贴一层含胶总厚 0.10 mm 的绝缘膜。元器件、焊点、测试点、夹持基准和活动部件按各面的膜图开窗。背面针脚和焊锡相对当地背铜面均限高 **0.50 mm**，底板分别对准 70 个轴体中心塑柱和 140 个轴焊点，铣深 0.45 mm。电子级绝缘硅脂按位号点涂在膜开窗内的固定绝缘封装顶面。首件逐点实测焊后高度、实际膜厚，以及按键与插拔受力后的底部间隙。[净距预算](MECHANICAL/THICKNESS.md) · [首件工单](FAB/first-article.md)
 
 样机 USB 标识为 `FEED:676D`。工程验收覆盖原生电路、生产 CAM 和整机实体；轴体及键帽配合、USB 插拔强度、供电电流和真实 Windows 主机需用首件记录。[进度与检验记录](TASK_PROGRESS.md)

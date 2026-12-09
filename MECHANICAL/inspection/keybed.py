@@ -4,11 +4,12 @@ from collections import defaultdict
 
 import cadquery as cq
 
-from hardware_design import (BASE_TOP, BOARD_THICKNESS, CLIP_SEAT_Z, CONTROLLER, INDICATOR, KEY_COUNT, PCB_POCKET_Z, PCB_SEAT_Z,
-                             STOCK_TOP, SWITCH, key_sites, pcb_to_case)
+from hardware_design import (BASE_RELIEFS, BASE_TOP, BOARD_THICKNESS, BOARD_TOP_Z, CLIP_SEAT_Z, CONTROLLER, INDICATOR, KEY_COUNT, PCB_POCKET_Z, PCB_SEAT_Z,
+                             STOCK_TOP, SWITCH, key_sites, pcb_to_case, screw_sites)
+from ..model.upper import CLAMP_BORE, CLAMP_DIAMETER
 from .geometry import contains, near, openings_by_center, require, rounded_rectangle, section_at, volume
 
-SHOULDER_SECTION_Z = 6.38
+SHOULDER_SECTION_Z = round(CLIP_SEAT_Z - .12, 4)
 
 
 def switch_shoulders(profile, ref, x, y, axis):
@@ -129,7 +130,7 @@ def switch_apertures(upper, upper_faces, board_rings, pin_map):
 
 def controller_pocket(upper, apertures, switch_profiles):
     """Compare the mid-depth opening to the union of the pocket and four measured switch profiles."""
-    height = 5.70
+    height = CONTROLLER.inspection_z
     centers = {a['switch']: a['center_xy_mm'] for a in apertures if a['switch'] in CONTROLLER.switches}
     xs, ys = zip(*centers.values())
     half = SWITCH.opening / 2
@@ -198,11 +199,23 @@ def bottom_row_interfaces(upper, base, installed_board, apertures):
     # Use the ordinary Alt aperture on the same row as the machining reference.
     # Cover the full 19 mm pitch, including both webs between these keys.
     # The depth encloses both clip pockets and the complete front-side rim.
-    width, depth = 19., 16.4
+    width, depth_xy = 19., 16.4
     def plate_patch(x, y):
-        box = cq.Solid.makeBox(width, depth, STOCK_TOP - BASE_TOP,
-                               (x - width / 2, y - depth / 2, BASE_TOP))
-        return upper.intersect(box).translate((-x, -y, 0))
+        box = cq.Solid.makeBox(width, depth_xy, STOCK_TOP - BASE_TOP,
+                               (x - width / 2, y - depth_xy / 2, BASE_TOP))
+        patch = upper.intersect(box)
+        # A corner at the full pitch boundary can contain part of an adjacent
+        # screw's pressure ring. Remove only that separately measured annulus;
+        # all stock, bridge and switch-pocket material stays in the comparison.
+        depth = PCB_POCKET_Z - BOARD_TOP_Z
+        for sx, sy in screw_sites():
+            if abs(sx-x) > (width+CLAMP_DIAMETER)/2 or abs(sy-y) > (depth_xy+CLAMP_DIAMETER)/2:
+                continue
+            axis = (sx, sy, BOARD_TOP_Z)
+            ring = cq.Solid.makeCylinder(CLAMP_DIAMETER/2, depth, axis).cut(
+                cq.Solid.makeCylinder(CLAMP_BORE/2, depth, axis))
+            patch = patch.cut(ring)
+        return patch.translate((-x, -y, 0))
 
     template = plate_patch(*reference_xy)
     patches = []
@@ -216,8 +229,8 @@ def bottom_row_interfaces(upper, base, installed_board, apertures):
         patches.append({'switch': ref, 'case_center_xy_mm': [x, y],
                         'symmetric_volume_difference_from_SW60_mm3': round(difference, 7)})
 
-    # Between the two screw rows the bottom must retain its full planar stock.
-    base_region = cq.Solid.makeBox(55., 15., BASE_TOP, (79.5, 4.5, 0.))
+    # The plate below the 210 separately inspected blind pockets must be continuous.
+    base_region = cq.Solid.makeBox(55., 15., BASE_RELIEFS.floor_z, (79.5, 4.5, 0.))
     missing = volume(base_region.cut(base))
     require(missing < .00001, f'Bottom-row base plate is missing {missing} mm³')
 
@@ -229,9 +242,9 @@ def bottom_row_interfaces(upper, base, installed_board, apertures):
     edge_region = cq.Solid.makeBox(49., 14., 1., (82.5, 5.8, mid))
     edge_void = volume(edge_region.cut(outer_stock))
     require(edge_void < .00001, f'Bottom-row PCB outer edge intrudes into the switch span by {edge_void} mm³')
-    return {'switch_comparison': patches, 'reference_switch': 'SW60', 'comparison_xy_mm': [width, depth],
+    return {'switch_comparison': patches, 'reference_switch': 'SW60', 'comparison_xy_mm': [width, depth_xy],
             'plate_test_z_mm': [BASE_TOP, STOCK_TOP], 'base_floor_test_xy_mm': [79.5, 4.5, 134.5, 19.5],
-            'base_full_thickness_mm': BASE_TOP, 'missing_base_volume_mm3': round(missing, 7),
+            'base_continuous_thickness_under_reliefs_mm': BASE_RELIEFS.floor_z, 'missing_base_volume_mm3': round(missing, 7),
             'pcb_perimeter_test_xy_mm': [82.5, 5.8, 131.5, 19.8], 'missing_board_outline_area_mm2': round(edge_void, 7)}
 
 

@@ -19,16 +19,22 @@ from .step import model_leaves
 def material(name, solid):
     if name in ('Upper', 'Base', 'PCB'):
         return name.lower()
+    if name == 'Top insulation film':
+        return 'upper_film'
+    if name == 'Bottom insulation film':
+        return 'lower_film'
     if name.startswith('Keycap '):
         return 'cap'
     if re.fullmatch(r'SW\d+', name):
         bounds = solid.BoundingBox()
-        if bounds.zmin < design.PCB_SEAT_Z:
+        if bounds.zmax <= design.STOCK_TOP - 2.20 + 1e-5:
             return 'guide' if bounds.xlen > 4 else 'copper'
         return 'stem' if bounds.zmin > design.STOCK_TOP + 1.2 else 'switch'
     if name == 'J1_contacts':
         return 'copper'
-    if name in ('J1_shell', 'J1_fork_left', 'J1_fork_right', 'Y1') or name.startswith('Case screw'):
+    if name in ('J1_shell', 'J1_outer_shell', 'J1_midplate',
+                'J1_fork_left', 'J1_fork_right', 'J1_front_left', 'J1_front_right',
+                'Y1') or name.startswith('Case screw'):
         return 'steel'
     if name.startswith('LED'):
         return 'led'

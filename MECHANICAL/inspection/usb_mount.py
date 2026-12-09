@@ -1,54 +1,83 @@
-"""Measure the case section and the two straddle-mount shield terminations."""
+"""Measure the half-shield Type-C socket and its two kinds of solder attachment."""
 import cadquery as cq
 import pcbnew
 
 import hardware_design as design
+from .geometry import near, require, section_at, volume
 
 
-def rear_wall_sections(case, face_y):
-    """Measure the metal above and below the hole in both rear-wall sections."""
-    x, z = design.USB.x, design.USB.center_z
-    stations = ((design.USB.inner_y+design.USB.base_edge_y)/2,
-                (design.USB.base_edge_y+face_y)/2)
-    sections = []
-    for y in stations:
-        probe = cq.Edge.makeLine((x,y,-1),(x,y,design.STOCK_TOP+1))
-        bottom, top = sorted((edge.BoundingBox() for edge in case.intersect(probe).Edges()),
-                             key=lambda b: b.zmin)
-        if not bottom.zmax < z < top.zmin:
-            raise ValueError(f'USB opening is not between the two wall sections at Y={y}')
-        sections.append({'y_mm':round(y,6), 'lower_ligament_mm':round(bottom.zlen,6),
-                         'upper_ligament_mm':round(top.zlen,6)})
-    return sections
+def mating_lip(shell):
+    """Read the short closed collar at its front edge, independently of the ears."""
+    front_y = shell.BoundingBox().ymax
+    section = cq.Workplane('XZ', origin=(0, front_y-.03, 0)).newObject([shell]).section().val()
+    require(bool(section.Faces()), 'Missing metal at the front of the shield')
+    rim = cq.Compound.makeCompound([f.outerWire() for f in section.Faces()])
+    return front_y, rim.BoundingBox()
 
 
-def mounting_ears(board_path, pcb, parts):
-    """Check each fork against the finished copper faces, without assuming solder strength."""
-    board = pcbnew.LoadBoard(str(board_path))
-    j1 = board.FindFootprintByReference('J1')
-    bounds = pcb.BoundingBox()
-    result = {}
-    for name, node in (('SH1','J1_fork_left'), ('SH2','J1_fork_right')):
-        pad, = [pad for pad in j1.Pads() if pad.GetNumber()==name]
-        if pad.GetNetname() != 'GND':
-            raise ValueError(f'J1 {name} has no ground connection')
-        fork = parts[node]
-        result[name] = {}
-        for layer, z, direction in ((pcbnew.F_Cu,bounds.zmax,1), (pcbnew.B_Cu,bounds.zmin,-1)):
-            # These two actual KiCad lands are continuous rectangles with filled/capped vias.
-            poly = pad.GetEffectivePolygon(layer)
-            if poly.OutlineCount()!=1 or poly.HoleCount(0):
-                raise ValueError(f'Unexpected copper shape for J1 {name}')
-            chain = poly.COutline(0)
-            xy = [design.pcb_to_case(pcbnew.ToMM(p.x),pcbnew.ToMM(p.y))
-                  for p in (chain.CPoint(i) for i in range(chain.PointCount()))]
-            wire = cq.Workplane('XY',origin=(0,0,z)).polyline(xy).close().val()
-            copper = cq.Face.makeFromWires(wire)
-            # Cross-section 50 micrometres above/below the copper: measured overlap
-            # is a land-coverage witness, not a prediction of the solder fillet area.
-            plane = copper.translate((0,0,direction*.05))
-            common = fork.intersect(plane)
-            result[name][board.GetLayerName(layer)] = {
-                'minimum_fork_to_land_mm': round(fork.distance(copper),6),
-                'fork_section_on_land_at_050_mm2': round(sum(f.Area() for f in common.Faces()),6)}
+def rear_wall_sections(case):
+    u = design.USB
+    result = []
+    for y in (u.inner_y+.02, u.shroud_y-.02, u.guide_end_y-.02,
+              u.guide_end_y+.02, (u.outer_y+u.guide_end_y)/2, u.outer_y-.02):
+        line = cq.Edge.makeLine((u.x,y,-1),(u.x,y,design.STOCK_TOP+1))
+        lower, upper = sorted((e.BoundingBox() for e in case.intersect(line).Edges()),
+                              key=lambda b:b.zmin)
+        require(near(lower.zmin,0.) and near(upper.zmax,design.STOCK_TOP),
+                f'Rear wall interrupted at Y={y}')
+        result.append({'y_mm':round(y,5),'lower_ligament_mm':round(lower.zlen,5),
+                       'upper_ligament_mm':round(upper.zlen,5)})
     return result
+
+
+def shield_stakes(board_path, pcb, parts):
+    """Match the four as-supplied steel stakes to plated holes in the actual STEP."""
+    u = design.USB
+    board = pcbnew.LoadBoard(str(board_path))
+    fp = board.FindFootprintByReference('J1')
+    pads = [p for p in fp.Pads() if p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]
+    stakes = {n:s for n,s in parts.items() if n.startswith(('J1_front_','J1_fork_'))}
+    require(len(stakes)==len(pads)==4 and all(p.GetNetname()=='GND' for p in pads),
+            'The two forward and two rear shield stakes must be present and grounded')
+    bounds = pcb.BoundingBox()
+    layer = bounds.zmax-.18
+    core, = section_at(pcb,layer).Faces()
+    candidates = [w for w in core.innerWires()
+                  if abs(w.BoundingBox().center.x-u.x)<6.5
+                  and u.outer_y-10<w.BoundingBox().center.y<u.outer_y-2]
+    results = {}
+    for name,stake in stakes.items():
+        section = section_at(stake,layer)
+        require(bool(section.Faces()),f'{name} stops above the inspection plane')
+        loc=section.BoundingBox().center
+        def order(point):
+            return (point.x-loc.x)**2+(point.y-loc.y)**2
+        wire=min(candidates,key=lambda w:order(w.BoundingBox().center))
+        candidates.remove(wire)
+        opening=cq.Face.makeFromWires(wire)
+        require(sum(max(0.,f.cut(opening).Area()) for f in section.Faces())<1e-6,
+                f'{name} exits the actual plated slot')
+        # Match a single plated pad to each of the four straight vendor stakes.
+        matched=[]
+        for pad in pads:
+            pos=pad.GetPosition()
+            x,y=design.pcb_to_case(pcbnew.ToMM(pos.x),pcbnew.ToMM(pos.y))
+            if opening.distance(cq.Vertex.makeVertex(x,y,layer))<1e-5:
+                matched.append(pad.GetNumber())
+        require(len(matched)==1,f'{name} hole must be one J1 plated GND drill')
+        gap=wire.distance(section)
+        overlap=volume(stake.intersect(pcb))
+        require(gap>1e-5 and overlap<1e-6,f'{name} contacts laminate or misses the plated hole')
+        b=wire.BoundingBox()
+        pad, = (p for p in pads if p.GetNumber()==matched[0])
+        require(near(pcbnew.ToMM(pad.GetDrillSize().x), b.xlen) and near(pcbnew.ToMM(pad.GetDrillSize().y), b.ylen), f'{name} STEP differs from the KiCad plated slot')
+        expected = (.70, 1.65) if name.startswith('J1_front_') else (.65, .90)
+        require(near(b.xlen, expected[0]) and near(b.ylen, expected[1]), f'{name} is not the released project slot {expected}')
+        results[name]={'pad':sorted(set(matched)),'actual_slot_width_length_mm':[round(b.xlen,5),round(b.ylen,5)],'metal_center_xy_mm':[round(loc.x,5),round(loc.y,5)],
+                       'hole_bounds_xy_mm':[round(b.xmin,5),round(b.xmax,5),round(b.ymin,5),round(b.ymax,5)],
+                       'section_to_plated_wall_mm':round(gap,6),
+                       'insertion_from_front_copper_mm':round(bounds.zmax-stake.BoundingBox().zmin,5),
+                       'toe_from_back_copper_mm':round(stake.BoundingBox().zmin-bounds.zmin,5),
+                       'metal_in_fr4_mm3':round(overlap,8)}
+    require(len({tuple(r['pad']) for r in results.values()}) == 4, 'The four stakes must land in distinct slots')
+    return results

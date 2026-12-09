@@ -12,7 +12,7 @@ import cadquery as cq
 
 import hardware_design as design
 from .model.base import build_base
-from .model.upper import build_upper
+from .model.upper import CLAMP_BORE, CLAMP_DIAMETER, PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z, build_upper
 
 
 def sha(path):
@@ -28,7 +28,10 @@ def nominal_dimensions():
     return {
         "units": "mm",
         "record_type": "Design dimensions. STEP metrology and physical first-article inspection are separate records.",
-        "drawing_datums": {"case_bottom_z": 0, "pcb_bottom_z": design.PCB_SEAT_Z,
+        "drawing_datums": {"case_bottom_z": 0, "base_floor_z": design.BASE_TOP,
+                           "pcb_bottom_z": design.PCB_SEAT_Z, "pcb_top_z": design.BOARD_TOP_Z,
+                           "base_recess_z": design.BASE_RECESS_Z,
+                           "pcb_back_to_floor_mm": round(design.PCB_SEAT_Z - design.BASE_TOP, 4),
                            "board_room_ceiling_z": design.PCB_POCKET_Z, "clip_bearing_z": design.CLIP_SEAT_Z,
                            "plate_top_z": design.STOCK_TOP},
         "switch_count": sum(1 for _ in design.key_sites()), "switch": asdict(design.SWITCH),
@@ -37,14 +40,34 @@ def nominal_dimensions():
         "controller_pocket": {**asdict(pocket), "bounds_xmin_xmax_ymin_ymax": pocket.bounds(),
                               "start_z": design.PCB_POCKET_Z},
         "indicator": asdict(design.INDICATOR),
-        "usb": asdict(design.USB), "screw_centres_xy": design.screw_sites(),
+        "base_clearance_pockets": {**asdict(design.BASE_RELIEFS),
+                                   "floor_z_mm": design.BASE_RELIEFS.floor_z,
+                                   "center_post_pockets": design.KEY_COUNT,
+                                   "solder_joint_pockets": design.KEY_COUNT * 2},
+        "usb": {**asdict(design.USB), "tongue_tip_y": design.USB.tongue_y,
+                "shroud_front_y": design.USB.shroud_y, "mating_stop_y": design.USB.stop_y,
+                "guide_end_y": design.USB.guide_end_y,
+                "effective_mating_length_mm": round(design.USB.outer_y-design.USB.stop_y, 4),
+                "shroud_length_in_receiver_mm": round(design.USB.shroud_y-design.USB.inner_y, 4)},
+        "screw_centres_xy": design.screw_sites(),
+        "screw_holes": {"thread": "M1.6 x 0.35-6H", "finished_full_thread_depth_mm": [2.55, 2.58],
+                        "upper_pad_outside_diameter_mm": CLAMP_DIAMETER,
+                        "upper_pad_clearance_bore_mm": CLAMP_BORE, "clamp_face_z_mm": design.BOARD_TOP_Z,
+                        "thread_entry_z_mm": design.PCB_POCKET_Z,
+                        "pilot_diameter_mm": PILOT_DIAMETER, "pilot_depth_mm": PILOT_DEPTH,
+                        "pilot_floor_z_mm": PILOT_FLOOR_Z,
+                        "remaining_roof_mm": round(design.STOCK_TOP - PILOT_FLOOR_Z, 4)},
     }
 
 
 def export_manifest(board, upper, base, products, section=None):
+    connector_models = Path(board).resolve().parent / "3D"
+    model = design.USB.step_filename
+    connector_sources = {model: sha(connector_models / model)}
     record = {"units": "mm", "pcb_sha256": sha(board), "upper_sha256": sha(upper),
               "base_sha256": sha(base), "purchasing_sha256": sha(design.ROOT / "FAB/sources/purchasing.csv"),
               "layout_svg_sha256": sha(design.FRONT_LAYOUT), "pin_map_sha256": sha(design.PIN_MAP),
+              "connector_source_sha256": connector_sources,
               "firmware_layout_sha256": sha(design.ROOT / "FIRMWARE/layout-reference.json"),
               "package_geometry": "Published supplier envelopes for all populated SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
               "published_files_sha256": {p.name: sha(p) for p in products}}
@@ -53,15 +76,17 @@ def export_manifest(board, upper, base, products, section=None):
     return record
 
 
-def generate_housing(stage):
+def generate_housing(stage, board=None):
     stp = stage / "STP"
     review = stage / "review"
     stp.mkdir()
     review.mkdir()
     upper = stp / "ATELIER65_UPPER.stp"
     base = stp / "ATELIER65_BASE.stp"
-    for method, path in ((build_upper, upper), (build_base, base)):
-        cq.exporters.export(method(), str(path), exportType="STEP")
+    if board is None:
+        board = design.ROOT / "PCB/Atelier65-F446-1k.kicad_pcb"
+    cq.exporters.export(build_upper(), str(upper), exportType="STEP")
+    cq.exporters.export(build_base(board), str(base), exportType="STEP")
 
     dimensions = nominal_dimensions()
     dimensions["source_sha256"] = {path.name: sha(path) for path in (upper, base)}
@@ -74,11 +99,18 @@ def generate_assembly(args, stage, upper, base):
 
     from .model.assembly import build_assembly
     from .keycaps import export_keycaps
+    from .model.insulation import export_films, film_stem
     purchasing = design.ROOT / "FAB/sources/purchasing.csv"
-    inputs = {path: sha(path) for path in (args.board, upper, base, purchasing, design.FRONT_LAYOUT,
-                                                design.PIN_MAP, design.ROOT / "FIRMWARE/layout-reference.json")}
+    models = args.board.resolve().parent / "3D"
+    native_inputs = (args.board, upper, base, purchasing, design.FRONT_LAYOUT, design.PIN_MAP,
+                     design.ROOT / "FIRMWARE/layout-reference.json",
+                     models / design.USB.step_filename)
+    inputs = {path: sha(path) for path in native_inputs}
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
-    products = [bare, populated, assembly, *export_keycaps(review)]
+    export_films(args.board, review)
+    film_products = [review / f"{film_stem(side)}.{extension}"
+                     for side in ("Top", "Bottom") for extension in ("step", "dxf")]
+    products = [bare, populated, assembly, *film_products, *export_keycaps(review)]
     if args.drawings:
         font_options = ["--font", str(args.font)] if args.font else []
         with TemporaryDirectory(dir=stage) as scratch:
@@ -111,6 +143,7 @@ def inspect_build(stage, board):
         ("MECHANICAL.keycaps", "--measure-only", "--output", review),
         ("MECHANICAL.verify_assembly", "--mechanical", stage, "--board", board),
         ("MECHANICAL.verify_usb", "--mechanical", stage, "--board", board),
+        ("MECHANICAL.inspection.usb_solder", "--board", board, "--output", review / "usb-solder-check.json"),
         ("MECHANICAL.inspection.board_deflection", "--board", board, "--upper", stage / "STP/ATELIER65_UPPER.stp",
          "--output", review / "board-deflection.json"),
     )
@@ -137,7 +170,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output) as scratch:
         stage = Path(scratch)
-        upper, base = generate_housing(stage)
+        upper, base = generate_housing(stage, args.board)
         if not args.housing_only:
             generate_assembly(args, stage, upper, base)
         if args.inspect:

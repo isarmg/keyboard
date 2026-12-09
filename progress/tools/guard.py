@@ -89,7 +89,7 @@ def check(d):
         all_=[r for r in smd if r[-1]==cat]
         surface[cat]=dict(nearest=all_[0],nearest_excluding_fixed_J1=next(r for r in all_ if r[2]!='J1'))
     counts = Counter(h['family'] for h in hs)
-    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle measured at its exposed lands on both board faces. Fixed receptacle shell is checked in mechanical CAD.',
+    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and four plated shell anchors. Mechanical CAD measures the shield.',
       'reference':'Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.',
       'surface_to_hole':surface,'switch_solder_lands':counts['leg'],'locators':counts['locator'],'mounts':counts['mount'],'usb_slots':counts['usb'],
       'led_to_own_resistor':profile([r[0] for r in pairs]),'led_resistor_by_key':pairs,
@@ -98,7 +98,7 @@ def check(d):
       'per_hole':hrows,'connected_own_pad_departure_items':len(intrinsic),'same_net_unrelated_in_clearance':stray,
       'zone_setback_by_fill_and_hole_type':zone_min,'zone_to_drill_wall':zone_j,
       'routing_setback_per_hole':{c:{k:profile([r[k] for r in hrows if r['family']==c and r[k]<999]) for k in ('copper_edge_to_ring_or_bore_mm','copper_edge_to_bore_mm')} for c in allowed},
-      'limits':{'component_to_switch_ring':2.10,'each_LED_to_own_resistor':5.00,'foreign_copper_to_switch_ring':1.78,'routing_to_locator':1.75,'routing_to_mount':2.50,'foreign_routing_to_USB_slot_wall':1.0},
+      'limits':{'component_to_switch_ring':2.10,'each_LED_to_own_resistor':5.00,'foreign_copper_to_switch_ring':1.78,'routing_to_locator':1.75,'routing_to_mount':2.50,'foreign_routing_to_USB_shell_pad':1.0},
     }
     errors=[]
     if surface['leg']['nearest'][0]<2.1:errors.append('SMT/switch ring')

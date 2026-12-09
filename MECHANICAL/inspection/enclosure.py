@@ -3,7 +3,7 @@ import math
 
 import cadquery as cq
 
-from hardware_design import BASE_TOP, BOARD_THICKNESS, PCB_POCKET_Z, PCB_SEAT_Z, STOCK_TOP, USB, pcb_to_case, screw_sites
+from hardware_design import BASE_RECESS_Z, BASE_TOP, BOARD_THICKNESS, CONTROLLER, PCB_POCKET_Z, PCB_SEAT_Z, STOCK_TOP, USB, pcb_to_case, screw_sites
 from MECHANICAL.model import base as base_spec
 from MECHANICAL.model import upper as upper_spec
 from .geometry import circular_edges, contains, face_adjacency, near, require, rounded_rectangle, vertical_cylinder, volume
@@ -21,28 +21,29 @@ def outside_corner_walls(faces, adjacency, installed_board):
             arc, = cylinders[cx, cy]
             bounds = arc.BoundingBox()
             height = bounds.zlen
-            require(near(bounds.zmin, BASE_TOP) and near(bounds.zmax, STOCK_TOP)
+            require(near(bounds.zmin, BASE_RECESS_Z) and near(bounds.zmax, STOCK_TOP)
                     and near(arc.Area(), math.pi * height / 2), f'{end} {side} wall round must span the full height')
             walls = {}
             intervals = {'x': [], 'y': []}
             for edge in (e for e in arc.Edges() if e.geomType() == 'LINE'):
                 span = edge.BoundingBox()
                 require(near(span.zlen, edge.Length()), f'{end} {side} round boundary is not vertical')
-                plane, = [f for f in adjacency[edge] if f.geomType() == 'PLANE']
-                b = plane.BoundingBox()
+                neighbour, = [f for f in adjacency[edge] if not f.isSame(arc)]
                 point = edge.Center()
-                require(near(arc.normalAt(point).dot(plane.normalAt(point)), 1), f'{end} {side} tangent continuity')
-                if near(b.xlen, 0) and near(abs(b.xmin - cx), 1):
-                    axis, offset = 'x', b.xmin
-                elif near(b.ylen, 0) and near(abs(b.ymin - cy), 1):
-                    axis, offset = 'y', b.ymin
+                normal = neighbour.normalAt(point)
+                require(near(arc.normalAt(point).dot(normal),1),
+                        f'{end} {side} wall-to-rear-shelf tangency')
+                if near(abs(normal.x),1) and near(abs(point.x-cx),1):
+                    axis, offset = 'x', point.x
+                elif near(abs(normal.y),1) and near(abs(point.y-cy),1):
+                    axis, offset = 'y', point.y
                 else:
-                    raise ValueError(f'{end} {side} round has an unexpected adjacent plane')
+                    raise ValueError(f'{end} {side} unexpected corner tangent at {point}')
                 require(near(walls.setdefault(axis, round(offset, 5)), offset), f'{end} {side} wall changes plane')
                 intervals[axis].append((span.zmin, span.zmax))
             for axis, segments in intervals.items():
                 # A STEP exporter may split a straight boundary at the PCB pocket ceiling.
-                cursor = BASE_TOP
+                cursor = BASE_RECESS_Z
                 for z0, z1 in sorted(segments):
                     require(near(z0, cursor), f'{end} {side} {axis} wall has a discontinuity at Z={cursor}')
                     cursor = z1
@@ -60,19 +61,19 @@ def straight_sidewalls(upper, installed_board):
     sites = [('SW66', 266.10, 9.), ('SW43', 4.90, 28.), ('SW29', 4.90, 47.),
              ('SW15', 4.90, 66.), ('SW1', 4.90, 85.)]
     result = []
-    height = PCB_POCKET_Z - BASE_TOP
+    height = PCB_POCKET_Z - BASE_RECESS_Z
     for ref, x, y in sites:
         normal = 1 if ref == 'SW66' else -1
         for direction in (1, -1):
             start = min(x, x + direction * normal * .30)
-            gauge = cq.Solid.makeBox(.30, 5.60, height, (start, y, BASE_TOP))
+            gauge = cq.Solid.makeBox(.30, 5.60, height, (start, y, BASE_RECESS_Z))
             target_volume = gauge.Volume() if direction > 0 else 0
             require(near(volume(upper.intersect(gauge)), target_volume), f'Irregular wall beside {ref}')
-        wall = cq.Workplane('YZ', origin=(x, y + 2.80, BASE_TOP + height / 2)).rect(5.60, height).val()
+        wall = cq.Workplane('YZ', origin=(x, y + 2.80, BASE_RECESS_Z + height / 2)).rect(5.60, height).val()
         clearance = cq.Face.makeFromWires(wall).distance(installed_board)
         require(clearance > 0, f'Sidewall beside {ref} touches the installed PCB')
         result.append({'switch': ref, 'wall_x_mm': x, 'y_interval_mm': [y, y + 5.60],
-                       'z_interval_mm': [BASE_TOP, PCB_POCKET_Z], 'wall_to_installed_pcb_mm': round(clearance, 5)})
+                       'z_interval_mm': [BASE_RECESS_Z, PCB_POCKET_Z], 'wall_to_installed_pcb_mm': round(clearance, 5)})
     return result
 
 
@@ -98,20 +99,45 @@ def walls(upper, base, installed_board, upper_faces):
     upper_junctions = vertical_wall_junctions(adjacent)
     base_junctions = vertical_wall_junctions(face_adjacency(base.Faces()))
     require(not base_junctions, f'Unsupported sharp base corners: {base_junctions}')
-    require(len(upper_junctions) == 4 and sum(near(j['xy_mm'][1], USB.outer_y) for j in upper_junctions) == 2,
-            f'Expected four rim junctions at the transverse USB opening: {upper_junctions}')
-    half_flat = USB.opening_height / 2 - USB.opening_radius
+    # Orthogonal intersections are intentional only at the USB passage rims;
+    # the housing corners and all switch lugs must keep their tangent rounds.
     for j in upper_junctions:
         x, y = j['xy_mm']
-        require(near(abs(x - USB.x), USB.opening_width / 2) and USB.inner_y - .01 <= y <= USB.outer_y + .01
-                and all(near(z, USB.center_z + sign * half_flat) for z, sign in zip(j['z_mm'], (-1, 1))),
-                f'Unexpected vertical corner: {j}')
+        require(abs(x-USB.x) <= USB.receiver_width/2+.01
+                and USB.inner_y-1.01 <= y <= USB.outer_y+.01,
+                f'Unexpected vertical corner outside the USB passage: {j}')
+    for side in (-1,1):
+        require(any(near(j['xy_mm'][1],USB.outer_y)
+                    and near(j['xy_mm'][0],USB.x+side*USB.opening_width/2)
+                    for j in upper_junctions), 'Missing outer plug-guide rim')
     return {
         'outside_corner_inner_walls': outside_corner_walls(upper_faces, adjacent, installed_board),
         'straight_sidewalls_at_former_led_slots': straight_sidewalls(upper, installed_board),
         'vertical_wall_audit': {'minimum_reported_angle_deg': .10, 'base': base_junctions,
                                 'upper_transverse_usb_opening_rims': upper_junctions},
     }
+
+
+def base_closure_gap(upper, base):
+    """Bound perimeter closure for a thin board and machining limits at both seats."""
+    # The thickest bottom plate and shallowest rebate consume another 0.06 mm
+    # beyond the 0.11 mm maximum upward float from the board and both bosses.
+    max_float = .05 + .03 + .03
+    max_rise = max_float + .03 + .03
+    exterior = max((face for face in base.Faces() if near(face.BoundingBox().zmin, 0.)
+                    and near(face.BoundingBox().zmax, 0.)), key=lambda face: face.Area())
+    # Fill the holes in this axial sweep. Bosses lie entirely inside this
+    # projected rim outline; their two functional faces are inspected separately.
+    swept = cq.Solid.extrudeLinear(exterior.outerWire(), [], (0,0,BASE_TOP + max_rise))
+    gap = swept.distance(upper)
+    require(volume(swept.intersect(upper)) < 1e-6 and gap >= .03-2e-5,
+            f'Base perimeter prematurely stops the clamp stroke, gap {gap} mm')
+    return {'nominal_vertical_float_mm':round(BASE_RECESS_Z-BASE_TOP,6),
+            'minimum_rim_gap_with_full_float_and_height_tolerances_mm':round(gap,6),
+            'nominal_radial_gap_at_rear_mm':round(USB.inner_y-USB.base_edge_y,6),
+            'allowable_float_due_to_board_and_seats_mm':[-round(max_float,6),round(max_float,6)],
+            'swept_plate_rise_including_both_surface_tolerances_mm':round(max_rise,6),
+            'finished_flush_acceptance_mm':[-.03,.03]}
 
 
 def screw_axes(upper, base, board_rings):
@@ -161,8 +187,9 @@ def rear_profile(upper, base, upper_faces):
     require(near(back, USB.base_edge_y), 'Base rear edge position')
     for dx in (-15., -USB.opening_width / 2, 0., USB.opening_width / 2, 15.):
         x = USB.x + dx
-        require(deck(x, back - .01, BASE_TOP / 2) and not deck(x, back + .01, BASE_TOP / 2)
-                and deck(x, back - 3., BASE_TOP - .01) and not deck(x, back - 3., BASE_TOP + .01),
+        floor = USB.bottom_pocket_floor_z if abs(dx) < 5 else BASE_TOP
+        require(deck(x, back - .01, floor / 2) and not deck(x, back + .01, floor / 2)
+                and deck(x, back - 3., floor - .01) and not deck(x, back - 3., floor + .01),
                 'Base floor and rear edge at the port')
     lips = []
     for face in upper_faces:
@@ -185,12 +212,22 @@ def rear_profile(upper, base, upper_faces):
                     x = USB.x + sx * (rx + radius * math.cos(theta))
                     z = USB.center_z + sz * (rz + radius * math.sin(theta))
                     require(wall(x, y, z) == (offset > 0), f'USB wall profile at {(x, y, z)}')
-    for dx in (-1.50, 0., 1.50):
-        for z in (5.55, 5.80, 5.95):
-            require(not wall(USB.x + dx, USB.inner_y - .01, z) and wall(USB.x + dx, USB.inner_y + .01, z),
-                    'Inner wall above USB port must be flush with its neighbours')
+    # The thicker lower rear wall remains below the board. The central cap
+    # bears on the top of the asymmetric shutter while the adjacent switch
+    # apertures retain their own complete cutouts.
+    port_floor = USB.receiver_center_z - USB.receiver_height/2
+    port_roof = max(CONTROLLER.ceiling_z, USB.receiver_center_z + USB.receiver_height/2)
+    for y in (USB.inner_y+.02, USB.shroud_y-.02, USB.guide_end_y-.02):
+        for dx in (-1.,0.,1.):
+            require(wall(USB.x+dx,y,port_floor-.01) and not wall(USB.x+dx,y,port_floor+.01)
+                    and wall(USB.x+dx,y,port_roof+.01) and not wall(USB.x+dx,y,port_roof-.01),
+                    f'Missing upper/lower socket bearing at Y={y}')
     return {'width_mm': dims[0], 'height_mm': dims[1], 'corner_r_mm': arcs,
             'mouth_center_xyz_mm': [USB.x, USB.outer_y, USB.center_z],
-            'nominal_normal_clearance_to_shield_mm': round((dims[0] - USB.mouth_width) / 2, 5),
+            'plug_guide_depth_mm': USB.guide_depth,
+            'receiver_width_height_radius_mm':[USB.receiver_width,USB.receiver_height,USB.receiver_radius],
+            'receiver_center_z_mm':USB.receiver_center_z,
+            'receiver_inboard_y_mm':USB.inner_y,
+            'nominal_metal_capture_depth_mm':round(USB.shroud_y-USB.inner_y,5),
             'base_rear_edge_y_mm': round(back, 4), 'base_setback_from_outer_face_mm': round(USB.outer_y - back, 4),
-            'flat_deck_top_z_mm': BASE_TOP, 'inner_wall_above_connector_y_mm': USB.inner_y}
+            'flat_deck_top_z_mm': BASE_TOP, 'board_edge_clearance_wall_y_mm': USB.board_wall_y}

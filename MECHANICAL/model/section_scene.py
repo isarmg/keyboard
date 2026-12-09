@@ -86,6 +86,14 @@ materials={
         material("Clear amber guide","b1774d",.32,0,.3,grain=plastic),
         material("Amber guide section","9a693f",.41,grain=plastic),
     ),
+    "upper_film": (
+        material("Front electrical insulation film","b88526",.38),
+        material("Front film section","d4a43d",.43),
+    ),
+    "lower_film": (
+        material("Back electrical insulation film","3e8295",.38),
+        material("Back film section","64acbf",.43),
+    ),
     "pcb": (
         material("Sage solder mask","265646",.32,grain=laminate),
         material("Glass epoxy board edge","a99f6e",.54,grain=laminate),

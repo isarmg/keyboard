@@ -14,10 +14,21 @@ KEY_COUNT = 70
 CASE_Y_DATUM = 100.0
 BOARD_THICKNESS = 0.80
 BASE_TOP = 1.50
-PCB_SEAT_Z = 3.30
-PCB_POCKET_Z = 4.20
-CLIP_SEAT_Z = 6.50
-STOCK_TOP = 7.70
+BASE_RECESS_Z = 1.70
+STOCK_TOP = 7.30
+
+
+def below_plate(depth):
+    """Convert a switch-plate depth to its finished case Z datum, in mm."""
+    return round(STOCK_TOP - depth, 4)
+
+
+# The upper, board, straddle connector and switch stack register on the plate.
+# The 1.50 mm base and its exterior countersinks register on the outside bottom.
+PCB_SEAT_Z = below_plate(5.20)
+BOARD_TOP_Z = round(PCB_SEAT_Z + BOARD_THICKNESS, 4)
+PCB_POCKET_Z = below_plate(3.50)
+CLIP_SEAT_Z = below_plate(1.20)
 
 
 @dataclass(frozen=True)
@@ -37,27 +48,98 @@ class SwitchInterface:
 
 
 @dataclass(frozen=True)
+class BaseReliefs:
+    depth: float = .45
+    floor_radius: float = .20
+    post_diameter: float = 6.50
+    solder_diameter: float = 3.40
+    finished_solder_height: float = .50
+    film_thickness: float = .10
+    board_deflection: float = .20
+    board_thickness_error: float = .05
+    seat_error: float = .03
+    floor_machining_error: float = .03
+    installed_base_flush_error: float = .03
+
+    @property
+    def floor_z(self):
+        return round(BASE_TOP - self.depth, 4)
+
+
+BASE_RELIEFS = BaseReliefs()
+
+
+@dataclass(frozen=True)
 class USBInterface:
-    mpn: str = "HK-TYCF-J7C-0165B"
+    mpn: str = "TCR31-16121602-01"
+    step_filename: str = "KRCONN-TCR31-16121602-01.step"
+    manufacturer_source: str = "KRCONN TCR31-16121602-01, Rev. B, section A-A and recommended PCB layout"
     x: float = 135.50
     outer_y: float = 98.50
-    inner_y: float = 95.10
-    center_z: float = 3.70
-    opening_width: float = 9.26
-    opening_height: float = 3.46
-    # Incoming 9.01 x 3.21 R1.40 maximum shell plus 0.125 normal clearance.
-    # Round 1.525 down to the drawing resolution while retaining the four flat limits.
-    opening_radius: float = 1.52
-    mouth_width: float = 8.96
-    side_clearance: float = 0.50
-    root_clearance: float = 0.30
-    slot_root_y: float = 89.60
+    mount_standoff: float = 0.0
+    center_z: float = BOARD_TOP_Z
+    tongue_setback: float = 1.75
+    tongue_to_shroud: float = 2.45
+    tongue_to_stop: float = 4.45
+    opening_width: float = 8.38
+    opening_height: float = 2.58
+    opening_radius: float = 1.00
+    guide_depth: float = 3.40
+    receiver_width: float = 9.92
+    receiver_height: float = 4.30
+    receiver_radius: float = 1.10
+    receiver_center_z: float = round(BOARD_TOP_Z + .11, 4)
+    shell_gauge_center_z: float = round(BOARD_TOP_Z + .15, 4)
+    machined_profile_tolerance: float = .03
+    gauge_source: str = "Project maximum barrel gauge. Measured installed roof-to-switch clearance is qualified independently."
+    maximum_shell_width: float = 9.72
+    maximum_shell_height: float = 3.64
+    minimum_gauge_radius: float = 1.12
+    nominal_shell_width: float = 9.54
+    nominal_shell_height: float = 3.46
+    mouth_width: float = 8.94
+    side_clearance: float = .50
+    root_clearance: float = .30
+    root_shoulder_clearance: float = .15
+    slot_root_y: float = 90.10
+    neck_radius: float = .30
     board_edge_y: float = 94.80
-    base_edge_y: float = 96.40
+    inner_y: float = 93.75
+    board_wall_y: float = 95.10
+    base_edge_y: float = 93.65
+    rear_shelf_z: float = 1.57
+    bottom_pocket_floor_z: float = .85
+    bottom_pocket_plan_radius: float = .45
+    bottom_pocket_floor_radius: float = .20
+    minimum_paired_switch_gap: float = .27
+    paired_measurement_uncertainty: float = .02
+
+    @property
+    def bottom_pocket(self):
+        """X is relative to the port axis; Y is in the assembly frame."""
+        half = ((5.60,88.35), (5.60,89.30), (7.30,91.50), (7.30,94.85))
+        return tuple((self.x+x,y) for x,y in half) + tuple((self.x-x,y) for x,y in reversed(half))
+
+    @property
+    def guide_end_y(self):
+        return round(self.outer_y - self.guide_depth, 4)
+
+    @property
+    def tongue_y(self):
+        return round(self.outer_y - self.tongue_setback, 4)
+
+    @property
+    def shroud_y(self):
+        return round(self.tongue_y - self.tongue_to_shroud, 4)
+
+    @property
+    def stop_y(self):
+        return round(self.tongue_y - self.tongue_to_stop, 4)
 
     @property
     def slot_width(self):
-        return self.mouth_width + 2 * self.side_clearance
+        return round(self.mouth_width + 2 * self.side_clearance, 4)
+
 
 
 @dataclass(frozen=True)
@@ -66,14 +148,19 @@ class IndicatorInterface:
     y: float = 59.50
     bore_diameter: float = 2.00
     counterbore_diameter: float = 2.60
-    ceiling_z: float = 5.50
+    ceiling_z: float = below_plate(2.20)
 
 
 @dataclass(frozen=True)
 class ControllerPocket:
     switches: tuple = ("SW7", "SW8", "SW21", "SW22")
     radius: float = 5.00
-    ceiling_z: float = 6.00
+    ceiling_z: float = below_plate(1.55)
+
+    @property
+    def inspection_z(self):
+        """Cut below the pocket roof and above the adjoining rear USB opening."""
+        return round((self.ceiling_z + max(PCB_POCKET_Z, USB.center_z + USB.opening_height / 2)) / 2, 4)
 
     def bounds(self, pin_map=PIN_MAP):
         """Outer tangent planes of the four switch openings, in assembly XY."""

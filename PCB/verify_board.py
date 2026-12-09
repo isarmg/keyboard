@@ -56,13 +56,13 @@ def has_straight_edge(edges, axis, fixed, first, last):
     """A straight edge may be split into any number of abutting KiCad segments."""
     intervals = []
     for (kind, a, b, _), count in edges.items():
-        if kind == k.SHAPE_T_SEGMENT and a[axis] == b[axis] == k.FromMM(fixed):
+        if kind == k.SHAPE_T_SEGMENT and a[axis] == b[axis] == round(fixed * 1_000_000):
             intervals.append(sorted((a[1-axis], b[1-axis])))
-    end = k.FromMM(first)
+    end = round(first * 1_000_000)
     for low, high in sorted(intervals):
-        if low <= end <= high:
+        if low <= end + 3 and high >= end:
             end = high
-    return end >= k.FromMM(last)
+    return end >= round(last * 1_000_000) - 3
 
 
 def profile(board):
@@ -80,23 +80,32 @@ def profile(board):
     # The case/PCB XY reflection is its own inverse.
     _, rear = design.pcb_to_case(usb.x, usb.slot_root_y)
     _, edge = design.pcb_to_case(usb.x, usb.board_edge_y)
-    radius = .50
+    radius = .30
+    shoulder = rear - .15
+    # A wider shoulder beside each rear shell foot preserves annular copper.
+    # The centre extends another 0.15 mm up to the single SMT row.
     for x in (5.20, 265.80):
         check(has_straight_edge(edges, 0, x, 8.20, 91.40), "Side rail differs from the case")
     for y, lo, hi in ((edge, 8.32, left), (edge, right, 262.68), (94.40, 8.32, 262.68)):
         check(has_straight_edge(edges, 1, y, lo, hi), "Front or rear perimeter rail differs")
     for x in (left, right):
-        check(has_straight_edge(edges, 0, x, edge, rear-radius), "USB slot sidewall differs")
-    check(has_straight_edge(edges, 1, rear, left+radius, right-radius), "USB slot root differs")
-    corners = [shape for shape in edges if shape[0] == k.SHAPE_T_ARC]
-    inset = radius * (1 - math.sqrt(.5))
-    for x, sign in ((left, 1), (right, -1)):
-        ends = sorted((mm_point(x, rear-radius), mm_point(x+sign*radius, rear)))
-        mid = mm_point(x+sign*inset, rear-inset)
-        check(any([a,b] == ends and math.dist(m, mid) <= 3 for _,a,b,m in corners),
-              "USB slot needs two tangent R0.50 corners")
+        check(has_straight_edge(edges, 0, x, edge, shoulder-radius), "USB slot sidewall differs")
+    check(has_straight_edge(edges, 1, rear, left+1.14, right-1.14), "USB central slot root differs")
+    for x, direction in ((left, 1), (right, -1)):
+        a, b = sorted((x+direction*radius, x+direction*.99))
+        check(has_straight_edge(edges, 1, shoulder, a, b), "USB shell-foot shoulder differs")
+        ends = sorted((mm_point(x+direction*.99, shoulder), mm_point(x+direction*1.14, rear)))
+        check(any(kind == k.SHAPE_T_SEGMENT and [first, last] == ends
+                  for kind, first, last, _ in edges), "USB slot is missing its corner transition")
+        ends = sorted((mm_point(x, shoulder-radius), mm_point(x+direction*radius, shoulder)))
+        inset = radius * (1 - math.sqrt(.5))
+        mid = mm_point(x+direction*inset, shoulder-inset)
+        check(any(kind == k.SHAPE_T_ARC and [first, last] == ends and math.dist(m, mid) <= 3
+                  for kind, first, last, m in edges), "USB shoulder needs a tangent R0.30 corner")
     return {"bounds_mm": [5.20, 5.20, 265.80, 94.40], "stabilizer_slots": 0, "slot_width_mm": usb.slot_width,
-            "slot_root_y_pcb_mm": rear, "slot_corner_radius_mm": radius}
+            "slot_root_y_pcb_mm": round(rear, 6), "slot_shoulder_y_pcb_mm": round(shoulder, 6),
+            "slot_shoulder_corner_radius_mm": radius}
+
 
 
 def pads_of(footprint):
@@ -198,25 +207,32 @@ def check_port(footprint, parts):
     mouth = mm_point(*design.pcb_to_case(usb.x, usb.outer_y))
     check(xy(footprint.GetPosition()) == mouth and footprint.GetOrientationDegrees() == 0,
           "Wrong USB mating-face datum")
-    shared = {
-        "A12_B1": (-2.73, "GND"), "A9_B4": (-1.82, "VBUS"), "A6_B6": (0., "PORT_DP"),
-        "A4_B9": (1.82, "VBUS"), "A1_B12": (2.73, "GND"), "SH1": (-4.33, "GND"), "SH2": (4.33, "GND"),
-    }
-    single = {"A7": (-.91, k.F_Cu, "PORT_DN"), "A5": (.91, k.F_Cu, "CC1"),
-              "B5": (-.91, k.B_Cu, "CC2"), "B7": (.91, k.B_Cu, "PORT_DN")}
+    # C-DWG-TCR31-01 Rev B, component side, rotated through 180 degrees so
+    # the mouth faces the rear of the keyboard (negative board Y).
+    order = ("A12_B1", "A9_B4", "B5", "B6", "B7", "B8",
+             "A8", "A7", "A6", "A5", "A4_B9", "A1_B12")
+    offsets = (-3.20, -2.40, -1.75, -1.25, -.75, -.25,
+                .25, .75, 1.25, 1.75, 2.40, 3.20)
+    nets = ("GND", "VBUS", "CC2", "PORT_DP", "PORT_DN", no_connect_name("J1", "B8", "SBU2"),
+            no_connect_name("J1", "A8", "SBU1"), "PORT_DN", "PORT_DP", "CC1", "VBUS", "GND")
     contacts = pads_of(footprint)
-    check(contacts.keys() == shared.keys() | single.keys(), "USB contact count or names differ")
-    for pin, (offset, net) in shared.items():
+    anchors = {"SH1": (-4.32, 10.45, .65, .90), "SH2": (4.32, 10.45, .65, .90),
+               "SH3": (-5.82, 6.84, .70, 1.65), "SH4": (5.82, 6.84, .70, 1.65)}
+    check(set(contacts) == set(order) | anchors.keys(), "Wrong KRCONN contact or anchor count")
+    for pin, offset, net in zip(order, offsets, nets, strict=True):
         pad = contacts[pin]
-        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x+offset, 11.45)
-              and xy(pad.GetDrillSize()) == mm_point(.20, .20)
-              and pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.B_Cu), f"Shared USB land {pin} differs")
-    for pin, (offset, layer, net) in single.items():
+        width = .60 if "_" in pin else .30
+        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x + offset, 10.375)
+              and xy(pad.GetSize()) == mm_point(width, .95) and pad.GetAttribute() == k.PAD_ATTRIB_SMD
+              and pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.F_Paste) and not pad.IsOnLayer(k.B_Cu),
+              f"KRCONN electrical land {pin} differs from the recommended pattern")
+    for pin, (offset, y, width, length) in anchors.items():
         pad = contacts[pin]
-        other_side = k.B_Cu if layer == k.F_Cu else k.F_Cu
-        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x+offset, 11.59)
-              and xy(pad.GetDrillSize()) == (0, 0) and pad.IsOnLayer(layer) and not pad.IsOnLayer(other_side),
-              f"Single-sided USB land {pin} differs")
+        check(pad.GetNetname() == "GND" and xy(pad.GetPosition()) == mm_point(usb.x + offset, y)
+              and pad.GetAttribute() == k.PAD_ATTRIB_PTH and pad.GetDrillShape() == k.PAD_DRILL_SHAPE_OBLONG
+              and xy(pad.GetDrillSize()) == mm_point(width, length)
+              and all(pad.IsOnLayer(layer) for layer in LAYERS) and not pad.IsOnLayer(k.F_Paste),
+              f"KRCONN shell anchor {pin} differs from its grounded plated slot")
     for ref, cc in (("R1", "CC1"), ("R2", "CC2")):
         resistor = parts[ref]
         value = resistor.GetValue().lower().replace(" ", "").removesuffix("ω")
@@ -225,10 +241,10 @@ def check_port(footprint, parts):
     esd = pads_of(parts["U4"])
     for pin, net in {"6": "PORT_DP", "4": "PORT_DN", "1": "USB_DP", "3": "USB_DN", "2": "GND", "5": "VBUS"}.items():
         check(esd[pin].GetNetname() == net, f"USB ESD data mapping at U4 pin {pin} differs")
-    return {"mpn": footprint.GetValue(), "electrical_lands": 9, "metal_terminals": 14,
-            "rear_shell_mount_sites": 2, "slot_width_mm": usb.slot_width,
-            "nominal_each_side_mm": usb.side_clearance, "nominal_root_gap_mm": usb.root_clearance,
-            "filled_plated_interconnects_in_dual_face_lands": len(shared)}
+    return {"mpn": footprint.GetValue(), "electrical_lands": len(order), "metal_terminals": 16,
+            "rear_shell_mount_sites": 2, "front_shell_mount_sites": 2, "slot_width_mm": usb.slot_width,
+            "nominal_each_side_mm": usb.side_clearance, "nominal_root_gap_mm": usb.root_clearance}
+
 
 
 def direct_keys(footprints, by_net, pin_map_path, firmware_path):
@@ -391,7 +407,7 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
     isolated = {name: pads for name, pads in by_net.items() if name.startswith("unconnected-(")}
     routed = {t.GetNetname() for t in board.GetTracks()} | {
         z.GetNetname() for z in board.Zones() if not z.GetIsRuleArea()}
-    expected_nc = result["controller"]["unused_balls"] + 2  # U3 and U5 each have one NC.
+    expected_nc = result["controller"]["unused_balls"] + 4  # U3, U5 and both J1 sideband pins.
     check(len(isolated) == expected_nc and all(len(pads) == 1 for pads in isolated.values())
           and not isolated.keys() & routed, "No-connect pads must be isolated, named singletons")
     result["netlist"] = {"functional_nets": len(by_net) - len(isolated), "isolated_no_connect_pads": len(isolated)}

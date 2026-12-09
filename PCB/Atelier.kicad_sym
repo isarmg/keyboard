@@ -4348,7 +4348,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "USB2_Type_C"
+	(symbol "KRCONN_TCR31_16121602_01"
 		(pin_names
 			(offset 0.68)
 		)
@@ -4367,7 +4367,7 @@
 				)
 			)
 		)
-		(property "Value" "USB2_Type_C"
+		(property "Value" "KRCONN_TCR31_16121602_01"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4377,7 +4377,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Atelier:USB_C_KRCONN_TCR31_16121602_01"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4388,7 +4388,29 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55613534.html"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "MPN" "TCR31-16121602-01"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "LCSC" "C55613534"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4410,10 +4432,10 @@
 				)
 			)
 		)
-		(symbol "USB2_Type_C_0_1"
+		(symbol "KRCONN_TCR31_16121602_01_0_1"
 			(rectangle
-				(start -10.16 15.24)
-				(end 10.16 -15.24)
+				(start -11.43 20.32)
+				(end 11.43 -30.48)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -4423,9 +4445,9 @@
 				)
 			)
 		)
-		(symbol "USB2_Type_C_1_1"
+		(symbol "KRCONN_TCR31_16121602_01_1_1"
 			(pin passive line
-				(at -13.97 -7.62 0)
+				(at -15.24 -7.62 0)
 				(length 3.81)
 				(name "GND"
 					(effects
@@ -4443,7 +4465,7 @@
 				)
 			)
 			(pin passive line
-				(at -13.97 12.7 0)
+				(at -15.24 12.7 0)
 				(length 3.81)
 				(name "VBUS"
 					(effects
@@ -4461,7 +4483,7 @@
 				)
 			)
 			(pin passive line
-				(at -13.97 2.54 0)
+				(at -15.24 2.54 0)
 				(length 3.81)
 				(name "CC1"
 					(effects
@@ -4479,16 +4501,16 @@
 				)
 			)
 			(pin passive line
-				(at 13.97 10.16 180)
+				(at 15.24 17.78 180)
 				(length 3.81)
-				(name "D+"
+				(name "Dp1"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "A6_B6"
+				(number "A6"
 					(effects
 						(font
 							(size 0.92 0.92)
@@ -4497,9 +4519,9 @@
 				)
 			)
 			(pin passive line
-				(at 13.97 5.08 180)
+				(at 15.24 7.62 180)
 				(length 3.81)
-				(name "D−_(A)"
+				(name "Dn1"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -4515,7 +4537,25 @@
 				)
 			)
 			(pin passive line
-				(at -13.97 7.62 0)
+				(at 15.24 -2.54 180)
+				(length 3.81)
+				(name "SBU1"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "A8"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 7.62 0)
 				(length 3.81)
 				(name "VBUS"
 					(effects
@@ -4533,7 +4573,7 @@
 				)
 			)
 			(pin passive line
-				(at -13.97 -12.7 0)
+				(at -15.24 -12.7 0)
 				(length 3.81)
 				(name "GND"
 					(effects
@@ -4551,7 +4591,7 @@
 				)
 			)
 			(pin passive line
-				(at -13.97 -2.54 0)
+				(at -15.24 -2.54 0)
 				(length 3.81)
 				(name "CC2"
 					(effects
@@ -4569,9 +4609,27 @@
 				)
 			)
 			(pin passive line
-				(at 13.97 0 180)
+				(at 15.24 12.7 180)
 				(length 3.81)
-				(name "D−_(B)"
+				(name "Dp2"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "B6"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 2.54 180)
+				(length 3.81)
+				(name "Dn2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -4587,9 +4645,27 @@
 				)
 			)
 			(pin passive line
-				(at 13.97 -5.08 180)
+				(at 15.24 -7.62 180)
 				(length 3.81)
-				(name "Shield_L"
+				(name "SBU2"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "B8"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -12.7 180)
+				(length 3.81)
+				(name "Rear-L"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -4605,9 +4681,9 @@
 				)
 			)
 			(pin passive line
-				(at 13.97 -10.16 180)
+				(at 15.24 -17.78 180)
 				(length 3.81)
-				(name "Shield_R"
+				(name "Rear-R"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -4615,6 +4691,42 @@
 					)
 				)
 				(number "SH2"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -27.94 180)
+				(length 3.81)
+				(name "Front-R"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "SH4"
+					(effects
+						(font
+							(size 0.92 0.92)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -22.86 180)
+				(length 3.81)
+				(name "Front-L"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "SH3"
 					(effects
 						(font
 							(size 0.92 0.92)

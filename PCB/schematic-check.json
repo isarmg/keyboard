@@ -15,8 +15,8 @@
   ],
   "parity": {
     "components": 269,
-    "numbered_pins": 675,
-    "no_connect_pins": 37,
+    "numbered_pins": 680,
+    "no_connect_pins": 39,
     "connected_nets": 163,
     "test_points": [
       "TP1",
@@ -322,30 +322,124 @@
       "H8",
       "H9"
     ],
-    "component_and_pin_sha256": "9163792932a4fb6732c132fc2037ef09b7afa5be88bd8f6ddaa8d88da6d95694"
+    "usb_type_c": {
+      "receptacle": "TCR31-16121602-01",
+      "drawing": "https://datasheet.lcsc.com/datasheet/pdf/8beb4e0c92854d0ef9ced1bfba0c16bc.pdf",
+      "lcsc": "C55613534",
+      "contact_tails": 16,
+      "electrical_lands": 12,
+      "grounded_rear_plated_slots": [
+        "SH1",
+        "SH2"
+      ],
+      "grounded_front_plated_slots": [
+        "SH3",
+        "SH4"
+      ],
+      "project_finished_slot_mm": {
+        "rear": [
+          0.65,
+          0.9
+        ],
+        "front": [
+          0.7,
+          1.65
+        ]
+      },
+      "front_copper_lands_left_to_right": [
+        "A12_B1",
+        "A9_B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "A8",
+        "A7",
+        "A6",
+        "A5",
+        "A4_B9",
+        "A1_B12"
+      ],
+      "land_offsets_mm": [
+        -3.2,
+        -2.4,
+        -1.75,
+        -1.25,
+        -0.75,
+        -0.25,
+        0.25,
+        0.75,
+        1.25,
+        1.75,
+        2.4,
+        3.2
+      ],
+      "isolated_terminals": [
+        "A8",
+        "B8"
+      ],
+      "pins": {
+        "A1_B12": "GND",
+        "A4_B9": "VBUS",
+        "A5": "CC1",
+        "A6": "PORT_DP",
+        "A7": "PORT_DN",
+        "A8": null,
+        "B8": null,
+        "B7": "PORT_DN",
+        "B6": "PORT_DP",
+        "B5": "CC2",
+        "A9_B4": "VBUS",
+        "A12_B1": "GND",
+        "SH1": "GND",
+        "SH2": "GND",
+        "SH3": "GND",
+        "SH4": "GND"
+      },
+      "rd_ohms": {
+        "CC1": 5100,
+        "CC2": 5100
+      },
+      "esd": {
+        "part": "USBLC6-2P6",
+        "pins": {
+          "6": "PORT_DP",
+          "1": "USB_DP",
+          "4": "PORT_DN",
+          "3": "USB_DN",
+          "5": "VBUS",
+          "2": "GND"
+        }
+      },
+      "stm32_usb_fs_balls": {
+        "D+": "B12",
+        "D-": "C12"
+      }
+    },
+    "component_and_pin_sha256": "3f8f0d0234f7c4b0aef96b2497ee5300c3f4f34446724afd453a814210640495"
   },
   "pdf_pages": 4,
   "page_image_sha256_at_72dpi": [
-    "a801f6c84842e01220826ac6bcf1a130cc8c0e0f7a9eb2e7baa5f4f4245c0f9c",
+    "5898de365f984739fcf882ac9eb7f96831d85e8f1581a6476732ea41c4a6e197",
     "217ceb72bc50714b43f5dfd2916d436a4a5ff96736cf9d2a78e76707b4113dcb",
     "5c3b5d7b195fdcf8148953f83d10d29adb3106e5a65d2ed7ec8d1f2bd41f66b8",
     "87e0a3c98c6499d95f72c893c60031ae847436dc6b1de4f952d923f7776bb1bd"
   ],
-  "pdf_sha256": "b7cd8b2e60c220a486607f1470ec8e117f1aa5fdcaec1fbb94f7daa582910bd5",
+  "pdf_sha256": "05fb7e90de9f17eb4e5fc0110f247dce87415a1471dafe85ff599c3b4297b857",
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+    "Atelier65-F446-1k.kicad_pcb": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
     "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
-    "Atelier65-F446-1k.kicad_sch": "8011ef1277914995d04113e469d8a32219668f8b9b1f646e0ea8d657080ffbd4",
+    "Atelier65-F446-1k.kicad_sch": "1a8ef565f95cf9cc15af82e1e00442bbbe7f1e8cde11f247e482071a24c4776a",
     "controller.kicad_sch": "d6401631a04eb5af673786849aa6a9aed0085db6c0d4242215173d6fd612d9e6",
     "keys-01-34.kicad_sch": "746c93b7d88ea4f93523418b7b022096131a3c7814e24449b7572f377b7e2d05",
     "keys-35-70.kicad_sch": "11265e4aede92f14cee6a0c3000a7143fc116d7a274d8d17c82de1fd95328e56",
-    "Atelier.kicad_sym": "f8f6bed78812e08d3aa41d29606365754eed0d6c962943898b9ad673f305c190",
+    "Atelier.kicad_sym": "f237c6183c3af92a8bd09e6fb7233aaf892fd92749201debfceece7a3cb64a2d",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
     "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
     "Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
     "Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
     "Atelier.pretty/MountingHole_2.00mm_4mm_Seat.kicad_mod": "d5602ce2c3cfd2ae22a40506e4e1cd4576a5e70ec56c717ac8a43eace5ec5e6e",
     "Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered.kicad_mod": "9746c381b8619caecd6404d81ba49078e7da99c2229acedf92f0a2ec72ff1536",
-    "Atelier.pretty/USB_C_HK_J7C_0165B_Straddle.kicad_mod": "74e1e5dad63d30a75b38877392d12e1d685afede6f963e03f475526971541519"
+    "Atelier.pretty/USB_C_KRCONN_TCR31_16121602_01.kicad_mod": "ad273b7db5327a7311d11a8c6ccf572ab666d70d0de6d5dc9a190ed9673cb957"
   }
 }

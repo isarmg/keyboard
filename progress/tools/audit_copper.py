@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from shapely import make_valid, union_all
 from guard import check
 from measure import axis, poly
-from routing_metrics import compare, conductors, expansion_68_to_70
+from routing_metrics import compare, compare_receptacle, conductors, expansion_68_to_70
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
@@ -75,13 +75,16 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "progress")
     parser.add_argument("--routing-report", action="store_true",
                         help="Also compare native centerlines, vias, placements, pad nets and protected conductors")
-    parser.add_argument("--allow-68-to-70", action="store_true",
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--allow-68-to-70", action="store_true",
                         help="Require exactly the two documented added key channels against the final 68-key PCB")
+    scope.add_argument("--replace-receptacle", action="store_true",
+                       help="Compare a new J1 with the released 70-key straddle-mount PCB")
     args = parser.parse_args()
     if args.routing_report and not args.reference_board:
         parser.error("--routing-report requires --reference-board")
-    if args.allow_68_to_70 and not args.routing_report:
-        parser.error("--allow-68-to-70 requires --routing-report and --reference-board")
+    if (args.allow_68_to_70 or args.replace_receptacle) and not args.routing_report:
+        parser.error("Design-change comparisons require --routing-report and --reference-board")
     purchasing = ROOT / "FAB/sources/purchasing.csv"
     purchasing_hash = hashlib.sha256(purchasing.read_bytes()).hexdigest()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -96,6 +99,8 @@ def main():
             routing = compare(baseline, board)
             if args.allow_68_to_70:
                 routing["expected_68_to_70_change"] = expansion_68_to_70(baseline, board)
+            if args.replace_receptacle:
+                routing["receptacle_change"] = compare_receptacle(baseline, board)
             clocks = ("HSE_IN", "HSE_OUT")
             routing["oscillator_adjacent_ground_projection"] = {
                 "before": ground_projection(baseline, clocks), "after": ground_projection(board, clocks)}
@@ -121,11 +126,18 @@ def main():
     print("PCB", board["hash"], "clearance findings", len(clearance["failures"]))
     if args.routing_report:
         print("Unique centerline change (mm)", routing["board"]["unique_centerline_change_mm"])
-    netlist_ok = not args.routing_report or (routing["expected_68_to_70_change"]["matches_expected_change"]
-                 if args.allow_68_to_70 else routing["pad_netlist"]["same_pad_uuid_number_and_connectivity"])
-    return int(bool(clearance["failures"]) or (args.routing_report and
-               (not all(routing["protected_conductors_equal"].values()) or
-                not netlist_ok)))
+    if clearance["failures"] or not args.routing_report:
+        return int(bool(clearance["failures"]))
+    protected = routing["protected_conductors_equal"]
+    if args.replace_receptacle:
+        # compare_receptacle has already checked every other component and pin.
+        # Only the connector-to-ESD pair may change its protected conductor geometry.
+        return int(any(protected[net] for net in ("PORT_DP", "PORT_DN"))
+                   or not all(protected[net] for net in ("USB_DP", "USB_DN", "HSE_IN", "HSE_OUT")))
+    netlist_ok = (routing["expected_68_to_70_change"]["matches_expected_change"] if args.allow_68_to_70
+                  else routing["pad_netlist"]["same_pad_uuid_number_and_connectivity"])
+    return int(not all(protected.values()) or not netlist_ok)
+
 
 
 if __name__ == "__main__":

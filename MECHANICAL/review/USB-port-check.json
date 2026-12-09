@@ -1,372 +1,674 @@
 {
-  "finished_bore_sections": [
+  "status": "pass",
+  "socket_mpn": "TCR31-16121602-01",
+  "manufacturer_source": "KRCONN TCR31-16121602-01, Rev. B, section A-A and recommended PCB layout",
+  "received_part_modified": false,
+  "source_socket_sha256": "0db2de7bffcd07fe681493d4c7cfe3301ae5df9c76cba9e2015627aafdc6f521",
+  "matched_purchased_parts": [
+    "J1_contacts",
+    "J1_fork_left",
+    "J1_fork_right",
+    "J1_front_left",
+    "J1_front_right",
+    "J1_housing",
+    "J1_midplate",
+    "J1_outer_shell",
+    "J1_shell"
+  ],
+  "source_assembly_sha256": "943e4300943907455f5e8039136c46b21363bc6c44f62d845f8de2001c09c6e9",
+  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "housing_sha256": {
+    "ATELIER65_UPPER.stp": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
+    "ATELIER65_BASE.stp": "a28d018541940938bccc67037412644962377aabd85099a72e55e0af0a3bd940"
+  },
+  "system_entry_xyz_mm": [
+    135.5,
+    98.5,
+    2.9
+  ],
+  "tongue_tip_y_mm": 96.75,
+  "shroud_front_y_mm": 94.3,
+  "entry_to_tongue_mm": 1.75,
+  "entry_to_shroud_mm": 4.2,
+  "measured_model_stop_y_mm": 92.3,
+  "model_stop_basis": "KRCONN Rev. B section A-A dimensions 4.45 mm from tongue to internal stop. Verify fully mated effective depth from the housing entrance on first articles.",
+  "enclosure_capture_mm": 0.55,
+  "guide_sections": [
     {
-      "y_mm": 95.11,
+      "y_mm": 95.15,
       "width_height_mm": [
-        9.26,
-        3.46
+        8.38,
+        2.58
       ],
-      "corner_radii_mm": [
-        1.52,
-        1.52,
-        1.52,
-        1.52
+      "radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
       "y_mm": 96.8,
       "width_height_mm": [
-        9.26,
-        3.46
+        8.38,
+        2.58
       ],
-      "corner_radii_mm": [
-        1.52,
-        1.52,
-        1.52,
-        1.52
+      "radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     },
     {
-      "y_mm": 98.49,
+      "y_mm": 98.48,
       "width_height_mm": [
-        9.26,
-        3.46
+        8.38,
+        2.58
       ],
-      "corner_radii_mm": [
-        1.52,
-        1.52,
-        1.52,
-        1.52
+      "radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
       ]
     }
   ],
-  "rear_wall_centerline_sections": [
+  "wall_sections": [
     {
-      "y_mm": 95.75,
-      "lower_ligament_mm": 0.47,
-      "upper_ligament_mm": 2.27
+      "y_mm": 93.77,
+      "lower_ligament_mm": 0.86,
+      "upper_ligament_mm": 1.55
     },
     {
-      "y_mm": 97.45,
-      "lower_ligament_mm": 1.97,
-      "upper_ligament_mm": 2.27
-    }
-  ],
-  "shield_mounting_ears": {
-    "SH1": {
-      "F.Cu": {
-        "minimum_fork_to_land_mm": 0.01,
-        "fork_section_on_land_at_050_mm2": 0.285529
-      },
-      "B.Cu": {
-        "minimum_fork_to_land_mm": 0.01,
-        "fork_section_on_land_at_050_mm2": 0.285529
-      }
+      "y_mm": 94.28,
+      "lower_ligament_mm": 0.86,
+      "upper_ligament_mm": 1.55
     },
-    "SH2": {
-      "F.Cu": {
-        "minimum_fork_to_land_mm": 0.01,
-        "fork_section_on_land_at_050_mm2": 0.285529
-      },
-      "B.Cu": {
-        "minimum_fork_to_land_mm": 0.01,
-        "fork_section_on_land_at_050_mm2": 0.285529
-      }
+    {
+      "y_mm": 95.08,
+      "lower_ligament_mm": 0.86,
+      "upper_ligament_mm": 1.55
+    },
+    {
+      "y_mm": 95.12,
+      "lower_ligament_mm": 1.61,
+      "upper_ligament_mm": 3.11
+    },
+    {
+      "y_mm": 96.8,
+      "lower_ligament_mm": 1.61,
+      "upper_ligament_mm": 3.11
+    },
+    {
+      "y_mm": 98.48,
+      "lower_ligament_mm": 1.61,
+      "upper_ligament_mm": 3.11
     }
-  },
-  "units": "mm",
-  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-  "source_assembly_sha256": "4a8a79173a6f7ac1f78adaabf114085c317725433cb9f3229ba30214d98dc2aa",
-  "housing_sha256": {
-    "ATELIER65_UPPER.stp": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
-    "ATELIER65_BASE.stp": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f"
-  },
-  "socket_mpn": "HK-TYCF-J7C-0165B",
-  "gauge_source": "Hongkang drawing A0-06-002-A/0; drawing envelope plus modeled shell corner radii.",
-  "mouth_center_case_xyz": [
-    135.5,
-    98.5,
-    3.7
   ],
-  "rear_wall_y": 98.5,
-  "metal_mouth_to_wall_nominal": -0.0,
-  "assembled_flush_acceptance": [
-    -0.1,
-    0.1
-  ],
-  "nominal_shell_w_h": [
-    8.96,
-    3.16
-  ],
-  "rear_sidewall_through_opening_width_height": [
-    9.26,
-    3.46
-  ],
-  "four_profile_radii": [
-    1.52,
-    1.52,
-    1.52,
-    1.52
-  ],
-  "minimum_nominal_shell_to_upper_mm": 0.15,
-  "flat_base_rear_edge_y": 96.4,
-  "socket_shell_to_flat_base_minimum": 0.62,
-  "max_socket_envelope_to_nominal_flat_base_minimum": 0.595,
-  "pcb_slot_width": 9.96,
-  "pcb_slot_wall_x_mm": [
-    130.52,
-    140.48
-  ],
-  "pcb_root_y_mm": 89.6,
-  "pcb_to_body_root_gap": 0.3,
-  "left_right_pcb_to_shell_mm": [
-    0.5,
-    0.5
-  ],
-  "centered_each_side_at_min_slot_and_max_shell_width_mm": 0.45,
-  "max_socket_envelope_w_h_l": [
-    9.01,
-    3.21,
-    8.65
-  ],
-  "max_gauge_corner_radius_assumption_mm": 1.4,
-  "check_plug_shell_w_h_insertion": [
-    8.28,
-    2.43,
-    6.4
-  ],
-  "minimum_modeled_overmold_gap": 0.11,
-  "installation_motion": {
-    "fixture": "Linear interpolation in all three axes: rotate about fixed case X-axis, then translate in case Y,Z.",
-    "fixed_pivot_xyz_mm": [
-      135.5,
-      96.8,
-      3.7
+  "plug": {
+    "effective_depth_mm": 6.2,
+    "nominal_overmold_standoff_mm": 0.31,
+    "minimum_exposed_plug_shell_mm": 6.51,
+    "minimum_standoff_at_6_40_depth_mm": 0.11,
+    "plug_maximum_width_height_mm": [
+      8.28,
+      2.43
     ],
-    "setpoints_pitch_deg_y_mm_z_mm": [
+    "project_corner_radius_mm": 1.0,
+    "minimum_plug_socket_width_mm": 6.805,
+    "nose_and_tongue_slot_heights_mm": [
+      1.275,
+      0.775
+    ],
+    "wide_nose_depth_mm": 1.545,
+    "minimum_internal_lead_chamfer_mm": 0.08,
+    "intersections_by_orientation": {
+      "0": {
+        "plug_to_upper_mm3": 0,
+        "plug_to_base_mm3": 0,
+        "plug_to_shield_mm3": 0,
+        "tongue_to_rigid_socket_gauge_mm3": 0
+      },
+      "180": {
+        "plug_to_upper_mm3": 0,
+        "plug_to_base_mm3": 0,
+        "plug_to_shield_mm3": 0,
+        "tongue_to_rigid_socket_gauge_mm3": 0
+      }
+    },
+    "scope": "Rigid dimensional gauges. Verify the spring contact zone, side latches, force, tolerance and actual cable shells on first articles."
+  },
+  "soldered_shield_stakes": {
+    "J1_front_left": {
+      "pad": [
+        "SH3"
+      ],
+      "actual_slot_width_length_mm": [
+        0.7,
+        1.65
+      ],
+      "metal_center_xy_mm": [
+        129.675,
+        93.16
+      ],
+      "hole_bounds_xy_mm": [
+        129.33,
+        130.03,
+        92.335,
+        93.985
+      ],
+      "section_to_plated_wall_mm": 0.150877,
+      "insertion_from_front_copper_mm": 0.65,
+      "toe_from_back_copper_mm": 0.15,
+      "metal_in_fr4_mm3": 0
+    },
+    "J1_fork_left": {
+      "pad": [
+        "SH1"
+      ],
+      "actual_slot_width_length_mm": [
+        0.65,
+        0.9
+      ],
+      "metal_center_xy_mm": [
+        131.18,
+        89.55
+      ],
+      "hole_bounds_xy_mm": [
+        130.855,
+        131.505,
+        89.1,
+        90.0
+      ],
+      "section_to_plated_wall_mm": 0.157295,
+      "insertion_from_front_copper_mm": 0.6,
+      "toe_from_back_copper_mm": 0.2,
+      "metal_in_fr4_mm3": 0
+    },
+    "J1_front_right": {
+      "pad": [
+        "SH4"
+      ],
+      "actual_slot_width_length_mm": [
+        0.7,
+        1.65
+      ],
+      "metal_center_xy_mm": [
+        141.325,
+        93.16
+      ],
+      "hole_bounds_xy_mm": [
+        140.97,
+        141.67,
+        92.335,
+        93.985
+      ],
+      "section_to_plated_wall_mm": 0.150877,
+      "insertion_from_front_copper_mm": 0.65,
+      "toe_from_back_copper_mm": 0.15,
+      "metal_in_fr4_mm3": 0
+    },
+    "J1_fork_right": {
+      "pad": [
+        "SH2"
+      ],
+      "actual_slot_width_length_mm": [
+        0.65,
+        0.9
+      ],
+      "metal_center_xy_mm": [
+        139.82,
+        89.55
+      ],
+      "hole_bounds_xy_mm": [
+        139.495,
+        140.145,
+        89.1,
+        90.0
+      ],
+      "section_to_plated_wall_mm": 0.157295,
+      "insertion_from_front_copper_mm": 0.6,
+      "toe_from_back_copper_mm": 0.2,
+      "metal_in_fr4_mm3": 0
+    }
+  },
+  "contact_to_smt_lands": {
+    "drawing": "KRCONN TCR31-16121602-01, Rev. B, mating-end view and component-side PCB layout",
+    "mating_section_behind_tongue_tip_mm": 1.25,
+    "mating_section_y_mm": 95.5,
+    "projected_land_witness_height_mm": 0.03,
+    "witness_bottom_above_front_copper_mm": 0.0,
+    "contact_count": 16,
+    "land_count": 12,
+    "interpretation": "Each continuous conductor crosses its specified tongue face and the copper land's projection at the solder-tail datum. Area is overlap volume divided by witness height. The SMT seating plane is coplanar with front copper. Actual solder wetting requires first-article inspection.",
+    "land_order_along_positive_case_x": [
+      "A12_B1",
+      "A9_B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "A8",
+      "A7",
+      "A6",
+      "A5",
+      "A4_B9",
+      "A1_B12"
+    ],
+    "pins": {
+      "A1": {
+        "land": "A1_B12",
+        "net": "GND",
+        "mating_contact_xz_offset_mm": [
+          2.75,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A12": {
+        "land": "A12_B1",
+        "net": "GND",
+        "mating_contact_xz_offset_mm": [
+          -2.75,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A4": {
+        "land": "A4_B9",
+        "net": "VBUS",
+        "mating_contact_xz_offset_mm": [
+          1.25,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A5": {
+        "land": "A5",
+        "net": "CC1",
+        "mating_contact_xz_offset_mm": [
+          0.75,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A6": {
+        "land": "A6",
+        "net": "PORT_DP",
+        "mating_contact_xz_offset_mm": [
+          0.25,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A7": {
+        "land": "A7",
+        "net": "PORT_DN",
+        "mating_contact_xz_offset_mm": [
+          -0.25,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A8": {
+        "land": "A8",
+        "net": "unconnected-(J1-SBU1-PadA8)",
+        "mating_contact_xz_offset_mm": [
+          -0.75,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "A9": {
+        "land": "A9_B4",
+        "net": "VBUS",
+        "mating_contact_xz_offset_mm": [
+          -1.25,
+          0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B1": {
+        "land": "A12_B1",
+        "net": "GND",
+        "mating_contact_xz_offset_mm": [
+          -2.75,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B12": {
+        "land": "A1_B12",
+        "net": "GND",
+        "mating_contact_xz_offset_mm": [
+          2.75,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B4": {
+        "land": "A9_B4",
+        "net": "VBUS",
+        "mating_contact_xz_offset_mm": [
+          -1.25,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B5": {
+        "land": "B5",
+        "net": "CC2",
+        "mating_contact_xz_offset_mm": [
+          -0.75,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B6": {
+        "land": "B6",
+        "net": "PORT_DP",
+        "mating_contact_xz_offset_mm": [
+          -0.25,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B7": {
+        "land": "B7",
+        "net": "PORT_DN",
+        "mating_contact_xz_offset_mm": [
+          0.25,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B8": {
+        "land": "B8",
+        "net": "unconnected-(J1-SBU2-PadB8)",
+        "mating_contact_xz_offset_mm": [
+          0.75,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      },
+      "B9": {
+        "land": "A4_B9",
+        "net": "VBUS",
+        "mating_contact_xz_offset_mm": [
+          1.25,
+          -0.32
+        ],
+        "mean_area_on_land_mm2": 0.108
+      }
+    }
+  },
+  "PCB_notch": {
+    "section_y_mm": 92.45,
+    "walls_x_mm": [
+      130.53,
+      140.47
+    ],
+    "slot_width_mm": 9.94,
+    "closed_shield_to_slot_sides_mm": [
+      0.5,
+      0.5
+    ],
+    "root_y_mm": 90.1,
+    "root_gap_mm": 0.3,
+    "shoulder_y_mm": [
+      90.25,
+      90.25
+    ],
+    "shoulder_clearance_mm": [
+      0.15,
+      0.15
+    ]
+  },
+  "low_board_and_switch_fit": {
+    "base_pocket_floor_z_mm": 0.85,
+    "base_pocket_nominal_remaining_stock_mm": 0.85,
+    "nominal_complete_socket_to_base_mm": 0.47,
+    "maximum_registered_and_loaded_barrel_to_base_mm": 0.08,
+    "maximum_registered_and_loaded_barrel_to_upper_mm": 0.029424,
+    "maximum_solder_envelope_to_base_mm": {
+      "SH1": 0.311857,
+      "SH2": 0.311857,
+      "SH3": 0.202597,
+      "SH4": 0.202597
+    },
+    "maximum_finished_peak_mm": 0.5,
+    "socket_registration_each_XY_mm": 0.1,
+    "solder_spread_mm": 0.15,
+    "body_down_stack_mm": 0.30000000000000004,
+    "paired_switches": {
+      "SW7": {
+        "nominal_body_to_shield_vertical_mm": 0.32,
+        "nominal_all_material_distance_mm": 0.32,
+        "minimum_post_or_terminal_XY_bound_after_registration_mm": 1.023385
+      },
+      "SW8": {
+        "nominal_body_to_shield_vertical_mm": 0.32,
+        "nominal_all_material_distance_mm": 0.32,
+        "minimum_post_or_terminal_XY_bound_after_registration_mm": 1.023385
+      }
+    },
+    "minimum_actual_paired_gap_before_load_mm": 0.27,
+    "allowable_upward_board_motion_mm": 0.2,
+    "combined_pair_gauging_uncertainty_mm": 0.02,
+    "guaranteed_gap_for_measured_accepted_pairs_mm": 0.05,
+    "first_article": "Measure both installed switch undersides against the highest actual metal over their overlap including the XY placement window. Accept pairs only at 0.27 mm or greater. CAD establishes nominal fit; this incoming and assembly screening is required."
+  },
+  "shell_to_flat_base_mm": 0.47,
+  "registered_gauge_to_installed_base_mm": 0.34,
+  "machined_wall_profile_tolerance_mm": 0.03,
+  "incoming_barrel_GO_width_height_radius_mm": [
+    9.72,
+    3.64,
+    1.12
+  ],
+  "profile_gauge_center_z_mm": 3.05,
+  "socket_closest_nominal_to_upper_mm": 0.46,
+  "socket_closest_nominal_to_base_mm": 0.47,
+  "installation_motion": {
+    "registered_shield_sweep": {
+      "status": "pass",
+      "clearance_lower_bound_mm": 0.150228,
+      "smallest_sampled_clearance_mm": 0.155744,
+      "phases": [
+        {
+          "lower_bound_mm": 1.009546,
+          "intervals": 1
+        },
+        {
+          "lower_bound_mm": 0.951111,
+          "intervals": 1
+        },
+        {
+          "lower_bound_mm": 0.825732,
+          "intervals": 1
+        },
+        {
+          "lower_bound_mm": 0.156801,
+          "intervals": 2
+        },
+        {
+          "lower_bound_mm": 0.150825,
+          "intervals": 1
+        },
+        {
+          "lower_bound_mm": 0.150228,
+          "intervals": 18
+        },
+        {
+          "lower_bound_mm": 0.151956,
+          "intervals": 1
+        }
+      ]
+    },
+    "insulation_film_travel": {
+      "status": "pass",
+      "poses_checked": 8,
+      "layers": [
+        "Top",
+        "Bottom"
+      ],
+      "cut_placement_adhesive_radial_allowance_mm": 0.35,
+      "smallest_inscribed_step_window_radius_mm": 2.378545,
+      "phases": [
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.489999,
+          "clamp_pass_margin_mm": 0.61204
+        },
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.489999,
+          "clamp_pass_margin_mm": 0.553604
+        },
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.489999,
+          "clamp_pass_margin_mm": 0.372071
+        },
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.204135,
+          "clamp_pass_margin_mm": 0.237645
+        },
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.202731,
+          "clamp_pass_margin_mm": 0.164922
+        },
+        {
+          "intervals": 3,
+          "wall_clearance_bound_mm": 0.163045,
+          "clamp_pass_margin_mm": 0.003227
+        },
+        {
+          "intervals": 1,
+          "wall_clearance_bound_mm": 0.163308,
+          "clamp_pass_margin_mm": 0.173172
+        }
+      ],
+      "clamp_margin_definition": "Positive vertical separation over the cylinder footprint, or positive radial fit margin within the local film aperture.",
+      "scope": "Rigid adhered films and registered unloaded board. Each clamping annulus is separated vertically or lies inside its moving film aperture."
+    },
+    "setpoints_pitch_deg_y_z_mm": [
       [
         3.35,
-        -4.095899,
-        -10.140245
+        -4.097052,
+        -10.100801
       ],
       [
         3.35,
-        -4.095899,
-        -0.140245
+        -4.097052,
+        -0.100801
       ],
       [
         3.35,
-        -3.097351,
-        -0.090575
+        -3.098761,
+        -0.042366
       ],
       [
         2.6,
-        -1.699125,
-        -0.038559
+        -1.700695,
+        0.03062
       ],
       [
         1.9,
-        -0.699808,
-        -0.011604
+        -0.700921,
+        0.055535
       ],
       [
         1.5,
-        -0.249957,
-        -0.003272
+        -0.250677,
+        0.051699
       ],
       [
         0.0,
         0.0,
-        -0.0
+        -0.05
+      ],
+      [
+        0.0,
+        -0.0,
+        0.0
       ]
     ],
-    "axial_setbacks_mm_after_raise": [
-      4.1,
-      3.1,
-      1.7,
-      0.7,
-      0.25,
-      0.0
+    "pivot_case_xyz_mm": [
+      135.5,
+      96.125,
+      2.9
     ],
-    "residual_pitch_tolerance_deg": 0.035,
-    "fixture_minimum_actual_pitch_deg": 0.0,
-    "shell_registration_xyz_local_plus_minus_mm": [
+    "terminal_force_limited_rise_mm": 0.05,
+    "minimum_actual_pitch_deg": 0.0,
+    "pitch_error_deg": 0.035,
+    "shell_registration_plus_minus_xyz_mm": [
       0.04,
-      0.15,
+      0.1,
       0.04
     ],
-    "board_and_SMT_registration_xyz_case_plus_minus_mm": [
+    "fixture_registration_plus_minus_xyz_mm": [
       0.02,
       0.035,
       0.035
     ],
-    "independent_finished_board_thickness_plus_minus_mm": 0.05,
-    "smt_placements": 180,
-    "shell_continuous_clearance": {
-      "nominal": {
-        "status": "pass",
-        "clearance_lower_bound_mm": 0.102403,
-        "smallest_sampled_clearance_mm": 0.103357,
-        "phases": [
-          {
-            "lower_bound_mm": 0.571442,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.135184,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.10393,
-            "intervals": 5
-          },
-          {
-            "lower_bound_mm": 0.102403,
-            "intervals": 35
-          },
-          {
-            "lower_bound_mm": 0.102834,
-            "intervals": 12
-          },
-          {
-            "lower_bound_mm": 0.103163,
-            "intervals": 6
-          }
-        ]
-      },
-      "purchasing_maximum": {
-        "status": "pass",
-        "clearance_lower_bound_mm": 0.077483,
-        "smallest_sampled_clearance_mm": 0.078357,
-        "phases": [
-          {
-            "lower_bound_mm": 0.571442,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.110227,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.07876,
-            "intervals": 6
-          },
-          {
-            "lower_bound_mm": 0.077483,
-            "intervals": 41
-          },
-          {
-            "lower_bound_mm": 0.077558,
-            "intervals": 13
-          },
-          {
-            "lower_bound_mm": 0.078312,
-            "intervals": 7
-          }
-        ]
-      },
-      "purchasing_maximum_at_020_transverse": {
-        "status": "pass",
-        "clearance_lower_bound_mm": 0.048995,
-        "smallest_sampled_clearance_mm": 0.054402,
-        "phases": [
-          {
-            "lower_bound_mm": 0.416993,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.074068,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.049247,
-            "intervals": 8
-          },
-          {
-            "lower_bound_mm": 0.048995,
-            "intervals": 34
-          },
-          {
-            "lower_bound_mm": 0.049027,
-            "intervals": 20
-          },
-          {
-            "lower_bound_mm": 0.04917,
-            "intervals": 7
-          }
-        ]
-      },
-      "purchasing_maximum_with_registration": {
-        "status": "pass",
-        "clearance_lower_bound_mm": 0.023694,
-        "smallest_sampled_clearance_mm": 0.029103,
-        "phases": [
-          {
-            "lower_bound_mm": 0.41699,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.047105,
-            "intervals": 1
-          },
-          {
-            "lower_bound_mm": 0.024997,
-            "intervals": 9
-          },
-          {
-            "lower_bound_mm": 0.023694,
-            "intervals": 35
-          },
-          {
-            "lower_bound_mm": 0.023706,
-            "intervals": 20
-          },
-          {
-            "lower_bound_mm": 0.023737,
-            "intervals": 8
-          }
-        ]
-      }
+    "finished_board_thickness_plus_minus_mm": 0.05,
+    "refined_intervals": {
+      "phase_5_PCB": 4
     },
-    "method": "Shell: enclosing midpoint-frame translations plus arc displacement. Board: outer contour bands. Board/SMT/tails: convex hull of endpoint bounds plus arc sagitta, pitch error and registration. The base is fitted later."
+    "method": "Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against all nine upper clamping surfaces. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads."
   },
   "interference_mm3": {
-    "upper_to_base": 0,
-    "seated_socket_to_upper": 0,
-    "seated_socket_to_base": 0,
-    "seated_max_shell_to_upper": 0,
-    "seated_max_shell_to_base": 0,
-    "plug_0_upper": 0,
-    "plug_0_base": 0,
-    "plug_0_shield": 0,
-    "overmold_0_upper": 0,
-    "overmold_0_base": 0,
-    "plug_180_upper": 0,
-    "plug_180_base": 0,
-    "plug_180_shield": 0,
-    "overmold_180_upper": 0,
-    "overmold_180_base": 0,
-    "J1_outside_maximum_gauge": 0,
+    "socket_to_upper": 0,
+    "socket_to_base": 0,
+    "socket_to_laminate": 0,
+    "plug_to_upper_mm3_0": 0,
+    "plug_to_base_mm3_0": 0,
+    "plug_to_shield_mm3_0": 0,
+    "tongue_to_rigid_socket_gauge_mm3_0": 0,
+    "plug_to_upper_mm3_180": 0,
+    "plug_to_base_mm3_180": 0,
+    "plug_to_shield_mm3_180": 0,
+    "tongue_to_rigid_socket_gauge_mm3_180": 0,
     "phase_0_PCB": 0,
     "phase_0_SMT": 0,
-    "phase_0_J1_tails": 0,
+    "phase_0_shield_stakes": 0,
+    "phase_0_unshielded_rear_corners": 0,
+    "phase_0_tongue": 0,
     "phase_1_PCB": 0,
     "phase_1_SMT": 0,
-    "phase_1_J1_tails": 0,
+    "phase_1_shield_stakes": 0,
+    "phase_1_unshielded_rear_corners": 0,
+    "phase_1_tongue": 0,
     "phase_2_PCB": 0,
     "phase_2_SMT": 0,
-    "phase_2_J1_tails": 0,
+    "phase_2_shield_stakes": 0,
+    "phase_2_unshielded_rear_corners": 0,
+    "phase_2_tongue": 0,
     "phase_3_PCB": 0,
     "phase_3_SMT": 0,
-    "phase_3_J1_tails": 0,
+    "phase_3_shield_stakes": 0,
+    "phase_3_unshielded_rear_corners": 0,
+    "phase_3_tongue": 0,
     "phase_4_PCB": 0,
     "phase_4_SMT": 0,
-    "phase_4_J1_tails": 0,
+    "phase_4_shield_stakes": 0,
+    "phase_4_unshielded_rear_corners": 0,
+    "phase_4_tongue": 0,
     "phase_5_PCB": 0,
     "phase_5_SMT": 0,
-    "phase_5_J1_tails": 0
+    "phase_5_shield_stakes": 0,
+    "phase_5_unshielded_rear_corners": 0,
+    "phase_5_tongue": 0,
+    "phase_6_PCB": 0,
+    "phase_6_SMT": 0,
+    "phase_6_shield_stakes": 0,
+    "phase_6_unshielded_rear_corners": 0,
+    "phase_6_tongue": 0
   },
   "intersection_limit_mm3": 1e-06,
-  "status": "pass",
-  "scope": "Case nominal STEP is the smallest permitted finished bore; incoming shell must fit maximum silhouette, including untoleranced corners. Fixture offsets combine all dynamic errors including solder placement, flatness, part variant and setup; accepted longitudinal shell displacement includes assembled flush tolerance. Proof excludes burrs and loads. Actual cable overmolds, contact performance, fixture capability, load retention and flushness require first-article measurements."
+  "release_checks": "Measure incoming stock and completed stepped opening. Record tongue lead-in >=1.50, effective shell depth 6.00..6.40, both orientations, plug/cable shoulder clearance, solder joint strength and insertion/withdrawal forces."
 }

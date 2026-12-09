@@ -16,7 +16,10 @@ LIFT = 10.
 ANGLE_ERROR = .035
 BOARD_REGISTRATION = (.02, .035, .035)
 BOARD_THICKNESS_TOLERANCE = .05
-SHELL_REGISTRATION = (.04, .15, .04)
+SHELL_REGISTRATION = (.04, .10, .04)
+# Before final contact the fixture registers on front copper. Pitch and XY then
+# lock and the board rises to the mating upper faces with a force-limited stop.
+LEVEL_APPROACH = .050
 
 
 @dataclass(frozen=True)
@@ -43,15 +46,17 @@ def fixture_poses(stations=STATIONS):
     poses = []
     for setback, angle in stations:
         # Center the tipped metal shell on the portion of the tunnel already engaged.
-        center = (design.USB.inner_y + max(design.USB.inner_y, design.USB.outer_y-setback))/2
+        center = (design.USB.inner_y + max(design.USB.inner_y, design.USB.shroud_y-setback))/2
         c, s = cos(radians(angle)), sin(radians(angle))
         poses.append(Pose(angle, (center-py)*(1-c)-setback*c, -(center-py+setback)*s))
     start = poses[0]
-    return [Pose(start.angle, start.y, start.z-LIFT), *poses]
+    approach = Pose(0., 0., -LEVEL_APPROACH)
+    return [Pose(start.angle, start.y, start.z-LIFT), *poses[:-1], approach, poses[-1]]
 
 
-def obround(width, height, radius, y0, y1):
+def obround(width, height, radius, y0, y1, *, center_z=None):
     x, _, z = PIVOT
+    z = z if center_z is None else center_z
     body = box(x-width/2, x+width/2, y0, y1, z-height/2, z+height/2)
     return cq.Workplane(obj=body).edges('|Y').fillet(radius).val()
 
@@ -74,14 +79,16 @@ def board_boxes(board):
     return boxes
 
 
-def swept_box(shape, first, last, *, connector=False):
+def swept_box(shape, first, last, *, connector=False, board=False):
     """Convex hull of endpoint boxes, enlarged for sagitta and fixture errors."""
     b = shape.BoundingBox()
     _, py, pz = PIVOT
     # Tails and shell move together, including any permitted fore-aft flush offset.
-    local_x, local_y, local_z = SHELL_REGISTRATION if connector else (0., 0., BOARD_THICKNESS_TOLERANCE)
+    local_x, local_y, local_z = SHELL_REGISTRATION if connector else (0., 0., 0.)
+    # Thickness varies toward the back of a front-copper-referenced board.
+    lower_z = BOARD_THICKNESS_TOLERANCE if board else local_z
     corners = [(y,z) for y in (b.ymin-local_y,b.ymax+local_y)
-               for z in (b.zmin-local_z,b.zmax+local_z)]
+               for z in (b.zmin-lower_z,b.zmax+local_z)]
     points = [p.yz(y,z) for p in (first,last) for y,z in corners]
     dy = max(abs(y-py) for y,z in corners)
     dz = max(abs(z-pz) for y,z in corners)
@@ -107,6 +114,10 @@ def swept_box(shape, first, last, *, connector=False):
         extrema.append(peak)
     ceiling = (pz + max(high_y*sin(t)+high_z*cos(t) for t in extrema)
                + max(first.z,last.z) + translation_z_error + .00002)
+    if board and first.angle == last.angle == 0 and first.y == last.y == 0:
+        # Only the last motion is clamped. XY and pitch are locked first, then
+        # the actual copper face is stopped by nine full supporting annuli.
+        ceiling = min(ceiling, design.BOARD_TOP_Z)
     ymin, zmin, ymax, zmax = hull.bounds
     if ceiling < zmax:
         hull = hull.intersection(rectangle(ymin-1, zmin-1, ymax+1, ceiling))
@@ -114,12 +125,12 @@ def swept_box(shape, first, last, *, connector=False):
             .polyline(list(hull.exterior.coords)[:-1]).close().extrude(b.xlen+2*xm).val())
 
 
-def shell_clearance(dimensions, housing, poses, *, angle_error=0., resolution=.001):
+def shell_clearance(dimensions, housing, poses, *, angle_error=0., resolution=.002, center_z=None):
     """Enclose each segment's continuous translations and bound its continuous rotations."""
     w,h,r,y0,y1 = dimensions
-    gauge = obround(*dimensions)
+    gauge = obround(*dimensions, center_z=center_z)
     _, py, _ = PIVOT
-    radius = hypot(max(abs(y0-py),abs(y1-py)), h/2)
+    radius = hypot(max(abs(y0-py),abs(y1-py)), h/2+abs((center_z or PIVOT[2])-PIVOT[2]))
     angular = 2*radius*sin(radians(angle_error)/2)
     gaps = [p.apply(gauge).distance(housing) for p in poses]
     observed = min(gaps)
@@ -135,7 +146,7 @@ def shell_clearance(dimensions, housing, poses, *, angle_error=0., resolution=.0
             # Enclose the full translation at fixed midpoint angle in its local frame.
             # Rectangular dilation in local Z keeps the same corner radius.
             axial, normal = abs(dy*c+dz*s), abs(-dy*s+dz*c)
-            cover = obround(w,h+2*normal,r,y0-axial,y1+axial)
+            cover = obround(w,h+2*normal,r,y0-axial,y1+axial,center_z=center_z)
             rotation = 2*radius*sin(radians(abs(b.angle-a.angle))/4)
             bound = mid.apply(cover).distance(housing)-rotation-angular
             if bound >= observed-resolution-angular and bound>0:

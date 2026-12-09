@@ -32,12 +32,20 @@ def polygon(primitive):
     if isinstance(primitive, gp.Line):
         trace = LineString([(primitive.x1, primitive.y1), (primitive.x2, primitive.y2)])
         return trace.buffer(primitive.width / 2, quad_segs=disk_resolution(primitive.width / 2))
+    if isinstance(primitive, gp.Arc):
+        # Gerbonara 1.5's outline conversion can collapse a round end cap at
+        # cardinal angles. Stroke the actual arc centerline and its round ends.
+        centerline = list(approximate_arc(primitive.cx, primitive.cy, primitive.x1, primitive.y1,
+                                         primitive.x2, primitive.y2, primitive.clockwise,
+                                         max_error=CHORD_ERROR / 2))
+        radius = primitive.width / 2
+        return LineString(centerline).buffer(radius, quad_segs=2 * disk_resolution(radius))
     outline = primitive.to_arc_poly()
     if not any(outline.arc_centers):
         vertices = outline.outline
     else:
         vertices = []
-        for start, end, (cw, center) in outline.segments():
+        for start, end, (cw, center) in outline.segments:
             if cw is None:
                 vertices.append(start)
             else:
@@ -86,9 +94,14 @@ def holes(archive):
             drill_file = ExcellonFile.from_string(text, filename=name)
         for obj in drill_file.objects:
             primitives = list(obj.to_primitives(MM))
-            need(len(primitives) == 1 and isinstance(primitives[0], gp.Circle), f"Unsupported drill operation in {name}")
-            circle = primitives[0]
-            rows.append((Point(circle.x, circle.y), polygon(circle), layers, function[1] == "Plated"))
+            need(len(primitives) == 1 and isinstance(primitives[0], (gp.Circle, gp.Line)),
+                 f"Unsupported drill or slot in {name}")
+            primitive = primitives[0]
+            if isinstance(primitive, gp.Circle):
+                center = Point(primitive.x, primitive.y)
+            else:
+                center = Point((primitive.x1 + primitive.x2) / 2, (primitive.y1 + primitive.y2) / 2)
+            rows.append((center, polygon(primitive), layers, function[1] == "Plated"))
     return rows
 
 

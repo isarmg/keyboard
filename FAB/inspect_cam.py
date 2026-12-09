@@ -5,7 +5,6 @@ import math
 import re
 
 
-
 def need(condition, message):
     if not condition:
         raise ValueError(message)
@@ -26,6 +25,40 @@ def quantized(number, step):
     return (1 if number >= 0 else -1) * math.floor(abs(number) / step + 0.5)
 
 
+def excellon_hits(lines):
+    """Read KiCad metric round hits and straight routed slots. Coordinates are micrometres."""
+    tools = {}
+    cutter = None
+    commands = iter(lines)
+
+    def point(address):
+        match = re.fullmatch(r"X(-?[\d.]+)Y(-?[\d.]+)", address)
+        need(match, f"Unsupported drill coordinate {address}")
+        return tuple(round(1000 * float(value)) for value in match.groups())
+
+    for line in commands:
+        tool = re.fullmatch(r"T(\d+)C([\d.]+)", line)
+        if tool:
+            tools[tool[1]] = round(1000 * float(tool[2]))
+        elif re.fullmatch(r"T\d+", line):
+            cutter = tools.get(line[1:])
+        elif line.startswith("X"):
+            need(cutter, "Drill hit without a selected tool")
+            site = point(line)
+            yield site, site, cutter
+        elif line.startswith("G00X"):
+            need(cutter, "Routed slot without a selected tool")
+            start = point(line[3:])
+            down, move, up = (next(commands, "") for _ in range(3))
+            need(down == "M15" and move.startswith("G01X") and up == "M16",
+                 f"Incomplete straight slot at {start}")
+            end = point(move[3:])
+            need(start != end, f"Zero-length routed slot at {start}")
+            yield start, end, cutter
+        elif line.startswith(("G", "M")):
+            need(line in {"G05", "G90", "M30", "M48", "METRIC"}, f"Unsupported drill mode {line}")
+
+
 def drills(board, archive):
     import pcbnew as pcb
 
@@ -33,9 +66,8 @@ def drills(board, archive):
     expected, actual = Counter(), Counter()
     via_tools = {}
 
-    def hit(function, point, diameter):
-        x, y = xy(point)
-        return function, x, y, diameter
+    def hit(function, start, end, diameter):
+        return function, *sorted((start, end)), diameter
 
     for via in board.GetTracks():
         if not isinstance(via, pcb.PCB_VIA):
@@ -48,14 +80,15 @@ def drills(board, archive):
         tool = via_tools.setdefault((function, diameter), {"hits": 0, "smallest_nominal_ring_mm": ring})
         tool["hits"] += 1
         tool["smallest_nominal_ring_mm"] = min(tool["smallest_nominal_ring_mm"], ring)
-        expected[hit(function, via.GetPosition(), diameter)] += 1
+        location = xy(via.GetPosition())
+        expected[hit(function, location, location, diameter)] += 1
     for fp in board.GetFootprints():
         for pad in fp.Pads():
             drill = pad.GetDrillSize()
             if drill.x:
-                need(drill.x == drill.y, "Oval drills require a routed-slot comparison")
+                hole = pad.GetEffectiveHoleShape()
                 function = "NonPlated,1,4,NPTH" if pad.GetAttribute() == pcb.PAD_ATTRIB_NPTH else "Plated,1,4,PTH"
-                expected[hit(function, pad.GetPosition(), drill.x)] += 1
+                expected[hit(function, xy(hole.GetStart()), xy(hole.GetEnd()), hole.GetWidth())] += 1
 
     counts = {}
     for name in sorted(n for n in archive.namelist() if n.endswith(".drl")):
@@ -63,35 +96,26 @@ def drills(board, archive):
         need("METRIC" in lines and "G90" in lines and "M30" in lines, f"{name} units or format")
         function, = [s.split("TF.FileFunction,")[1] for s in lines if "TF.FileFunction," in s]
         need(function not in counts, f"Duplicate drill file for {function}")
-        tools = {}
-        count = 0
-        for line in lines:
-            tool = re.fullmatch(r"T(\d+)C([\d.]+)", line)
-            if tool:
-                tools[tool[1]] = round(1000 * float(tool[2]))
-            elif re.fullmatch(r"T\d+", line):
-                selected = line[1:]
-            elif line.startswith("X"):
-                point = re.fullmatch(r"X(-?[\d.]+)Y(-?[\d.]+)", line)
-                need(point, f"Unsupported drill hit {line}")
-                actual[function, round(1000 * float(point[1])), round(1000 * float(point[2])), tools[selected]] += 1
-                count += 1
-            elif line.startswith(("G", "M")):
-                need(line in {"G05", "G90", "M30", "M48", "METRIC"}, f"Unsupported drill mode {line}")
-        counts[function] = count
+        file_hits = Counter(hit(function, a, b, diameter) for a, b, diameter in excellon_hits(lines))
+        actual.update(file_hits)
+        counts[function] = file_hits.total()
+
+    def grid_neighbors(point):
+        x, y = point
+        return [(a, b) for a in {x // 1000, -(-x // 1000)} for b in {y // 1000, -(-y // 1000)}
+                if abs(a * 1000 - x) <= 500 and abs(b * 1000 - y) <= 500]
+
     remaining = actual.copy()
-    for (function, x, y, diameter), count in expected.items():
-        # KiCad formats millimetres to three decimals. At exact half-micron ties either grid
-        # neighbour is valid; match every hit once, including duplicate coordinates across spans.
-        candidates = [(function, a, b, quantized(diameter, 1000))
-                      for a in {x // 1000, -(-x // 1000)}
-                      for b in {y // 1000, -(-y // 1000)}
-                      if abs(a * 1000 - x) <= 500 and abs(b * 1000 - y) <= 500]
+    for (function, start, end, diameter), count in expected.items():
+        # Compare both cutter endpoints at Excellon precision, including half-micron ties.
+        candidates = {hit(function, a, b, quantized(diameter, 1000))
+                      for a in grid_neighbors(start) for b in grid_neighbors(end)}
         found = [k for k in candidates if remaining[k] >= count]
-        need(len(found) == 1, f"Missing or ambiguous drill at {(function, x, y, diameter)}")
+        need(len(found) == 1, f"Missing or ambiguous drill/slot at {(function, start, end, diameter)}")
         remaining[found[0]] -= count
     need(not +remaining, f"Unexpected drill coordinates: {list((+remaining).items())[:4]}")
-    return {"hits_by_file_function": counts, "total": actual.total(), "coordinate_resolution_mm": .001,
+    return {"hits_by_file_function": counts, "total": actual.total(),
+            "routed_slots": sum(n for (_, a, b, _), n in actual.items() if a != b), "coordinate_resolution_mm": .001,
             "routing_via_tools": [{"span": span_name, "bore_mm": dia / 1e6, **tool} for (span_name, dia), tool
                                   in sorted(via_tools.items())]}
 
@@ -144,7 +168,10 @@ def ipc(board, data, no_connects):
 
     for fp in board.GetFootprints():
         for pad in fp.Pads():
-            drill = pad.GetDrillSize().x
+            if not any(pad.IsOnLayer(l) for l in layer) and not pad.GetDrillSize().x:
+                # Paste-only stencil windows have no physical electrical terminal.
+                continue
+            drill = min(pad.GetDrillSize().x, pad.GetDrillSize().y)
             code = "367" if pad.GetAttribute() == pcb.PAD_ATTRIB_NPTH else ("317" if drill else "327")
             face = "00" if drill else ("01" if pad.IsOnLayer(pcb.F_Cu) else "04")
             expected[code, pad.GetNetname() or "N/C", fp.GetReference(), pad.GetNumber()[:4], *site(pad),

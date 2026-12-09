@@ -2,13 +2,18 @@
   "record_type": "CAD dimensional inspection of released STEP solids",
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
-    "ATELIER65_BASE.stp": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f",
-    "Atelier65-Bare-PCB.step": "1e428c583cd47117ce18f25ac2827087ac2432a0f664257ecc43405c926a2f98",
+    "ATELIER65_UPPER.stp": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
+    "ATELIER65_BASE.stp": "a28d018541940938bccc67037412644962377aabd85099a72e55e0af0a3bd940",
+    "Atelier65-Bare-PCB.step": "e0544f69c7eecf5abc6f5fdfc984b201771571cf229aceab1f2203d0c423f4e1",
     "key-pin-map.csv": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2"
   },
-  "top_plane_z": 7.7,
-  "switch_clip_ledge_z": 6.5,
+  "exterior_z_interval_mm": [
+    -0.0,
+    7.3
+  ],
+  "finished_case_thickness_mm": 7.3,
+  "top_plane_z": 7.3,
+  "switch_clip_ledge_z": 6.1,
   "plate_at_switch_clips": 1.2,
   "switch_apertures": [
     {
@@ -32,7 +37,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -41,7 +46,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -67,7 +72,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -76,7 +81,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -102,7 +107,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -111,7 +116,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -137,7 +142,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -146,7 +151,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -172,7 +177,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -181,7 +186,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -207,7 +212,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -216,7 +221,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -242,7 +247,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -251,7 +256,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -277,7 +282,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -286,7 +291,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -312,7 +317,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -321,7 +326,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -347,7 +352,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -356,7 +361,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -382,7 +387,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -391,7 +396,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -417,7 +422,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -426,7 +431,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -452,7 +457,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -461,7 +466,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -487,7 +492,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -496,7 +501,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -522,7 +527,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -531,7 +536,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -557,7 +562,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -566,7 +571,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -592,7 +597,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -601,7 +606,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -627,7 +632,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -636,7 +641,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -662,7 +667,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -671,7 +676,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -697,7 +702,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -706,7 +711,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -732,7 +737,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -741,7 +746,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -767,7 +772,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -776,7 +781,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -802,7 +807,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -811,7 +816,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -837,7 +842,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -846,7 +851,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -872,7 +877,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -881,7 +886,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -907,7 +912,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -916,7 +921,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -942,7 +947,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -951,7 +956,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -977,7 +982,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -986,7 +991,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1012,7 +1017,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1021,7 +1026,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1047,7 +1052,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1056,7 +1061,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1082,7 +1087,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1091,7 +1096,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1117,7 +1122,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1126,7 +1131,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1152,7 +1157,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1161,7 +1166,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1187,7 +1192,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1196,7 +1201,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1222,7 +1227,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1231,7 +1236,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1257,7 +1262,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1266,7 +1271,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1292,7 +1297,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1301,7 +1306,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1327,7 +1332,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1336,7 +1341,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1362,7 +1367,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1371,7 +1376,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1397,7 +1402,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1406,7 +1411,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1432,7 +1437,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1441,7 +1446,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1467,7 +1472,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1476,7 +1481,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1502,7 +1507,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1511,7 +1516,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1537,7 +1542,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1546,7 +1551,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1572,7 +1577,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1581,7 +1586,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1607,7 +1612,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1616,7 +1621,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1642,7 +1647,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1651,7 +1656,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1677,7 +1682,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1686,7 +1691,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1712,7 +1717,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1721,7 +1726,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1747,7 +1752,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1756,7 +1761,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1782,7 +1787,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1791,7 +1796,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1817,7 +1822,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1826,7 +1831,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1852,7 +1857,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1861,7 +1866,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1887,7 +1892,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1896,7 +1901,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1922,7 +1927,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1931,7 +1936,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1957,7 +1962,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -1966,7 +1971,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -1992,7 +1997,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2001,7 +2006,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2027,7 +2032,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2036,7 +2041,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2062,7 +2067,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2071,7 +2076,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2097,7 +2102,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2106,7 +2111,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2132,7 +2137,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2141,7 +2146,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2167,7 +2172,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2176,7 +2181,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2202,7 +2207,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2211,7 +2216,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2237,7 +2242,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2246,7 +2251,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2272,7 +2277,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2281,7 +2286,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2307,7 +2312,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2316,7 +2321,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2342,7 +2347,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2351,7 +2356,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2377,7 +2382,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2386,7 +2391,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2412,7 +2417,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2421,7 +2426,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2447,7 +2452,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         },
         {
@@ -2456,7 +2461,7 @@
           "radial_relief_mm": 0.5,
           "straight_length_mm": 7.5,
           "length_including_shoulders_mm": 9.23205,
-          "bearing_z_mm": 6.5,
+          "bearing_z_mm": 6.1,
           "plate_thickness_mm": 1.2
         }
       ]
@@ -2470,7 +2475,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2482,7 +2487,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2494,7 +2499,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2506,7 +2511,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2518,7 +2523,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2530,7 +2535,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2542,7 +2547,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2554,7 +2559,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2566,7 +2571,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2578,7 +2583,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2590,7 +2595,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2602,7 +2607,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2614,7 +2619,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2626,7 +2631,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2638,7 +2643,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2650,7 +2655,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2662,7 +2667,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2674,7 +2679,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2686,7 +2691,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2698,7 +2703,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2710,7 +2715,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2722,7 +2727,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2734,7 +2739,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2746,7 +2751,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2758,7 +2763,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2770,7 +2775,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2782,7 +2787,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2794,7 +2799,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2806,7 +2811,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2818,7 +2823,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2830,7 +2835,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2842,7 +2847,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2854,7 +2859,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2866,7 +2871,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2878,7 +2883,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2890,7 +2895,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2902,7 +2907,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2914,7 +2919,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2926,7 +2931,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2938,7 +2943,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2950,7 +2955,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2962,7 +2967,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2974,7 +2979,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2986,7 +2991,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -2998,7 +3003,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3010,7 +3015,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3022,7 +3027,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3034,7 +3039,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3046,7 +3051,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3058,7 +3063,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3070,7 +3075,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3082,7 +3087,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3094,7 +3099,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3106,7 +3111,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3118,7 +3123,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3130,7 +3135,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3142,7 +3147,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3154,7 +3159,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3166,7 +3171,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3178,7 +3183,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3190,7 +3195,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3202,7 +3207,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3214,7 +3219,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3226,7 +3231,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3238,7 +3243,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3250,7 +3255,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3262,7 +3267,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3274,7 +3279,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3286,7 +3291,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3298,7 +3303,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3310,7 +3315,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3322,7 +3327,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3334,7 +3339,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3346,7 +3351,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3358,7 +3363,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3370,7 +3375,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3382,7 +3387,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3394,7 +3399,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3406,7 +3411,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3418,7 +3423,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3430,7 +3435,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3442,7 +3447,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3454,7 +3459,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3466,7 +3471,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3478,7 +3483,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3490,7 +3495,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3502,7 +3507,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3514,7 +3519,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3526,7 +3531,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3538,7 +3543,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3550,7 +3555,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3562,7 +3567,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3574,7 +3579,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3586,7 +3591,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3598,7 +3603,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3610,7 +3615,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3622,7 +3627,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3634,7 +3639,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3646,7 +3651,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3658,7 +3663,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3670,7 +3675,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3682,7 +3687,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3694,7 +3699,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3706,7 +3711,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3718,7 +3723,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3730,7 +3735,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3742,7 +3747,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3754,7 +3759,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3766,7 +3771,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3778,7 +3783,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3790,7 +3795,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3802,7 +3807,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3814,7 +3819,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3826,7 +3831,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3838,7 +3843,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3850,7 +3855,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3862,7 +3867,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3874,7 +3879,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3886,7 +3891,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3898,7 +3903,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3910,7 +3915,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3922,7 +3927,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3934,7 +3939,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3946,7 +3951,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3958,7 +3963,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3970,7 +3975,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3982,7 +3987,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -3994,7 +3999,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4006,7 +4011,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4018,7 +4023,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4030,7 +4035,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4042,7 +4047,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4054,7 +4059,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4066,7 +4071,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4078,7 +4083,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4090,7 +4095,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4102,7 +4107,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4114,7 +4119,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4126,7 +4131,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4138,7 +4143,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4150,7 +4155,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4162,7 +4167,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4174,7 +4179,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4186,7 +4191,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4198,7 +4203,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4210,7 +4215,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4222,7 +4227,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4234,7 +4239,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4246,7 +4251,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4258,7 +4263,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4270,7 +4275,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4282,7 +4287,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4294,7 +4299,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4306,7 +4311,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4318,7 +4323,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4330,7 +4335,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4342,7 +4347,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4354,7 +4359,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4366,7 +4371,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4378,7 +4383,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4390,7 +4395,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4402,7 +4407,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4414,7 +4419,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4426,7 +4431,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4438,7 +4443,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4450,7 +4455,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4462,7 +4467,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4474,7 +4479,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4486,7 +4491,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4498,7 +4503,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4510,7 +4515,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4522,7 +4527,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4534,7 +4539,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4546,7 +4551,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4558,7 +4563,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4570,7 +4575,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4582,7 +4587,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4594,7 +4599,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4606,7 +4611,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4618,7 +4623,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4630,7 +4635,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4642,7 +4647,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4654,7 +4659,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4666,7 +4671,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4678,7 +4683,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4690,7 +4695,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4702,7 +4707,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4714,7 +4719,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4726,7 +4731,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4738,7 +4743,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4750,7 +4755,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4762,7 +4767,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4774,7 +4779,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4786,7 +4791,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4798,7 +4803,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4810,7 +4815,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4822,7 +4827,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4834,7 +4839,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4846,7 +4851,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4858,7 +4863,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4870,7 +4875,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4882,7 +4887,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4894,7 +4899,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4906,7 +4911,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4918,7 +4923,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4930,7 +4935,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4942,7 +4947,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4954,7 +4959,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4966,7 +4971,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4978,7 +4983,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -4990,7 +4995,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5002,7 +5007,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5014,7 +5019,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5026,7 +5031,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5038,7 +5043,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5050,7 +5055,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5062,7 +5067,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5074,7 +5079,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5086,7 +5091,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5098,7 +5103,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5110,7 +5115,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5122,7 +5127,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5134,7 +5139,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5146,7 +5151,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5158,7 +5163,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5170,7 +5175,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5182,7 +5187,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5194,7 +5199,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5206,7 +5211,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5218,7 +5223,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5230,7 +5235,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5242,7 +5247,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5254,7 +5259,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5266,7 +5271,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5278,7 +5283,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5290,7 +5295,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5302,7 +5307,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5314,7 +5319,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5326,7 +5331,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5338,7 +5343,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5350,7 +5355,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5362,7 +5367,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5374,7 +5379,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5386,7 +5391,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5398,7 +5403,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5410,7 +5415,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5422,7 +5427,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5434,7 +5439,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5446,7 +5451,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5458,7 +5463,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5470,7 +5475,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5482,7 +5487,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5494,7 +5499,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5506,7 +5511,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5518,7 +5523,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5530,7 +5535,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5542,7 +5547,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5554,7 +5559,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5566,7 +5571,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5578,7 +5583,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5590,7 +5595,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5602,7 +5607,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5614,7 +5619,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5626,7 +5631,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5638,7 +5643,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5650,7 +5655,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5662,7 +5667,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5674,7 +5679,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5686,7 +5691,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5698,7 +5703,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5710,7 +5715,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5722,7 +5727,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5734,7 +5739,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5746,7 +5751,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5758,7 +5763,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5770,7 +5775,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5782,7 +5787,7 @@
         -1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5794,7 +5799,7 @@
         1,
         -1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5806,7 +5811,7 @@
         1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5818,7 +5823,7 @@
         -1,
         1
       ],
-      "section_z_mm": 6.38,
+      "section_z_mm": 5.98,
       "radii_mm": [
         0.5,
         0.5
@@ -5829,7 +5834,7 @@
     {
       "switch": "SW21",
       "radius_mm": 1.0,
-      "section_z_mm": 5.7,
+      "section_z_mm": 4.97,
       "arc_center_xy_mm": [
         119.9,
         62.9
@@ -5839,7 +5844,7 @@
     {
       "switch": "SW22",
       "radius_mm": 1.0,
-      "section_z_mm": 5.7,
+      "section_z_mm": 4.97,
       "arc_center_xy_mm": [
         151.1,
         62.9
@@ -5849,7 +5854,7 @@
     {
       "switch": "SW7",
       "radius_mm": 1.0,
-      "section_z_mm": 5.7,
+      "section_z_mm": 4.97,
       "arc_center_xy_mm": [
         119.9,
         94.1
@@ -5859,7 +5864,7 @@
     {
       "switch": "SW8",
       "radius_mm": 1.0,
-      "section_z_mm": 5.7,
+      "section_z_mm": 4.97,
       "arc_center_xy_mm": [
         151.1,
         94.1
@@ -5868,8 +5873,8 @@
     }
   ],
   "controller_pocket": {
-    "section_z_mm": 5.7,
-    "ceiling_z_mm": 6.0,
+    "section_z_mm": 4.97,
+    "ceiling_z_mm": 5.75,
     "center_xy_mm": [
       135.5,
       78.5
@@ -5901,8 +5906,8 @@
       "radius_mm": 1.0,
       "arc_degrees": 90,
       "continuous_wall_z_mm": [
-        1.5,
-        7.7
+        1.7,
+        7.3
       ],
       "full_height_tangent_plane_coordinates_mm": {
         "x": 4.9,
@@ -5919,8 +5924,8 @@
       "radius_mm": 1.0,
       "arc_degrees": 90,
       "continuous_wall_z_mm": [
-        1.5,
-        7.7
+        1.7,
+        7.3
       ],
       "full_height_tangent_plane_coordinates_mm": {
         "y": 95.1,
@@ -5937,8 +5942,8 @@
       "radius_mm": 1.0,
       "arc_degrees": 90,
       "continuous_wall_z_mm": [
-        1.5,
-        7.7
+        1.7,
+        7.3
       ],
       "full_height_tangent_plane_coordinates_mm": {
         "y": 4.9,
@@ -5955,8 +5960,8 @@
       "radius_mm": 1.0,
       "arc_degrees": 90,
       "continuous_wall_z_mm": [
-        1.5,
-        7.7
+        1.7,
+        7.3
       ],
       "full_height_tangent_plane_coordinates_mm": {
         "x": 266.1,
@@ -5974,8 +5979,8 @@
         14.6
       ],
       "z_interval_mm": [
-        1.5,
-        4.2
+        1.7,
+        3.8
       ],
       "wall_to_installed_pcb_mm": 0.3
     },
@@ -5987,8 +5992,8 @@
         33.6
       ],
       "z_interval_mm": [
-        1.5,
-        4.2
+        1.7,
+        3.8
       ],
       "wall_to_installed_pcb_mm": 0.3
     },
@@ -6000,8 +6005,8 @@
         52.6
       ],
       "z_interval_mm": [
-        1.5,
-        4.2
+        1.7,
+        3.8
       ],
       "wall_to_installed_pcb_mm": 0.3
     },
@@ -6013,8 +6018,8 @@
         71.6
       ],
       "z_interval_mm": [
-        1.5,
-        4.2
+        1.7,
+        3.8
       ],
       "wall_to_installed_pcb_mm": 0.3
     },
@@ -6026,8 +6031,8 @@
         90.6
       ],
       "z_interval_mm": [
-        1.5,
-        4.2
+        1.7,
+        3.8
       ],
       "wall_to_installed_pcb_mm": 0.3
     }
@@ -6038,48 +6043,1135 @@
     "upper_transverse_usb_opening_rims": [
       {
         "xy_mm": [
-          130.87,
+          131.31,
           95.1
         ],
         "z_mm": [
-          3.49,
-          3.91
+          2.61,
+          3.19
         ],
         "wall_normal_angle_deg": 90.0
       },
       {
         "xy_mm": [
-          130.87,
+          131.31,
           98.5
         ],
         "z_mm": [
-          3.49,
-          3.91
+          2.61,
+          3.19
         ],
         "wall_normal_angle_deg": 90.0
       },
       {
         "xy_mm": [
-          140.13,
+          139.69,
           95.1
         ],
         "z_mm": [
-          3.49,
-          3.91
+          2.61,
+          3.19
         ],
         "wall_normal_angle_deg": 90.0
       },
       {
         "xy_mm": [
-          140.13,
+          139.69,
           98.5
         ],
         "z_mm": [
-          3.49,
-          3.91
+          2.61,
+          3.19
         ],
         "wall_normal_angle_deg": 90.0
       }
+    ]
+  },
+  "fastener_stack": {
+    "released_step_seats_and_pilots": [
+      {
+        "xy_mm": [
+          21.5,
+          78.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          78.5,
+          78.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          192.5,
+          78.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          249.5,
+          78.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          21.5,
+          21.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          78.5,
+          21.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          135.5,
+          21.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          192.5,
+          21.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      },
+      {
+        "xy_mm": [
+          249.5,
+          21.5
+        ],
+        "upper_clamp_z_mm": 2.9,
+        "lower_boss_z_mm": 2.1,
+        "nominal_clamp_gap_mm": 0.8,
+        "lower_boss_height_from_floor_mm": 0.6,
+        "clearance_lead_in_mm": 0.9,
+        "pilot_mouth_z_mm": 3.8,
+        "pilot_floor_z_mm": 6.65,
+        "roof_mm": 0.65,
+        "seat_included_deg": 90.0,
+        "nominal_head_recess_mm": 0.075,
+        "nominal_entry_mm": 2.275,
+        "nominal_tip_to_floor_mm": 0.575
+      }
+    ],
+    "finished_part_acceptance": {
+      "thread": "M1.6 x 0.35-6H",
+      "base_to_rim_flushness_mm": [
+        -0.03,
+        0.03
+      ],
+      "clamped_tip_from_upper_rim_datum_mm": [
+        5.95,
+        6.25
+      ],
+      "unpaired_tip_from_base_gauge_mm": [
+        5.98,
+        6.22
+      ],
+      "last_full_thread_depth_mm": [
+        2.55,
+        2.58
+      ],
+      "minimum_effective_overlap_mm": 1.6
+    },
+    "worst_case_from_acceptance_limits": {
+      "entry_mm": [
+        2.12,
+        2.48
+      ],
+      "tip_to_last_full_internal_thread_mm": 0.07,
+      "tip_to_flat_floor_mm": 0.34,
+      "last_full_thread_to_flat_floor_mm": 0.24,
+      "roof_mm": 0.56
+    }
+  },
+  "base_reliefs": {
+    "native_aligned_pockets": {
+      "post": {
+        "count": 70,
+        "mouth_diameter_mm": 6.5,
+        "floor_flat_diameter_mm": 6.1,
+        "PCB_hole_centers_xy_mm": [
+          [
+            12.0,
+            12.0
+          ],
+          [
+            12.0,
+            31.0
+          ],
+          [
+            12.0,
+            50.0
+          ],
+          [
+            12.0,
+            69.0
+          ],
+          [
+            12.0,
+            88.0
+          ],
+          [
+            31.0,
+            12.0
+          ],
+          [
+            31.0,
+            31.0
+          ],
+          [
+            31.0,
+            50.0
+          ],
+          [
+            31.0,
+            69.0
+          ],
+          [
+            31.0,
+            88.0
+          ],
+          [
+            50.0,
+            12.0
+          ],
+          [
+            50.0,
+            31.0
+          ],
+          [
+            50.0,
+            50.0
+          ],
+          [
+            50.0,
+            69.0
+          ],
+          [
+            50.0,
+            88.0
+          ],
+          [
+            69.0,
+            12.0
+          ],
+          [
+            69.0,
+            31.0
+          ],
+          [
+            69.0,
+            50.0
+          ],
+          [
+            69.0,
+            69.0
+          ],
+          [
+            69.0,
+            88.0
+          ],
+          [
+            88.0,
+            12.0
+          ],
+          [
+            88.0,
+            31.0
+          ],
+          [
+            88.0,
+            50.0
+          ],
+          [
+            88.0,
+            69.0
+          ],
+          [
+            88.0,
+            88.0
+          ],
+          [
+            107.0,
+            12.0
+          ],
+          [
+            107.0,
+            31.0
+          ],
+          [
+            107.0,
+            50.0
+          ],
+          [
+            107.0,
+            69.0
+          ],
+          [
+            107.0,
+            88.0
+          ],
+          [
+            126.0,
+            12.0
+          ],
+          [
+            126.0,
+            31.0
+          ],
+          [
+            126.0,
+            50.0
+          ],
+          [
+            126.0,
+            69.0
+          ],
+          [
+            126.0,
+            88.0
+          ],
+          [
+            145.0,
+            12.0
+          ],
+          [
+            145.0,
+            31.0
+          ],
+          [
+            145.0,
+            50.0
+          ],
+          [
+            145.0,
+            69.0
+          ],
+          [
+            145.0,
+            88.0
+          ],
+          [
+            164.0,
+            12.0
+          ],
+          [
+            164.0,
+            31.0
+          ],
+          [
+            164.0,
+            50.0
+          ],
+          [
+            164.0,
+            69.0
+          ],
+          [
+            164.0,
+            88.0
+          ],
+          [
+            183.0,
+            12.0
+          ],
+          [
+            183.0,
+            31.0
+          ],
+          [
+            183.0,
+            50.0
+          ],
+          [
+            183.0,
+            69.0
+          ],
+          [
+            183.0,
+            88.0
+          ],
+          [
+            202.0,
+            12.0
+          ],
+          [
+            202.0,
+            31.0
+          ],
+          [
+            202.0,
+            50.0
+          ],
+          [
+            202.0,
+            69.0
+          ],
+          [
+            202.0,
+            88.0
+          ],
+          [
+            221.0,
+            12.0
+          ],
+          [
+            221.0,
+            31.0
+          ],
+          [
+            221.0,
+            50.0
+          ],
+          [
+            221.0,
+            69.0
+          ],
+          [
+            221.0,
+            88.0
+          ],
+          [
+            240.0,
+            12.0
+          ],
+          [
+            240.0,
+            31.0
+          ],
+          [
+            240.0,
+            50.0
+          ],
+          [
+            240.0,
+            69.0
+          ],
+          [
+            240.0,
+            88.0
+          ],
+          [
+            259.0,
+            12.0
+          ],
+          [
+            259.0,
+            31.0
+          ],
+          [
+            259.0,
+            50.0
+          ],
+          [
+            259.0,
+            69.0
+          ],
+          [
+            259.0,
+            88.0
+          ]
+        ]
+      },
+      "solder": {
+        "count": 140,
+        "mouth_diameter_mm": 3.4,
+        "floor_flat_diameter_mm": 3.0,
+        "PCB_hole_centers_xy_mm": [
+          [
+            12.0,
+            17.9
+          ],
+          [
+            15.8,
+            26.0
+          ],
+          [
+            15.8,
+            45.0
+          ],
+          [
+            15.8,
+            64.0
+          ],
+          [
+            15.8,
+            83.0
+          ],
+          [
+            17.0,
+            15.8
+          ],
+          [
+            17.9,
+            31.0
+          ],
+          [
+            17.9,
+            50.0
+          ],
+          [
+            17.9,
+            69.0
+          ],
+          [
+            17.9,
+            88.0
+          ],
+          [
+            25.1,
+            12.0
+          ],
+          [
+            25.1,
+            31.0
+          ],
+          [
+            25.1,
+            50.0
+          ],
+          [
+            25.1,
+            69.0
+          ],
+          [
+            27.2,
+            17.0
+          ],
+          [
+            27.2,
+            36.0
+          ],
+          [
+            27.2,
+            55.0
+          ],
+          [
+            27.2,
+            74.0
+          ],
+          [
+            34.8,
+            83.0
+          ],
+          [
+            36.9,
+            88.0
+          ],
+          [
+            44.1,
+            12.0
+          ],
+          [
+            44.1,
+            31.0
+          ],
+          [
+            44.1,
+            50.0
+          ],
+          [
+            44.1,
+            69.0
+          ],
+          [
+            46.2,
+            17.0
+          ],
+          [
+            46.2,
+            36.0
+          ],
+          [
+            46.2,
+            55.0
+          ],
+          [
+            46.2,
+            74.0
+          ],
+          [
+            53.8,
+            83.0
+          ],
+          [
+            55.9,
+            88.0
+          ],
+          [
+            63.1,
+            12.0
+          ],
+          [
+            63.1,
+            31.0
+          ],
+          [
+            63.1,
+            50.0
+          ],
+          [
+            63.1,
+            69.0
+          ],
+          [
+            65.2,
+            17.0
+          ],
+          [
+            65.2,
+            36.0
+          ],
+          [
+            65.2,
+            55.0
+          ],
+          [
+            65.2,
+            74.0
+          ],
+          [
+            72.8,
+            83.0
+          ],
+          [
+            74.9,
+            88.0
+          ],
+          [
+            82.1,
+            12.0
+          ],
+          [
+            82.1,
+            31.0
+          ],
+          [
+            82.1,
+            50.0
+          ],
+          [
+            82.1,
+            69.0
+          ],
+          [
+            84.2,
+            17.0
+          ],
+          [
+            84.2,
+            36.0
+          ],
+          [
+            84.2,
+            55.0
+          ],
+          [
+            84.2,
+            74.0
+          ],
+          [
+            91.8,
+            83.0
+          ],
+          [
+            93.9,
+            88.0
+          ],
+          [
+            101.1,
+            12.0
+          ],
+          [
+            101.1,
+            31.0
+          ],
+          [
+            101.1,
+            50.0
+          ],
+          [
+            101.1,
+            69.0
+          ],
+          [
+            103.2,
+            17.0
+          ],
+          [
+            103.2,
+            36.0
+          ],
+          [
+            103.2,
+            55.0
+          ],
+          [
+            103.2,
+            74.0
+          ],
+          [
+            110.8,
+            83.0
+          ],
+          [
+            112.9,
+            88.0
+          ],
+          [
+            120.1,
+            12.0
+          ],
+          [
+            120.1,
+            31.0
+          ],
+          [
+            120.1,
+            50.0
+          ],
+          [
+            121.0,
+            65.2
+          ],
+          [
+            121.0,
+            84.2
+          ],
+          [
+            122.2,
+            17.0
+          ],
+          [
+            122.2,
+            36.0
+          ],
+          [
+            122.2,
+            55.0
+          ],
+          [
+            126.0,
+            63.1
+          ],
+          [
+            126.0,
+            82.1
+          ],
+          [
+            139.1,
+            12.0
+          ],
+          [
+            139.1,
+            31.0
+          ],
+          [
+            139.1,
+            50.0
+          ],
+          [
+            140.0,
+            65.2
+          ],
+          [
+            141.2,
+            17.0
+          ],
+          [
+            141.2,
+            36.0
+          ],
+          [
+            141.2,
+            55.0
+          ],
+          [
+            145.0,
+            63.1
+          ],
+          [
+            148.8,
+            83.0
+          ],
+          [
+            150.9,
+            88.0
+          ],
+          [
+            158.1,
+            12.0
+          ],
+          [
+            158.1,
+            31.0
+          ],
+          [
+            158.1,
+            50.0
+          ],
+          [
+            158.1,
+            69.0
+          ],
+          [
+            160.2,
+            17.0
+          ],
+          [
+            160.2,
+            36.0
+          ],
+          [
+            160.2,
+            55.0
+          ],
+          [
+            160.2,
+            74.0
+          ],
+          [
+            167.8,
+            83.0
+          ],
+          [
+            169.9,
+            88.0
+          ],
+          [
+            177.1,
+            12.0
+          ],
+          [
+            177.1,
+            31.0
+          ],
+          [
+            177.1,
+            50.0
+          ],
+          [
+            177.1,
+            69.0
+          ],
+          [
+            179.2,
+            17.0
+          ],
+          [
+            179.2,
+            36.0
+          ],
+          [
+            179.2,
+            55.0
+          ],
+          [
+            179.2,
+            74.0
+          ],
+          [
+            186.8,
+            83.0
+          ],
+          [
+            188.9,
+            88.0
+          ],
+          [
+            196.1,
+            12.0
+          ],
+          [
+            196.1,
+            31.0
+          ],
+          [
+            196.1,
+            50.0
+          ],
+          [
+            196.1,
+            69.0
+          ],
+          [
+            198.2,
+            17.0
+          ],
+          [
+            198.2,
+            36.0
+          ],
+          [
+            198.2,
+            55.0
+          ],
+          [
+            198.2,
+            74.0
+          ],
+          [
+            205.8,
+            83.0
+          ],
+          [
+            207.9,
+            88.0
+          ],
+          [
+            215.1,
+            12.0
+          ],
+          [
+            215.1,
+            31.0
+          ],
+          [
+            215.1,
+            50.0
+          ],
+          [
+            215.1,
+            69.0
+          ],
+          [
+            217.2,
+            17.0
+          ],
+          [
+            217.2,
+            36.0
+          ],
+          [
+            217.2,
+            55.0
+          ],
+          [
+            217.2,
+            74.0
+          ],
+          [
+            224.8,
+            83.0
+          ],
+          [
+            226.9,
+            88.0
+          ],
+          [
+            234.1,
+            12.0
+          ],
+          [
+            234.1,
+            31.0
+          ],
+          [
+            234.1,
+            50.0
+          ],
+          [
+            234.1,
+            69.0
+          ],
+          [
+            236.2,
+            17.0
+          ],
+          [
+            236.2,
+            36.0
+          ],
+          [
+            236.2,
+            55.0
+          ],
+          [
+            236.2,
+            74.0
+          ],
+          [
+            243.8,
+            83.0
+          ],
+          [
+            245.9,
+            88.0
+          ],
+          [
+            253.1,
+            12.0
+          ],
+          [
+            253.1,
+            31.0
+          ],
+          [
+            253.1,
+            50.0
+          ],
+          [
+            253.1,
+            69.0
+          ],
+          [
+            254.0,
+            84.2
+          ],
+          [
+            255.2,
+            17.0
+          ],
+          [
+            255.2,
+            36.0
+          ],
+          [
+            255.2,
+            55.0
+          ],
+          [
+            255.2,
+            74.0
+          ],
+          [
+            259.0,
+            82.1
+          ]
+        ]
+      }
+    },
+    "floor_z_mm": 1.05,
+    "nominal_remaining_base_stock_mm": 1.05,
+    "floor_blend_radius_mm": 0.2,
+    "max_solder_below_back_copper_mm": 0.5,
+    "nominal_peak_to_local_floor_mm": 0.55,
+    "worst_peak_to_local_floor_mm": 0.21,
+    "worst_post_to_local_floor_mm": 0.29,
+    "worst_back_film_to_flat_field_mm": 0.16,
+    "relative_deflection_allowance_mm": 0.2,
+    "floor_machining_and_installed_flush_mm": [
+      0.03,
+      0.03
+    ],
+    "board_thickness_and_seat_error_mm": [
+      0.05,
+      0.03
+    ],
+    "minimum_post_tip_z_mm": 1.6,
+    "scope": "0.10 mm film is cleared at all post and solder footprints. The 0.20 mm relative excursion is a first-article limit, not an FEA prediction."
+  },
+  "base_closure_gap": {
+    "nominal_vertical_float_mm": 0.2,
+    "minimum_rim_gap_with_full_float_and_height_tolerances_mm": 0.03,
+    "nominal_radial_gap_at_rear_mm": 0.1,
+    "allowable_float_due_to_board_and_seats_mm": [
+      -0.11,
+      0.11
+    ],
+    "swept_plate_rise_including_both_surface_tolerances_mm": 0.17,
+    "finished_flush_acceptance_mm": [
+      -0.03,
+      0.03
     ]
   },
   "screw_positions_aligned_to_pcb": [
@@ -6121,13 +7213,13 @@
     ]
   ],
   "base_boss_od": 3.7,
-  "base_boss_seat_z": 3.3,
+  "base_boss_seat_z": 2.1,
   "base_through_bore": 1.9,
   "base_countersink_major_diameter": 3.15,
   "base_countersink_angle_deg": 90,
   "upper_tap": "M1.6 x 0.35",
   "upper_pilot_diameter": 1.25,
-  "upper_pilot_floor_z": 6.85,
+  "upper_pilot_floor_z": 6.65,
   "bottom_row_interfaces": {
     "switch_comparison": [
       {
@@ -6162,7 +7254,7 @@
     ],
     "plate_test_z_mm": [
       1.5,
-      7.7
+      7.3
     ],
     "base_floor_test_xy_mm": [
       79.5,
@@ -6170,7 +7262,7 @@
       134.5,
       19.5
     ],
-    "base_full_thickness_mm": 1.5,
+    "base_continuous_thickness_under_reliefs_mm": 1.05,
     "missing_base_volume_mm3": 0,
     "pcb_perimeter_test_xy_mm": [
       82.5,
@@ -6188,18 +7280,18 @@
     ],
     "counterbore_diameter_mm": 2.6,
     "pocket_depth_mm": 1.3,
-    "ceiling_z_mm": 5.5,
+    "ceiling_z_mm": 5.1,
     "light_bore_diameter_mm": 2.0
   },
   "indicator_aperture_diameter": 2.0,
-  "indicator_pocket_ceiling_z": 5.5,
+  "indicator_pocket_ceiling_z": 5.1,
   "usb_main_board_clearances": {
     "slot_wall_x_mm": [
-      130.52,
-      140.48
+      130.53,
+      140.47
     ],
-    "slot_width_mm": 9.96,
-    "nominal_metal_shell_width_mm": 8.96,
+    "slot_width_mm": 9.94,
+    "nominal_metal_shell_width_mm": 8.94,
     "left_and_right_gaps_mm": [
       0.5,
       0.5
@@ -6207,23 +7299,31 @@
     "root_gap_mm": 0.3
   },
   "usb_sidewall_through_profile": {
-    "width_mm": 9.26,
-    "height_mm": 3.46,
+    "width_mm": 8.38,
+    "height_mm": 2.58,
     "corner_r_mm": [
-      1.52,
-      1.52,
-      1.52,
-      1.52
+      1.0,
+      1.0,
+      1.0,
+      1.0
     ],
     "mouth_center_xyz_mm": [
       135.5,
       98.5,
-      3.7
+      2.9
     ],
-    "nominal_normal_clearance_to_shield_mm": 0.15,
-    "base_rear_edge_y_mm": 96.4,
-    "base_setback_from_outer_face_mm": 2.1,
+    "plug_guide_depth_mm": 3.4,
+    "receiver_width_height_radius_mm": [
+      9.92,
+      4.3,
+      1.1
+    ],
+    "receiver_center_z_mm": 3.01,
+    "receiver_inboard_y_mm": 93.75,
+    "nominal_metal_capture_depth_mm": 0.55,
+    "base_rear_edge_y_mm": 93.65,
+    "base_setback_from_outer_face_mm": 4.85,
     "flat_deck_top_z_mm": 1.5,
-    "inner_wall_above_connector_y_mm": 95.1
+    "board_edge_clearance_wall_y_mm": 95.1
   }
 }
