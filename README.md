@@ -14,9 +14,9 @@
 
 ## 首件文件
 
-[下载早期首件包](FAB/Atelier65-first-article.zip) · [首件工单](FAB/first-article.md)
+[下载完整 70 键首件包](FAB/Atelier65-first-article.zip) · [首件工单](FAB/first-article.md)
 
-当前独立底壳已取消九个 PCB 支承圆台，合壳沉头孔保留；轴位圆槽为 0.50 mm 平底，旧首件 ZIP、整机 STEP 和旧加工 PDF 仍对应先前版本。当前底壳以[零件 STEP](MECHANICAL/STP/ATELIER65_BASE.stp)和[210 槽回读](MECHANICAL/review/base-relief-check.json)为准，暂不混用。
+完整 PCB 外形为 **260.60 × 89.20 mm**，不适用 100 × 100 mm 小样板规格。底壳取消九个 PCB 支承圆台，上下壳靠外圈止口闭合；210 处轴柱与焊点避位均为 0.50 mm 平底。首件包的 [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)、[加工图](MECHANICAL/review/Atelier65-case-machining.pdf) 和 [底壳 STEP](MECHANICAL/STP/ATELIER65_BASE.stp) 同版。螺钉按 [九孔量规](MECHANICAL/SCREWS.md) 验收。
 
 | 工序 | 文件 |
 | --- | --- |

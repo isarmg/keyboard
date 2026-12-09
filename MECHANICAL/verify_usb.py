@@ -217,7 +217,7 @@ def measure(files=AssemblyFiles()):
              'shell_registration_plus_minus_xyz_mm':list(SHELL_REGISTRATION),
              'fixture_registration_plus_minus_xyz_mm':list(BOARD_REGISTRATION),
              'finished_board_thickness_plus_minus_mm':BOARD_THICKNESS_TOLERANCE,
-             'refined_intervals':refinements,'method':'Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against all nine upper clamping surfaces. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads.'},
+             'refined_intervals':refinements,'method':'Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against the nine upper registration rings. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads.'},
             'interference_mm3':volumes,'intersection_limit_mm3':INTERFERENCE_LIMIT,
             'release_checks':'Measure incoming stock and finished straight guide. Record tongue lead-in >=1.50, effective shell depth 6.00..6.40, both orientations, plug/cable shoulder clearance, solder joint strength and insertion/withdrawal forces.'}
 

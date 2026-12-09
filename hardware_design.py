@@ -28,7 +28,7 @@ def below_plate(depth):
 # The 1.50 mm base and its exterior countersinks register on the outside bottom.
 PCB_SEAT_Z = below_plate(5.20)
 BOARD_TOP_Z = round(PCB_SEAT_Z + BOARD_THICKNESS, 4)
-PCB_POCKET_Z = BOARD_TOP_Z
+PCB_POCKET_Z = below_plate(3.50)
 CLIP_SEAT_Z = below_plate(1.20)
 
 
@@ -145,14 +145,14 @@ class IndicatorInterface:
     y: float = 59.50
     bore_diameter: float = 1.50
     counterbore_diameter: float = 3.00
-    ceiling_z: float = round(PCB_POCKET_Z + 3.00, 4)
+    ceiling_z: float = below_plate(1.40)
 
 
 @dataclass(frozen=True)
 class ControllerPocket:
     switches: tuple = ("SW7", "SW8", "SW21", "SW22")
     radius: float = 5.00
-    ceiling_z: float = round(USBInterface.center_z + USBInterface.opening_height / 2, 4)
+    ceiling_z: float = below_plate(1.55)
 
     @property
     def inspection_z(self):

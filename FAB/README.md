@@ -14,7 +14,7 @@ PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。按制板包坐标
 
 C1、C102、C26 均在正面。KiCad 主板坐标分别为 C1 (120.80, 27.60) mm、90°，C102 (113.40, 28.50) mm、−90°，C26 (132.70, 34.00) mm、−90°。C1 的布线新增两颗普通通孔过孔。Caps Lock 限流电阻 R9 位于 Q 键轴座下的原有空间，主板坐标 (26.50, 37.25) mm、180°。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本版从实际 ZIP 回读 Gerber、全部钻孔及镀长槽、IPC-D-356、钢网、BOM 和坐标，并与 KiCad 原板核对。251 个装配位号均有厂家和订货料号。[本版制板清单](verification.json) · [交付文件验货报告](release-check.json) · [本版 DRC](../PCB/drc.json)
 
-J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘参考图作为本次布板依据。裸座通过逐针独立夹具确认映射后，检查 16 尾/12 盘的润湿和四个镀槽的焊料填充，实测六个固定与定位位置的背面限高 0.20 mm。70 个凯华轴后续插件直焊。先修整背面金属与锡峰并复查开短路，以当地背面成品铜为基准逐点验收最大 0.50 mm。正、背面绝缘膜各含胶 0.10 mm，按面避开零件和焊点，在开窗内的固定绝缘元件顶面按位号薄涂电子级绝缘硅脂。64,208 字节固件写入 0x08000000，样机 USB VID/PID 为 FEED:676D。[正面膜](../MECHANICAL/review/Atelier65-insulation-front.dxf) · [背面膜](../MECHANICAL/review/Atelier65-insulation-back.dxf) · [首件规程](first-article.md) · [固件](../FIRMWARE/README.md)
+J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘参考图作为本次布板依据。裸座通过逐针独立夹具确认映射后，检查 16 尾/12 盘的润湿和四个镀槽的焊料填充，实测六个固定与定位位置的背面限高 0.20 mm。70 个凯华轴后续插件直焊。先修整背面金属与锡峰并复查开短路，以当地背面成品铜为基准逐点验收最大 0.50 mm。绝缘膜由装配方自制，不在制板或贴装包中。64,208 字节固件写入 0x08000000，样机 USB VID/PID 为 FEED:676D。[首件规程](first-article.md) · [固件](../FIRMWARE/README.md)
 
 ## 从源文件生成生产包
 
@@ -24,7 +24,7 @@ J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘
 python3 FAB/export.py --output build/fab
 ```
 
-输出目录包含制板 ZIP、贴装 ZIP 和记录源板、固件及压缩包 SHA-256 的 `verification.json`。可用 `--kicad-cli` 指定同时支持 PCB 与原理图导出的 KiCad 命令行工具，`--board`、`--schematic`、`--pin-map`、`--sources` 与 `--firmware` 可分别指定本版主板、原理图、轴脚表、采购工艺和 BIN。也可用 `--usb-soldering`、`--usb-pinout` 分别指定焊接图与编号针序图 PDF，`--insulation-dir` 指定两面 DXF 及对应的绝缘膜几何报告目录。验货时须使用同一组输入。
+输出目录包含制板 ZIP、贴装 ZIP 和记录源板、固件及压缩包 SHA-256 的 `verification.json`。可用 `--kicad-cli` 指定同时支持 PCB 与原理图导出的 KiCad 命令行工具，`--board`、`--schematic`、`--pin-map`、`--sources` 与 `--firmware` 可分别指定本版主板、原理图、轴脚表、采购工艺和 BIN。也可用 `--usb-soldering`、`--usb-pinout` 分别指定焊接图与编号针序图 PDF。验货时须使用同一组输入。
 
 从同一主板导出正反面俯视图时，使用 KiCad 10 命令行与 Inkscape。以下命令将底面镜像，按 1800 像素宽、白色背景写入 `progress/board-top.png` 和 `progress/board-bottom.png`。
 

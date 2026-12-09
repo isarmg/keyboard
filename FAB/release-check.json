@@ -1,8 +1,8 @@
 {
   "inputs_sha256": {
     "Atelier65-F446-1k.kicad_pcb": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
-    "Atelier65-PCB-fabrication.zip": "8f68a5959d796e9029111ab2876d26f1fd1f0e85895168ac7ebec8c1197296c7",
-    "Atelier65-PCB-assembly.zip": "35cffbb16f4bc2003772f4bd637dbc89e17683c6f018ddb2655dc177553e8da8",
+    "Atelier65-PCB-fabrication.zip": "4fd8df6858f5dc8becde7cb0f509200779d5df35ccd158d910cd240a78fb82c3",
+    "Atelier65-PCB-assembly.zip": "94060e35eb7ff9683e25e0aad1cb4c3698a9d4ea5e3b68904634c12865f021c7",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
     "purchasing.csv": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
@@ -11,27 +11,6 @@
     "manifest": {
       "source_board_and_archives_match": true,
       "packaged_flash_image_matches": true
-    },
-    "insulation_patterns": {
-      "drawing_view": "case XY as viewed from the component side",
-      "adhesive_toward_pcb": true,
-      "total_thickness_including_adhesive_nominal_mm": 0.1,
-      "sides": {
-        "Top": {
-          "dxf": "Atelier65-insulation-front.dxf",
-          "sha256": "a2ea4066f480ef7fedde3f01dff4e9393dbd594abac46974f63c24214af9a608",
-          "closed_cut_contours": 254,
-          "cut_area_mm2": 17794.437,
-          "adhesive_normal_in_assembly_z": -1
-        },
-        "Bottom": {
-          "dxf": "Atelier65-insulation-back.dxf",
-          "sha256": "d8b87f512ecb26973efdeff06e491c1c9a70942236a5c9479e5632c88eef6154",
-          "closed_cut_contours": 218,
-          "cut_area_mm2": 19484.975,
-          "adhesive_normal_in_assembly_z": 1
-        }
-      }
     },
     "declared_population": {
       "switch_references": [
@@ -598,8 +577,8 @@
     },
     "order_instructions": {
       "text_templates_match": true,
-      "usb_pinout_drawing_sha256": "5e8ac99e6b4af369948199a50e6b8fb90066d90638d8650d9d3c69dcfeddfe3d",
-      "usb_soldering_drawing_sha256": "69151ceb22e497bb2211d8223d73ee6b1e40f471213624fe7dc65556e0061fc0",
+      "usb_pinout_drawing_sha256": "938bfff3430fe62b83fa3f24b5357e90e6201ff756c061e62f2461fc36fe1617",
+      "usb_soldering_drawing_sha256": "6c215422394e1cf069c57e801bec8e1cb2b54900cc5250874d32be958efb3a79",
       "direct_solder_switches": 70,
       "open_switch_plated_lead_holes": 140,
       "unplated_switch_locating_holes": 70,

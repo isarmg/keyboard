@@ -18,16 +18,25 @@ def mating_lip(shell):
 def rear_wall_sections(case):
     u = design.USB
     result = []
-    for y in (u.shroud_y-.02, u.inner_y+.02, u.guide_end_y-.02,
-              u.guide_end_y+.02, (u.outer_y+u.guide_end_y)/2, u.outer_y-.02):
+    stations = sorted({u.shroud_y-.02, u.guide_end_y-.02, u.guide_end_y+.02,
+                       u.inner_y-.02, u.inner_y+.02, u.outer_y-.02})
+    for y in stations:
         line = cq.Edge.makeLine((u.x,y,-1),(u.x,y,design.STOCK_TOP+1))
         spans = sorted((e.BoundingBox() for e in case.intersect(line).Edges()),key=lambda b:b.zmin)
         upper = spans[-1]
         require(near(upper.zmax,design.STOCK_TOP), f'Interrupted upper rear wall at Y={y}')
-        if y < u.inner_y:
-            require(len(spans)==1 and near(upper.zmin,design.CONTROLLER.ceiling_z),f'Blocked open base side at Y={y}')
+        if y < u.guide_end_y:
+            require(len(spans)==1 and near(upper.zmin,design.CONTROLLER.ceiling_z),
+                    f'Blocked access to the receptacle at Y={y}')
         else:
-            require(len(spans)==2 and near(spans[0].zmin,0.),f'Interrupted original lower rear wall at Y={y}')
+            # The plug guide begins in front of the rear edge of the base
+            # recess. Its lower wall first starts at the Z1 perimeter stop,
+            # then extends to the outside bottom beyond the recess.
+            floor = design.BASE_RECESS_Z if y < u.inner_y else 0.
+            half = u.opening_height / 2
+            require(len(spans)==2 and near(spans[0].zmin,floor)
+                    and near(spans[0].zmax,u.center_z-half) and near(upper.zmin,u.center_z+half),
+                    f'Interrupted plug guide at Y={y}')
         result.append({'y_mm':round(y,5),'lower_ligament_mm':round(spans[0].zlen if len(spans)==2 else 0,5),
                        'upper_ligament_mm':round(upper.zlen,5)})
     return result

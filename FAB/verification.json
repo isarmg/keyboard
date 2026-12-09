@@ -93,16 +93,12 @@
   "key_pin_map_sha256": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2",
   "declared_no_connects": 39,
   "front_placements": 181,
-  "insulation_patterns_sha256": {
-    "Atelier65-insulation-front.dxf": "a2ea4066f480ef7fedde3f01dff4e9393dbd594abac46974f63c24214af9a608",
-    "Atelier65-insulation-back.dxf": "d8b87f512ecb26973efdeff06e491c1c9a70942236a5c9479e5632c88eef6154"
-  },
   "surface_mount_receptacle": "PTCFW-H22A-132",
   "soldered_contact_tails": 16,
   "electrical_padstacks": 12,
   "grounded_shell_anchors": 4,
   "electrically_unassigned_plated_guides": 2,
-  "usb_pinout_sha256": "5e8ac99e6b4af369948199a50e6b8fb90066d90638d8650d9d3c69dcfeddfe3d",
+  "usb_pinout_sha256": "938bfff3430fe62b83fa3f24b5357e90e6201ff756c061e62f2461fc36fe1617",
   "front_oblong_plated_slots": 2,
   "rear_oblong_plated_slots": 2,
   "fill_breakdown": {
@@ -112,7 +108,7 @@
   },
   "firmware_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "8f68a5959d796e9029111ab2876d26f1fd1f0e85895168ac7ebec8c1197296c7",
-    "Atelier65-PCB-assembly.zip": "35cffbb16f4bc2003772f4bd637dbc89e17683c6f018ddb2655dc177553e8da8"
+    "Atelier65-PCB-fabrication.zip": "4fd8df6858f5dc8becde7cb0f509200779d5df35ccd158d910cd240a78fb82c3",
+    "Atelier65-PCB-assembly.zip": "94060e35eb7ff9683e25e0aad1cb4c3698a9d4ea5e3b68904634c12865f021c7"
   }
 }

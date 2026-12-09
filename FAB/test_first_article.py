@@ -125,37 +125,18 @@ class FirstArticle(unittest.TestCase):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "digest|stale"):
                 app.check_mechanical(app.Snapshot({**files, path: b"another revision"}))
 
-    def test_exchanged_film_or_inverted_adhesive_is_rejected(self):
-        files = {path: path.encode() for path in (*app.FILM_FILES, app.BOARD)}
-        sha = app.Snapshot(files).sha
-        sides = {}
-        for side, stem in app.FILM_NAMES.items():
-            z0 = app.design.BOARD_TOP_Z if side == "Top" else app.design.PCB_SEAT_Z - .10
-            sides[side] = {
-                "adhesive_normal_in_assembly_z": -1 if side == "Top" else 1,
-                "reopened_step_z_mm": [z0, z0 + .10], "minimum_toleranced_gap_mm": .18, "holes": 2,
-                **{ext + "_sha256": sha[app.REVIEW + stem + "." + ext] for ext in ("step", "dxf")},
-            }
-        report = {"status": "pass", "units": "mm", "permanent_thickness_with_adhesive_mm": .10,
-                  "board_sha256": sha[app.BOARD], "sides": sides}
-        files[app.FILM_REPORT] = encoded(report)
-        app.check_films(app.Snapshot(files))
-        top = app.REVIEW + app.FILM_NAMES["Top"] + ".dxf"
-        bottom = app.REVIEW + app.FILM_NAMES["Bottom"] + ".dxf"
-        with self.assertRaisesRegex(ValueError, "digest"):
-            app.check_films(app.Snapshot({**files, top: files[bottom]}))
-        sides["Bottom"]["adhesive_normal_in_assembly_z"] = -1
-        with self.assertRaisesRegex(ValueError, "Bottom film"):
-            app.check_films(app.Snapshot({**files, app.FILM_REPORT: encoded(report)}))
-
     def test_rejects_previous_case_or_a_connector_on_the_wrong_axis(self):
         design = app.design
         center = [design.USB.x, design.USB.outer_y, design.USB.center_z]
-        housing = {"top_plane_z": design.STOCK_TOP, "base_boss_seat_z": design.PCB_SEAT_Z,
+        housing = {"top_plane_z": design.STOCK_TOP, "base_boss_count": 0,
+                   "base_closure_gap": {"nominal_axial_gap_mm": 0},
                    "usb_sidewall_through_profile": {"flat_deck_top_z_mm": design.BASE_TOP, "mouth_center_xyz_mm": center}}
-        machining = {"plate_top_z": design.STOCK_TOP, "pcb_bottom_z": design.PCB_SEAT_Z, "case_bottom_z": 0}
+        machining = {"plate_top_z": design.STOCK_TOP, "pcb_bottom_z": design.PCB_SEAT_Z, "case_bottom_z": 0,
+                     "base_pcb_support_boss_count": 0}
         usb = {"socket_mpn": design.USB.mpn, "system_entry_xyz_mm": center}
         app.check_case_datums(housing, machining, usb)
+        with self.assertRaisesRegex(ValueError, "design heights"):
+            app.check_case_datums({**housing, "base_boss_count": 9}, machining, usb)
         with self.assertRaisesRegex(ValueError, "design heights"):
             app.check_case_datums({**housing, "top_plane_z": 7.70}, {**machining, "plate_top_z": 7.70}, usb)
         with self.assertRaisesRegex(ValueError, "mounted design"):
@@ -169,26 +150,20 @@ class FirstArticle(unittest.TestCase):
         files[app.FAB_ZIP] = zip_data.getvalue()
         drawing = "Atelier65-USB-soldering.pdf"
         pinout = "Atelier65-USB-pinout.pdf"
-        names = {side: stem + ".dxf" for side, stem in app.FILM_NAMES.items()}
-        film_checks = {side: {"dxf": name, "sha256": sha256(name.encode()).hexdigest()}
-                       for side, name in names.items()}
         assembly = BytesIO()
         with ZipFile(assembly, "w") as archive:
             archive.writestr(drawing, b"original drawing")
             archive.writestr(pinout, b"pin table")
-            for name in names.values():
-                archive.writestr(name, name.encode())
         files[app.PCBA_ZIP] = assembly.getvalue()
         sha = app.Snapshot(files).sha
         files[app.REVIEW + drawing] = b"original drawing"
         files[app.REVIEW + pinout] = b"pin table"
-        files.update({app.REVIEW + name: name.encode() for name in names.values()})
         archives = {Path(p).name: sha[p] for p in (app.FAB_ZIP, app.PCBA_ZIP)}
         files["FAB/verification.json"] = encoded({"archives": archives, "firmware_sha256": sha[app.FIRMWARE]})
         cam = {"open_nets": {}, "shorted_nets": [], "ipc_sites_mapped": 3, "named_nets": 2}
         files["FAB/release-check.json"] = encoded({"file_comparison_passed": True, "errors": {}, "open_items": [],
             "inputs_sha256": {Path(p).name: digest for p, digest in sha.items()},
-            "checks": {"insulation_patterns": {"sides": film_checks}, "cam_connectivity": cam, "ipc_d356": {"named_nets": 2},
+            "checks": {"cam_connectivity": cam, "ipc_d356": {"named_nets": 2},
                        "order_instructions": {"usb_soldering_drawing_sha256": sha256(b"original drawing").hexdigest(),
                                               "usb_pinout_drawing_sha256": sha256(b"pin table").hexdigest()}}})
 

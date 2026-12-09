@@ -12,8 +12,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import pcbnew as pcb
-from shapely.geometry import LineString, Point
-from shapely.ops import polygonize_full
+from shapely.geometry import Point
 from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash
 from gerbonara.utils import MM
@@ -373,54 +372,6 @@ def package_notes(board, fabrication, assembly, source_dir, soldering_drawing, p
             "unplated_switch_locating_holes": len(switches), **usb_footprint(board, fabrication), "independent_cc_pulldowns_ohm": 5100}
 
 
-def insulation(package, manifest, directory, board_hash):
-    """Bind the two cutting patterns to the checked film geometry for this very board."""
-    import ezdxf
-    from ezdxf import units
-    from ezdxf.path import make_path
-
-    report = json.loads((directory / "insulation-check.json").read_bytes())
-    need(report["status"] == "pass" and report["board_sha256"] == board_hash,
-         "Insulating film inspection failed or is from a different board")
-    patterns = {}
-    for face, side in (("Top", "front"), ("Bottom", "back")):
-        name = f"Atelier65-insulation-{side}.dxf"
-        data = package.read(name)
-        digest = sha256(data).hexdigest()
-        need(data == (directory / name).read_bytes() and manifest["insulation_patterns_sha256"][name] == digest
-             and report["sides"][face]["dxf_sha256"] == digest, f"Wrong {face} insulation cutting pattern")
-        document = ezdxf.read(io.StringIO(data.decode("utf-8-sig")))
-        curves = list(document.modelspace().query('*[layer=="CUT"]'))
-        need(document.units == units.MM and curves, f"Missing metric cutting contours for {face}")
-        paths = []
-        for curve in curves:
-            need(curve.dxftype() in {"LWPOLYLINE", "LINE", "CIRCLE", "ARC"},
-                 f"Unexpected {curve.dxftype()} on the {face} film cutting layer")
-            path = make_path(curve)
-            coords = [(round(v.x, 7), round(v.y, 7)) for v in path.flattening(.001)]
-            paths.append(LineString(coords))
-        loops, cuts, dangles, invalid = polygonize_full(paths)
-        row = report["sides"][face]
-        need(loops.geoms and all(v.is_empty for v in (cuts, dangles, invalid)),
-             f"Open or invalid insulation toolpath on {face}")
-        sheet = max(loops.geoms, key=lambda v: v.area)
-        # Nested cut contours enclose scrap. The largest polygon has their whole
-        # outlines as holes even when native arcs were split into separate paths.
-        need(len(sheet.interiors) == row["holes"] and len(loops.geoms) == row["holes"] + 1,
-             f"{face} film contour count differs from its inspection")
-        need(abs(sheet.area - row["reopened_cut_area_mm2"]) <= .001 * sheet.length,
-             f"{face} film area differs from its inspected shape")
-        normal = -1 if face == "Top" else 1
-        need(row["adhesive_normal_in_assembly_z"] == normal
-             and report["permanent_thickness_with_adhesive_mm"] == .10,
-             f"Wrong adhesive face or permanent laminate thickness on {face}")
-        patterns[face] = {"dxf": name, "sha256": digest, "closed_cut_contours": len(loops.geoms),
-                          "cut_area_mm2": round(sheet.area, 3), "adhesive_normal_in_assembly_z": normal}
-    need(patterns["Top"]["sha256"] != patterns["Bottom"]["sha256"], "Front and back use the same film cutting file")
-    return {"drawing_view": "case XY as viewed from the component side", "adhesive_toward_pcb": True,
-            "total_thickness_including_adhesive_nominal_mm": .100, "sides": patterns}
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
@@ -429,7 +380,6 @@ def main():
     parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
     parser.add_argument("--sources", type=Path, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
-    parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review")
     parser.add_argument("--usb-pinout", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-pinout.pdf")
     parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf")
     parser.add_argument("--kicad-cli", default="kicad-cli")
@@ -473,7 +423,6 @@ def main():
             return {"switch_references": refs, "switch_count": len(refs), "schematic_no_connects": len(actual)}
 
         check("manifest", check_manifest, asm)
-        check("insulation_patterns", insulation, asm, manifest, args.insulation_dir, digests[args.board.name])
         check("declared_population", check_population)
         check("gerber_and_outline", plots, args, board, fab, asm)
         check("excellon", drills, board, fab)

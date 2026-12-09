@@ -9,7 +9,7 @@
     "pcb_top_z": 2.9,
     "base_recess_z": 1.0,
     "pcb_back_to_floor_mm": 0.6,
-    "board_room_ceiling_z": 2.9,
+    "board_room_ceiling_z": 3.8,
     "clip_bearing_z": 6.1,
     "plate_top_z": 7.3
   },
@@ -45,14 +45,14 @@
       "SW22"
     ],
     "radius": 5.0,
-    "ceiling_z": 4.54,
+    "ceiling_z": 5.75,
     "bounds_xmin_xmax_ymin_ymax": [
       118.9,
       152.1,
       61.9,
       95.1
     ],
-    "start_z": 2.9
+    "start_z": 3.8
   },
   "indicator": {
     "x": 21.5,
@@ -168,14 +168,14 @@
     "upper_pad_outside_diameter_mm": 3.6,
     "upper_pad_clearance_bore_mm": 2.0,
     "clamp_face_z_mm": 2.9,
-    "thread_entry_z_mm": 2.9,
-    "pilot_diameter_mm": 1.6,
-    "pilot_depth_mm": 2.0,
-    "pilot_floor_z_mm": 4.9,
-    "remaining_roof_mm": 2.4
+    "thread_entry_z_mm": 3.8,
+    "pilot_diameter_mm": 1.25,
+    "pilot_depth_mm": 2.85,
+    "pilot_floor_z_mm": 6.65,
+    "remaining_roof_mm": 0.65
   },
   "source_sha256": {
-    "ATELIER65_BASE.stp": "fe1342e79167656e10d052f9837616dccfd9e50dfe70a9c410b3903f0d87d5ce",
-    "ATELIER65_UPPER.stp": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223"
+    "ATELIER65_UPPER.stp": "e822e2b92b580874f370b1dd8acb292c3f57ad35674d4fc6cfc129ec3c2732aa",
+    "ATELIER65_BASE.stp": "c8b30c31c237c6c9247f7ac9bc65459f712d86ecd5eb2de4af596283cf0fbb71"
   }
 }

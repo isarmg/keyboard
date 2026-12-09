@@ -19,10 +19,6 @@ from .step import model_leaves
 def material(name, solid):
     if name in ('Upper', 'Base', 'PCB'):
         return name.lower()
-    if name == 'Top insulation film':
-        return 'upper_film'
-    if name == 'Bottom insulation film':
-        return 'lower_film'
     if name.startswith('Keycap '):
         return 'cap'
     if re.fullmatch(r'SW\d+', name):

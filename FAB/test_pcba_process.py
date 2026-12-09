@@ -1,17 +1,14 @@
 """Regression cases for physical PCBA defects with valid placement and IPC positions."""
 import csv
-from hashlib import sha256
 from io import BytesIO, StringIO
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import re
 import unittest
 from zipfile import ZipFile
 
-import ezdxf
 import pcbnew as pcb
-from check_release import SEAT_LAYERS, csv_rows, member, mounting_seats, assembly_data, insulation
+from check_release import SEAT_LAYERS, csv_rows, member, mounting_seats, assembly_data
 from inspect_cam import drills
 from cam_connectivity import holes
 from stencil import inspect_stencil
@@ -128,32 +125,9 @@ class ProcessTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Position or angle of J1"):
                 assembly_data(self.board, changed, ROOT / "FAB/sources/purchasing.csv")
 
-    def test_missing_film_window_even_with_matching_new_hashes(self):
-        # A missing cutter contour can be packaged with internally consistent
-        # hashes. Independently check that the actual sheet still has every hole.
-        review = ROOT / "MECHANICAL/review"
-        source = "Atelier65-insulation-front.dxf"
-        manifest = json.loads((ROOT / "FAB/verification.json").read_bytes())
-        report = json.loads((review / "insulation-check.json").read_bytes())
-        with TemporaryDirectory() as temp, ZipFile(BytesIO(), "w") as bundle:
-            work = Path(temp)
-            document = ezdxf.readfile(review / source)
-            model = document.modelspace()
-            windows = list(model.query('LWPOLYLINE[layer=="CUT"]'))
-            model.delete_entity(windows[-1])
-            document.saveas(work / source)
-            data = (work / source).read_bytes()
-            digest = sha256(data).hexdigest()
-            bundle.writestr(source, data)
-            manifest["insulation_patterns_sha256"][source] = digest
-            report["sides"]["Top"]["dxf_sha256"] = digest
-            (work / "insulation-check.json").write_text(json.dumps(report))
-            with self.assertRaisesRegex(ValueError, "film contour count"):
-                insulation(bundle, manifest, work, report["board_sha256"])
-
     def test_copper_under_bottom_metal_seat(self):
         # Add one masked copper island 1.5 mm from H1; no IPC terminal moves and
-        # the island stays clear of the hole but is underneath the aluminum boss.
+        # the island stays clear of the hole but is within the protected footprint keep-out.
         center = self.board.FindFootprintByReference("H1").GetPosition()
         copper = self.bottom.replace(b"G04 APERTURE END LIST*", b"%ADD999C,0.200000*%\nG04 APERTURE END LIST*")
         flash = f"%TD*%\n%LPD*%\nD999*\nX{center.x + 1500000}Y{-center.y}D03*\nM02*".encode()

@@ -41,7 +41,7 @@ def configure_font(path):
         family = next((name for name in candidates if name in available), None)
         if not family:
             raise ValueError("Install a Chinese font or supply --font PATH")
-    plt.rcParams.update({"font.family": family, "pdf.fonttype": 42, "axes.unicode_minus": False})
+    plt.rcParams.update({"font.family": ["DejaVu Sans", family], "pdf.fonttype": 42, "axes.unicode_minus": False})
 
 
 def sheet(title, sub):
@@ -171,10 +171,10 @@ def chassis_page(upper, base, pcb):
         for item, color in ((upper,METAL), (base,BASE), (pcb,BOARD)):
             section(ax, item, plane, position, color)
     from MECHANICAL.model import base as base_spec
-    from MECHANICAL.model.upper import CLAMP_BORE, PILOT_DEPTH, PILOT_FLOOR_Z
+    from MECHANICAL.model.upper import CLAMP_BORE, PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z
     usb = design.USB
     note(fig,.052,.195,["M1.6 × 0.35–6H，完整牙深 2.55–2.58。",
-                        f"Ø1.25 平底盲孔深 {PILOT_DEPTH:.2f}，底面 Z={PILOT_FLOOR_Z:.2f}。",
+                        f"Ø{PILOT_DIAMETER:.2f} 平底盲孔深 {PILOT_DEPTH:.2f}，底面 Z={PILOT_FLOOR_Z:.2f}。",
                         f"底壳 Ø{base_spec.BORE_DIAMETER:.2f} 通孔，Ø{base_spec.COUNTERSINK_DIAMETER:.2f} × 90° 沉头。",
                         f"螺钉孔无下圆台；PCB 背面名义 Z={design.PCB_SEAT_Z:.2f}。",
                         f"上环光孔 Ø{CLAMP_BORE:.2f}（+0.05/0），螺牙入口 Z={design.PCB_POCKET_Z:.2f}。",
@@ -187,11 +187,11 @@ def chassis_page(upper, base, pcb):
                         "侧壁截面提供插头导向，四个原件壳脚焊入主板。",
                         f"母座下方保留完整平底，内面 Z={design.BASE_TOP:.2f}。",
                         f"两侧壳脚及导片的板背焊锡峰高不超过 {usb.finished_stake_solder_height:.2f}。"],spacing=.026)
-    note(fig,.675,.195,["外侧出光孔 Ø2.00，内侧同心沉孔 Ø2.60。",
+    note(fig,.675,.195,[f"外侧出光孔 Ø{design.INDICATOR.bore_diameter:.2f}，内侧同心沉孔 Ø{design.INDICATOR.counterbore_diameter:.2f}。",
                         f"孔肩 Z={design.INDICATOR.ceiling_z:.2f}，基面 Z={design.PCB_POCKET_Z:.2f}。",
                         "灯孔轴 X=21.50、Y=59.50。",
                         f"平底厚 {design.BASE_TOP:.2f}，周圈止口 Z={design.BASE_RECESS_Z:.2f}。",
-                        f"止口名义余量 {design.BASE_RECESS_Z-design.BASE_TOP:.2f}。",
+                        "外圈止口贴合，紧固时不夹持 PCB。",
                         "开关及焊点的 210 处底板浅槽见第 4 页。"],spacing=.026)
     return fig
 
@@ -306,7 +306,7 @@ def clip_detail(upper):
     return fig
 
 
-def bottom_row_page(upper, base, pcb, films):
+def bottom_row_page(upper, base, pcb):
     keys = {ref: (x, y) for ref, x, y, _ in design.key_sites()}
     refs = (("SW69", "Space"), ("SW61", "PgUp"), ("SW70", "PgDn"))
     centers = [keys[ref] for ref, _ in refs]
@@ -314,7 +314,7 @@ def bottom_row_page(upper, base, pcb, films):
     left, right = centers[0][0] - 11, centers[-1][0] + 11
     limits = (left, right, cy-10, cy+10)
     fig = sheet("Atelier65  /  底排三个轴位与底壳避让",
-                "上壳、裸板、底壳和两层绝缘膜取同一组装配坐标。单位 mm。")
+                "上壳、裸板、底壳取同一组装配坐标。单位 mm。")
     for (position, title, shape, color, z) in (
             ((.065,.56,.425,.24),"上壳轴孔与轴心",upper,METAL,design.STOCK_TOP-.01),
             ((.55,.56,.39,.24),"主板焊孔与定位孔",pcb,BOARD,design.PCB_SEAT_Z+.40),
@@ -327,17 +327,15 @@ def bottom_row_page(upper, base, pcb, films):
                 ax.text(x,y+2.5,f"{ref} {label}",ha="center",size=7,color=INK)
 
     cut = panel(fig,(.55,.25,.39,.20),(left,right,-.5,8.1),
-                f"底板、膜与主板的横剖  ·  Y={cy:.2f}","XZ",True)
+                f"底板与主板的横剖  ·  Y={cy:.2f}","XZ",True)
     section(cut,base,"XZ",cy,BASE)
     section(cut,pcb,"XZ",cy,BOARD)
-    for name, color in (("Top insulation film","#d3a53c"),("Bottom insulation film","#52a4b8")):
-        section(cut,films[name],"XZ",cy,color,stroke=color,width=.3)
     section(cut,upper,"XZ",cy)
     relief = design.BASE_RELIEFS
     note(fig,.065,.175,[f"70 个中心柱避让 Ø{relief.post_diameter:.2f}，140 个焊点避让 Ø{relief.solder_diameter:.2f}。",
                          f"均由底板内面 Z={design.BASE_TOP:.2f} 铣深 {relief.depth:.2f}，槽底 Z={relief.floor_z:.2f}，槽底不另倒圆。"])
     note(fig,.55,.175,[f"主板背面 Z={design.PCB_SEAT_Z:.2f}，正面 Z={design.BOARD_TOP_Z:.2f}。",
-                        "两膜各厚 0.10（含胶）。黄色为正面、蓝色为背面，膜孔为实际裁切轮廓。"])
+                        "外圈止口闭合，底壳不夹持主板。"])
     note(fig,.065,.050,[f"空格、PgUp、PgDn 的轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}。底板外面连续。"])
     return fig
 
@@ -452,13 +450,11 @@ def usb_edge_view(upper, pcb, board):
 
 
 def render(output, upper, base, pcb, board):
-    from MECHANICAL.model.insulation import build_films
-    films = build_films(Path(board.GetFileName()))
     pages = (
         (switches_page, (upper,), None),
         (chassis_page, (upper, base, pcb), None),
         (controller_page, (upper, pcb, board), "controller-pocket"),
-        (bottom_row_page, (upper, base, pcb, films), "bottom-row"),
+        (bottom_row_page, (upper, base, pcb), "bottom-row"),
     )
     with PdfPages(output / "Atelier65-case-machining.pdf") as document:
         for make_figure, args, image in pages:

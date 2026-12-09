@@ -84,6 +84,21 @@ def component_clearances(shapes, smt, switches, caps, screws, connector_parts):
             'designed_keycap_socket_mates': len(cap_mates), 'contacts': contacts}
 
 
+class Skin:
+    """Rank faces by the AABB lower bound before measuring the exact B-rep distance."""
+    def __init__(self, shape):
+        self.faces = [(face.BoundingBox(), face) for face in shape.Faces()]
+
+    def distance(self, item, bounds):
+        nearest = inf
+        for bound, face in sorted(((lower_bound(bounds, b), f) for b, f in self.faces),
+                                  key=lambda pair: pair[0]):
+            if bound > nearest + 1e-7:
+                break
+            nearest = min(nearest, face.distance(item))
+        return round(nearest, 6)
+
+
 def cap_stroke(assembly, bounds, caps, upper):
     """Use vertical separation where possible. Socket projections can travel into an empty switch hole."""
     closest = inf
@@ -176,9 +191,6 @@ def installed_fasteners(assembly, bounds):
     """Measure the actual seated screw STEP tips against each measured blind bore."""
     holes = screw_stack_measurements(assembly['Upper'], assembly['Base'])['released_step_seats_and_pilots']
     rows = []
-    contact_witnesses = []
-    pcb = assembly['PCB']
-    pcb_bounds = bounds['PCB']
     for index, hole in enumerate(holes, 1):
         name = f'Case screw H{index}'
         bolt = bounds[name]
@@ -190,21 +202,12 @@ def installed_fasteners(assembly, bounds):
         clearance = hole['pilot_floor_z_mm'] - bolt.zmax
         if clearance <= 0:
             raise ValueError(f'{name}: installed tip reaches the blind hole floor')
-        if (abs(pcb_bounds.zmin-hole['lower_boss_z_mm']) > 2e-5
-                or abs(pcb_bounds.zmax-hole['upper_clamp_z_mm']) > 2e-5):
-            raise ValueError(f'{name}: PCB is not clamped against both bearing faces')
-        # Only the common pressure area is loaded. The Ø2.00 NPTH is wider
-        # than the lower Ø1.90 support bore and matches the upper clearance bore.
-        at = (x, y, pcb_bounds.zmin)
-        outer = cq.Solid.makeCylinder(1.80, pcb_bounds.zlen, at)
-        inner = cq.Solid.makeCylinder(1.00, pcb_bounds.zlen, at)
-        contact_witnesses.append(outer.cut(inner))
+        entry = bolt.zmax - hole['pilot_mouth_z_mm']
+        if not 2.12 <= entry <= 2.48:
+            raise ValueError(f'{name}: installed tip outside the accepted thread entry')
         rows.append({'screw': name, 'head_z_mm': round(bolt.zmin, 6), 'tip_z_mm': round(bolt.zmax, 6),
-                     'tip_to_blind_floor_mm': round(clearance, 6),
-                     'nominal_loaded_PCB_ring_area_mm2': round(contact_witnesses[-1].Volume()/pcb_bounds.zlen, 6)})
-    missed = sum(s.Volume() for s in compound(contact_witnesses).cut(pcb).Solids())
-    if missed > INTERFERENCE_LIMIT:
-        raise ValueError(f'PCB has {missed:.6f} mm³ missing under the nine opposed clamp rings')
+                     'tip_entry_mm': round(entry, 6),
+                     'tip_to_blind_floor_mm': round(clearance, 6)})
     return rows
 
 

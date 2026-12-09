@@ -26,9 +26,6 @@ from progress.tools.routing_metrics import BASELINE_70_STRADDLE
 BOARD = "PCB/Atelier65-F446-1k.kicad_pcb"
 ASSEMBLY = "MECHANICAL/review/Atelier65-Assembly.step"
 REVIEW = "MECHANICAL/review/"
-FILM_NAMES = {side: f"Atelier65-insulation-{face}" for side, face in (("Top", "front"), ("Bottom", "back"))}
-FILM_FILES = tuple(REVIEW + stem + ext for stem in FILM_NAMES.values() for ext in (".dxf", ".step"))
-FILM_REPORT = REVIEW + "insulation-check.json"
 UPPER = "MECHANICAL/STP/ATELIER65_UPPER.stp"
 BASE = "MECHANICAL/STP/ATELIER65_BASE.stp"
 CONNECTOR_MODEL = "PCB/3D/YWF-PTCFW-H22A-132.step"
@@ -66,7 +63,7 @@ CONTENTS = (
     "PCB/drc.json", "PCB/drc.json.provenance.json", LAYOUT,
     "MECHANICAL/CASE.md", "MECHANICAL/SCREWS.md", "MECHANICAL/USB/README.md", "MECHANICAL/USB/LOW_PIN_COUNT.md",
     "MECHANICAL/KEYCAPS.md", "MECHANICAL/THICKNESS.md",
-    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, FILM_REPORT, *FILM_FILES, *PIN_DRAWINGS, REVIEW + "usb-solder-check.json",
+    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, *PIN_DRAWINGS, REVIEW + "usb-solder-check.json",
     REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png",
     "MECHANICAL/review/Atelier65-case-machining.pdf", ASSEMBLY,
     "MECHANICAL/review/Atelier65-Bare-PCB.step", "MECHANICAL/review/Atelier65-Populated-PCB.step",
@@ -276,14 +273,9 @@ def check_cam(snapshot):
     for name, key in drawings.items():
         snapshot.match(REVIEW + name, release["checks"]["order_instructions"][key])
     with ZipFile(BytesIO(snapshot.files[PCBA_ZIP])) as assembly:
-        names = list(drawings)
-        for side, stem in FILM_NAMES.items():
-            name = stem + ".dxf"
-            row = release["checks"]["insulation_patterns"]["sides"][side]
-            require(row["dxf"] == name, f"Unexpected {side} cutting file")
-            snapshot.match(REVIEW + name, row["sha256"])
-            names.append(name)
-        for name in names:
+        require(not any("insulation" in name.lower() for name in assembly.namelist()),
+                "Obsolete insulation drawing in assembled-board order")
+        for name in drawings:
             require(assembly.namelist().count(name) == 1 and assembly.read(name) == snapshot.files[REVIEW + name],
                     f"The assembled-board order contains a different {name}")
     reference = release["checks"]["cam_connectivity"]
@@ -302,7 +294,9 @@ def check_cam(snapshot):
 def check_case_datums(housing, machining, usb):
     measured = housing["usb_sidewall_through_profile"]
     require(housing["top_plane_z"] == machining["plate_top_z"] == design.STOCK_TOP
-            and housing["base_boss_seat_z"] == machining["pcb_bottom_z"] == design.PCB_SEAT_Z
+            and machining["pcb_bottom_z"] == design.PCB_SEAT_Z
+            and housing["base_boss_count"] == machining["base_pcb_support_boss_count"] == 0
+            and housing["base_closure_gap"]["nominal_axial_gap_mm"] == 0
             and measured["flat_deck_top_z_mm"] == design.BASE_TOP
             and machining["case_bottom_z"] == 0, "Released case and PCB seat differ from the design heights")
     require(usb["socket_mpn"] == design.USB.mpn
@@ -310,24 +304,6 @@ def check_case_datums(housing, machining, usb):
                     measured["mouth_center_xyz_mm"], strict=True))
             and abs(usb["system_entry_xyz_mm"][2] - design.USB.center_z) <= .005,
             "USB receptacle and enclosure aperture differ from the mounted design")
-
-
-def check_films(snapshot):
-    film = snapshot.report(FILM_REPORT)
-    snapshot.match(BOARD, film["board_sha256"])
-    require(film["status"] == "pass" and film["units"] == "mm"
-            and film["permanent_thickness_with_adhesive_mm"] == .10
-            and set(film["sides"]) == set(FILM_NAMES), "Missing or invalid PCB insulation")
-    for side, stem in FILM_NAMES.items():
-        row = film["sides"][side]
-        z0 = design.BOARD_TOP_Z if side == "Top" else design.PCB_SEAT_Z - .10
-        z1, z2 = row["reopened_step_z_mm"]
-        require(row["adhesive_normal_in_assembly_z"] == (-1 if side == "Top" else 1)
-                and abs(z1 - z0) < .0001 and abs(z2 - z0 - .10) < .0001
-                and row["minimum_toleranced_gap_mm"] > 0 and row["holes"] > 0,
-                f"Incorrect {side} film placement or toleranced clearance")
-        for suffix in ("dxf", "step"):
-            snapshot.match(REVIEW + stem + "." + suffix, row[suffix + "_sha256"])
 
 
 def check_mechanical(snapshot):
@@ -371,12 +347,13 @@ def check_mechanical(snapshot):
     counts = relief["native_aligned_pockets"]
     require(counts["post"]["count"] == design.KEY_COUNT and counts["solder"]["count"] == 2 * design.KEY_COUNT
             and relief["max_solder_below_back_copper_mm"] == .50
+            and relief["floor_blend_radius_mm"] == 0
+            and relief["floor_z_mm"] == design.BASE_TOP - .50
             and min(relief["worst_peak_to_local_floor_mm"], relief["worst_post_to_local_floor_mm"],
-                    relief["worst_back_film_to_flat_field_mm"]) > 0,
+                    relief["worst_back_copper_to_flat_field_mm"]) > 0,
             "Base pockets or finished back-side clearance differ from the first-article limits")
-    check_films(snapshot)
     published = exports["published_files_sha256"]
-    required = [bare, populated, ASSEMBLY, REVIEW + "Atelier65-USB-edge.png", *FILM_FILES, *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
+    required = [bare, populated, ASSEMBLY, REVIEW + "Atelier65-USB-edge.png", *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
                 REVIEW + "Atelier65-case-machining.pdf", REVIEW + "Atelier65-side-cutaway.png",
                 REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png"]
     require(all(Path(path).name in published for path in required), "Mechanical export manifest omits a required output")
@@ -418,12 +395,12 @@ def check_mechanical(snapshot):
             and set(loaded["maximum_solder_envelope_to_base_mm"]) == {"SH1", "SH2", "SH3", "SH4", "locator_left", "locator_right"}
             and min(loaded["maximum_solder_envelope_to_base_mm"].values()) > 0,
             "The accepted switch/socket pairing or loaded connector exceeds the available pocket")
-    travel = usb["installation_motion"]["insulation_film_travel"]
-    require(travel["status"] == "pass" and set(travel["layers"]) == set(FILM_NAMES)
-            and travel["phases"] and all(min(p["wall_clearance_bound_mm"], p["clamp_pass_margin_mm"]) > 0
-                                        for p in travel["phases"]),
-            "Insulation would catch a clamp or a wall during board installation")
     check_case_datums(housing, machining["drawing_datums"], usb)
+    fasteners = fit["installed_screws"]
+    require({row["screw"] for row in fasteners} == {f"Case screw H{i}" for i in range(1, 10)}
+            and len(fasteners) == 9
+            and all(2.12 <= row["tip_entry_mm"] <= 2.48 and row["tip_to_blind_floor_mm"] >= .34 for row in fasteners),
+            "Incomplete or insufficient screw clearance")
     caps = snapshot.report(REVIEW + "keycap-motion.json")
     installed = fit["keycap_registration"]
     require(exports["layout_svg_sha256"] == installed["artwork_sha256"] == caps["layout_svg_sha256"],
@@ -502,9 +479,10 @@ def bundle(output):
         sums = []
         with ZipFile(staged, "w") as archive:
             readme = ("Atelier65 首件交付\n\n从 FAB/first-article.md 开始，按工序填写实测记录。\n"
+                      "70 键 PCB 外形 260.60 × 89.20 mm，不是 100 × 100 mm 小板。\n"
                       "四页原理图见 PCB/Atelier65-schematic.pdf。KiCad 源文件、项目库表和验收记录均在 PCB 目录。\n"
                       "制板与贴装分别使用 FAB 下的两个 ZIP，CNC 工厂使用 MECHANICAL/STP 与加工检验图。\n"
-                      "正反绝缘膜的 DXF 在贴装包内，与 MECHANICAL/review 的 STEP 同向。\n"
+                      "绝缘膜由装配方自制，本包不含膜图或为膜预留的尺寸。\n"
                       "70 个轴位均使用 1u 键帽，加工尺寸见 MECHANICAL/KEYCAPS.md。Windows 配置程序及说明位于 Windows 目录。\n"
                       f"样机固件使用 FEED:676D。原生主板 SHA-256 为 {board}。\n")
             put(archive, "START-HERE.txt", readme.encode("utf-8"))

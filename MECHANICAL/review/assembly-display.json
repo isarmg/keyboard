@@ -1,0 +1,15 @@
+{
+  "freecad": [
+    "1",
+    "0",
+    "0"
+  ],
+  "source_sha256": "b646683795ff569a0da53a08a535f976cd86c5b15f5a5291866c02feacbff21d",
+  "root": "Atelier65",
+  "visible_named_features": 656,
+  "representative_mesh_triangles": {
+    "Upper": 105436,
+    "Base": 118974,
+    "Keycap SW1": 3868
+  }
+}

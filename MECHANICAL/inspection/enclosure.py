@@ -124,8 +124,17 @@ def base_closure_gap(upper, base):
     require(near(gap, 0) and volume(base.intersect(upper)) < 1e-6
             and near(BASE_RIM_TOP, BASE_RECESS_Z),
             f'Base perimeter does not close at the intended hard stop, gap {gap} mm')
+    def at_rim(shape):
+        return [face for face in shape.Faces() if face.geomType() == 'PLANE'
+                and near(face.Center().z, BASE_RIM_TOP) and face.Area() > 50]
+    # Reject an accidental point contact. The broad, coplanar perimeter shoulders
+    # must share a face area, with any small circular relief floors excluded.
+    bearing = sum(c.Area() for u in at_rim(upper) for b in at_rim(base)
+                  for c in u.intersect(b).Faces())
+    require(bearing > 50, f'No distributed rim bearing area: {bearing:g} mm²')
     return {'base_rim_top_z_mm':BASE_RIM_TOP, 'upper_stop_z_mm':BASE_RECESS_Z,
-            'nominal_axial_gap_mm':round(gap,6), 'lower_pcb_support_bosses':0,
+            'nominal_axial_gap_mm':round(gap,6), 'rim_bearing_area_mm2':round(bearing,6),
+            'lower_pcb_support_bosses':0,
             'nominal_radial_gap_at_rear_mm':round(USB.inner_y-USB.base_edge_y,6),
             'finished_flush_acceptance_mm':[-.03,.03]}
 

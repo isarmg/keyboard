@@ -18,11 +18,11 @@
     "J1_outer_shell",
     "J1_shell"
   ],
-  "source_assembly_sha256": "5bd1b2f403d34d8cc6abd26b469ef587a8e812f031a207bad053bbf75e2c257d",
+  "source_assembly_sha256": "b646683795ff569a0da53a08a535f976cd86c5b15f5a5291866c02feacbff21d",
   "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
   "housing_sha256": {
-    "ATELIER65_UPPER.stp": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
-    "ATELIER65_BASE.stp": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b"
+    "ATELIER65_UPPER.stp": "e822e2b92b580874f370b1dd8acb292c3f57ad35674d4fc6cfc129ec3c2732aa",
+    "ATELIER65_BASE.stp": "c8b30c31c237c6c9247f7ac9bc65459f712d86ecd5eb2de4af596283cf0fbb71"
   },
   "system_entry_xyz_mm": [
     135.5,
@@ -85,22 +85,22 @@
       "upper_ligament_mm": 1.55
     },
     {
-      "y_mm": 93.77,
-      "lower_ligament_mm": 1.57,
-      "upper_ligament_mm": 1.55
-    },
-    {
       "y_mm": 95.08,
-      "lower_ligament_mm": 1.57,
+      "lower_ligament_mm": 0,
       "upper_ligament_mm": 1.55
     },
     {
       "y_mm": 95.12,
-      "lower_ligament_mm": 1.96,
+      "lower_ligament_mm": 0.96,
       "upper_ligament_mm": 2.76
     },
     {
-      "y_mm": 96.8,
+      "y_mm": 96.48,
+      "lower_ligament_mm": 0.96,
+      "upper_ligament_mm": 2.76
+    },
+    {
+      "y_mm": 96.52,
       "lower_ligament_mm": 1.96,
       "upper_ligament_mm": 2.76
     },
@@ -878,118 +878,69 @@
   "installation_motion": {
     "registered_shield_sweep": {
       "status": "pass",
-      "clearance_lower_bound_mm": 1.21571,
+      "clearance_lower_bound_mm": 1.214881,
       "smallest_sampled_clearance_mm": 1.22,
       "phases": [
         {
-          "lower_bound_mm": 1.528772,
+          "lower_bound_mm": 1.688641,
           "intervals": 1
         },
         {
-          "lower_bound_mm": 1.470337,
+          "lower_bound_mm": 1.630206,
           "intervals": 1
         },
         {
-          "lower_bound_mm": 1.327433,
+          "lower_bound_mm": 1.451469,
           "intervals": 1
         },
         {
-          "lower_bound_mm": 1.245058,
+          "lower_bound_mm": 1.349863,
           "intervals": 1
         },
         {
-          "lower_bound_mm": 1.229525,
+          "lower_bound_mm": 1.310344,
           "intervals": 1
         },
         {
-          "lower_bound_mm": 1.218361,
-          "intervals": 4
+          "lower_bound_mm": 1.235796,
+          "intervals": 3
         },
         {
-          "lower_bound_mm": 1.21571,
+          "lower_bound_mm": 1.214881,
           "intervals": 1
         }
       ]
     },
-    "insulation_film_travel": {
-      "status": "pass",
-      "poses_checked": 8,
-      "layers": [
-        "Top",
-        "Bottom"
-      ],
-      "cut_placement_adhesive_radial_allowance_mm": 0.35,
-      "smallest_inscribed_step_window_radius_mm": 2.378545,
-      "phases": [
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.489999,
-          "clamp_pass_margin_mm": 0.612633
-        },
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.489999,
-          "clamp_pass_margin_mm": 0.554198
-        },
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.489999,
-          "clamp_pass_margin_mm": 0.372496
-        },
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.203807,
-          "clamp_pass_margin_mm": 0.237884
-        },
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.205072,
-          "clamp_pass_margin_mm": 0.16497
-        },
-        {
-          "intervals": 3,
-          "wall_clearance_bound_mm": 0.163028,
-          "clamp_pass_margin_mm": 0.000321
-        },
-        {
-          "intervals": 1,
-          "wall_clearance_bound_mm": 0.163308,
-          "clamp_pass_margin_mm": 0.173005
-        }
-      ],
-      "clamp_margin_definition": "Positive vertical separation over the cylinder footprint, or positive radial fit margin within the local film aperture.",
-      "scope": "Rigid adhered films and registered unloaded board. Each clamping annulus is separated vertically or lies inside its moving film aperture."
-    },
     "setpoints_pitch_deg_y_z_mm": [
       [
         3.35,
-        -4.097052,
-        -10.100801
+        -4.094703,
+        -10.181149
       ],
       [
         3.35,
-        -4.097052,
-        -0.100801
+        -4.094703,
+        -0.181149
       ],
       [
         3.35,
-        -3.098761,
-        -0.042366
+        -3.096412,
+        -0.122714
       ],
       [
         2.6,
-        -1.700695,
-        0.03062
+        -1.699279,
+        -0.031754
       ],
       [
         1.9,
-        -0.700921,
-        0.055535
+        -0.700165,
+        0.009947
       ],
       [
         1.5,
-        -0.250728,
-        0.055626
+        -0.250257,
+        0.019633
       ],
       [
         0.0,
@@ -1004,7 +955,7 @@
     ],
     "pivot_case_xyz_mm": [
       135.5,
-      96.125,
+      97.5,
       3.25
     ],
     "terminal_force_limited_rise_mm": 0.05,
@@ -1024,7 +975,7 @@
     "refined_intervals": {
       "phase_5_PCB": 4
     },
-    "method": "Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against all nine upper clamping surfaces. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads."
+    "method": "Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against the nine upper registration rings. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads."
   },
   "interference_mm3": {
     "socket_to_upper": 0,

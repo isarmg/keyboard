@@ -198,12 +198,6 @@ def export_orders(args, work):
     notes = (args.sources / "Assembly-notes.txt").read_text(encoding="utf-8")
     (assembly / "Assembly-notes.txt").write_text(notes.format(front_count=front_count, switch_count=switch_count),
                                                  encoding="utf-8")
-    films = {}
-    for side in ("front", "back"):
-        name = f"Atelier65-insulation-{side}.dxf"
-        pattern = args.insulation_dir / name
-        shutil.copyfile(pattern, assembly / name)
-        films[name] = digest(pattern)
     shutil.copyfile(args.firmware, assembly / args.firmware.name)
     shutil.copyfile(args.usb_pinout, assembly / "Atelier65-USB-pinout.pdf")
     shutil.copyfile(args.usb_soldering, assembly / "Atelier65-USB-soldering.pdf")
@@ -227,7 +221,7 @@ def export_orders(args, work):
     manifest = {"pcb_sha256": digest(args.board), "layers": layers, "plated_vias_by_layer": dict(spans),
                 "selective_filled_and_capped_vias": fill["total"], "leaded_switches": switch_count,
                 "switch_references": switch_refs, "key_pin_map_sha256": digest(key_map), "declared_no_connects": len(no_connects),
-                "front_placements": front_count, "insulation_patterns_sha256": films, "surface_mount_receptacle": socket.GetValue(),
+                "front_placements": front_count, "surface_mount_receptacle": socket.GetValue(),
                 "soldered_contact_tails": 16, "electrical_padstacks": usb_lands, "grounded_shell_anchors": len(anchors),
                 "electrically_unassigned_plated_guides": len(guides), "usb_pinout_sha256": digest(args.usb_pinout),
                 "front_oblong_plated_slots": 2, "rear_oblong_plated_slots": 2,
@@ -250,8 +244,6 @@ def main():
     parser.add_argument("--schematic", type=Path, help="Native schematic (default: beside the board)")
     parser.add_argument("--sources", type=Path, default=SOURCES, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
-    parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review",
-                        help="Released front and back insulation patterns and their independent geometry report")
     parser.add_argument("--usb-pinout", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-pinout.pdf")
     parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf",
                         help="Controlled soldering and inspection drawing for J1")
