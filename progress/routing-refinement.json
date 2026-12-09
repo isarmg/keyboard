@@ -1,0 +1,585 @@
+{
+  "base_revision": "de18698",
+  "base_pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
+  "pcb_sha256": "1dc0f79ac0ed6c4ed826c9bb25d60f67a21df6ca94981617c71d9dd765548866",
+  "length_basis": "Trace centerlines. Board and signal group totals use the base geometry and the lengths of the replaced and replacement tracks. Via barrels are excluded.",
+  "all_traces": {
+    "before_mm": 9141.81201,
+    "after_mm": 9113.43628,
+    "reduction_mm": 28.37573
+  },
+  "routing_vias": {
+    "through": 486,
+    "L1-L2": 11,
+    "L3-L4": 10
+  },
+  "all_direct_key_inputs": {
+    "before_mm": 5945.28329,
+    "after_mm": 5936.02168,
+    "changed_nets": 38,
+    "replaced_segments": 257,
+    "new_segments": 163,
+    "reduction_mm": 9.26161,
+    "changes": {
+      "KEY_03": {
+        "replaced_mm": 3.66058,
+        "replacement_mm": 3.52,
+        "segments_before": 4,
+        "segments_after": 2
+      },
+      "KEY_04": {
+        "replaced_mm": 39.4959,
+        "replacement_mm": 39.22647,
+        "segments_before": 13,
+        "segments_after": 10
+      },
+      "KEY_05": {
+        "replaced_mm": 12.25568,
+        "replacement_mm": 11.42513,
+        "segments_before": 9,
+        "segments_after": 7
+      },
+      "KEY_07": {
+        "replaced_mm": 42.22352,
+        "replacement_mm": 42.12979,
+        "segments_before": 13,
+        "segments_after": 7
+      },
+      "KEY_09": {
+        "replaced_mm": 1.06885,
+        "replacement_mm": 1.04284,
+        "segments_before": 3,
+        "segments_after": 2
+      },
+      "KEY_10": {
+        "replaced_mm": 38.32195,
+        "replacement_mm": 38.32195,
+        "segments_before": 7,
+        "segments_after": 3
+      },
+      "KEY_11": {
+        "replaced_mm": 67.98412,
+        "replacement_mm": 67.83469,
+        "segments_before": 13,
+        "segments_after": 7
+      },
+      "KEY_12": {
+        "replaced_mm": 29.29424,
+        "replacement_mm": 29.28379,
+        "segments_before": 11,
+        "segments_after": 7
+      },
+      "KEY_13": {
+        "replaced_mm": 17.92022,
+        "replacement_mm": 17.84087,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_16": {
+        "replaced_mm": 2.5051,
+        "replacement_mm": 2.5051,
+        "segments_before": 3,
+        "segments_after": 2
+      },
+      "KEY_18": {
+        "replaced_mm": 43.64313,
+        "replacement_mm": 43.64313,
+        "segments_before": 5,
+        "segments_after": 3
+      },
+      "KEY_19": {
+        "replaced_mm": 37.2556,
+        "replacement_mm": 35.8874,
+        "segments_before": 11,
+        "segments_after": 6
+      },
+      "KEY_20": {
+        "replaced_mm": 3.16784,
+        "replacement_mm": 3.16784,
+        "segments_before": 2,
+        "segments_after": 1
+      },
+      "KEY_21": {
+        "replaced_mm": 16.89332,
+        "replacement_mm": 15.58116,
+        "segments_before": 5,
+        "segments_after": 5
+      },
+      "KEY_22": {
+        "replaced_mm": 4.26213,
+        "replacement_mm": 4.26213,
+        "segments_before": 3,
+        "segments_after": 2
+      },
+      "KEY_24": {
+        "replaced_mm": 36.37685,
+        "replacement_mm": 36.37685,
+        "segments_before": 4,
+        "segments_after": 3
+      },
+      "KEY_26": {
+        "replaced_mm": 26.13366,
+        "replacement_mm": 25.54649,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_27": {
+        "replaced_mm": 4.1051,
+        "replacement_mm": 4.01137,
+        "segments_before": 4,
+        "segments_after": 2
+      },
+      "KEY_30": {
+        "replaced_mm": 34.51036,
+        "replacement_mm": 33.76867,
+        "segments_before": 18,
+        "segments_after": 11
+      },
+      "KEY_32": {
+        "replaced_mm": 10.07529,
+        "replacement_mm": 10.07529,
+        "segments_before": 5,
+        "segments_after": 3
+      },
+      "KEY_36": {
+        "replaced_mm": 14.96102,
+        "replacement_mm": 14.96102,
+        "segments_before": 4,
+        "segments_after": 2
+      },
+      "KEY_37": {
+        "replaced_mm": 2.60271,
+        "replacement_mm": 2.48848,
+        "segments_before": 4,
+        "segments_after": 2
+      },
+      "KEY_40": {
+        "replaced_mm": 4.02098,
+        "replacement_mm": 3.80378,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_41": {
+        "replaced_mm": 87.88674,
+        "replacement_mm": 87.82816,
+        "segments_before": 13,
+        "segments_after": 8
+      },
+      "KEY_44": {
+        "replaced_mm": 10.93495,
+        "replacement_mm": 10.8588,
+        "segments_before": 4,
+        "segments_after": 4
+      },
+      "KEY_45": {
+        "replaced_mm": 60.41133,
+        "replacement_mm": 59.70235,
+        "segments_before": 11,
+        "segments_after": 7
+      },
+      "KEY_48": {
+        "replaced_mm": 1.33154,
+        "replacement_mm": 1.33154,
+        "segments_before": 3,
+        "segments_after": 2
+      },
+      "KEY_49": {
+        "replaced_mm": 23.12291,
+        "replacement_mm": 22.24341,
+        "segments_before": 12,
+        "segments_after": 9
+      },
+      "KEY_50": {
+        "replaced_mm": 34.49949,
+        "replacement_mm": 34.08528,
+        "segments_before": 6,
+        "segments_after": 2
+      },
+      "KEY_52": {
+        "replaced_mm": 16.14096,
+        "replacement_mm": 15.9887,
+        "segments_before": 4,
+        "segments_after": 3
+      },
+      "KEY_53": {
+        "replaced_mm": 34.12468,
+        "replacement_mm": 33.99213,
+        "segments_before": 5,
+        "segments_after": 3
+      },
+      "KEY_54": {
+        "replaced_mm": 72.30425,
+        "replacement_mm": 72.19881,
+        "segments_before": 13,
+        "segments_after": 6
+      },
+      "KEY_56": {
+        "replaced_mm": 26.04274,
+        "replacement_mm": 26.04274,
+        "segments_before": 2,
+        "segments_after": 1
+      },
+      "KEY_57": {
+        "replaced_mm": 6.66147,
+        "replacement_mm": 6.63661,
+        "segments_before": 4,
+        "segments_after": 3
+      },
+      "KEY_61": {
+        "replaced_mm": 18.22056,
+        "replacement_mm": 18.10341,
+        "segments_before": 4,
+        "segments_after": 4
+      },
+      "KEY_63": {
+        "replaced_mm": 80.28474,
+        "replacement_mm": 80.15219,
+        "segments_before": 10,
+        "segments_after": 5
+      },
+      "KEY_67": {
+        "replaced_mm": 55.03253,
+        "replacement_mm": 54.89998,
+        "segments_before": 9,
+        "segments_after": 6
+      },
+      "KEY_68": {
+        "replaced_mm": 24.6234,
+        "replacement_mm": 24.33051,
+        "segments_before": 7,
+        "segments_after": 4
+      }
+    }
+  },
+  "all_resistor_to_led_branches": {
+    "before_mm": 729.72588,
+    "after_mm": 703.62105,
+    "changed_nets": 43,
+    "replaced_segments": 98,
+    "new_segments": 133,
+    "reduction_mm": 26.10483,
+    "changes": {
+      "KEY_LED_A_01": {
+        "replaced_mm": 13.19411,
+        "replacement_mm": 12.9598,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_02": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_03": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_04": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_05": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_06": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_08": {
+        "replaced_mm": 8.50482,
+        "replacement_mm": 8.50482,
+        "segments_before": 4,
+        "segments_after": 3
+      },
+      "KEY_LED_A_09": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_10": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_11": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_12": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_13": {
+        "replaced_mm": 7.95849,
+        "replacement_mm": 7.27737,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_15": {
+        "replaced_mm": 13.19411,
+        "replacement_mm": 12.9598,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_16": {
+        "replaced_mm": 7.7605,
+        "replacement_mm": 7.07938,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_17": {
+        "replaced_mm": 7.60493,
+        "replacement_mm": 6.92381,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_18": {
+        "replaced_mm": 7.60493,
+        "replacement_mm": 6.92381,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_19": {
+        "replaced_mm": 10.32483,
+        "replacement_mm": 9.53681,
+        "segments_before": 3,
+        "segments_after": 4
+      },
+      "KEY_LED_A_23": {
+        "replaced_mm": 10.76203,
+        "replacement_mm": 10.59362,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_24": {
+        "replaced_mm": 10.72617,
+        "replacement_mm": 10.58705,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_25": {
+        "replaced_mm": 10.7676,
+        "replacement_mm": 10.67973,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_26": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_27": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_30": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_32": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_33": {
+        "replaced_mm": 8.31204,
+        "replacement_mm": 7.63092,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_34": {
+        "replaced_mm": 7.60493,
+        "replacement_mm": 6.92381,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_35": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_36": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_38": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_39": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_40": {
+        "replaced_mm": 10.32483,
+        "replacement_mm": 9.53681,
+        "segments_before": 3,
+        "segments_after": 4
+      },
+      "KEY_LED_A_41": {
+        "replaced_mm": 10.32483,
+        "replacement_mm": 9.53681,
+        "segments_before": 3,
+        "segments_after": 4
+      },
+      "KEY_LED_A_44": {
+        "replaced_mm": 7.60493,
+        "replacement_mm": 6.92381,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_45": {
+        "replaced_mm": 8.31204,
+        "replacement_mm": 7.63092,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_46": {
+        "replaced_mm": 8.31204,
+        "replacement_mm": 7.63092,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_47": {
+        "replaced_mm": 10.32483,
+        "replacement_mm": 9.53681,
+        "segments_before": 3,
+        "segments_after": 4
+      },
+      "KEY_LED_A_48": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_51": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_54": {
+        "replaced_mm": 8.42518,
+        "replacement_mm": 7.74406,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_56": {
+        "replaced_mm": 13.68406,
+        "replacement_mm": 13.39117,
+        "segments_before": 3,
+        "segments_after": 3
+      },
+      "KEY_LED_A_58": {
+        "replaced_mm": 7.88778,
+        "replacement_mm": 7.20666,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_60": {
+        "replaced_mm": 7.74635,
+        "replacement_mm": 7.06524,
+        "segments_before": 2,
+        "segments_after": 3
+      },
+      "KEY_LED_A_65": {
+        "replaced_mm": 7.88778,
+        "replacement_mm": 7.20666,
+        "segments_before": 2,
+        "segments_after": 3
+      }
+    }
+  },
+  "analog_supply": {
+    "net": "3V3_A",
+    "layer": "B.Cu",
+    "old_copper_squares": 246.30483,
+    "new_copper_squares": 203.50085,
+    "trunk_length_mm": 44.33487,
+    "segments_widened": 11,
+    "widened_length_mm": 32.04175,
+    "maximum_width_mm": 0.35
+  },
+  "backlight_supply": {
+    "net": "LED_5V_SW",
+    "widened_segments": 47,
+    "widened_mm": 219.66842,
+    "max_width_mm": 0.7,
+    "resistive_model": {
+      "basis": "2-D centreline resistance on all 4 copper layers. Outer 35 \u00b5m, inner 15 \u00b5m, 20 \u00b0C copper resistivity 1.724e-8 \u03a9\u00b7m. Constant 1 mA per branch. U5 pins 5/6 share a source. Treat pad junctions and via barrels as ideal. Excludes U5 on-resistance, connector and ground return.",
+      "before": {
+        "maximum_copper_drop_mV": 17.93226,
+        "mean_copper_drop_mV": 12.01559,
+        "worst_resistor": "R108"
+      },
+      "after": {
+        "maximum_copper_drop_mV": 16.89922,
+        "mean_copper_drop_mV": 11.43246,
+        "worst_resistor": "R108"
+      }
+    }
+  },
+  "validation": {
+    "drc": "not rerun on this revision",
+    "reference_plane_projection": "not rerun on this revision",
+    "board_clearance_audit": "not rerun on this revision",
+    "last_checked_pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
+    "last_checked_design_commit": "e5adb4b"
+  },
+  "caps_lock_indicator_resistor": {
+    "component": "R9",
+    "pcb_xy_before_mm": [
+      24.8,
+      40.5
+    ],
+    "pcb_xy_after_mm": [
+      26.5,
+      37.25
+    ],
+    "rotation_after_deg": 180,
+    "rewired_nets": {
+      "CAPS_LED": {
+        "replaced_mm": 0.0,
+        "replacement_mm": 3.94452,
+        "segments_before": 0,
+        "segments_after": 2
+      },
+      "LED_A": {
+        "replaced_mm": 1.6875,
+        "replacement_mm": 4.73369,
+        "segments_before": 1,
+        "segments_after": 2
+      }
+    },
+    "additional_trace_length_mm": 6.99071
+  }
+}
