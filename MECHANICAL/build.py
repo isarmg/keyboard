@@ -41,7 +41,8 @@ def nominal_dimensions():
 
 def export_manifest(board, upper, base, products, section=None):
     record = {"units": "mm", "pcb_sha256": sha(board), "upper_sha256": sha(upper),
-              "base_sha256": sha(base), "package_geometry": "Nominal switch, keycap and SMT envelopes.",
+              "base_sha256": sha(base), "purchasing_sha256": sha(design.ROOT / "FAB/sources/purchasing.csv"),
+              "package_geometry": "Supplier maximum bodies for selected passives; nominal mechanisms and remaining package envelopes.",
               "published_files_sha256": {p.name: sha(p) for p in products}}
     if section is not None:
         record["side_cutaway"] = section
@@ -65,8 +66,9 @@ def build(args, stage):
         return
 
     from .model.assembly import build_assembly
+    from .keycaps import export_keycaps
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
-    products = [bare, populated, assembly]
+    products = [bare, populated, assembly, *export_keycaps(review)]
     if args.drawings:
         old = set(review.iterdir())
         font_options = ["--font", str(args.font)] if args.font else []

@@ -1,0 +1,201 @@
+{
+  "inputs_sha256": {
+    "Atelier65-F446-1k.kicad_pcb": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
+    "Atelier65-PCB-fabrication.zip": "6306f84455cf35a1525814faab3878c8aa322c1ebdc803d367f0552b567aa72f",
+    "Atelier65-PCB-assembly.zip": "e655d9a910491dbe73ee5c8fff725b534723dba5a02b49e6b030bd1b23d18e43",
+    "Atelier65-F446-1k-Backlight.bin": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
+    "purchasing.csv": "de3e3dacc887a65abfb8b35501f56fdf7c121051ba2404a60fb1fb4d640da020"
+  },
+  "kicad": "10.0.8",
+  "checks": {
+    "manifest": {
+      "source_board_and_archives_match": true,
+      "packaged_flash_image_matches": true
+    },
+    "gerber_and_outline": {
+      "compared_gerber_lines": {
+        "Copper,L1,Top": 7502,
+        "Copper,L2,Inr": 37480,
+        "Copper,L3,Inr": 56036,
+        "Copper,L4,Bot": 51998,
+        "Legend,Bot": 13,
+        "Legend,Top": 2019,
+        "Paste,Top": 1072,
+        "Profile,NP": 874,
+        "Soldermask,Bot": 540,
+        "Soldermask,Top": 1656
+      },
+      "edge_cuts": {
+        "closed_loops": 1,
+        "lines": 424,
+        "arcs": 2,
+        "centerline_bounds_mm": [
+          5.2,
+          -94.4,
+          265.8,
+          -5.2
+        ]
+      },
+      "finished_thickness_mm": 0.8,
+      "finish": "ENIG",
+      "copper_um_top_to_bottom": [
+        35,
+        15,
+        15,
+        35
+      ]
+    },
+    "excellon": {
+      "hits_by_file_function": {
+        "NonPlated,1,4,NPTH": 77,
+        "Plated,1,4,PTH": 631,
+        "Plated,1,2,Blind": 11,
+        "Plated,3,4,Blind": 10
+      },
+      "total": 729,
+      "coordinate_resolution_mm": 0.001,
+      "routing_via_tools": [
+        {
+          "span": "Plated,1,2,Blind",
+          "bore_mm": 0.125,
+          "hits": 11,
+          "smallest_nominal_ring_mm": 0.1
+        },
+        {
+          "span": "Plated,1,4,PTH",
+          "bore_mm": 0.15,
+          "hits": 210,
+          "smallest_nominal_ring_mm": 0.1
+        },
+        {
+          "span": "Plated,1,4,PTH",
+          "bore_mm": 0.2,
+          "hits": 277,
+          "smallest_nominal_ring_mm": 0.1
+        },
+        {
+          "span": "Plated,1,4,PTH",
+          "bore_mm": 0.3,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.15
+        },
+        {
+          "span": "Plated,3,4,Blind",
+          "bore_mm": 0.125,
+          "hits": 10,
+          "smallest_nominal_ring_mm": 0.1
+        }
+      ]
+    },
+    "ipc_d356": {
+      "records": 1270,
+      "records_by_type": {
+        "027": 21,
+        "307": 21,
+        "317": 631,
+        "327": 520,
+        "367": 77
+      },
+      "named_nets": 159,
+      "coordinate_resolution_mm": 0.00254
+    },
+    "selective_fill": {
+      "listed_sites": 31,
+      "drilled_J1_solder_lands": 7,
+      "unlisted_via_drills_intersecting_external_pad_openings": []
+    },
+    "stencil": {
+      "front_apertures": 507,
+      "front_components": 176,
+      "bottom_apertures": 0
+    },
+    "assembly": {
+      "fitted_designators": 245,
+      "process_counts": {
+        "SMT": 176,
+        "Post-reflow edge solder": 1,
+        "Through-hole": 68
+      },
+      "front_placements": 176,
+      "excluded_from_population": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6",
+        "H7",
+        "H8",
+        "H9",
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "TP7",
+        "TP8",
+        "TP9"
+      ],
+      "designators_with_purchasing_datasheet_link": 101,
+      "purchasing_groups_without_fixed_mpn_or_manufacturer": [],
+      "designators_without_fixed_mpn_or_manufacturer": 0,
+      "probe_points": {
+        "TP1": {
+          "label": "3V3",
+          "net": "3V3"
+        },
+        "TP2": {
+          "label": "GND",
+          "net": "GND"
+        },
+        "TP3": {
+          "label": "SWDIO",
+          "net": "SWDIO"
+        },
+        "TP4": {
+          "label": "SWCLK",
+          "net": "SWCLK"
+        },
+        "TP5": {
+          "label": "NRST",
+          "net": "NRST"
+        },
+        "TP6": {
+          "label": "BOOT0",
+          "net": "BOOT0"
+        },
+        "TP7": {
+          "label": "VBUS",
+          "net": "VBUS"
+        },
+        "TP8": {
+          "label": "3V3",
+          "net": "3V3"
+        },
+        "TP9": {
+          "label": "GND",
+          "net": "GND"
+        }
+      },
+      "probe_label_net_mismatches": []
+    },
+    "order_instructions": {
+      "text_templates_match": true,
+      "receptacle": "HK-TYCF-J7C-0165B",
+      "contact_lands_top_bottom": [
+        7,
+        7
+      ],
+      "grounded_shell_anchors": [
+        "SH1",
+        "SH2"
+      ],
+      "independent_cc_pulldowns_ohm": 5100
+    }
+  },
+  "errors": {},
+  "open_items": [],
+  "file_comparison_passed": true,
+  "scope": "Digital PCBA release comparison. Vendor process capability, physical first article and complete keyboard procurement are separate."
+}

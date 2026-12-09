@@ -1,0 +1,390 @@
+{
+  "baseline_commit": "c8fb0ab1697841a2e5b4a47ee1efe4f9e7ed6451",
+  "baseline_board_sha256": "0f33c7119669eeef3125ab2a9e429e5451cdc6528e632b9e2d1c2c6ef562f722",
+  "final_board_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
+  "drc_sha256": "4c8159fdffc7f14aa76770a47202316dd0542c2364ccd362cc6f2f4d40b9e6ba",
+  "units": "mm unless named otherwise",
+  "board_coordinates": "KiCad native board coordinates, measured from the project origin.",
+  "native_drc": {
+    "version": "10.0.8",
+    "initial": {
+      "electrical_opens": 1,
+      "dangling_traces": 1,
+      "courtyard_warnings": 188
+    },
+    "final": {
+      "errors": 0,
+      "electrical_opens": 0,
+      "dangling_traces": 0,
+      "courtyard_warnings": 188,
+      "courtyard_groups": {
+        "switch / package": 172,
+        "package / package": 11,
+        "switch / exposed probe land": 5
+      }
+    },
+    "evidence": [
+      "PCB/drc.json",
+      "PCB/drc.json.provenance.json",
+      "PCB/verification.json"
+    ],
+    "per_pair_installed_geometry": {
+      "report": "MECHANICAL/review/assembly-check.json",
+      "section": "projected_courtyard_review",
+      "match": "Match each unordered pair of footprint references from the native DRC. The STEP review records closest body distances separately from the warning on their planar courtyards."
+    }
+  },
+  "copper": {
+    "segments_removed": 18,
+    "segments_added": 3,
+    "retained_segments_with_changed_endpoints": 10,
+    "via_and_component_drill_changes": 0,
+    "modified_centerline_by_net": {
+      "GND": {
+        "before_mm": 0,
+        "after_mm": 1.6,
+        "delta_mm": 1.6
+      },
+      "KEY_LED_A_14": {
+        "before_mm": 6.808968,
+        "after_mm": 6.603942,
+        "delta_mm": -0.205025
+      },
+      "KEY_LED_A_28": {
+        "before_mm": 6.808968,
+        "after_mm": 6.603942,
+        "delta_mm": -0.205025
+      },
+      "LED_5V_SW": {
+        "before_mm": 33.73,
+        "after_mm": 34.43,
+        "delta_mm": 0.7
+      },
+      "VBUS": {
+        "before_mm": 1.377107,
+        "after_mm": 1.177476,
+        "delta_mm": -0.199631
+      }
+    },
+    "measurement": "Only changed, inserted or deleted centerlines are counted, including both sides of relocated rail taps. Unchanged traces and via barrels are excluded.",
+    "decoupling_ground": {
+      "ref": "C16 / C19",
+      "net": "GND",
+      "layer": "In2.Cu",
+      "width_mm": 0.18,
+      "existing_via_centers": [
+        [
+          142.07,
+          20.1
+        ],
+        [
+          142.07,
+          21.7
+        ]
+      ],
+      "added_mm": 1.6
+    },
+    "ldo_vbus": {
+      "ref": "U3.1",
+      "layer": "F.Cu",
+      "width_mm": 0.22,
+      "removed_dangling_branch_segments": 18,
+      "retained_existing_rail_via": [
+        118.979999,
+        20.75
+      ],
+      "bend": [
+        119.329999,
+        20.4
+      ],
+      "pad_center": [
+        120.0125,
+        20.4
+      ],
+      "new_branch_mm": 1.177476
+    }
+  },
+  "backlight_resistors": {
+    "R114": {
+      "original_native_xy": [
+        252.0,
+        8.0
+      ],
+      "final_native_xy": [
+        252.35,
+        8.35
+      ],
+      "rotation_deg": 90.0,
+      "led": "LED114",
+      "nets": [
+        "LED_5V_SW",
+        "KEY_LED_A_14"
+      ],
+      "branch_trace_widths_mm": {
+        "LED_5V_SW": 0.45,
+        "KEY_LED_A_14": 0.13
+      },
+      "routing": "Move the straight tap to the supply rail and the existing 45-degree bend of the anode branch. Both branches remain on F.Cu, without moving the corresponding LED.",
+      "own_led_assembly_envelope_gap_mm": 5.11698,
+      "own_led_envelope_design_minimum_mm": 5.0,
+      "nominal_switch_body_gap_mm": 0.95,
+      "motion_synthesis_min_case_gap_mm": 0.30595,
+      "envelope_report": "progress/current-clearance.json"
+    },
+    "R128": {
+      "original_native_xy": [
+        263.0,
+        24.0
+      ],
+      "final_native_xy": [
+        262.65,
+        24.35
+      ],
+      "rotation_deg": 0.0,
+      "led": "LED128",
+      "nets": [
+        "LED_5V_SW",
+        "KEY_LED_A_28"
+      ],
+      "branch_trace_widths_mm": {
+        "LED_5V_SW": 0.45,
+        "KEY_LED_A_28": 0.13
+      },
+      "routing": "Move the straight tap to the supply rail and the existing 45-degree bend of the anode branch. Both branches remain on F.Cu, without moving the corresponding LED.",
+      "own_led_assembly_envelope_gap_mm": 5.11698,
+      "own_led_envelope_design_minimum_mm": 5.0,
+      "nominal_switch_body_gap_mm": 0.95,
+      "motion_synthesis_min_case_gap_mm": 0.29606,
+      "envelope_report": "progress/current-clearance.json"
+    }
+  },
+  "fixture": {
+    "value_corrections": {
+      "TP5": [
+        "RUN",
+        "NRST"
+      ],
+      "TP6": [
+        "BOOTSEL",
+        "BOOT0"
+      ],
+      "TP8": [
+        "1V1",
+        "3V3"
+      ]
+    },
+    "probe_coordinates": {
+      "report": "PCB/verification.json",
+      "section": "front_fixture_points"
+    },
+    "visible_front_silkscreen": {
+      "TP1": [
+        107.0,
+        45.599999
+      ],
+      "TP2": [
+        103.8,
+        42.8
+      ],
+      "TP3": [
+        100.149999,
+        44.849999
+      ],
+      "TP4": [
+        97.1,
+        42.0
+      ],
+      "TP5": [
+        94.2,
+        42.0
+      ],
+      "TP6": [
+        91.0,
+        45.599999
+      ],
+      "TP7": [
+        114.55,
+        23.45
+      ],
+      "TP8": [
+        112.5,
+        19.3
+      ],
+      "TP9": [
+        87.75,
+        45.349999
+      ]
+    },
+    "printed_text_height_mm": 0.85,
+    "printed_stroke_mm": 0.13,
+    "probe_land_diameter_mm": 1.0,
+    "solder_paste": false
+  },
+  "usb_full_speed": {
+    "method": "Sum of routed planar track centerlines. Each J1 D− branch follows its own path to U4. Pad spreading, the plated shared J1 land, via barrels, ESD-package internals and connector contacts have no planar segment length here.",
+    "protected_trace_geometry_unchanged_from_baseline": true,
+    "segments": {
+      "PORT_DP": {
+        "widths_mm": [
+          0.15
+        ],
+        "by_layer": {
+          "F.Cu": {
+            "segments": 3,
+            "total_mm": 3.05264
+          }
+        },
+        "routing_vias": [],
+        "branches": [
+          {
+            "between": [
+              "J1.A6_B6",
+              "U4.6"
+            ],
+            "planar_centerline_mm": 3.05264,
+            "through_vias_crossed": 0
+          }
+        ]
+      },
+      "PORT_DN": {
+        "widths_mm": [
+          0.15
+        ],
+        "by_layer": {
+          "F.Cu": {
+            "segments": 4,
+            "total_mm": 3.139086
+          },
+          "B.Cu": {
+            "segments": 7,
+            "total_mm": 2.990488
+          }
+        },
+        "routing_vias": [
+          {
+            "pcb_xy_mm": [
+              135.89,
+              12.83
+            ],
+            "from": "F.Cu",
+            "to": "B.Cu",
+            "diameter_mm": 0.35,
+            "drill_mm": 0.15
+          },
+          {
+            "pcb_xy_mm": [
+              134.73,
+              13.02
+            ],
+            "from": "F.Cu",
+            "to": "B.Cu",
+            "diameter_mm": 0.35,
+            "drill_mm": 0.15
+          }
+        ],
+        "branches": [
+          {
+            "between": [
+              "J1.A7",
+              "U4.4"
+            ],
+            "planar_centerline_mm": 4.674183,
+            "through_vias_crossed": 2
+          },
+          {
+            "between": [
+              "J1.B7",
+              "U4.4"
+            ],
+            "planar_centerline_mm": 3.106488,
+            "through_vias_crossed": 1
+          }
+        ]
+      },
+      "USB_DP": {
+        "widths_mm": [
+          0.15
+        ],
+        "by_layer": {
+          "F.Cu": {
+            "segments": 5,
+            "total_mm": 6.325049
+          }
+        },
+        "routing_vias": [],
+        "branches": [
+          {
+            "between": [
+              "U4.1",
+              "U1.B12"
+            ],
+            "planar_centerline_mm": 6.325049,
+            "through_vias_crossed": 0
+          }
+        ]
+      },
+      "USB_DN": {
+        "widths_mm": [
+          0.15
+        ],
+        "by_layer": {
+          "F.Cu": {
+            "segments": 5,
+            "total_mm": 6.178282
+          }
+        },
+        "routing_vias": [],
+        "branches": [
+          {
+            "between": [
+              "U4.3",
+              "U1.C12"
+            ],
+            "planar_centerline_mm": 6.178282,
+            "through_vias_crossed": 0
+          }
+        ]
+      }
+    },
+    "controller_side_absolute_length_difference_mm": 0.146767,
+    "straight_parallel_section": {
+      "layer": "F.Cu",
+      "x_extent_pcb_mm": [
+        132.479999,
+        134.8025
+      ],
+      "centerline_spacing_mm": 0.4,
+      "edge_spacing_mm": 0.25
+    },
+    "inner_ground_projection_report": "progress/current-usb-reference.json",
+    "project_stack": {
+      "copper_out_to_in_um": [
+        35,
+        15,
+        15,
+        35
+      ],
+      "dielectrics_out_to_in_mm": [
+        0.1,
+        0.48,
+        0.1
+      ],
+      "nominal_fr4_relative_permittivity": 4.2,
+      "dielectric_constraints": true,
+      "gerber_job_general_specs_impedance_controlled": true,
+      "impedance_tuning_profiles": [],
+      "interactive_default_width_gap_mm": [
+        0.2,
+        0.18
+      ]
+    },
+    "interpretation": "USB 2.0 Full Speed operates at 12 Mbit/s. The design uses an FR-4 stackup and separately routed 0.15 mm traces around the reversible connector and USBLC6-2P6. Pair spacing varies across the pads, connector branches and fanout. No differential impedance or tolerance is specified in the released KiCad project. KiCad exports the native dielectric_constraints flag as the GeneralSpecs.ImpedanceControlled boolean in the Gerber job. It carries no net, numeric impedance target, coupon or tolerance. The 0.20/0.18 mm values are interactive net-class defaults. A 90 Ω measured trace or cable impedance cannot be inferred from these settings.",
+    "bare_board_instruction": "Use the released Gerber artwork, specified four-layer stack and IPC-D-356 continuity/short test. Preserve the USB trace widths, separation and adjacent return-plane artwork. Any stackup substitution affecting this geometry should be reported before manufacture.",
+    "first_article": "Check full-speed enumeration and sustained interrupt reports in both cable orientations under backlight load on the assembled first article.",
+    "connector_to_mcu_planar_track_sums_mm": {
+      "D+ through shared A6_B6 land": 9.377689,
+      "D− from J1.A7": 10.852465,
+      "D− from J1.B7": 9.28477
+    }
+  }
+}

@@ -25,7 +25,14 @@ C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊�
 
 制板包和贴装包从发行的 PCB 导出，机加工包和整机图从参数化模型导出。源文件与交付物的 SHA-256 见对应清单。[制板与贴装包](FAB/README.md) · [主板文件摘要](FAB/verification.json) · [机械文件摘要](MECHANICAL/review/assembly-export.json)
 
-本版未运行 DRC 或整机几何验收。仓库中的 DRC 对应 `e5adb4b`，当时 0 个错误、0 个未连接及 185 个封装庭院投影警告。整机干涉和 USB 斜插运动报告对应 `de18698`。量产仍待本版设计复核和首件实测，包括平衡器行程、卡轴、正反插枚举、接口受力、背光和固件。[历史 DRC](PCB/drc.json) · [历史装配数据](MECHANICAL/review/assembly-check.json) · [首件要求](MECHANICAL/USB/README.md#装配与首件放行)
+本版用 KiCad 10.0.8 修复并复核 C16/C19 的 GND 连接和 VBUS 残线，TP5、TP6、TP8 改为正确的 NRST、BOOT0、3V3，全部九个探点都有可见编号。最终全板 DRC 为 0 错误、0 未连接、188 个庭院投影警告。两组背光电阻 R114、R128 最终坐标为 (252.35, 8.35)、(262.65, 24.35)，都在正面。两组 LED 至其电阻焊盘/本体的最小间距均为 5.117 mm。[原生 DRC](PCB/drc.json) · [铜箔与轴脚净距](progress/current-clearance.json) · [USB 地参考](progress/current-usb-reference.json)
+
+整机 STEP 对 188 对庭院重叠逐一测距，最小三维净距 0.15 mm（U1 / SW21）。176 个贴装器件到上壳的最小净距为 0.075 mm（R149）。USB-C 金属口面与侧壁标称齐平。治具对中时，最大母座通过最小成品孔的斜插净距仅 0.0091 mm，首件须实测对中、刮碰和插拔受力。[逐对装配净距](MECHANICAL/review/assembly-check.json) · [USB 装入检查](MECHANICAL/review/USB-port-check.json)
+
+生产资料已对照最终板回读，覆盖四类钻孔、IPC-D-356、Gerber、钢网、贴装坐标和选定的采购料号。固件用锁定的 QMK 提交和工具链重编，56,492 字节与交付 BIN 逐字节一致。样机继续使用 FEED:676D，当前没有实物测试记录。开关、空格平衡器、USB 接口受力和通电实测在工单留空，由首件工位填写。[首件包](FAB/Atelier65-first-article.zip) · [生产核对](FAB/release-check.json) · [固件证据](FIRMWARE/verification.json) · [实物工单](FAB/first-article.md)
+
+轴心与键帽的公母接口已按凯华外形图更正，三座空格帽的中心到两端各 19.05 mm。单独的键帽 STEP 可交给打样方。卡扣保持力和钢丝/滑块的实配仍需样件。[键帽配合与行程检查](MECHANICAL/KEYCAPS.md) · [本版机壳尺寸测量](MECHANICAL/review/housing-inspection.json)
+
 
 ## 按键和背光布线（提交 `f4692ae`）
 
@@ -35,7 +42,7 @@ C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊�
 
 ## 布局和布线（提交 `e5adb4b`）
 
-相对提交 `2c09360`，23 个背光限流电阻向各自 LED 和本地供电支路重新摆放，C6、C11、C12 和背光开关输入电容 C101 的连接也已调整。68 组 LED 与各自电阻的最小实体或焊盘净距为 5.17 mm。器件及焊盘至轴脚焊环至少留 2.22 mm。[板图对照](progress/placement-comparison.png) · [摆位坐标和逐网络对比](progress/routing-optimization.json) · [装配及钻孔净距](progress/current-clearance.json)
+相对提交 `2c09360`，23 个背光限流电阻向各自 LED 和本地供电支路重新摆放，C6、C11、C12 和背光开关输入电容 C101 的连接也已调整。68 组 LED 与各自电阻的最小实体或焊盘净距为 5.17 mm。器件及焊盘至轴脚焊环至少留 2.22 mm。[板图对照](progress/placement-comparison.png) · [摆位坐标和逐网络对比](progress/routing-optimization.json) · [装配及钻孔净距](https://github.com/isarmg/keyboard/blob/e5adb4b/progress/current-clearance.json)
 
 | 几何测量 | `2c09360` | `e5adb4b` |
 | --- | ---: | ---: |
@@ -48,7 +55,7 @@ C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊�
 
 背光电源线上共加宽 1,299.74 mm，最宽 0.45 mm。VBUS 和 3.3 V 外层供电走线分别加宽 18.76 mm 和 86.10 mm。按 20 °C 铜阻、每个背光支路恒流 1 mA、U5 两个输出脚等电位、焊盘和过孔理想连接计算，68 路中的最大供电铜箔压降从 26.16 mV 降为 17.93 mV。这个数值是供电铜箔的模型结果。[逐支路压降及模型条件](progress/routing-optimization.json)
 
-第 3 层的实际接地覆铜从 15.13 mm² 扩展至 14,909.13 mm²。第 3 键的数据线从 158.85 mm、6 个过孔缩至 100.66 mm、4 个过孔。大写锁定指示线缩短 22.95 mm，增加两个换层过孔。USB 四条数据线和晶振两条走线已按段核对，固件 GPIO 映射和九个测试点坐标已复核。[USB 相邻层回流投影](progress/current-usb-reference.json) · [引脚与板框校验](PCB/verification.json)
+第 3 层的实际接地覆铜从 15.13 mm² 扩展至 14,909.13 mm²。第 3 键的数据线从 158.85 mm、6 个过孔缩至 100.66 mm、4 个过孔。大写锁定指示线缩短 22.95 mm，增加两个换层过孔。USB 四条数据线和晶振两条走线已按段核对，固件 GPIO 映射和九个测试点坐标已复核。[USB 相邻层回流投影](https://github.com/isarmg/keyboard/blob/e5adb4b/progress/current-usb-reference.json) · [引脚与板框校验](https://github.com/isarmg/keyboard/blob/e5adb4b/PCB/verification.json)
 
 ## 更早的布局和布线
 

@@ -24,16 +24,29 @@ def outside_corner_walls(faces, adjacency, installed_board):
             require(near(bounds.zmin, BASE_TOP) and near(bounds.zmax, STOCK_TOP)
                     and near(arc.Area(), math.pi * height / 2), f'{end} {side} wall round must span the full height')
             walls = {}
+            intervals = {'x': [], 'y': []}
             for edge in (e for e in arc.Edges() if e.geomType() == 'LINE'):
-                require(near(edge.Length(), height), f'{end} {side} wall has a step')
+                span = edge.BoundingBox()
+                require(near(span.zlen, edge.Length()), f'{end} {side} round boundary is not vertical')
                 plane, = [f for f in adjacency[edge] if f.geomType() == 'PLANE']
                 b = plane.BoundingBox()
-                require(near(b.zmin, BASE_TOP) and near(b.zmax, STOCK_TOP), f'{end} {side} wall extents')
+                point = edge.Center()
+                require(near(arc.normalAt(point).dot(plane.normalAt(point)), 1), f'{end} {side} tangent continuity')
                 if near(b.xlen, 0) and near(abs(b.xmin - cx), 1):
-                    walls['x'] = round(b.xmin, 5)
-                if near(b.ylen, 0) and near(abs(b.ymin - cy), 1):
-                    walls['y'] = round(b.ymin, 5)
-            require(set(walls) == {'x', 'y'}, f'{end} {side} round must be tangent to two perpendicular planes')
+                    axis, offset = 'x', b.xmin
+                elif near(b.ylen, 0) and near(abs(b.ymin - cy), 1):
+                    axis, offset = 'y', b.ymin
+                else:
+                    raise ValueError(f'{end} {side} round has an unexpected adjacent plane')
+                require(near(walls.setdefault(axis, round(offset, 5)), offset), f'{end} {side} wall changes plane')
+                intervals[axis].append((span.zmin, span.zmax))
+            for axis, segments in intervals.items():
+                # A STEP exporter may split a straight boundary at the PCB pocket ceiling.
+                cursor = BASE_TOP
+                for z0, z1 in sorted(segments):
+                    require(near(z0, cursor), f'{end} {side} {axis} wall has a discontinuity at Z={cursor}')
+                    cursor = z1
+                require(near(cursor, STOCK_TOP), f'{end} {side} {axis} tangent wall does not span the rim')
             gap = arc.distance(installed_board)
             require(gap > 0, f'{end} {side} round touches PCB')
             result.append({'corner': end + '_' + side, 'center_xy_mm': [cx, cy], 'radius_mm': 1.0,

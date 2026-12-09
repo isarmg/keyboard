@@ -5,6 +5,38 @@ from shapely import make_valid
 import numpy as np
 def profile(vals):
     x=sorted(vals);return dict(minimum=round(x[0],5),median=round(statistics.median(x),5),maximum=round(x[-1],5),count=len(x))
+
+
+def copper_layers(track):
+    """Read the physical via span; also accept earlier temporary geometry exports."""
+    if 'layers' in track:
+        return set(track['layers'])
+    index = track['layer']
+    return {index} if index >= 0 else {-1: {0,1,2,3}, -2: {0,1}, -3: {2,3}}[index]
+
+
+def via_drill_clearances(vias, holes):
+    """Minimum wall-to-wall distances include same-net vias as well as foreign vias."""
+    centers = [Point(via['a']) for via in vias]
+    tree = STRtree(centers)
+    largest_radius = max(via['drill']/2 for via in vias)
+    rows = []
+    for hole in holes:
+        centerline = hole['axis']
+        bound = centerline.distance(centers[tree.nearest(centerline)]) + largest_radius + .001
+        nearby = tree.query(centerline, predicate='dwithin', distance=bound)
+        gap, index = min((centerline.distance(centers[i])-hole['r']-vias[i]['drill']/2, i) for i in nearby)
+        via = vias[index]
+        rows.append({'ref': hole['ref'], 'pad': hole['pin'], 'family': hole['family'],
+                     'via_uuid': via['id'], 'via_net': via['net'], 'via_xy_mm': via['a'],
+                     'via_drill_mm': via['drill'], 'drill_wall_to_drill_wall_mm': round(gap, 5)})
+    return {'basis': 'Finished via bore to finished component bore, XY shortest distance; all nets included.',
+            'minimum_by_family': {family:min((row for row in rows if row['family']==family),
+                                               key=lambda row:row['drill_wall_to_drill_wall_mm'])
+                                  for family in sorted({h['family'] for h in holes})},
+            'per_hole': rows}
+
+
 def check(d):
     report=evaluate(d);hs=list(holes(d))
     traces=d['tracks']; parts=d['parts']
@@ -37,7 +69,7 @@ def check(d):
             active={i for i,_ in same if geom[i].intersects(land)}
             while True:
                 grow={i for i,_ in same if i not in active and any(
-                    (traces[j]['layer']==traces[i]['layer'] or traces[i]['layer']==-1 or traces[j]['layer']==-1)
+                    copper_layers(traces[j]) & copper_layers(traces[i])
                     and geom[i].intersects(geom[j]) for j in active)}
                 if not grow:break
                 active.update(grow)
@@ -56,9 +88,10 @@ def check(d):
     for cat in allowed:
         all_=[r for r in smd if r[-1]==cat]
         surface[cat]=dict(nearest=all_[0],nearest_excluding_fixed_J1=next(r for r in all_ if r[2]!='J1'))
-    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union of top mask opening, land and worst-case package envelope; USB receptacle measured at its actual exposed lands. Fixed receptacle shell is checked in mechanical CAD.',
+    counts = Counter(h['family'] for h in hs)
+    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle measured at its exposed lands on both board faces. Fixed receptacle shell is checked in mechanical CAD.',
       'reference':'Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.',
-      'surface_to_hole':surface,'switch_solder_lands':136,'locators':68,'mounts':9,'usb_slots':sum(h['family']=='usb' for h in hs),
+      'surface_to_hole':surface,'switch_solder_lands':counts['leg'],'locators':counts['locator'],'mounts':counts['mount'],'usb_slots':counts['usb'],
       'led_to_own_resistor':profile([r[0] for r in pairs]),'led_resistor_by_key':pairs,
       'surface_to_switch_ring':sorted(r for r in smd if r[-1]=='leg' and r[0]<7),
       'nearest_other_footprints_by_assembly_envelope':report['near_parts'][:16],
@@ -79,6 +112,9 @@ def check(d):
         if record[0]<{'leg':1.77,'locator':1.75,'mount':2.5}[cat]-.002:errors.append(['zone',k,record])
     if stray:errors.append(['unrelated same-net copper',len(stray)])
     metrics['failures']=errors
+    vias = [t for t in traces if t['drill']]
+    if vias:
+        metrics['routing_via_drills'] = via_drill_clearances(vias, hs)
     return metrics
 if __name__=='__main__':
     d=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))

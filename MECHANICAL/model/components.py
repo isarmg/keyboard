@@ -1,8 +1,11 @@
 """Nominal PG1353 switch, keycap, package and DIN 965 fastener solids, in mm."""
+import csv
 from functools import lru_cache
 
 import cadquery as cq
 import hardware_design as design
+
+KEYCAP_SKIRT_Z = 3.45
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -30,8 +33,9 @@ def switch_housing():
     flange = rounded_box(15.00, 15.00, 1.20, 0, .70)
     deck = (cq.Workplane('XY').workplane(offset=.69).rect(13.60, 13.60)
             .workplane(offset=2.41).rect(12.20, 12.20).loft().val())
-    collar = cylinder(3.25, 3.10, 3.50)
-    bore = cylinder(2.90, .75, 3.55)
+    collar = cylinder(4.10, 3.10, 3.50)
+    # Clearance envelope for the translating slider at the 3.05 mm travel limit.
+    bore = cylinder(3.35, -1.55, 3.55)
     latches = []
     lug_width = design.SWITCH.plate_lug_width
     lug_span = design.SWITCH.plate_lug_span
@@ -47,7 +51,11 @@ def switch_housing():
 
 @lru_cache(maxsize=None)
 def stem():
-    return cylinder(2.85, 1.60, 6.40).cut(drive_cross(4.00, 1.30, 4.03, 6.45)).clean()
+    # KHA-PG1353S-001 shows a projecting cross inside a circular guard.
+    # The unsectioned internal slider floor is nominal.
+    slider = cylinder(3.25, 1.60, 6.40)
+    guard = slider.cut(cylinder(2.85, 4.03, 6.45))
+    return guard.fuse(drive_cross(4.00, 1.30, 4.02, 6.40)).clean()
 
 
 def switch(orientation, legs):
@@ -62,11 +70,27 @@ def switch(orientation, legs):
 
 
 @lru_cache(maxsize=None)
-def keycap(width):
-    cap = (cq.Workplane('XY').workplane(offset=3.45).rect(width, 17.00)
+def keycap(units):
+    """One-piece nominal keycap with its local Z measured from the switch shoulder."""
+    if units not in (1, 3):
+        raise ValueError(f'Unsupported keycap width {units}u')
+    width = 17.00 + 19.00 * (units - 1)
+    cap = (cq.Workplane('XY').workplane(offset=KEYCAP_SKIRT_Z).rect(width, 17.00)
            .workplane(offset=3.75).rect(width - 1.35, 15.65).loft().val())
-    hollow = rounded_box(width - 3.10, 13.90, .65, 3.30, 6.54)
-    return cap.cut(hollow).fuse(drive_cross(3.84, 1.19, 4.28, 6.55)).clean()
+    # The lower skirt passes the 15.00 mm switch shoulder near full travel.
+    lower = rounded_box(width - 1.50, 15.50, .65, 3.30, 4.15)
+    upper = rounded_box(width - 3.10, 13.90, .65, 4.14, 6.70)
+    shell = cap.cut(lower, upper)
+    socket = cylinder(2.60, 4.23, 6.72)
+    socket_hole = drive_cross(4.08, 1.36, 4.20, 6.56)
+    offsets = (0.,)
+    if units == 3:
+        left, right = design.STABILIZER.centers_x
+        half_span = (right - left) / 2
+        offsets = (-half_span, 0., half_span)
+    bosses = [socket.translate((x, 0, 0)) for x in offsets]
+    holes = [socket_hole.translate((x, 0, 0)) for x in offsets]
+    return shell.fuse(*bosses).cut(*holes).clean()
 
 
 @lru_cache(maxsize=None)
@@ -93,8 +117,20 @@ PACKAGES = {
 }
 
 
+@lru_cache(maxsize=1)
+def purchased_envelopes():
+    """Look up maximum body dimensions of the parts selected in the production BOM."""
+    by_ref = {}
+    with (design.ROOT / 'FAB/sources/purchasing.csv').open(newline='', encoding='utf-8') as source:
+        for row in csv.DictReader(source):
+            limits = [row[col] for col in ('Max length mm', 'Max width mm', 'Max height mm')]
+            if any(limits):
+                size = tuple(float(value) for value in limits)
+                for ref in row['Designators'].split(','):
+                    by_ref[ref.strip()] = size
+    return by_ref
+
+
 def surface_mount(reference, footprint):
-    length, width, height = PACKAGES[footprint]
-    if reference == 'C2' and footprint == 'C_0603_1608Metric':
-        height = .95  # GRM188Z71A475KE15D
+    length, width, height = purchased_envelopes().get(reference, PACKAGES[footprint])
     return box(-length / 2, length / 2, -width / 2, width / 2, 0, height + .05)

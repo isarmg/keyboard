@@ -2,6 +2,7 @@
 
 | 交付 | 内容 |
 | --- | --- |
+| [整套首件工单与交付包](Atelier65-first-article.zip) | 制板、贴装、CNC、装配 STEP、键帽样件、固件与本版云端验收记录。解压后从 START-HERE.txt 开始 |
 | [制板包](Atelier65-PCB-fabrication.zip) | 四层 Gerber X2、板框、PTH/NPTH、两组激光盲孔、填孔坐标、IPC-D-356 和板厂说明 |
 | [贴装包](Atelier65-PCB-assembly.zip) | BOM、176 个正面回流坐标、正面钢网、J1 夹板焊接说明、68 个插件轴位及固件 |
 | [上壳和底壳](../MECHANICAL/CASE.md) | 68 个 R1.00 轴位、九组螺钉座、后侧壁 USB 轮廓通孔及加工检验图 |
@@ -9,7 +10,7 @@
 
 PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。488 个通孔过孔、11 个 L1–L2 及 10 个 L3–L4 激光盲孔。填孔表共 31 处，包括 24 个布线过孔和 J1 的 7 个双面焊盘层间孔。J1 的两个后伸鱼叉耳夹焊在板边，板边到 J1 焊盘铜箔的标称退让为 0.20 mm。USB 开槽以 X=135.50 mm 对称，槽宽 9.96 ±0.05 mm，两内角 R0.50 mm。主板与金属壳左右各留 0.50 mm，距母座根部 0.30 mm。[开槽装配横剖，第 2 页](../MECHANICAL/review/Atelier65-case-machining.pdf)
 
-本版贴装包中，C1、C102、C26 均在正面。KiCad 主板坐标分别为 C1 (120.80, 27.60) mm、90°，C102 (113.40, 28.50) mm、−90°，C26 (132.70, 34.00) mm、−90°。C1 的布线新增两颗普通通孔过孔。Caps Lock 限流电阻 R9 位于 Q 键轴座下的原有空间，主板坐标 (26.50, 37.25) mm、180°。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本轮未重跑 DRC，仓库中已有的报告对应上一版设计提交 `e5adb4b`。[本版制板清单](verification.json) · [本版正面俯视图](../progress/board-top.png) · [上版 DRC](../PCB/drc.json)
+本版贴装包中，C1、C102、C26 均在正面。KiCad 主板坐标分别为 C1 (120.80, 27.60) mm、90°，C102 (113.40, 28.50) mm、−90°，C26 (132.70, 34.00) mm、−90°。C1 的布线新增两颗普通通孔过孔。Caps Lock 限流电阻 R9 位于 Q 键轴座下的原有空间，主板坐标 (26.50, 37.25) mm、180°。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本版从实际 ZIP 回读 Gerber、729 个钻孔、IPC-D-356、钢网、BOM 和坐标，并与 KiCad 原板核对。245 个装配位号均有厂家和订货料号。[本版制板清单](verification.json) · [交付文件验货报告](release-check.json) · [本版 DRC](../PCB/drc.json)
 
 裸座型号为 HK-TYCF-J7C-0165B。C2 使用 Murata GRM188Z71A475KE15D，0603，最高 0.95 mm。正面回流后将裸座夹焊到主板。接口端倾斜送入上壳后侧壁的通孔，再抬平主板、装轴、焊接、合上平底板。固件写入 0x08000000，当前使用样机 USB VID/PID FEED:676D。首件记录须覆盖正反插枚举、68 键、背光、挂起恢复、电流、齐平度和接口焊耳的轴向承载力。[接口装配及实测项目](../MECHANICAL/USB/README.md) · [固件](../FIRMWARE/README.md)
 
@@ -30,3 +31,12 @@ python3 progress/tools/board_views.py
 ```
 
 制板导出读取实际铜层、钻孔、IPC 网表和过孔工艺属性。J1 的七个镀孔焊盘按裸座工艺单独写入填孔表。贴装导出从主板生成正面钢网和贴装坐标，按板上位号、封装、料值和 DNP 状态生成订购清单。更换料号或封装时，同步维护采购表中的规格。工艺标注和采购数据均以明文保存。[采购规格](sources/purchasing.csv) · [制板工艺](sources/Fabrication-notes.txt) · [贴装工艺](sources/Assembly-notes.txt) · [导出脚本](export.py)
+
+## 首件交付复核
+
+```sh
+python3 FAB/check_release.py
+python3 FAB/first_article.py --output build/Atelier65-first-article.zip
+```
+
+100 个原先按参数订购的电阻和电容已选定 YAGEO RC 与村田 GRM 的具体料号。采购表列出的最大本体长、宽、高来自对应厂家规格书，装配模型在最大体高之外计入 0.05 mm 焊接高度。更换供应料时应重核机械净距。制板包的受控叠层采用 0.10 / 0.48 / 0.10 mm 名义介质厚度，USB 成品铜宽 0.15 mm。此版 USB 为全速 12 Mb/s，首件分别记录两种插入方向的实测结果。[带原厂规格书的采购表](sources/purchasing.csv) · [实物首件工单](first-article.md)

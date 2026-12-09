@@ -126,8 +126,11 @@ def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
                     legs.append((pad.GetNumber(), px - x, py - y))
             seat = (x, y, design.STOCK_TOP)
             hardware.append((ref, components.switch(angle, legs).translate(seat), (.30, .34, .38)))
-            width = 17.0 + 19.0 * (caps[ref] - 1)
-            hardware.append(('Keycap ' + ref, components.keycap(width).translate(seat),
+            if caps[ref] == 3:
+                left, right = design.STABILIZER.centers_x
+                if abs(x - (left + right) / 2) > 1e-6 or abs(y - design.STABILIZER.center_y) > 1e-6:
+                    raise ValueError(f'{ref}: 3u keycap is not centered on the stabilizer guides')
+            hardware.append(('Keycap ' + ref, components.keycap(caps[ref]).translate(seat),
                              (.82, .83, .81)))
         elif name == 'USB_C_HK_J7C_0165B_Straddle':
             add_usb(pcba, fp, board_path)

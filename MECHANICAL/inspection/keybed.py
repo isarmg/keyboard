@@ -19,8 +19,10 @@ def switch_shoulders(profile, ref, x, y, axis):
     junction_along = SWITCH.plateau_half_length + radius * math.sqrt(1 - cos_angle**2)
     junction_radial = (SWITCH.opening + SWITCH.clip_relief) / 2
     center = x if axis == 'X' else y
+    along_center = y if axis == 'X' else x
     clip_extent = SWITCH.opening / 2 + SWITCH.clip_relief
     lands = {}
+    return_points = defaultdict(list)
     quadrants = defaultdict(list)
     for edge in profile.Edges():
         if edge.geomType() == 'LINE':
@@ -29,14 +31,18 @@ def switch_shoulders(profile, ref, x, y, axis):
             if near(r1, r2) and near(abs(r1 - center), clip_extent):
                 side = 1 if r1 > center else -1
                 require(side not in lands, f'{ref} split clip land')
-                lands[side] = edge.Length()
+                start, end = sorted((a.y, b.y) if axis == 'X' else (a.x, b.x))
+                require(near((start + end) / 2, along_center), f'{ref} off-centre clip land')
+                lands[side] = {'side': side, 'radial_flat_offset_mm': round(r1 - center, 5),
+                               'radial_relief_mm': round(abs(r1 - center) - SWITCH.opening / 2, 5),
+                               'straight_length_mm': round(edge.Length(), 5)}
             continue
         if edge.geomType() != 'CIRCLE' or near(edge.radius(), SWITCH.corner_radius):
             continue
         require(near(edge.radius(), radius) and near(edge.Length(), arc_length), f'{ref} clip shoulder arc')
         midpoint = edge.Center()
         quadrants[midpoint.x > x, midpoint.y > y].append(edge)
-    require(set(lands) == {-1, 1} and all(near(length, 2 * SWITCH.plateau_half_length) for length in lands.values()),
+    require(set(lands) == {-1, 1} and all(near(land['straight_length_mm'], SWITCH.clip_land_length) for land in lands.values()),
             f'{ref} clip lands at ±{clip_extent}: {lands}')
     require(len(quadrants) == 4, f'{ref} has {len(quadrants)} clip shoulders')
     rows = []
@@ -48,9 +54,29 @@ def switch_shoulders(profile, ref, x, y, axis):
         dx, dy = abs(joint.X - x), abs(joint.Y - y)
         along, radial = (dy, dx) if axis == 'X' else (dx, dy)
         require(near(along, junction_along) and near(radial, junction_radial), f'{ref} shoulder location')
+        ends = [v for edge in pair for v in edge.Vertices() if not near(v.distance(joint), 0)]
+        side = 1 if (right if axis == 'X' else rear) else -1
+        along_sign = 1 if (rear if axis == 'X' else right) else -1
+        for v in ends:
+            radial = side * ((v.X if axis == 'X' else v.Y) - center)
+            along = (v.Y if axis == 'X' else v.X) - along_center
+            arc, = [edge for edge in pair if any(near(v.distance(q), 0) for q in edge.Vertices())]
+            # The radius at the end of a tangent arc is perpendicular to its axial flat.
+            circle = arc.arcCenter()
+            require(near(along + along_center, circle.y if axis == 'X' else circle.x),
+                    f'{ref} clip shoulder is not tangent to its wall')
+            if near(radial, SWITCH.opening / 2):
+                return_points[side].append(along)
+            else:
+                require(near(radial, clip_extent) and near(along, along_sign * SWITCH.plateau_half_length),
+                        f'{ref} shoulder does not meet the measured land')
         rows.append({'switch': ref, 'quadrant': [1 if right else -1, 1 if rear else -1],
                      'section_z_mm': SHOULDER_SECTION_Z, 'radii_mm': [round(e.radius(), 5) for e in pair]})
-    return rows
+    for side, land in lands.items():
+        lo, hi = sorted(return_points[side])
+        require(near(lo, -hi), f'{ref} asymmetric transitions on side {side}')
+        land['length_including_shoulders_mm'] = round(hi - lo, 5)
+    return rows, [lands[side] for side in (-1, 1)]
 
 
 def switch_apertures(upper, upper_faces, board_rings, pin_map):
@@ -58,6 +84,9 @@ def switch_apertures(upper, upper_faces, board_rings, pin_map):
                 and near(f.BoundingBox().zmax, STOCK_TOP)), key=lambda f: f.Area())
     top = openings_by_center([roof])
     shoulders = openings_by_center(section_at(upper, SHOULDER_SECTION_Z).Faces())
+    roof_z = roof.BoundingBox().zmin
+    ledges = [b for face in upper_faces if face.geomType() == 'PLANE'
+              and near((b := face.BoundingBox()).zlen, 0) and abs(b.zmin - CLIP_SEAT_Z) < .05]
     material = contains(upper)
     board_y_origin = pcb_to_case(0, 0)[1]
     apertures = []
@@ -72,14 +101,24 @@ def switch_apertures(upper, upper_faces, board_rings, pin_map):
         pin_y = any((round(x, 4), round(board_y + sign * 5.90, 4), 0., .60) in board_rings for sign in (-1, 1))
         require(pin_x != pin_y and axis == ('X' if pin_y else 'Y'), f'{ref} clip axis or switch drill')
         radial = (SWITCH.opening + SWITCH.clip_relief) / 2
+        ledge_heights = {}
         for sign in (-1, 1):
+            dx, dy = (sign * radial, 0) if axis == 'X' else (0, sign * radial)
+            ledge, = [b for b in ledges if b.xmin < x + dx < b.xmax and b.ymin < y + dy < b.ymax]
+            require(near(ledge.zmin, CLIP_SEAT_Z), f'{ref} measured clip ledge height {ledge.zmin}')
+            ledge_heights[sign] = ledge.zmin
             for along in (-2.35, 0., 2.35):
                 dx, dy = (sign * radial, along) if axis == 'X' else (along, sign * radial)
                 require(material(x + dx, y + dy, CLIP_SEAT_Z + .01)
                         and not material(x + dx, y + dy, CLIP_SEAT_Z - .01), f'{ref} clip ledge')
+        shoulder_rows, lands = switch_shoulders(shoulders[center], ref, x, y, axis)
+        for land in lands:
+            z = ledge_heights[land['side']]
+            land.update(bearing_z_mm=round(z, 5), plate_thickness_mm=round(roof_z - z, 5))
         apertures.append({'switch': ref, 'center_xy_mm': [x, y], 'flat_to_flat_mm': size[0],
-                          'four_corner_radii_mm': radii, 'clip_axis': axis})
-        pairs.extend(switch_shoulders(shoulders[center], ref, x, y, axis))
+                          'four_corner_radii_mm': radii, 'clip_axis': axis, 'clip_lands': lands})
+        pairs.extend(shoulder_rows)
+    require(len(apertures) == 68 and len(pairs) == 272, 'Switch and clip shoulder counts')
     extra = sorted((round(w.BoundingBox().xlen, 2), round(w.BoundingBox().ylen, 2)) for w in top.values())
     expected_top = [(INDICATOR.bore_diameter,) * 2] + [(STABILIZER.top_width, STABILIZER.top_length)] * len(STABILIZER.centers_x)
     require(extra == sorted(expected_top),
@@ -121,9 +160,11 @@ def controller_pocket(upper, apertures, switch_profiles):
     actual = cq.Solid.extrudeLinear(actual_wire, [], (0, 0, 1.))
     extra, missing = volume(actual.cut(expected)), volume(expected.cut(actual))
     require(near(extra, 0) and near(missing, 0), f'Controller pocket area differences {extra}, {missing}')
-    wall = contains(upper)
-    require(not wall(cx, cy, CONTROLLER.ceiling_z - .01) and wall(cx, cy, CONTROLLER.ceiling_z + .01),
-            'Controller pocket ceiling')
+    gauge = cq.Edge.makeLine((cx, cy, PCB_POCKET_Z), (cx, cy, STOCK_TOP))
+    metal, = upper.intersect(gauge).Edges()
+    ceiling = metal.BoundingBox().zmin
+    require(near(ceiling, CONTROLLER.ceiling_z) and near(metal.Length(), STOCK_TOP - ceiling),
+            'Controller pocket ceiling or roof thickness')
     # Keep the per-arc output for consumers of the earlier housing report.
     retained = []
     offset = half - SWITCH.corner_radius
@@ -138,11 +179,13 @@ def controller_pocket(upper, apertures, switch_profiles):
             if center in arcs:
                 retained.append({'switch': ref, 'radius_mm': SWITCH.corner_radius, 'section_z_mm': height,
                                  'arc_center_xy_mm': list(center), 'remaining_arc_deg': round(arcs[center], 3)})
-    return retained, {'section_z_mm': height, 'ceiling_z_mm': CONTROLLER.ceiling_z,
+    return retained, {'section_z_mm': height, 'ceiling_z_mm': round(ceiling, 5),
                       'center_xy_mm': [cx, cy], 'horizontal_section_wall_x_mm': sorted(horizontal),
                       'vertical_section_wall_y_mm': sorted(vertical),
                       'pocket_width_length_mm': [round(max(horizontal) - min(horizontal), 4),
                                                  round(max(vertical) - min(vertical), 4)],
+                      'reference_tool_corner_radius_mm': CONTROLLER.radius,
+                      'corner_measurement': 'Tool corners fall inside the four switch openings. The exposed union profile is compared by area.',
                       'extra_void_area_mm2': round(extra, 6), 'missing_void_area_mm2': round(missing, 6)}
 
 
@@ -197,10 +240,13 @@ def stabilizer_guides(upper):
                 radii.add(round(cylinder.Radius(), 5))
         expected_radii = {spec.lower_radius, spec.top_radius, spec.corner_radius}
         require(radii == expected_radii, f'Stabilizer at {x} has radii {radii}')
+        outer_profiles = []
         for height, y, width, length, radius in sections:
             profiles = openings_by_center(section_at(web, height).Faces())
             require(set(profiles) == {(x, y)}, f'Stabilizer opening(s) at Z={height}: {list(profiles)}')
-            rounded_rectangle(profiles[x, y], width, length, radius, f'Stabilizer at {x}, Z={height}')
+            size, arcs = rounded_rectangle(profiles[x, y], width, length, radius, f'Stabilizer at {x}, Z={height}')
+            outer_profiles.append({'section_z_mm': round(height, 5), 'center_xy_mm': [x, y],
+                                   'width_length_mm': size, 'corner_radii_mm': arcs})
 
         # The middle layer must be an extrusion of one clip opening through the complete bearing height.
         bottom, top = spec.guide_bottom_z, spec.guide_top_z
@@ -213,8 +259,17 @@ def stabilizer_guides(upper):
         actual = web.intersect(bearing)
         require(near(volume(expected.cut(actual)), 0) and near(volume(actual.cut(expected)), 0),
                 f'Stabilizer at {x} has a discontinuous guide wall')
+        # Measure the two actual change-of-section planes in the intact metal.
+        # This strip is inside both outer openings and outside the central guide.
+        probe_x = x + (spec.top_width + spec.guide_width) / 4
+        gauge = cq.Edge.makeLine((probe_x, spec.center_y, PCB_POCKET_Z), (probe_x, spec.center_y, STOCK_TOP))
+        land, = web.intersect(gauge).Edges()
+        extent = land.BoundingBox()
+        require(near(extent.zmin, bottom) and near(extent.zmax, top), f'Stabilizer {x} guide height')
         results.append({'center_x_mm': x, 'vertical_corner_radii_mm': sorted(radii),
-                        'continuous_guide_z_mm': [bottom, top], 'template_section_z_mm': guide_z, 'keyed_profile': keyed_profile})
+                        'continuous_guide_z_mm': [round(extent.zmin, 5), round(extent.zmax, 5)],
+                        'template_section_z_mm': guide_z, 'keyed_profile': keyed_profile,
+                        'lower_and_upper_openings': outer_profiles})
     return results
 
 

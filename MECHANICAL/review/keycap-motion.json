@@ -1,0 +1,53 @@
+{
+  "units": "mm",
+  "tested_travel_mm": [
+    0.0,
+    3.05
+  ],
+  "caps": {
+    "1u": {
+      "step_sha256": "f2347255221df0a2cee4a8854e0dd5274f7c6145c5abc0f2ff26058b0aed7b27",
+      "xyz_size_mm": [
+        17.0,
+        17.0,
+        3.75
+      ],
+      "central_socket_to_slider_clearance_mm": 0.03,
+      "cap_to_fixed_switch_housing": {
+        "minimum_sampled_clearance_mm": 0.10296,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.055304,
+        "number_of_intervals": 32,
+        "sample_spacing_mm": 0.0953125
+      },
+      "bottomed_skirt_above_plate_mm": 0.4
+    },
+    "3u": {
+      "step_sha256": "cda739e17fa9dcc63feab8a03eba7ddb68cc23be522900f819b76d714585af8f",
+      "xyz_size_mm": [
+        55.0,
+        17.0,
+        3.75
+      ],
+      "central_socket_to_slider_clearance_mm": 0.03,
+      "cap_to_fixed_switch_housing": {
+        "minimum_sampled_clearance_mm": 0.15,
+        "minimum_sample_travel_mm": 3.05,
+        "continuous_clearance_lower_bound_mm": 0.102344,
+        "number_of_intervals": 32,
+        "sample_spacing_mm": 0.0953125
+      },
+      "bottomed_skirt_above_plate_mm": 0.4
+    }
+  },
+  "slider_to_fixed_housing": {
+    "minimum_sampled_clearance_mm": 0.1,
+    "minimum_sample_travel_mm": 0.0,
+    "continuous_clearance_lower_bound_mm": 0.052344,
+    "number_of_intervals": 32,
+    "sample_spacing_mm": 0.0953125
+  },
+  "basis": "Reopened custom keycap STEP and nominal native switch geometry. Rigid vertical translation. The switched slider and cap translate together.",
+  "scope": "Includes the central switch and skirt. Supplier latch ribs, pull force, molding variation, stabilizer sliders/wire and tilted presses require physical samples.",
+  "status": "pass"
+}

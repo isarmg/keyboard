@@ -16,7 +16,10 @@ SW7、SW8、SW21、SW22 之间共用一个 **33.20 × 33.20 mm、四角 R5.00 mm
 
 ## 主板与生产文件
 
-C1 位于主控腔内，C102 位于 SW20 下方，C26 靠近主控复位端。三者均在正面。主板、贴装坐标和钢网均从同一 KiCad 工程导出。文件用于首件打样。已有 DRC 属于提交 `e5adb4b`，本次未运行 DRC、整机干涉验收或实物试装。[制板和贴装文件](FAB/README.md) · [本版任务进度](TASK_PROGRESS.md) · [历史 DRC](PCB/drc.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
+[下载首件交付包](FAB/Atelier65-first-article.zip)。包内有制板与贴装订单、上下壳加工图与 STEP、1u 和 3u 键帽样件 STEP、整机装配、固件、验收报告和待填写的首件工单。固件使用样机标识 `FEED:676D`。备料时先核对 3u 空格平衡器的滑块、钢丝与键帽三座尺寸。[首件工单](FAB/first-article.md) · [键帽与平衡器](MECHANICAL/KEYCAPS.md)
+
+本版修复了 C16/C19 地网连接、VBUS 残线和三个测试点的旧标识，并移动 R114、R128 给上壳装配留出净距。KiCad 10.0.8 DRC 为 0 个错误、0 个未连接，188 条警告均为封装庭院重叠。这些投影在整机 CAD 中另行逐对核对。C1、C102、C26 和其余回流器件均在正面。[电气验收](PCB/verification.json) · [装配验收](MECHANICAL/review/assembly-check.json) · [生产包核对](FAB/release-check.json) · [主板正面](progress/board-top.png) · [主板背面](progress/board-bottom.png)
+
 
 ## 整机侧剖
 

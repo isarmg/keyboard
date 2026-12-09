@@ -1,18 +1,36 @@
 {
-  "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
-  "source_pcb_sha256": "669140ad36f8d37328dfcecde1af252ab476bfef8a4515d59b8ef0fe3c9474be",
-  "reference_board": "trimmed checkpoint",
+  "pcb_sha256": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "inner_ground_pour_mm2": {
-    "In1.Cu": 16199.811,
-    "In2.Cu": 14909.125
+  "routing_items": 4208,
+  "backside_footprints": 0,
+  "profile": {
+    "bounds_mm": [
+      5.2,
+      5.2,
+      265.8,
+      94.4
+    ],
+    "stabilizer_slots": 2,
+    "slot_width_mm": 9.96,
+    "slot_root_y_pcb_mm": 10.400000000000006,
+    "slot_corner_radius_mm": 0.5
   },
-  "routing_items": 4251,
+  "drilling": {
+    "vias_by_span": {
+      "through": 488,
+      "L1-L2": 11,
+      "L3-L4": 10
+    },
+    "filled_routing_vias": 24
+  },
+  "capacitor_beneath_sw21": {
+    "reference": "C2",
+    "mpn": "GRM188Z71A475KE15D",
+    "footprint": "C_0603_1608Metric",
+    "value": "4.7 \u00b5F"
+  },
   "direct_switches": 68,
-  "individual_backlight_emitters": 68,
-  "edge_cuts_match_led166_trim_and_straddle_port": true,
-  "switch_and_case_mount_drills_match_source": true,
   "j1": {
     "mpn": "HK-TYCF-J7C-0165B",
     "electrical_lands": 9,
@@ -23,23 +41,97 @@
     "nominal_root_gap_mm": 0.3,
     "filled_plated_interconnects_in_dual_face_lands": 7
   },
-  "capacitor_beneath_sw21": {
-    "reference": "C2",
-    "mpn": "GRM188Z71A475KE15D",
-    "footprint": "C_0603_1608Metric",
-    "value": "4.7 \u00b5F"
+  "front_fixture_points": {
+    "TP1": {
+      "net": "3V3",
+      "pcb_xy_mm": [
+        107.0,
+        43.8
+      ]
+    },
+    "TP2": {
+      "net": "GND",
+      "pcb_xy_mm": [
+        103.8,
+        41.0
+      ]
+    },
+    "TP3": {
+      "net": "SWDIO",
+      "pcb_xy_mm": [
+        99.85,
+        43.05
+      ]
+    },
+    "TP4": {
+      "net": "SWCLK",
+      "pcb_xy_mm": [
+        97.4,
+        43.8
+      ]
+    },
+    "TP5": {
+      "net": "NRST",
+      "pcb_xy_mm": [
+        94.2,
+        43.8
+      ]
+    },
+    "TP6": {
+      "net": "BOOT0",
+      "pcb_xy_mm": [
+        91.0,
+        43.8
+      ]
+    },
+    "TP7": {
+      "net": "VBUS",
+      "pcb_xy_mm": [
+        117.25,
+        23.75
+      ]
+    },
+    "TP8": {
+      "net": "3V3",
+      "pcb_xy_mm": [
+        112.5,
+        21.1
+      ]
+    },
+    "TP9": {
+      "net": "GND",
+      "pcb_xy_mm": [
+        87.75,
+        43.55
+      ]
+    }
   },
-  "right_edge_trim": {
-    "x_mm": 265.8,
-    "y_mm": [
-      85.5,
-      90.5
-    ],
-    "removed_peak_mm": 0.4
+  "individual_backlight_emitters": 68,
+  "inner_ground_pour_mm2": {
+    "In1.Cu": 16199.979,
+    "In2.Cu": 14899.022
   },
-  "backside_footprints": 0,
+  "historical_comparison": {
+    "file": "Atelier65-F446-1k.kicad_pcb",
+    "source_pcb_sha256": "0f33c7119669eeef3125ab2a9e429e5451cdc6528e632b9e2d1c2c6ef562f722",
+    "outline_edges_removed": 0,
+    "outline_edges_added": 0,
+    "switch_and_mount_drills_match": true
+  },
+  "source_pcb_sha256": "0f33c7119669eeef3125ab2a9e429e5451cdc6528e632b9e2d1c2c6ef562f722",
+  "reference_board": "checkpoint",
+  "switch_and_case_mount_drills_match_source": true,
   "drc_severities": {
-    "warning": 185
+    "warning": 188
   },
-  "drc_unconnected": 0
+  "drc_unconnected": 0,
+  "drc_source": {
+    "input_sha256": {
+      "Atelier65-F446-1k.kicad_pcb": "4792e77c43c70e812e0c450eabc89872f3feb5a022c9c58229600f1a93c4518e",
+      "Atelier65-F446-1k.kicad_pro": "d65dd98148a69b265a28e5210558407802eb31781ac55d5e38f51a595b38f660",
+      "Atelier65-F446-1k.kicad_dru": "9da213c73559a62c2e6b46a9e4733dd74a9d5c848d4427de61cdf2b7000e5d36"
+    },
+    "report_sha256": "4c8159fdffc7f14aa76770a47202316dd0542c2364ccd362cc6f2f4d40b9e6ba"
+  },
+  "drc_kicad_version": "10.0.8"
 }

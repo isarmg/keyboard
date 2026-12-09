@@ -6,6 +6,7 @@ from pathlib import Path
 import pcbnew as k
 
 board_path = Path(sys.argv[1]).resolve()
+board_hash = hashlib.sha256(board_path.read_bytes()).hexdigest()
 board = k.LoadBoard(str(board_path))
 
 
@@ -59,18 +60,25 @@ for f in board.GetFootprints():
             hole = p.GetEffectiveHoleShape()
             seg = hole.GetSeg()
             drill = [xy(seg.A),xy(seg.B),k.ToMM(hole.GetWidth())/2]
-        mask = pad_poly(p,k.F_Cu,p.GetSolderMaskExpansion(k.F_Mask)) if p.IsOnLayer(k.F_Mask) and p.GetAttribute()!=k.PAD_ATTRIB_NPTH else []
+        copper, mask = [], []
+        if p.GetAttribute() != k.PAD_ATTRIB_NPTH:
+            face = k.F_Cu if p.IsOnLayer(k.F_Cu) else k.B_Cu
+            opening = k.F_Mask if face == k.F_Cu else k.B_Mask
+            copper = pad_poly(p, face)
+            if p.IsOnLayer(opening):
+                mask = pad_poly(p, face, p.GetSolderMaskExpansion(opening))
         pads.append(dict(num=p.GetNumber(),net=p.GetNetname(),at=xy(p.GetPosition()),drill=drill,
-                         plated=p.GetAttribute()==k.PAD_ATTRIB_PTH,cu=pad_poly(p,k.F_Cu) if p.GetAttribute()!=k.PAD_ATTRIB_NPTH else [],mask=mask,
+                         plated=p.GetAttribute()==k.PAD_ATTRIB_PTH,cu=copper,mask=mask,
                          size=xy(p.GetSize()),uuid=p.m_Uuid.AsString(),layers=[i for i,l in enumerate(layers) if p.IsOnLayer(l)]))
     parts[ref]=dict(at=pos,angle=f.GetOrientationDegrees(),side=board.GetLayerName(f.GetLayer()),fp=fp,body=dims,pads=pads)
 tracks=[]
 for t in board.GetTracks():
     via=isinstance(t,k.PCB_VIA)
     assert not isinstance(t,k.PCB_ARC)
+    span = [i for i, layer in enumerate(layers) if t.IsOnLayer(layer)] if via else [layers.index(t.GetLayer())]
     tracks.append(dict(id=t.m_Uuid.AsString(),net=t.GetNetname(),layer=-1 if via else layers.index(t.GetLayer()),
                        a=xy(t.GetStart()),b=xy(t.GetEnd()),w=k.ToMM(t.GetWidth(k.F_Cu) if via else t.GetWidth()),
-                       drill=k.ToMM(t.GetDrillValue()) if via else None))
+                       layers=span, drill=k.ToMM(t.GetDrillValue()) if via else None))
 shape=k.SHAPE_POLY_SET()
 assert board.GetBoardPolygonOutlines(shape,False)
 zones=[]
@@ -79,5 +87,7 @@ for z in board.Zones():
                       layers=[i for i,l in enumerate(layers) if z.IsOnLayer(l)],
                       no_tracks=z.GetDoNotAllowTracks(),no_vias=z.GetDoNotAllowVias(),
                       fill={} if z.GetIsRuleArea() else {i:contours(z.GetFilledPolysList(l)) for i,l in enumerate(layers) if z.IsOnLayer(l)}))
-out=dict(hash=hashlib.sha256(board_path.read_bytes()).hexdigest(),parts=parts,tracks=tracks,zones=zones,edge=contours(shape))
+if board_hash != hashlib.sha256(board_path.read_bytes()).hexdigest():
+    raise RuntimeError("PCB changed during geometry export")
+out=dict(hash=board_hash,parts=parts,tracks=tracks,zones=zones,edge=contours(shape))
 Path(sys.argv[2]).write_text(json.dumps(out,separators=(',',':')),encoding='utf-8')

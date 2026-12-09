@@ -126,6 +126,26 @@ def pads_of(footprint):
     return result
 
 
+def fixture_points(parts):
+    """Record the front-side probe coordinates and check the printed references against the electrical map."""
+    nets = ("3V3", "GND", "SWDIO", "SWCLK", "NRST", "BOOT0", "VBUS", "3V3", "GND")
+    points = {}
+    for index, net in enumerate(nets, start=1):
+        ref = f"TP{index}"
+        footprint = parts[ref]
+        pads = pads_of(footprint)
+        check(set(pads) == {"1"}, f"{ref} must have one probe land")
+        pad = pads["1"]
+        check(footprint.GetValue() == pad.GetNetname() == net, f"{ref} label or net differs from the fixture")
+        check(pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.F_Mask) and not pad.IsOnLayer(k.F_Paste)
+              and pad.GetShape() == k.PAD_SHAPE_CIRCLE and xy(pad.GetSize()) == mm_point(1, 1),
+              f"{ref} requires an exposed 1 mm front probe land without paste")
+        check(footprint.Reference().IsVisible() and footprint.Reference().GetLayer() == k.F_SilkS,
+              f"{ref} is missing its front legend")
+        points[ref] = {"net": net, "pcb_xy_mm": [k.ToMM(n) for n in xy(pad.GetPosition())]}
+    return points
+
+
 def drilling(footprint):
     return sorted((pad.GetNumber(), xy(pad.GetPosition()), xy(pad.GetDrillSize()))
                   for pad in footprint.Pads() if pad.GetDrillSize().x)
@@ -185,7 +205,8 @@ def routing_stack(board):
             check(via.GetViaType() == k.VIATYPE_THROUGH, "Expected through-drilled via")
         else:
             check(via.GetViaType() == k.VIATYPE_MICROVIA and via.GetDrillValue() == k.FromMM(.125)
-                  and via.GetWidth() >= k.FromMM(.325), "Invalid outer-layer laser via")
+                  and all(via.GetWidth(layer) >= k.FromMM(.325) for layer in pair),
+                  "Invalid outer-layer laser via")
         filled += via.GetFillingMode() == k.FILLING_MODE_FILLED
         count[pairs[pair]] += 1
     return {"vias_by_span": dict(count), "filled_routing_vias": filled}
@@ -387,6 +408,7 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
     mechanical_sites(parts, pin_map_path)
     result["direct_switches"] = direct_keys(parts, by_net, pin_map_path, firmware_path)
     result["j1"] = check_port(parts["J1"], parts)
+    result["front_fixture_points"] = fixture_points(parts)
     result["individual_backlight_emitters"] = check_lights(parts, by_net)
     result["inner_ground_pour_mm2"] = inner_ground_areas(board, (parts[ref] for ref in expected))
     if source_path:

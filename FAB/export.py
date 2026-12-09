@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SOURCES = HERE / "sources"
 LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
-BOM_FIELDS = ("Designators", "Quantity", "Process", "Manufacturer", "MPN", "Purchasing specification")
+BOM_FIELDS = ("Designators", "Quantity", "Process", "Manufacturer", "MPN", "Purchasing specification", "Datasheet")
 FILL_FIELDS = ("Component", "Pad", "Net", "DrillX_mm", "DrillY_mm", "DrillDiam_mm", "Top", "Bottom", "Reason")
 
 
@@ -53,10 +53,15 @@ def write_bom(board, pos_path, dest):
                 if (fp.GetValue() != item["Board value"]
                         or fp.GetFPIDAsString() not in item["Footprints"].split("|")):
                     raise ValueError(f"Update purchasing data for {ref}: {fp.GetValue()}, {fp.GetFPIDAsString()}")
-                mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
-                mpn = mpn or fp.GetValue()
-                if item["MPN"] and mpn != item["MPN"]:
-                    raise ValueError(f"Purchasing MPN for {ref} differs from the board: {mpn}")
+                if not item["Manufacturer"] or not item["MPN"]:
+                    raise ValueError(f"Missing orderable manufacturer or MPN for {ref}")
+                board_mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
+                # A value-only resistor or capacitor gets its order code from
+                # the purchasing row matched to its exact value and footprint.
+                if not board_mpn and not re.fullmatch(r"[RC]\d+", ref):
+                    board_mpn = fp.GetValue()
+                if board_mpn and board_mpn != item["MPN"]:
+                    raise ValueError(f"Purchasing MPN for {ref} differs from the board: {board_mpn}")
                 covered.add(ref)
             if item["Process"] == "SMT":
                 smt.update(references)

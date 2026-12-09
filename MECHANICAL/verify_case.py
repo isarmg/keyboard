@@ -34,7 +34,8 @@ def inspect(stp, bare_board, key_map, previous_upper=None):
     require(base_material(wire_x, wire_y, wire_floor - .01) and not base_material(wire_x, wire_y, wire_floor + .01),
             f'Space-bar wire channel floor must be at Z={wire_floor}')
     result = {
-        'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+        'record_type': 'CAD dimensional inspection of released STEP solids',
+        'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths, key_map)},
         'top_plane_z': STOCK_TOP, 'switch_clip_ledge_z': CLIP_SEAT_Z,
         'plate_at_switch_clips': round(STOCK_TOP - CLIP_SEAT_Z, 5),
         'switch_apertures': apertures, 'quarter_arcs_measured': sum(len(a['four_corner_radii_mm']) for a in apertures),

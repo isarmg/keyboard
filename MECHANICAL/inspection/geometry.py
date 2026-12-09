@@ -19,9 +19,9 @@ def near(measured, expected):
 
 
 def solid(path):
-    shape = cq.importers.importStep(str(path)).val()
-    solids = shape.Solids()
-    require(len(solids) == 1 and shape.isValid(), f'{path} must contain one valid solid')
+    roots = cq.importers.importStep(str(path)).vals()
+    solids = [part for root in roots for part in root.Solids()]
+    require(len(solids) == 1 and all(root.isValid() for root in roots), f'{path} must contain one valid solid')
     return solids[0]
 
 
