@@ -29,6 +29,7 @@ def nominal_dimensions():
         "units": "mm",
         "record_type": "Design dimensions. STEP metrology and physical first-article inspection are separate records.",
         "drawing_datums": {"case_bottom_z": 0, "base_floor_z": design.BASE_TOP,
+                           "base_pcb_support_boss_count": 0,
                            "pcb_bottom_z": design.PCB_SEAT_Z, "pcb_top_z": design.BOARD_TOP_Z,
                            "base_recess_z": design.BASE_RECESS_Z,
                            "pcb_back_to_floor_mm": round(design.PCB_SEAT_Z - design.BASE_TOP, 4),
@@ -99,7 +100,6 @@ def generate_assembly(args, stage, upper, base):
 
     from .model.assembly import build_assembly
     from .keycaps import export_keycaps
-    from .model.insulation import export_films, film_stem
     purchasing = design.ROOT / "FAB/sources/purchasing.csv"
     models = args.board.resolve().parent / "3D"
     native_inputs = (args.board, upper, base, purchasing, design.FRONT_LAYOUT, design.PIN_MAP,
@@ -107,10 +107,7 @@ def generate_assembly(args, stage, upper, base):
                      models / design.USB.step_filename, design.ROOT / "PCB/YWF-PTCFW-H22A-132-pinout.csv")
     inputs = {path: sha(path) for path in native_inputs}
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
-    export_films(args.board, review)
-    film_products = [review / f"{film_stem(side)}.{extension}"
-                     for side in ("Top", "Bottom") for extension in ("step", "dxf")]
-    products = [bare, populated, assembly, *film_products, *export_keycaps(review)]
+    products = [bare, populated, assembly, *export_keycaps(review)]
     if args.drawings:
         font_options = ["--font", str(args.font)] if args.font else []
         with TemporaryDirectory(dir=stage) as scratch:

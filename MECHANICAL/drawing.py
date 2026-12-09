@@ -159,7 +159,7 @@ def switches_page(upper):
 
 def chassis_page(upper, base, pcb):
     fig = sheet("Atelier65  /  合壳、侧壁与指示灯", f"成品机壳高 {design.STOCK_TOP:.2f} mm，以外底面为 Z0。灰色为上下壳 STEP 截面，绿色为主板。")
-    ax = panel(fig, (.05,.54,.90,.30), (-2,273,-2,101), "底板沉头孔与支承台")
+    ax = panel(fig, (.05,.54,.90,.30), (-2,273,-2,101), "底板沉头孔")
     section(ax, base, "XY", .03, BASE)
     for i,(x,y) in enumerate(design.screw_sites(), 1):
         ax.text(x+2.5,y+.8,f"H{i}",fontsize=7,color="white")
@@ -170,12 +170,13 @@ def chassis_page(upper, base, pcb):
         ax = panel(fig, box, limits, title, plane)
         for item, color in ((upper,METAL), (base,BASE), (pcb,BOARD)):
             section(ax, item, plane, position, color)
-    from MECHANICAL.model.upper import CLAMP_BORE, CLAMP_DIAMETER, PILOT_DEPTH, PILOT_FLOOR_Z
+    from MECHANICAL.model import base as base_spec
+    from MECHANICAL.model.upper import CLAMP_BORE, PILOT_DEPTH, PILOT_FLOOR_Z
     usb = design.USB
     note(fig,.052,.195,["M1.6 × 0.35–6H，完整牙深 2.55–2.58。",
                         f"Ø1.25 平底盲孔深 {PILOT_DEPTH:.2f}，底面 Z={PILOT_FLOOR_Z:.2f}。",
-                        "底壳 Ø1.90 通孔，Ø3.15 × 90° 沉头。",
-                        f"Ø3.70 下台顶 Z={design.PCB_SEAT_Z:.2f}，Ø{CLAMP_DIAMETER:.2f} 上环底 Z={design.BOARD_TOP_Z:.2f}。",
+                        f"底壳 Ø{base_spec.BORE_DIAMETER:.2f} 通孔，Ø{base_spec.COUNTERSINK_DIAMETER:.2f} × 90° 沉头。",
+                        f"螺钉孔无下圆台；PCB 背面名义 Z={design.PCB_SEAT_Z:.2f}。",
                         f"上环光孔 Ø{CLAMP_BORE:.2f}（+0.05/0），螺牙入口 Z={design.PCB_POCKET_Z:.2f}。",
                         "上壳外圈下基准至已锁钉尖 5.95–6.25。",
                         "锁紧扭矩按首件试验确定。"],spacing=.026)

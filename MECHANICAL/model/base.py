@@ -12,7 +12,7 @@ PLATE_RIGHT = 267.40
 PLATE_FRONT = 3.60
 DECK_BOUNDS = (5.00, 266.00, 5.00, 95.00)
 DECK_RADIUS = 0.90
-BOSS_DIAMETER = 3.70
+FASTENER_KEEP_OUT_DIAMETER = 3.70
 BORE_DIAMETER = 2.20
 COUNTERSINK_DIAMETER = 4.00
 # A 90-degree countersink gains one radius per mm of depth.
@@ -45,24 +45,16 @@ def build_base(board_path=DEFAULT_BOARD):
     """Return the finished single solid in the common case coordinate system."""
     outline = corner_wire(PLATE_LEFT, PLATE_RIGHT, PLATE_FRONT, design.USB.base_edge_y,
                           POLES, KNOTS)
-    stock = cq.Solid.extrudeLinear(outline, [], cq.Vector(0, 0, design.PCB_SEAT_Z))
-    bosses = []
+    stock = cq.Solid.extrudeLinear(outline, [], cq.Vector(0, 0, design.BASE_TOP))
     holes = []
     for x, y in design.screw_sites():
-        bosses.append(cq.Solid.makeCylinder(BOSS_DIAMETER / 2, design.PCB_SEAT_Z - design.BASE_TOP,
-                                            cq.Vector(x, y, design.BASE_TOP)))
         seat = cq.Solid.makeCone(COUNTERSINK_DIAMETER / 2, BORE_DIAMETER / 2, COUNTERSINK_DEPTH,
                                  cq.Vector(x, y, 0))
-        bore = cq.Solid.makeCylinder(BORE_DIAMETER / 2, design.PCB_SEAT_Z - COUNTERSINK_DEPTH,
+        bore = cq.Solid.makeCylinder(BORE_DIAMETER / 2, design.BASE_TOP - COUNTERSINK_DEPTH,
                                      cq.Vector(x, y, COUNTERSINK_DEPTH))
         holes.append(seat.fuse(bore))
-    # Face the inside down to the plate datum, leaving the nine integral boss islands.
-    face_allowance = cq.Solid.extrudeLinear(
-        outline, [], cq.Vector(0, 0, design.PCB_SEAT_Z - design.BASE_TOP)
-    ).translate((0, 0, design.BASE_TOP))
-    facing = face_allowance.cut(*bosses)
-    # Step down the outer perimeter rim by 0.60 mm (to BASE_RIM_TOP = 0.90 mm)
-    # to mate beneath the upper shell's thickened Z=1.00 mm perimeter ledge.
+    # The outer rim stops on the upper shell at Z1.00; closing the case does
+    # not push on the PCB through its screw clearance holes.
     xmin, xmax, ymin, ymax = DECK_BOUNDS
     deck_box = cq.Solid.makeBox(xmax - xmin, ymax - ymin,
                                 design.BASE_TOP - design.BASE_RIM_TOP + 0.02,
@@ -82,4 +74,4 @@ def build_base(board_path=DEFAULT_BOARD):
                for _, _, x, y, diameter in relief_sites(board_path)]
     # The H22A-132 sits above the flat deck. Its six plated features have a
     # separate back-solder gauge, so the rear edge needs no additional recess.
-    return stock.cut(facing, rim_step, *holes).cut(*pockets).clean().Solids()[0]
+    return stock.cut(rim_step, *holes).cut(*pockets).clean().Solids()[0]

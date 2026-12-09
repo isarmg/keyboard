@@ -8,13 +8,13 @@ from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
 from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
 
 from hardware_design import screw_sites
+from MECHANICAL.model.base import BORE_DIAMETER, COUNTERSINK_DEPTH, COUNTERSINK_DIAMETER
 from .geometry import circular_edges, near, require, vertical_cylinder
 
 
 def screw_stack_measurements(upper, base):
     axes = set(screw_sites())
-    pilots, seats, clamps, supports = {}, {}, {}, {}
-    guides, bosses = {}, {}
+    pilots, seats, clamps, guides = {}, {}, {}, {}
     for face in upper.Faces():
         cylinder = vertical_cylinder(face)
         if cylinder is None:
@@ -31,15 +31,6 @@ def screw_stack_measurements(upper, base):
             box = face.BoundingBox()
             pilots[xy] = cylinder.Radius() * 2, box.zmin, box.zmax
     for face in base.Faces():
-        cylinder = vertical_cylinder(face)
-        if cylinder is not None and near(cylinder.Radius() * 2, 3.70):
-            center = cylinder.Location()
-            xy = round(center.X(), 4), round(center.Y(), 4)
-            if xy in axes:
-                bounds = face.BoundingBox()
-                require(xy not in bosses and near(bounds.zmin, 1.50) and near(bounds.zmax, 2.10),
-                        f'Lower support boss must run from Z1.50 to Z2.10 at {xy}')
-                bosses[xy] = bounds.zmax - bounds.zmin
         if face.geomType() != 'CONE':
             continue
         cone = BRepAdaptor_Surface(face.wrapped).Cone()
@@ -50,26 +41,19 @@ def screw_stack_measurements(upper, base):
             require(xy not in seats and len(rings) == 2 and near(abs(cone.Axis().Direction().Z()), 1),
                     f'Invalid countersunk seat at {xy}')
             seats[xy] = rings, degrees(2 * abs(cone.SemiAngle()))
-    # A planar annulus at each interface ensures the board is supported directly
-    # under the clamping surface. Its boundaries distinguish the guide bore from
-    # the threaded pilot, which starts 0.90 mm farther inside the housing.
-    for part, rings_by_site, z, r_inner, r_outer in (
-        (upper, clamps, 2.90, 1.00, 1.80), (base, supports, 2.10, .95, 1.85)
-    ):
-        for face in part.Faces():
-            if face.geomType() != 'PLANE' or not near(face.Center().z, z):
-                continue
-            center = face.Center()
-            xy = round(center.x, 4), round(center.y, 4)
-            if xy not in axes:
-                continue
-            rings = circular_edges(face)
-            require(xy not in rings_by_site and rings == {(*xy, z, r_inner), (*xy, z, r_outer)}
-                    and near(face.Area(), pi * (r_outer ** 2 - r_inner ** 2)),
-                    f'Invalid board clamping ring at {xy} Z{z}')
-            rings_by_site[xy] = round(center.z, 5)
-    require(set(seats) == set(pilots) == set(clamps) == set(supports) == set(guides) == set(bosses) == axes,
-            'Each screw needs a pilot, a countersink and matching upper/lower PCB clamping faces')
+    for face in upper.Faces():
+        if face.geomType() != 'PLANE' or not near(face.Center().z, 2.90):
+            continue
+        center = face.Center()
+        xy = round(center.x, 4), round(center.y, 4)
+        if xy not in axes:
+            continue
+        require(xy not in clamps and circular_edges(face) == {(*xy, 2.90, 1.00), (*xy, 2.90, 1.80)}
+                and near(face.Area(), pi * (1.80 ** 2 - 1.00 ** 2)),
+                f'Invalid upper clearance ring at {xy}')
+        clamps[xy] = round(center.z, 5)
+    require(set(seats) == set(pilots) == set(clamps) == set(guides) == axes,
+            'Each screw needs a pilot, a countersink and an upper clearance ring')
 
     axis_cut = IntCurvesFace_ShapeIntersector()
     axis_cut.Load(upper.wrapped, 1e-7)
@@ -86,15 +70,15 @@ def screw_stack_measurements(upper, base):
                 and near(axis_cut.Pnt(lower).Z(), floor), f'Pilot lacks the specified flat bottom at {(x, y)}')
         roof = axis_cut.Pnt(upper_point).Z() - floor
         values = (diameter, mouth, floor, roof, included, outer[2], 2 * outer[3], inner[2], 2 * inner[3])
-        expected = (1.25, 3.80, 6.65, .65, 90, 0, 3.15, .625, 1.90)
+        expected = (1.25, 3.80, 6.65, .65, 90, 0, COUNTERSINK_DIAMETER,
+                    COUNTERSINK_DEPTH, BORE_DIAMETER)
         require(all(near(a, b) for a, b in zip(values, expected)), f'Invalid screw geometry at {(x, y)}: {values}')
 
         # The nominal 90-degree head has radius 1.50 and 6 mm includes its head.
         recess = outer[3] - 1.50
         tip = outer[2] + recess + 6.00
-        holes.append({'xy_mm': [x, y], 'upper_clamp_z_mm': clamps[x, y], 'lower_boss_z_mm': supports[x, y],
-                      'nominal_clamp_gap_mm': round(clamps[x, y] - supports[x, y], 5),
-                      'lower_boss_height_from_floor_mm': round(bosses[x, y], 5),
+        require(floor > tip, f'Nominal screw bottoms out at {x, y}')
+        holes.append({'xy_mm': [x, y], 'upper_clearance_ring_z_mm': clamps[x, y],
                       'clearance_lead_in_mm': round(guides[x, y], 5),
                       'pilot_mouth_z_mm': round(mouth, 5),
                       'pilot_floor_z_mm': round(floor, 5), 'roof_mm': round(roof, 5),

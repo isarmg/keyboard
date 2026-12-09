@@ -4,6 +4,7 @@
   "drawing_datums": {
     "case_bottom_z": 0,
     "base_floor_z": 1.5,
+    "base_pcb_support_boss_count": 0,
     "pcb_bottom_z": 2.1,
     "pcb_top_z": 2.9,
     "base_recess_z": 1.0,
@@ -174,7 +175,7 @@
     "remaining_roof_mm": 2.4
   },
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223",
-    "ATELIER65_BASE.stp": "15f94c88de2b859117f71c445127c713a4113ace840cb556a2763ea449b999d4"
+    "ATELIER65_BASE.stp": "fe1342e79167656e10d052f9837616dccfd9e50dfe70a9c410b3903f0d87d5ce",
+    "ATELIER65_UPPER.stp": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223"
   }
 }

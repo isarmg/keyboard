@@ -84,116 +84,6 @@ def component_clearances(shapes, smt, switches, caps, screws, connector_parts):
             'designed_keycap_socket_mates': len(cap_mates), 'contacts': contacts}
 
 
-def insulation_clearances(parts, names, port, smt, switches, screws, bounds):
-    """Compare reopened die cuts against exact component geometry within each film's Z band."""
-    from shapely.geometry import Polygon, box as rectangle
-    from shapely.ops import unary_union
-    from .inspection.geometry import vertical_cylinder
-
-    def ring(wire):
-        from OCP.TopAbs import TopAbs_REVERSED
-        points=[]
-        for edge in wire:
-            vertices,_=edge.sample(.002)
-            if edge.wrapped.Orientation()==TopAbs_REVERSED:
-                vertices.reverse()
-            if points and (points[-1]-vertices[0]).Length>1e-5:
-                raise ValueError('Disconnected installed film die cut')
-            points.extend(vertices[1:] if points else vertices)
-        if (points[-1]-points[0]).Length>1e-5:
-            raise ValueError('Open installed film die cut')
-        return [(p.x,p.y) for p in points[:-1]]
-
-    def transverse(shape, lower, upper):
-        b = shape.BoundingBox()
-        return box(b.xmin-.001,b.xmax+.001,b.ymin-.001,b.ymax+.001,lower,upper)
-
-    thickness = design.BASE_RELIEFS.film_thickness
-    heights = [(design.BOARD_TOP_Z, design.BOARD_TOP_Z+thickness),
-               (design.PCB_SEAT_Z-thickness, design.PCB_SEAT_Z)]
-    overlaps = {}
-    rows = {}
-    for name,(bottom,top) in zip(names,heights):
-        sheet=parts[name]
-        span=bounds[name]
-        if max(abs(span.zmin-bottom),abs(span.zmax-top))>2e-5 or not sheet.isValid():
-            raise ValueError(f'{name} has incorrect registration or broken geometry')
-        broad=[f for f in sheet.Faces() if abs(f.BoundingBox().zmin-bottom)<2e-5 and f.BoundingBox().zlen<2e-5]
-        flat_faces=[Polygon(ring(f.outerWire()),[ring(w) for w in f.innerWires()]) for f in broad]
-        if abs(sum(g.area for g in flat_faces)-sum(f.Area() for f in broad)) > .003*sum(g.length for g in flat_faces):
-            raise ValueError('Reopened insulation cut areas differ from the STEP faces')
-        material=unary_union(flat_faces).buffer(.006)
-        if not broad or not material.is_valid:
-            raise ValueError(f'{name} has invalid planar cut contours')
-        exact = 0
-        for other in ['Upper','Base','PCB',*port,*smt,*switches,*screws]:
-            if bounds[other].zmin>=top-1e-8 or bounds[other].zmax<=bottom+1e-8:
-                continue
-            pieces=parts[other].Solids()
-            if other in ('Upper','Base'):
-                # The metal shell has a large bounding box but only its rim
-                # and nine bearing pads remain inside the film's thickness.
-                pieces=parts[other].intersect(transverse(parts[other],bottom,top)).Solids()
-            for solid in pieces:
-                b=solid.BoundingBox()
-                if b.zmin>=top-1e-8 or b.zmax<=bottom+1e-8:
-                    continue
-                region=rectangle(b.xmin-.001,b.ymin-.001,b.xmax+.001,b.ymax+.001)
-                if not material.intersects(region):
-                    continue
-                # A cylindrical post's bounding square includes empty corners.
-                # The exact disk is a tighter conservative XY cover.
-                faces=solid.Faces()
-                if len(faces)==3:
-                    disk=next((vertical_cylinder(f) for f in faces if f.geomType()=='CYLINDER'),None)
-                    if disk is not None:
-                        from shapely.geometry import Point
-                        c=disk.Location(); region=Point(c.X(),c.Y()).buffer(disk.Radius()+.003,quad_segs=48)
-                        if not material.intersects(region):
-                            continue
-                if other in ('Upper','Base') and b.xlen>250:
-                    # Split the exact sleeve into physical strips before
-                    # comparing it with the die cuts near its boundary.
-                    cells=[]
-                    for xx in range(0,272,15):
-                        cells.extend(solid.intersect(box(xx,xx+15,0,100,bottom,top)).Solids())
-                else:
-                    cells=[solid]
-                for cell in cells:
-                    cb=cell.BoundingBox(); xy=rectangle(cb.xmin-.001,cb.ymin-.001,cb.xmax+.001,cb.ymax+.001)
-                    common=material.intersection(xy)
-                    polygons=[common] if common.geom_type=='Polygon' else getattr(common,'geoms',[])
-                    for polygon in polygons:
-                        if polygon.geom_type!='Polygon' or polygon.area<1e-10:
-                            continue
-                        # Only around a possible conflict: cut the actual STEP
-                        # sheet with the local witness and measure true solids.
-                        x0,y0,x1,y1=polygon.bounds
-                        local=sheet.intersect(box(x0-.001,x1+.001,y0-.001,y1+.001,bottom-.001,top+.001))
-                        exact+=1
-                        measure=intersection_volume(local,cell)
-                        if measure>INTERFERENCE_LIMIT:
-                            overlaps[name+'/'+other]=round(overlaps.get(name+'/'+other,0)+measure,8)
-        rows[name]={'z_interval_mm':[round(span.zmin,5),round(span.zmax,5)],
-                    'material_volume_mm3':round(sheet.Volume(),5),'local_exact_booleans':exact}
-    return {'sheets':rows,'overlaps':overlaps}
-
-
-class Skin:
-    """Rank faces by the AABB lower bound before measuring the exact B-rep distance."""
-    def __init__(self, shape):
-        self.faces = [(face.BoundingBox(), face) for face in shape.Faces()]
-
-    def distance(self, item, bounds):
-        nearest = inf
-        for bound, face in sorted(((lower_bound(bounds, b), f) for b, f in self.faces),
-                                  key=lambda pair: pair[0]):
-            if bound > nearest + 1e-7:
-                break
-            nearest = min(nearest, face.distance(item))
-        return round(nearest, 6)
-
-
 def cap_stroke(assembly, bounds, caps, upper):
     """Use vertical separation where possible. Socket projections can travel into an empty switch hole."""
     closest = inf
@@ -327,8 +217,7 @@ def measure(files=AssemblyFiles()):
     screws = [k for k in a if k.startswith('Case screw H')]
     caps = [k for k in a if k.startswith('Keycap SW')]
     port = [k for k in a if k.startswith('J1_')]
-    films = ['Top insulation film', 'Bottom insulation film']
-    if set(a) != set(['Upper', 'Base', 'PCB', *smt, *switches, *screws, *caps, *port, *films]):
+    if set(a) != set(['Upper', 'Base', 'PCB', *smt, *switches, *screws, *caps, *port]):
         raise ValueError('Assembly contains an unclassified leaf')
     if len(caps) != len(switches) or len(screws) != len(design.screw_sites()):
         raise ValueError('Incomplete assembly')
@@ -362,7 +251,6 @@ def measure(files=AssemblyFiles()):
     for name, left, right in cases:
         seated[name] = round(intersection_volume(left, right), 9)
         print(name, seated[name], flush=True)
-    films_check = insulation_clearances(a, films, port, smt, switches, screws, bounds)
     spacings = nearest_pairs(combinations(smt, 2), a, bounds)
     key_gap = min(bounds[n].zmin for n in caps) - TRAVEL - bounds['Upper'].zmax
     lowest_skirt = min(level['minimum_installed_skirt_z_mm'] for level in keycap_registration['measured_heights'].values())
@@ -373,7 +261,7 @@ def measure(files=AssemblyFiles()):
     aligned = bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z))
     populated_path = files.review / 'Atelier65-Populated-PCB.step'
     populated = step_parts(populated_path)
-    if set(populated) != set(['PCB', *port, *smt, *films]):
+    if set(populated) != set(['PCB', *port, *smt]):
         raise ValueError('Populated-board content differs from full assembly')
     for ref, standalone in populated.items():
         installed = a[ref]
@@ -407,7 +295,6 @@ def measure(files=AssemblyFiles()):
             'projected_courtyard_review': warnings,
             'keycap_registration': keycap_registration,
             'independent_component_clearances': clearance_audit,
-            'adhesive_insulation_films': films_check,
             'minimum_SMT_package_to_package_mm': spacings,
             'minimum_smt_or_port_envelope_to_switch_model': nearest_pairs(
                 ((ref, s) for ref in [*smt, *port] for s in switches), a, bounds),
@@ -419,7 +306,7 @@ def measure(files=AssemblyFiles()):
             'keycap_stroke_to_upper': cap_motion,
             'keycap_to_switch_motion': 'keycap-motion.json',
             'unmodeled_hardware': 'Solder fillets and formed screw threads are not modeled.',
-            'status': 'pass' if not films_check['overlaps'] and not clearance_audit['contacts'] and max([mismatch, *seated.values()]) <= INTERFERENCE_LIMIT
+            'status': 'pass' if not clearance_audit['contacts'] and max([mismatch, *seated.values()]) <= INTERFERENCE_LIMIT
                       and spacings['mm'] > 0 and cap_motion['minimum_clearance_lower_bound_mm'] > 0 and
                       (warnings['minimum_mm'] is None or warnings['minimum_mm'] > 0) and
                       min(min(v['Upper'], v['Base'], v['switch_gap_mm']) for v in each.values()) > 0 else 'interference',

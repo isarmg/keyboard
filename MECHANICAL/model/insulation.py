@@ -20,7 +20,7 @@ from shapely.geometry import Point, Polygon
 from shapely.geometry.polygon import orient
 
 import hardware_design as design
-from .base import BOSS_DIAMETER
+from .base import FASTENER_KEEP_OUT_DIAMETER
 from .upper import CLAMP_DIAMETER
 
 
@@ -60,7 +60,7 @@ def _profile(board, perimeter, side):
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if ref.startswith('H') and ref[1:].isdigit():
-            seat = CLAMP_DIAMETER if side == 'Top' else BOSS_DIAMETER
+            seat = CLAMP_DIAMETER if side == 'Top' else FASTENER_KEEP_OUT_DIAMETER
             obstacles.append(Point(_point(fp.GetPosition())).buffer((seat+.03)/2,quad_segs=24))
         elif (fp.GetLayer() == layer or ref == 'J1') and not fp.IsDNP() and not ref.startswith(('SW','TP')):
             # The mid-mount shell crosses both copper faces. Its courtyard is

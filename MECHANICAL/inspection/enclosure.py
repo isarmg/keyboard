@@ -3,7 +3,7 @@ import math
 
 import cadquery as cq
 
-from hardware_design import BASE_RECESS_Z, BASE_TOP, BOARD_THICKNESS, CONTROLLER, PCB_POCKET_Z, PCB_SEAT_Z, STOCK_TOP, USB, pcb_to_case, screw_sites
+from hardware_design import BASE_RECESS_Z, BASE_RIM_TOP, BASE_TOP, BOARD_THICKNESS, CONTROLLER, PCB_POCKET_Z, PCB_SEAT_Z, STOCK_TOP, USB, pcb_to_case, screw_sites
 from MECHANICAL.model import base as base_spec
 from MECHANICAL.model import upper as upper_spec
 from .geometry import circular_edges, contains, face_adjacency, near, require, rounded_rectangle, vertical_cylinder, volume
@@ -119,24 +119,14 @@ def walls(upper, base, installed_board, upper_faces):
 
 
 def base_closure_gap(upper, base):
-    """Bound perimeter closure for a thin board and machining limits at both seats."""
-    # The thickest bottom plate and shallowest rebate consume another 0.06 mm
-    # beyond the 0.11 mm maximum upward float from the board and both bosses.
-    max_float = .05 + .03 + .03
-    max_rise = max_float + .03 + .03
-    exterior = max((face for face in base.Faces() if near(face.BoundingBox().zmin, 0.)
-                    and near(face.BoundingBox().zmax, 0.)), key=lambda face: face.Area())
-    # Fill the holes in this axial sweep. Bosses lie entirely inside this
-    # projected rim outline; their two functional faces are inspected separately.
-    swept = cq.Solid.extrudeLinear(exterior.outerWire(), [], (0,0,BASE_TOP + max_rise))
-    gap = swept.distance(upper)
-    require(volume(swept.intersect(upper)) < 1e-6 and gap >= .03-2e-5,
-            f'Base perimeter prematurely stops the clamp stroke, gap {gap} mm')
-    return {'nominal_vertical_float_mm':round(BASE_RECESS_Z-BASE_TOP,6),
-            'minimum_rim_gap_with_full_float_and_height_tolerances_mm':round(gap,6),
+    """Check that the shell stops on its perimeter, not on the soldered PCB."""
+    gap = base.distance(upper)
+    require(near(gap, 0) and volume(base.intersect(upper)) < 1e-6
+            and near(BASE_RIM_TOP, BASE_RECESS_Z),
+            f'Base perimeter does not close at the intended hard stop, gap {gap} mm')
+    return {'base_rim_top_z_mm':BASE_RIM_TOP, 'upper_stop_z_mm':BASE_RECESS_Z,
+            'nominal_axial_gap_mm':round(gap,6), 'lower_pcb_support_bosses':0,
             'nominal_radial_gap_at_rear_mm':round(USB.inner_y-USB.base_edge_y,6),
-            'allowable_float_due_to_board_and_seats_mm':[-round(max_float,6),round(max_float,6)],
-            'swept_plate_rise_including_both_surface_tolerances_mm':round(max_rise,6),
             'finished_flush_acceptance_mm':[-.03,.03]}
 
 
@@ -150,8 +140,8 @@ def screw_axes(upper, base, board_rings):
         expected_top = {(x, y, PCB_POCKET_Z, pilot), (x, y, upper_spec.PILOT_FLOOR_Z, pilot)}
         expected_bottom = {(x, y, 0., base_spec.COUNTERSINK_DIAMETER / 2),
                            (x, y, round(base_spec.COUNTERSINK_DEPTH, 4), bore),
-                           (x, y, PCB_SEAT_Z, bore), (x, y, PCB_SEAT_Z, base_spec.BOSS_DIAMETER / 2)}
-        require(expected_top <= top and expected_bottom <= bottom, f'Pilot, countersink or boss at {(x, y)}')
+                           (x, y, BASE_TOP, bore)}
+        require(expected_top <= top and expected_bottom <= bottom, f'Pilot or countersink at {(x, y)}')
         require((x, round(y - board_y_origin, 4), 0., 1.) in board_rings, f'PCB mounting bore at {(x, y)}')
         result.append([x, y])
     return result

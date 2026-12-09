@@ -157,10 +157,6 @@ def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
 
     pcba = cq.Assembly(name='Atelier65 Populated PCB')
     add(pcba, 'PCB', bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z)), PCB_GREEN)
-    from .insulation import build_films
-    film_colors = {'Top insulation film': (.82, .56, .16), 'Bottom insulation film': (.19, .57, .69)}
-    for name, film in build_films(board_path).items():
-        add(pcba, name, film, film_colors[name])
     switch_refs = switch_references()
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()

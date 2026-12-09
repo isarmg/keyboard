@@ -46,7 +46,7 @@ def inspect(stp, bare_board, key_map):
         'fastener_stack': screw_stack_measurements(upper, base),
         'base_reliefs': pocket_floors(base, board_rings),
         'base_closure_gap': enclosure.base_closure_gap(upper, base),
-        'screw_positions_aligned_to_pcb': screws, 'base_boss_od': base_spec.BOSS_DIAMETER, 'base_boss_seat_z': PCB_SEAT_Z,
+        'screw_positions_aligned_to_pcb': screws, 'base_boss_count': 0,
         'base_through_bore': base_spec.BORE_DIAMETER, 'base_countersink_major_diameter': base_spec.COUNTERSINK_DIAMETER, 'base_countersink_angle_deg': 90,
         'upper_tap': 'M1.6 x 0.35', 'upper_pilot_diameter': upper_spec.PILOT_DIAMETER, 'upper_pilot_floor_z': upper_spec.PILOT_FLOOR_Z,
         'bottom_row_interfaces': keybed.bottom_row_interfaces(upper, base, installed, apertures),
