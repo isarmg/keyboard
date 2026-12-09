@@ -38,10 +38,107 @@
   "connector_reference": "HK-TYCF-J7C-0165B, manufacturer A0-06-002-A/0",
   "switch_reference": "CPG1353S01D01-07, drawing KHA-PG1353S-001, 2024-04-01",
   "geometry_scope": "External case and PCB B-reps, drawing-derived switch and receptacle envelopes, nominal keycaps and maximum SMT packages.",
-  "previous_side_cutaway": {
+  "base_rear_edge_y_mm": 96.4,
+  "usb_to_base_minimum_mm": 0.62,
+  "minimum_SMT_package_to_package_mm": {
+    "mm": 0.445,
+    "components": [
+      "C15",
+      "C5"
+    ]
+  },
+  "projected_courtyard_review": {
+    "pairs_with_two_physical_bodies": 180,
+    "minimum_body_distance_mm_and_pair": [
+      0.15,
+      "SW21",
+      "U1"
+    ],
+    "pairs_containing_bare_probe_lands": [
+      [
+        "SW33",
+        "TP5"
+      ],
+      [
+        "SW33",
+        "TP6"
+      ],
+      [
+        "SW33",
+        "TP9"
+      ],
+      [
+        "SW34",
+        "TP1"
+      ],
+      [
+        "SW34",
+        "TP3"
+      ]
+    ],
+    "probe_lands_note": "Probe lands have no discrete package. Copper and mask clearances are checked in the native PCB DRC."
+  },
+  "shared_indicator_pocket": {
+    "LED1": {
+      "body_top_z_mm": 5.1,
+      "clearance_to_pocket_ceiling_mm": 0.4
+    },
+    "R9": {
+      "body_top_z_mm": 5.05,
+      "clearance_to_pocket_ceiling_mm": 0.45
+    }
+  },
+  "reopened_step_files": {
+    "Bare-PCB": {
+      "solids": 1,
+      "extents_mm": [
+        260.6,
+        89.2,
+        0.8
+      ],
+      "sha256": "ceb2db28fae66132b970230193a99b2e1863a8e4ab674a581a4407e0dbc3c58e"
+    },
+    "Populated-PCB": {
+      "solids": 210,
+      "extents_mm": [
+        260.6,
+        92.9,
+        3.48
+      ],
+      "sha256": "7aad33b23cb5ffda17ca88d6b45ff39b87b040c6b4bcadfce03f504f3c7d8218"
+    },
+    "Assembly": {
+      "solids": 629,
+      "extents_mm": [
+        268.0,
+        97.0,
+        14.9
+      ],
+      "sha256": "ee955b8d65fae55ba46960c5ecbbad11655fc48569f4e9f70aa20bd908e41cf5"
+    }
+  },
+  "reopened_assembly_intersections_mm3": {
+    "all_switches_to_Upper": 0,
+    "all_switches_to_Base": 0,
+    "all_switches_to_PCB": 0,
+    "usb_to_pcb": 0,
+    "fasteners_to_pcb": 0,
+    "fasteners_to_base": 0
+  },
+  "minimum_smt_or_port_envelope_to_switch_model": {
+    "mm": 0.15,
+    "component": "U1",
+    "switch": "SW21"
+  },
+  "c2_to_SW21_minimum_mm": 0.4,
+  "minimum_keycap_to_upper_z_gap_at_3_05_mm_travel": 0.4,
+  "screw_count": 9,
+  "switch_count": 68,
+  "usb_section_x_mm": 135.5,
+  "side_cutaway": {
     "image": "Atelier65-side-cutaway.png",
-    "image_sha256": "6e745d9744002e5d245fe9517fe817f273fca575ae872417cccbeaf5bfe9e3b2",
-    "source_assembly_sha256": "d94368a297c1e725a0f00cc6d2c0a18517a69e47a2003906460f77e627a8c49d",
+    "image_sha256": "57188cbde2ab6df55d05f0130e4568f5ddd7e586663ee0ae2cfb68f8cbe04274",
+    "source_assembly_sha256": "ee955b8d65fae55ba46960c5ecbbad11655fc48569f4e9f70aa20bd908e41cf5",
     "section_x_mm": 145.0,
     "switches_on_section": [
       "SW8",
@@ -49,7 +146,6 @@
       "SW36",
       "SW50",
       "SW67"
-    ],
-    "source_revision": "2c09360df9fe959d40ab24a2210c60e96cb45cb2"
+    ]
   }
 }
