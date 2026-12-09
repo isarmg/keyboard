@@ -1,0 +1,33 @@
+{
+  "units": "mm",
+  "pcb_sha256": "1dc0f79ac0ed6c4ed826c9bb25d60f67a21df6ca94981617c71d9dd765548866",
+  "upper_sha256": "2b1111ed239eb8c9fab3ffb80f1e720d91159dbdec8b0ea37ba30d79f3750444",
+  "base_sha256": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a",
+  "published_files_sha256": {
+    "Atelier65-Assembly.step": "59ab2a718917816a70c2f86e93c572834cdf142e37a0571813ca53851ce91af6",
+    "Atelier65-Bare-PCB.step": "ceb2db28fae66132b970230193a99b2e1863a8e4ab674a581a4407e0dbc3c58e",
+    "Atelier65-Populated-PCB.step": "edf7f7b8beaa9242415b35279cee6997c16e889be506fb0071f52a388ccf3b2b",
+    "Atelier65-USB-port-section.png": "b66ecbcd2427f6f158bcd5e0ba46f3465dfdcad658cbdfe61686cdb5c62e6db0",
+    "Atelier65-case-machining.pdf": "7df42fb4a4a31f45741365974e8547c48d85341a88ba83a177b64fbe3b348419",
+    "Atelier65-machining-details.png": "b684040a5b9a78dee704badc32914731ca93293f64d41d497aa4fb652fd18f13",
+    "Atelier65-stabilizer-slots.png": "8418c9162ca62b1e7bc9f937f9ec06a977b773a5e487182522da5e7ae822ef5f",
+    "Atelier65-stabilizer-window.png": "683778f2371625328d021b6b23d0a26ea74d2d8a85da5e9bb9899200dfeaa7df",
+    "Atelier65-usb-and-clip-detail.png": "43c82ffb5167668c8dd0b78fd5c04a47a35000bb6b3876e935687e6e880e508e"
+  },
+  "R9": {
+    "side": "F.Cu",
+    "pcb_xy": [
+      26.5,
+      37.25
+    ],
+    "assembly_xy": [
+      26.5,
+      62.75
+    ],
+    "rotation_degrees": 180,
+    "switch": "SW16",
+    "key": "Q"
+  },
+  "previous_assembly_interference_report_commit": "de18698390a52d3f189f4da4fa33b9014f7924ec",
+  "previous_side_cutaway_commit": "de18698390a52d3f189f4da4fa33b9014f7924ec"
+}

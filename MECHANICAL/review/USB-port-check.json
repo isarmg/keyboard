@@ -1,4 +1,6 @@
 {
+  "measurement_revision": "de18698390a52d3f189f4da4fa33b9014f7924ec",
+  "measured_models": "https://github.com/isarmg/keyboard/tree/de18698/MECHANICAL",
   "units": "mm",
   "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
   "housing_sha256": {

@@ -1,4 +1,6 @@
 {
+  "measurement_revision": "de18698390a52d3f189f4da4fa33b9014f7924ec",
+  "measured_models": "https://github.com/isarmg/keyboard/tree/de18698/MECHANICAL",
   "pcb_sha256": "78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0",
   "upper_sha256": "f7433e91655e7f564e3d5253fec214f0089e0e02391a02254151b011b4cb1d7a",
   "base_sha256": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a",

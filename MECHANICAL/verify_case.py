@@ -118,32 +118,31 @@ def indicator_pocket(upper):
         if near(b.zmin, 5.50) and near(b.zlen, 0) and b.xmin < 21.50 < b.xmax and b.ymin < 59.50 < b.ymax:
             floors.append(face)
     ceiling, = floors
-    bounds = ceiling.BoundingBox()
-    assert near(bounds.xlen, 7.40) and near(bounds.ylen, 3.40)
-    assert near((bounds.xmin + bounds.xmax) / 2, 23.25) and near((bounds.ymin + bounds.ymax) / 2, 59.50)
-    corners = [edge for edge in ceiling.outerWire().Edges() if edge.geomType() == 'CIRCLE']
-    assert len(corners) == 4 and all(near(e.radius(), 1) and near(e.Length(), math.pi / 2) for e in corners)
     aperture, = ceiling.innerWires()
-    bore, = aperture.Edges()
-    assert bore.geomType() == 'CIRCLE' and near(bore.radius(), 1) and near(bore.Length(), 2*math.pi)
-    assert near(bore.arcCenter().x, 21.50) and near(bore.arcCenter().y, 59.50)
-    assert near(ceiling.Area(), 7.4 * 3.4 - (4 - math.pi) - math.pi)
-    gauge = cq.Solid.extrudeLinear(ceiling.outerWire(), [], (0, 0, -1.30))
-    assert near(sum(s.Volume() for s in upper.intersect(gauge).Solids()), 0)
-    return {'components': ['LED1', 'R9'], 'center_xy_mm': [23.25, 59.50],
-            'width_height_mm': [7.40, 3.40], 'four_corner_radii_mm': [1.0]*4,
-            'single_ceiling_z_mm': 5.50, 'pocket_depth_mm': 1.30,
-            'light_bore_center_xy_mm': [21.50, 59.50], 'light_bore_diameter_mm': 2.00}
+    for ring, radius in ((ceiling.outerWire(), 1.30), (aperture, 1.00)):
+        arcs = ring.Edges()
+        assert arcs and all(e.geomType() == 'CIRCLE' and near(e.radius(), radius) for e in arcs)
+        assert all(near(e.arcCenter().x, 21.50) and near(e.arcCenter().y, 59.50) for e in arcs)
+        assert near(sum(e.Length() for e in arcs), 2 * math.pi * radius)
+    assert near(ceiling.Area(), math.pi * (1.30**2 - 1.00**2))
+    pocket = cq.Solid.extrudeLinear(ceiling.outerWire(), [], (0, 0, -1.30))
+    assert near(sum(s.Volume() for s in upper.intersect(pocket).Solids()), 0)
+    former_r9 = cq.Solid.makeBox(1.70, .95, 1.30, (23.95, 59.025, 4.20))
+    assert near(sum(s.Volume() for s in upper.intersect(former_r9).Solids()), former_r9.Volume())
+    return {'component': 'LED1', 'center_xy_mm': [21.50, 59.50],
+            'counterbore_diameter_mm': 2.60, 'pocket_depth_mm': 1.30,
+            'ceiling_z_mm': 5.50, 'light_bore_diameter_mm': 2.00,
+            'former_r9_position_filled': True}
 
 
 def controller_lower_corners(upper, apertures):
     """Read the R1 sections that survive where the controller cavity meets four switch wells."""
-    # Above the roof of the transverse USB bore, both rear corner arcs are visible.
+    # The two corners facing the rear port open into the trimmed electronics cavity.
     height = 5.70
     section = cq.Workplane('XY', origin=(0, 0, height)).newObject([upper]).section().val()
     circles = [edge for edge in section.Edges() if edge.geomType() == 'CIRCLE' and near(edge.radius(), 1)]
     centers = {record['switch']: record['center_xy_mm'] for record in apertures}
-    positions = {'SW7': [(-1, 1), (1, 1)], 'SW8': [(-1, 1), (1, -1), (1, 1)],
+    positions = {'SW7': [(-1, 1)], 'SW8': [(1, -1), (1, 1)],
                  'SW21': [(-1, -1), (1, -1)], 'SW22': [(-1, -1), (1, -1), (1, 1)]}
     measured = []
     for ref, corners in positions.items():
@@ -159,22 +158,55 @@ def controller_lower_corners(upper, apertures):
     return measured
 
 
-def stabilizer_comparison(previous, upper):
-    """Compare the entire old insertion space to the new guide at both space-bar ends."""
+def stabilizer_guides(upper):
+    """Check the radii in each window and the restored metal along both guide walls."""
     results = []
     for x in (87.95, 126.05):
-        lower_corner = (x - 4.80, 3.70, 4.20)
-        upper_corner = (x + 4.80, 20.30, 7.701)
-        window = cq.Solid.makeBox(9.60, 16.60, 3.501, lower_corner)
+        # Crop inside the mounting web, including both former side channels.
+        window = cq.Solid.makeBox(8.60, 16.30, 3.50, (x - 4.30, 3.80, 4.20))
+        web = upper.intersect(window)
+        radii = set()
+        for face in web.Faces():
+            if face.geomType() == 'CYLINDER':
+                cylinder = BRepAdaptor_Surface(face.wrapped).Cylinder()
+                if near(abs(cylinder.Axis().Direction().Z()), 1.0):
+                    radii.add(round(cylinder.Radius(), 5))
+        assert radii and max(radii) <= .50002, (x, radii)
+
+        profiles = {}
+        for height in (4.70, 5.80, 7.00):
+            section = cq.Workplane('XY', origin=(0, 0, height)).newObject([web]).section().val()
+            profiles[height], = [hole for face in section.Faces() for hole in face.innerWires()]
+        for height, cy, width, length, radius in ((4.70, 12.35, 7.50, 14.90, .50),
+                                                 (7.00, 12.00, 6.70, 15.70, .40)):
+            profile = profiles[height]
+            bounds = profile.BoundingBox()
+            assert near(bounds.xlen, width) and near(bounds.ylen, length)
+            assert near((bounds.xmin + bounds.xmax) / 2, x) and near((bounds.ymin + bounds.ymax) / 2, cy)
+            arcs = [e for e in profile.Edges() if e.geomType() == 'CIRCLE']
+            assert len(arcs) == 4 and all(near(e.radius(), radius) for e in arcs)
+        clip = cq.Solid.makeBox(8.60, 16.30, 1.20, (x - 4.30, 3.80, 5.15))
+        keyway = profiles[5.80].translate((0, 0, 5.15 - 5.80))
+        opening = cq.Solid.extrudeLinear(keyway, [], (0, 0, 1.20))
+        expected = clip.cut(opening)
+        actual = web.intersect(clip)
+        assert near(sum(s.Volume() for s in expected.cut(actual).Solids()), 0), x
+        assert near(sum(s.Volume() for s in actual.cut(expected).Solids()), 0), x
+        results.append({'center_x_mm': x, 'vertical_corner_radii_mm': sorted(radii),
+                        'continuous_guide_z_mm': [5.15, 6.35], 'template_section_z_mm': 5.80})
+    return results
+
+
+def stabilizer_comparison(previous, upper):
+    """Record the material change in each guide against a supplied STEP revision."""
+    results = []
+    for x in (87.95, 126.05):
+        window = cq.Solid.makeBox(9.60, 16.60, 3.501, (x - 4.80, 3.70, 4.20))
         old = previous.intersect(window)
         new = upper.intersect(window)
-        added = sum(s.Volume() for s in new.cut(old).Solids())
-        removed = sum(s.Volume() for s in old.cut(new).Solids())
-        assert added < 1e-6 and removed > 0, (x, added, removed)
-        results.append({'center_x_mm': x, 'common_inspection_box_mm':
-                        [[round(v, 3) for v in corner] for corner in (lower_corner, upper_corner)],
-                        'metal_added_inside_original_insertion_space_mm3': round(added, 7),
-                        'metal_removed_from_original_walls_mm3': round(removed, 7)})
+        results.append({'center_x_mm': x,
+                        'metal_added_mm3': round(sum(s.Volume() for s in new.cut(old).Solids()), 7),
+                        'metal_removed_mm3': round(sum(s.Volume() for s in old.cut(new).Solids()), 7)})
     return results
 
 
@@ -245,6 +277,39 @@ def switch_apertures(upper, path, board_rings):
     return results
 
 
+def clip_shoulders(upper, apertures):
+    """Read both reverse-curvature arcs at each end of the two clip reliefs per switch."""
+    height = 6.38
+    section = cq.Workplane('XY', origin=(0, 0, height)).newObject([upper]).section().val()
+    profiles = {}
+    for face in section.Faces():
+        for wire in face.innerWires():
+            b = wire.BoundingBox()
+            profiles[round((b.xmin + b.xmax) / 2, 3), round((b.ymin + b.ymax) / 2, 3)] = wire
+    measurements = []
+    for switch in apertures:
+        x, y = switch['center_xy_mm']
+        shoulder = defaultdict(list)
+        for edge in profiles[x, y].Edges():
+            if edge.geomType() != 'CIRCLE' or near(edge.radius(), 1.0):
+                continue
+            assert near(edge.radius(), .50) and near(edge.Length(), .50 * math.acos(.55)), switch
+            midpoint = edge.Center()
+            shoulder[midpoint.x > x, midpoint.y > y].append(edge)
+        assert len(shoulder) == 4
+        for (right, rear), pair in shoulder.items():
+            first, second = pair
+            assert near(first.arcCenter().sub(second.arcCenter()).Length, 1.00)
+            joints = [p for p in first.Vertices() if any(near(p.distance(q), 0) for q in second.Vertices())]
+            joint, = joints
+            dx, dy = abs(joint.X - x), abs(joint.Y - y)
+            along, radial = (dy, dx) if switch['clip_axis'] == 'X' else (dx, dy)
+            assert near(along, 5.207582327) and near(radial, 7.325)
+            measurements.append({'switch': switch['switch'], 'quadrant': [1 if right else -1, 1 if rear else -1],
+                                 'section_z_mm': height, 'radii_mm': [round(e.radius(), 5) for e in pair]})
+    return measurements
+
+
 def screw_axes(upper, base, board_rings):
     up, down = circular_edges(upper), circular_edges(base)
     results = []
@@ -311,10 +376,15 @@ def rear_profile(upper, base):
     for x in (131.02, 135.50, 139.98):
         for y in (89.80, 91.85, 93.5):
             assert not wall(x, y, 4.75), (x, y)
+    # Inspect the centre of the former inward projection above the connector opening.
+    for x in (134.00, 135.50, 137.00):
+        for z in (5.55, 5.80, 5.95):
+            assert not wall(x, 95.09, z) and wall(x, 95.11, z), (x, z)
     return {'width_mm': round(b.xlen, 4), 'height_mm': round(b.zlen, 4),
             'corner_r_mm': [round(e.radius(), 4) for e in arcs], 'mouth_center_xyz_mm': [135.50, 98.50, 3.70],
             'nominal_normal_clearance_to_shield_mm': .15, 'base_rear_edge_y_mm': round(edge_y, 4),
-            'base_setback_from_outer_face_mm': round(98.50 - edge_y, 4), 'flat_deck_top_z_mm': 1.50}
+            'base_setback_from_outer_face_mm': round(98.50 - edge_y, 4), 'flat_deck_top_z_mm': 1.50,
+            'inner_wall_above_connector_y_mm': 95.10}
 
 
 def main():
@@ -348,6 +418,7 @@ def main():
         'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
         'top_plane_z': 7.70, 'switch_clip_ledge_z': 6.50, 'plate_at_switch_clips': 1.20,
         'switch_apertures': apertures, 'quarter_arcs_measured': len(apertures) * 4,
+        'clip_shoulder_pairs': clip_shoulders(upper, apertures),
         'outside_corner_inner_walls': outside_corner_walls(upper, board),
         'straight_sidewalls_at_former_led_slots': straight_sidewalls(upper, board),
         'controller_lower_switch_rounds': controller_lower_corners(upper, apertures),
@@ -358,12 +429,12 @@ def main():
         'upper_tap': 'M1.6 x 0.35', 'upper_pilot_diameter': 1.25, 'upper_pilot_floor_z': 6.85,
         'spacebar_wire_channels': 1, 'spacebar_wire_channel_floor_z': .80, 'stabilizer_apertures': 2,
         'indicator_aperture_diameter': 2.00, 'indicator_pocket_ceiling_z': 5.50,
-        'indicator_and_resistor_pocket': optical_pocket,
+        'indicator_pocket': optical_pocket, 'stabilizer_guides': stabilizer_guides(upper),
         'usb_main_board_clearances': pcb_slot(board), 'usb_sidewall_through_profile': rear_profile(upper, base),
     }
     if args.previous_upper:
         previous = solid(args.previous_upper)
-        result['stabilizer_insertion_comparison'] = {
+        result['stabilizer_material_comparison'] = {
             'reference_upper_sha256': hashlib.sha256(args.previous_upper.read_bytes()).hexdigest(),
             'revised_upper_sha256': result['source_sha256'][paths[0].name],
             'stabilizer_guides': stabilizer_comparison(previous, upper),
