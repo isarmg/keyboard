@@ -1,0 +1,1898 @@
+{
+  "before": {
+    "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
+    "fabrication_zip_sha256": "4fd8df6858f5dc8becde7cb0f509200779d5df35ccd158d910cd240a78fb82c3",
+    "units": "mm",
+    "method": "External-layer Gerber and physical drill geometry. The drill-to-copper metric excludes the local island connected to the plated barrel; isolated islands could share a net through a different layer. Mask web is distance between finished artwork openings, not a measured manufactured part. Distances deduct twice the arc discretization bound.",
+    "layers": {
+      "front": {
+        "switch_posts": {
+          "sites": 70,
+          "drill_to_other_local_copper_mm": 1.12138,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.slot-1"
+            },
+            {
+              "pad": "SW8.slot-1"
+            }
+          ],
+          "mask_web_mm": 1.12138,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW7.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "SW8.slot-1",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "switch_leads": {
+          "sites": 140,
+          "drill_to_other_local_copper_mm": 1.98892,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.1"
+            }
+          ],
+          "mask_web_mm": 2.21732,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW22.1",
+              "neighbor": [
+                "C20.2"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "changed_smt": {
+          "sites": 2,
+          "mask_web_mm": 0.479,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "R137.1",
+              "neighbor": [
+                "R137.2"
+              ]
+            },
+            {
+              "pad": "R137.2",
+              "neighbor": [
+                "R137.1"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "usb_c": {
+          "sites": 18,
+          "drill_to_other_local_copper_mm": 0.244,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "J1.slot-1"
+            },
+            {
+              "pad": "J1.slot-2"
+            }
+          ],
+          "mask_web_mm": 0.124,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "J1.slot-1",
+              "neighbor": [
+                "J1.A12_B1"
+              ]
+            },
+            {
+              "pad": "J1.slot-2",
+              "neighbor": [
+                "J1.A1_B12"
+              ]
+            },
+            {
+              "pad": "J1.A1_B12",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            },
+            {
+              "pad": "J1.A12_B1",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            }
+          ],
+          "shared_openings": [
+            {
+              "pad": "J1.SH1",
+              "drill_to_other_local_copper_mm": 0.894,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH3"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH2",
+              "drill_to_other_local_copper_mm": 0.894,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH4"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH3",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH1"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH4",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH2"
+              ],
+              "shared_other_named_nets": []
+            }
+          ]
+        }
+      },
+      "back": {
+        "switch_posts": {
+          "sites": 70,
+          "drill_to_other_local_copper_mm": 1.12138,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.slot-1"
+            },
+            {
+              "pad": "SW8.slot-1"
+            }
+          ],
+          "mask_web_mm": 1.12138,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW7.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "SW8.slot-1",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "switch_leads": {
+          "sites": 140,
+          "drill_to_other_local_copper_mm": 2.1745,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW24.1"
+            },
+            {
+              "pad": "SW49.1"
+            },
+            {
+              "pad": "SW35.1"
+            },
+            {
+              "pad": "SW67.1"
+            },
+            {
+              "pad": "SW30.1"
+            },
+            {
+              "pad": "SW9.1"
+            },
+            {
+              "pad": "SW53.1"
+            },
+            {
+              "pad": "SW58.1"
+            },
+            {
+              "pad": "SW26.1"
+            },
+            {
+              "pad": "SW59.1"
+            },
+            {
+              "pad": "SW32.1"
+            },
+            {
+              "pad": "SW13.1"
+            },
+            {
+              "pad": "SW41.1"
+            },
+            {
+              "pad": "SW48.1"
+            },
+            {
+              "pad": "SW16.1"
+            },
+            {
+              "pad": "SW14.1"
+            },
+            {
+              "pad": "SW28.1"
+            },
+            {
+              "pad": "SW21.1"
+            },
+            {
+              "pad": "SW2.1"
+            },
+            {
+              "pad": "SW37.1"
+            },
+            {
+              "pad": "SW45.1"
+            },
+            {
+              "pad": "SW10.1"
+            },
+            {
+              "pad": "SW17.1"
+            },
+            {
+              "pad": "SW54.1"
+            },
+            {
+              "pad": "SW7.1"
+            },
+            {
+              "pad": "SW7.2"
+            },
+            {
+              "pad": "SW4.1"
+            },
+            {
+              "pad": "SW40.1"
+            },
+            {
+              "pad": "SW64.1"
+            },
+            {
+              "pad": "SW1.1"
+            },
+            {
+              "pad": "SW51.1"
+            },
+            {
+              "pad": "SW27.1"
+            },
+            {
+              "pad": "SW52.1"
+            },
+            {
+              "pad": "SW33.1"
+            },
+            {
+              "pad": "SW19.1"
+            },
+            {
+              "pad": "SW31.1"
+            },
+            {
+              "pad": "SW20.1"
+            },
+            {
+              "pad": "SW42.1"
+            },
+            {
+              "pad": "SW46.1"
+            },
+            {
+              "pad": "SW38.1"
+            },
+            {
+              "pad": "SW69.1"
+            },
+            {
+              "pad": "SW55.1"
+            },
+            {
+              "pad": "SW8.1"
+            },
+            {
+              "pad": "SW62.1"
+            },
+            {
+              "pad": "SW11.1"
+            },
+            {
+              "pad": "SW65.1"
+            },
+            {
+              "pad": "SW12.1"
+            },
+            {
+              "pad": "SW63.1"
+            },
+            {
+              "pad": "SW5.1"
+            },
+            {
+              "pad": "SW15.1"
+            },
+            {
+              "pad": "SW23.1"
+            },
+            {
+              "pad": "SW18.1"
+            },
+            {
+              "pad": "SW29.1"
+            },
+            {
+              "pad": "SW57.1"
+            },
+            {
+              "pad": "SW66.1"
+            },
+            {
+              "pad": "SW22.1"
+            },
+            {
+              "pad": "SW68.1"
+            },
+            {
+              "pad": "SW50.1"
+            },
+            {
+              "pad": "SW47.1"
+            },
+            {
+              "pad": "SW34.1"
+            },
+            {
+              "pad": "SW6.1"
+            },
+            {
+              "pad": "SW6.2"
+            },
+            {
+              "pad": "SW3.1"
+            },
+            {
+              "pad": "SW43.1"
+            },
+            {
+              "pad": "SW44.1"
+            },
+            {
+              "pad": "SW56.1"
+            },
+            {
+              "pad": "SW36.1"
+            },
+            {
+              "pad": "SW61.1"
+            },
+            {
+              "pad": "SW25.1"
+            },
+            {
+              "pad": "SW60.1"
+            },
+            {
+              "pad": "SW70.1"
+            },
+            {
+              "pad": "SW39.1"
+            }
+          ],
+          "mask_web_mm": 2.424,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW24.2",
+              "neighbor": [
+                "SW24.slot-1"
+              ]
+            },
+            {
+              "pad": "SW49.2",
+              "neighbor": [
+                "SW49.slot-1"
+              ]
+            },
+            {
+              "pad": "SW35.2",
+              "neighbor": [
+                "SW35.slot-1"
+              ]
+            },
+            {
+              "pad": "SW67.2",
+              "neighbor": [
+                "SW67.slot-1"
+              ]
+            },
+            {
+              "pad": "SW30.2",
+              "neighbor": [
+                "SW30.slot-1"
+              ]
+            },
+            {
+              "pad": "SW9.2",
+              "neighbor": [
+                "SW9.slot-1"
+              ]
+            },
+            {
+              "pad": "SW53.2",
+              "neighbor": [
+                "SW53.slot-1"
+              ]
+            },
+            {
+              "pad": "SW58.2",
+              "neighbor": [
+                "SW58.slot-1"
+              ]
+            },
+            {
+              "pad": "SW26.2",
+              "neighbor": [
+                "SW26.slot-1"
+              ]
+            },
+            {
+              "pad": "SW59.2",
+              "neighbor": [
+                "SW59.slot-1"
+              ]
+            },
+            {
+              "pad": "SW32.2",
+              "neighbor": [
+                "SW32.slot-1"
+              ]
+            },
+            {
+              "pad": "SW13.2",
+              "neighbor": [
+                "SW13.slot-1"
+              ]
+            },
+            {
+              "pad": "SW41.2",
+              "neighbor": [
+                "SW41.slot-1"
+              ]
+            },
+            {
+              "pad": "SW48.2",
+              "neighbor": [
+                "SW48.slot-1"
+              ]
+            },
+            {
+              "pad": "SW16.2",
+              "neighbor": [
+                "SW16.slot-1"
+              ]
+            },
+            {
+              "pad": "SW14.2",
+              "neighbor": [
+                "SW14.slot-1"
+              ]
+            },
+            {
+              "pad": "SW28.2",
+              "neighbor": [
+                "SW28.slot-1"
+              ]
+            },
+            {
+              "pad": "SW21.2",
+              "neighbor": [
+                "SW21.slot-1"
+              ]
+            },
+            {
+              "pad": "SW2.2",
+              "neighbor": [
+                "SW2.slot-1"
+              ]
+            },
+            {
+              "pad": "SW37.2",
+              "neighbor": [
+                "SW37.slot-1"
+              ]
+            },
+            {
+              "pad": "SW45.2",
+              "neighbor": [
+                "SW45.slot-1"
+              ]
+            },
+            {
+              "pad": "SW10.2",
+              "neighbor": [
+                "SW10.slot-1"
+              ]
+            },
+            {
+              "pad": "SW17.2",
+              "neighbor": [
+                "SW17.slot-1"
+              ]
+            },
+            {
+              "pad": "SW54.2",
+              "neighbor": [
+                "SW54.slot-1"
+              ]
+            },
+            {
+              "pad": "SW7.2",
+              "neighbor": [
+                "SW7.slot-1"
+              ]
+            },
+            {
+              "pad": "SW4.2",
+              "neighbor": [
+                "SW4.slot-1"
+              ]
+            },
+            {
+              "pad": "SW40.2",
+              "neighbor": [
+                "SW40.slot-1"
+              ]
+            },
+            {
+              "pad": "SW64.2",
+              "neighbor": [
+                "SW64.slot-1"
+              ]
+            },
+            {
+              "pad": "SW1.2",
+              "neighbor": [
+                "SW1.slot-1"
+              ]
+            },
+            {
+              "pad": "SW51.2",
+              "neighbor": [
+                "SW51.slot-1"
+              ]
+            },
+            {
+              "pad": "SW27.2",
+              "neighbor": [
+                "SW27.slot-1"
+              ]
+            },
+            {
+              "pad": "SW52.2",
+              "neighbor": [
+                "SW52.slot-1"
+              ]
+            },
+            {
+              "pad": "SW33.2",
+              "neighbor": [
+                "SW33.slot-1"
+              ]
+            },
+            {
+              "pad": "SW19.2",
+              "neighbor": [
+                "SW19.slot-1"
+              ]
+            },
+            {
+              "pad": "SW31.2",
+              "neighbor": [
+                "SW31.slot-1"
+              ]
+            },
+            {
+              "pad": "SW20.2",
+              "neighbor": [
+                "SW20.slot-1"
+              ]
+            },
+            {
+              "pad": "SW42.2",
+              "neighbor": [
+                "SW42.slot-1"
+              ]
+            },
+            {
+              "pad": "SW46.2",
+              "neighbor": [
+                "SW46.slot-1"
+              ]
+            },
+            {
+              "pad": "SW38.2",
+              "neighbor": [
+                "SW38.slot-1"
+              ]
+            },
+            {
+              "pad": "SW69.2",
+              "neighbor": [
+                "SW69.slot-1"
+              ]
+            },
+            {
+              "pad": "SW55.2",
+              "neighbor": [
+                "SW55.slot-1"
+              ]
+            },
+            {
+              "pad": "SW8.2",
+              "neighbor": [
+                "SW8.slot-1"
+              ]
+            },
+            {
+              "pad": "SW62.2",
+              "neighbor": [
+                "SW62.slot-1"
+              ]
+            },
+            {
+              "pad": "SW11.2",
+              "neighbor": [
+                "SW11.slot-1"
+              ]
+            },
+            {
+              "pad": "SW65.2",
+              "neighbor": [
+                "SW65.slot-1"
+              ]
+            },
+            {
+              "pad": "SW12.2",
+              "neighbor": [
+                "SW12.slot-1"
+              ]
+            },
+            {
+              "pad": "SW63.2",
+              "neighbor": [
+                "SW63.slot-1"
+              ]
+            },
+            {
+              "pad": "SW5.2",
+              "neighbor": [
+                "SW5.slot-1"
+              ]
+            },
+            {
+              "pad": "SW15.2",
+              "neighbor": [
+                "SW15.slot-1"
+              ]
+            },
+            {
+              "pad": "SW23.2",
+              "neighbor": [
+                "SW23.slot-1"
+              ]
+            },
+            {
+              "pad": "SW18.2",
+              "neighbor": [
+                "SW18.slot-1"
+              ]
+            },
+            {
+              "pad": "SW29.2",
+              "neighbor": [
+                "SW29.slot-1"
+              ]
+            },
+            {
+              "pad": "SW57.2",
+              "neighbor": [
+                "SW57.slot-1"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            },
+            {
+              "pad": "SW22.2",
+              "neighbor": [
+                "SW22.slot-1"
+              ]
+            },
+            {
+              "pad": "SW68.2",
+              "neighbor": [
+                "SW68.slot-1"
+              ]
+            },
+            {
+              "pad": "SW50.2",
+              "neighbor": [
+                "SW50.slot-1"
+              ]
+            },
+            {
+              "pad": "SW47.2",
+              "neighbor": [
+                "SW47.slot-1"
+              ]
+            },
+            {
+              "pad": "SW34.2",
+              "neighbor": [
+                "SW34.slot-1"
+              ]
+            },
+            {
+              "pad": "SW6.2",
+              "neighbor": [
+                "SW6.slot-1"
+              ]
+            },
+            {
+              "pad": "SW3.2",
+              "neighbor": [
+                "SW3.slot-1"
+              ]
+            },
+            {
+              "pad": "SW43.2",
+              "neighbor": [
+                "SW43.slot-1"
+              ]
+            },
+            {
+              "pad": "SW44.2",
+              "neighbor": [
+                "SW44.slot-1"
+              ]
+            },
+            {
+              "pad": "SW56.2",
+              "neighbor": [
+                "SW56.slot-1"
+              ]
+            },
+            {
+              "pad": "SW36.2",
+              "neighbor": [
+                "SW36.slot-1"
+              ]
+            },
+            {
+              "pad": "SW61.2",
+              "neighbor": [
+                "SW61.slot-1"
+              ]
+            },
+            {
+              "pad": "SW25.2",
+              "neighbor": [
+                "SW25.slot-1"
+              ]
+            },
+            {
+              "pad": "SW60.2",
+              "neighbor": [
+                "SW60.slot-1"
+              ]
+            },
+            {
+              "pad": "SW70.2",
+              "neighbor": [
+                "SW70.slot-1"
+              ]
+            },
+            {
+              "pad": "SW39.2",
+              "neighbor": [
+                "SW39.slot-1"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "usb_c": {
+          "sites": 6,
+          "drill_to_other_local_copper_mm": 0.2495,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "J1.slot-1"
+            },
+            {
+              "pad": "J1.slot-2"
+            }
+          ],
+          "mask_web_mm": 0.719,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "J1.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "J1.slot-2",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            },
+            {
+              "pad": "J1.SH1",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            },
+            {
+              "pad": "J1.SH2",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            },
+            {
+              "pad": "J1.SH3",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            },
+            {
+              "pad": "J1.SH4",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            }
+          ],
+          "shared_openings": [
+            {
+              "pad": "J1.SH1",
+              "drill_to_other_local_copper_mm": 0.82672,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH3"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH2",
+              "drill_to_other_local_copper_mm": 0.82842,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH4"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH3",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH1"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH4",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH2"
+              ],
+              "shared_other_named_nets": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "after": {
+    "pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
+    "fabrication_zip_sha256": "be56d3da6f8f426e5af49ee20bc7ae76f5b5179a1b156f58439007f7ec59459d",
+    "units": "mm",
+    "method": "External-layer Gerber and physical drill geometry. The drill-to-copper metric excludes the local island connected to the plated barrel; isolated islands could share a net through a different layer. Mask web is distance between finished artwork openings, not a measured manufactured part. Distances deduct twice the arc discretization bound.",
+    "layers": {
+      "front": {
+        "switch_posts": {
+          "sites": 70,
+          "drill_to_other_local_copper_mm": 1.12138,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.slot-1"
+            },
+            {
+              "pad": "SW8.slot-1"
+            }
+          ],
+          "mask_web_mm": 1.12138,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW7.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "SW8.slot-1",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "switch_leads": {
+          "sites": 140,
+          "drill_to_other_local_copper_mm": 1.98892,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.1"
+            }
+          ],
+          "mask_web_mm": 2.21732,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW22.1",
+              "neighbor": [
+                "C20.2"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "changed_smt": {
+          "sites": 2,
+          "mask_web_mm": 0.479,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "R137.1",
+              "neighbor": [
+                "R137.2"
+              ]
+            },
+            {
+              "pad": "R137.2",
+              "neighbor": [
+                "R137.1"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "usb_c": {
+          "sites": 18,
+          "drill_to_other_local_copper_mm": 0.244,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "J1.slot-1"
+            },
+            {
+              "pad": "J1.slot-2"
+            }
+          ],
+          "mask_web_mm": 0.124,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "J1.slot-1",
+              "neighbor": [
+                "J1.A12_B1"
+              ]
+            },
+            {
+              "pad": "J1.slot-2",
+              "neighbor": [
+                "J1.A1_B12"
+              ]
+            },
+            {
+              "pad": "J1.A1_B12",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            },
+            {
+              "pad": "J1.A12_B1",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            }
+          ],
+          "shared_openings": [
+            {
+              "pad": "J1.SH1",
+              "drill_to_other_local_copper_mm": 0.894,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH3"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH2",
+              "drill_to_other_local_copper_mm": 0.894,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH4"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH3",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH1"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH4",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH2"
+              ],
+              "shared_other_named_nets": []
+            }
+          ]
+        }
+      },
+      "back": {
+        "switch_posts": {
+          "sites": 70,
+          "drill_to_other_local_copper_mm": 1.12138,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW7.slot-1"
+            },
+            {
+              "pad": "SW8.slot-1"
+            }
+          ],
+          "mask_web_mm": 1.12138,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW7.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "SW8.slot-1",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "switch_leads": {
+          "sites": 140,
+          "drill_to_other_local_copper_mm": 2.1745,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "SW24.1"
+            },
+            {
+              "pad": "SW49.1"
+            },
+            {
+              "pad": "SW35.1"
+            },
+            {
+              "pad": "SW67.1"
+            },
+            {
+              "pad": "SW30.1"
+            },
+            {
+              "pad": "SW9.1"
+            },
+            {
+              "pad": "SW53.1"
+            },
+            {
+              "pad": "SW58.1"
+            },
+            {
+              "pad": "SW26.1"
+            },
+            {
+              "pad": "SW59.1"
+            },
+            {
+              "pad": "SW32.1"
+            },
+            {
+              "pad": "SW13.1"
+            },
+            {
+              "pad": "SW41.1"
+            },
+            {
+              "pad": "SW48.1"
+            },
+            {
+              "pad": "SW16.1"
+            },
+            {
+              "pad": "SW14.1"
+            },
+            {
+              "pad": "SW28.1"
+            },
+            {
+              "pad": "SW21.1"
+            },
+            {
+              "pad": "SW2.1"
+            },
+            {
+              "pad": "SW37.1"
+            },
+            {
+              "pad": "SW45.1"
+            },
+            {
+              "pad": "SW10.1"
+            },
+            {
+              "pad": "SW17.1"
+            },
+            {
+              "pad": "SW54.1"
+            },
+            {
+              "pad": "SW7.1"
+            },
+            {
+              "pad": "SW7.2"
+            },
+            {
+              "pad": "SW4.1"
+            },
+            {
+              "pad": "SW40.1"
+            },
+            {
+              "pad": "SW64.1"
+            },
+            {
+              "pad": "SW1.1"
+            },
+            {
+              "pad": "SW51.1"
+            },
+            {
+              "pad": "SW27.1"
+            },
+            {
+              "pad": "SW52.1"
+            },
+            {
+              "pad": "SW33.1"
+            },
+            {
+              "pad": "SW19.1"
+            },
+            {
+              "pad": "SW31.1"
+            },
+            {
+              "pad": "SW20.1"
+            },
+            {
+              "pad": "SW42.1"
+            },
+            {
+              "pad": "SW46.1"
+            },
+            {
+              "pad": "SW38.1"
+            },
+            {
+              "pad": "SW69.1"
+            },
+            {
+              "pad": "SW55.1"
+            },
+            {
+              "pad": "SW8.1"
+            },
+            {
+              "pad": "SW62.1"
+            },
+            {
+              "pad": "SW11.1"
+            },
+            {
+              "pad": "SW65.1"
+            },
+            {
+              "pad": "SW12.1"
+            },
+            {
+              "pad": "SW63.1"
+            },
+            {
+              "pad": "SW5.1"
+            },
+            {
+              "pad": "SW15.1"
+            },
+            {
+              "pad": "SW23.1"
+            },
+            {
+              "pad": "SW18.1"
+            },
+            {
+              "pad": "SW29.1"
+            },
+            {
+              "pad": "SW57.1"
+            },
+            {
+              "pad": "SW66.1"
+            },
+            {
+              "pad": "SW22.1"
+            },
+            {
+              "pad": "SW68.1"
+            },
+            {
+              "pad": "SW50.1"
+            },
+            {
+              "pad": "SW47.1"
+            },
+            {
+              "pad": "SW34.1"
+            },
+            {
+              "pad": "SW6.1"
+            },
+            {
+              "pad": "SW6.2"
+            },
+            {
+              "pad": "SW3.1"
+            },
+            {
+              "pad": "SW43.1"
+            },
+            {
+              "pad": "SW44.1"
+            },
+            {
+              "pad": "SW56.1"
+            },
+            {
+              "pad": "SW36.1"
+            },
+            {
+              "pad": "SW61.1"
+            },
+            {
+              "pad": "SW25.1"
+            },
+            {
+              "pad": "SW60.1"
+            },
+            {
+              "pad": "SW70.1"
+            },
+            {
+              "pad": "SW39.1"
+            }
+          ],
+          "mask_web_mm": 2.424,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "SW24.2",
+              "neighbor": [
+                "SW24.slot-1"
+              ]
+            },
+            {
+              "pad": "SW49.2",
+              "neighbor": [
+                "SW49.slot-1"
+              ]
+            },
+            {
+              "pad": "SW35.2",
+              "neighbor": [
+                "SW35.slot-1"
+              ]
+            },
+            {
+              "pad": "SW67.2",
+              "neighbor": [
+                "SW67.slot-1"
+              ]
+            },
+            {
+              "pad": "SW30.2",
+              "neighbor": [
+                "SW30.slot-1"
+              ]
+            },
+            {
+              "pad": "SW9.2",
+              "neighbor": [
+                "SW9.slot-1"
+              ]
+            },
+            {
+              "pad": "SW53.2",
+              "neighbor": [
+                "SW53.slot-1"
+              ]
+            },
+            {
+              "pad": "SW58.2",
+              "neighbor": [
+                "SW58.slot-1"
+              ]
+            },
+            {
+              "pad": "SW26.2",
+              "neighbor": [
+                "SW26.slot-1"
+              ]
+            },
+            {
+              "pad": "SW59.2",
+              "neighbor": [
+                "SW59.slot-1"
+              ]
+            },
+            {
+              "pad": "SW32.2",
+              "neighbor": [
+                "SW32.slot-1"
+              ]
+            },
+            {
+              "pad": "SW13.2",
+              "neighbor": [
+                "SW13.slot-1"
+              ]
+            },
+            {
+              "pad": "SW41.2",
+              "neighbor": [
+                "SW41.slot-1"
+              ]
+            },
+            {
+              "pad": "SW48.2",
+              "neighbor": [
+                "SW48.slot-1"
+              ]
+            },
+            {
+              "pad": "SW16.2",
+              "neighbor": [
+                "SW16.slot-1"
+              ]
+            },
+            {
+              "pad": "SW14.2",
+              "neighbor": [
+                "SW14.slot-1"
+              ]
+            },
+            {
+              "pad": "SW28.2",
+              "neighbor": [
+                "SW28.slot-1"
+              ]
+            },
+            {
+              "pad": "SW21.2",
+              "neighbor": [
+                "SW21.slot-1"
+              ]
+            },
+            {
+              "pad": "SW2.2",
+              "neighbor": [
+                "SW2.slot-1"
+              ]
+            },
+            {
+              "pad": "SW37.2",
+              "neighbor": [
+                "SW37.slot-1"
+              ]
+            },
+            {
+              "pad": "SW45.2",
+              "neighbor": [
+                "SW45.slot-1"
+              ]
+            },
+            {
+              "pad": "SW10.2",
+              "neighbor": [
+                "SW10.slot-1"
+              ]
+            },
+            {
+              "pad": "SW17.2",
+              "neighbor": [
+                "SW17.slot-1"
+              ]
+            },
+            {
+              "pad": "SW54.2",
+              "neighbor": [
+                "SW54.slot-1"
+              ]
+            },
+            {
+              "pad": "SW7.2",
+              "neighbor": [
+                "SW7.slot-1"
+              ]
+            },
+            {
+              "pad": "SW4.2",
+              "neighbor": [
+                "SW4.slot-1"
+              ]
+            },
+            {
+              "pad": "SW40.2",
+              "neighbor": [
+                "SW40.slot-1"
+              ]
+            },
+            {
+              "pad": "SW64.2",
+              "neighbor": [
+                "SW64.slot-1"
+              ]
+            },
+            {
+              "pad": "SW1.2",
+              "neighbor": [
+                "SW1.slot-1"
+              ]
+            },
+            {
+              "pad": "SW51.2",
+              "neighbor": [
+                "SW51.slot-1"
+              ]
+            },
+            {
+              "pad": "SW27.2",
+              "neighbor": [
+                "SW27.slot-1"
+              ]
+            },
+            {
+              "pad": "SW52.2",
+              "neighbor": [
+                "SW52.slot-1"
+              ]
+            },
+            {
+              "pad": "SW33.2",
+              "neighbor": [
+                "SW33.slot-1"
+              ]
+            },
+            {
+              "pad": "SW19.2",
+              "neighbor": [
+                "SW19.slot-1"
+              ]
+            },
+            {
+              "pad": "SW31.2",
+              "neighbor": [
+                "SW31.slot-1"
+              ]
+            },
+            {
+              "pad": "SW20.2",
+              "neighbor": [
+                "SW20.slot-1"
+              ]
+            },
+            {
+              "pad": "SW42.2",
+              "neighbor": [
+                "SW42.slot-1"
+              ]
+            },
+            {
+              "pad": "SW46.2",
+              "neighbor": [
+                "SW46.slot-1"
+              ]
+            },
+            {
+              "pad": "SW38.2",
+              "neighbor": [
+                "SW38.slot-1"
+              ]
+            },
+            {
+              "pad": "SW69.2",
+              "neighbor": [
+                "SW69.slot-1"
+              ]
+            },
+            {
+              "pad": "SW55.2",
+              "neighbor": [
+                "SW55.slot-1"
+              ]
+            },
+            {
+              "pad": "SW8.2",
+              "neighbor": [
+                "SW8.slot-1"
+              ]
+            },
+            {
+              "pad": "SW62.2",
+              "neighbor": [
+                "SW62.slot-1"
+              ]
+            },
+            {
+              "pad": "SW11.2",
+              "neighbor": [
+                "SW11.slot-1"
+              ]
+            },
+            {
+              "pad": "SW65.2",
+              "neighbor": [
+                "SW65.slot-1"
+              ]
+            },
+            {
+              "pad": "SW12.2",
+              "neighbor": [
+                "SW12.slot-1"
+              ]
+            },
+            {
+              "pad": "SW63.2",
+              "neighbor": [
+                "SW63.slot-1"
+              ]
+            },
+            {
+              "pad": "SW5.2",
+              "neighbor": [
+                "SW5.slot-1"
+              ]
+            },
+            {
+              "pad": "SW15.2",
+              "neighbor": [
+                "SW15.slot-1"
+              ]
+            },
+            {
+              "pad": "SW23.2",
+              "neighbor": [
+                "SW23.slot-1"
+              ]
+            },
+            {
+              "pad": "SW18.2",
+              "neighbor": [
+                "SW18.slot-1"
+              ]
+            },
+            {
+              "pad": "SW29.2",
+              "neighbor": [
+                "SW29.slot-1"
+              ]
+            },
+            {
+              "pad": "SW57.2",
+              "neighbor": [
+                "SW57.slot-1"
+              ]
+            },
+            {
+              "pad": "SW66.2",
+              "neighbor": [
+                "SW66.slot-1"
+              ]
+            },
+            {
+              "pad": "SW22.2",
+              "neighbor": [
+                "SW22.slot-1"
+              ]
+            },
+            {
+              "pad": "SW68.2",
+              "neighbor": [
+                "SW68.slot-1"
+              ]
+            },
+            {
+              "pad": "SW50.2",
+              "neighbor": [
+                "SW50.slot-1"
+              ]
+            },
+            {
+              "pad": "SW47.2",
+              "neighbor": [
+                "SW47.slot-1"
+              ]
+            },
+            {
+              "pad": "SW34.2",
+              "neighbor": [
+                "SW34.slot-1"
+              ]
+            },
+            {
+              "pad": "SW6.2",
+              "neighbor": [
+                "SW6.slot-1"
+              ]
+            },
+            {
+              "pad": "SW3.2",
+              "neighbor": [
+                "SW3.slot-1"
+              ]
+            },
+            {
+              "pad": "SW43.2",
+              "neighbor": [
+                "SW43.slot-1"
+              ]
+            },
+            {
+              "pad": "SW44.2",
+              "neighbor": [
+                "SW44.slot-1"
+              ]
+            },
+            {
+              "pad": "SW56.2",
+              "neighbor": [
+                "SW56.slot-1"
+              ]
+            },
+            {
+              "pad": "SW36.2",
+              "neighbor": [
+                "SW36.slot-1"
+              ]
+            },
+            {
+              "pad": "SW61.2",
+              "neighbor": [
+                "SW61.slot-1"
+              ]
+            },
+            {
+              "pad": "SW25.2",
+              "neighbor": [
+                "SW25.slot-1"
+              ]
+            },
+            {
+              "pad": "SW60.2",
+              "neighbor": [
+                "SW60.slot-1"
+              ]
+            },
+            {
+              "pad": "SW70.2",
+              "neighbor": [
+                "SW70.slot-1"
+              ]
+            },
+            {
+              "pad": "SW39.2",
+              "neighbor": [
+                "SW39.slot-1"
+              ]
+            }
+          ],
+          "shared_openings": []
+        },
+        "usb_c": {
+          "sites": 6,
+          "drill_to_other_local_copper_mm": 0.2495,
+          "drill_to_other_local_copper_mm_limiting": [
+            {
+              "pad": "J1.slot-1"
+            },
+            {
+              "pad": "J1.slot-2"
+            }
+          ],
+          "mask_web_mm": 0.719,
+          "mask_web_mm_limiting": [
+            {
+              "pad": "J1.slot-1",
+              "neighbor": [
+                "J1.SH1",
+                "J1.SH3"
+              ]
+            },
+            {
+              "pad": "J1.slot-2",
+              "neighbor": [
+                "J1.SH2",
+                "J1.SH4"
+              ]
+            },
+            {
+              "pad": "J1.SH1",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            },
+            {
+              "pad": "J1.SH2",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            },
+            {
+              "pad": "J1.SH3",
+              "neighbor": [
+                "J1.slot-1"
+              ]
+            },
+            {
+              "pad": "J1.SH4",
+              "neighbor": [
+                "J1.slot-2"
+              ]
+            }
+          ],
+          "shared_openings": [
+            {
+              "pad": "J1.SH1",
+              "drill_to_other_local_copper_mm": 0.82672,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH3"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH2",
+              "drill_to_other_local_copper_mm": 0.82842,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH4"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH3",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-1"
+              ],
+              "shared_opening": [
+                "J1.SH1"
+              ],
+              "shared_other_named_nets": []
+            },
+            {
+              "pad": "J1.SH4",
+              "drill_to_other_local_copper_mm": 1.47968,
+              "mask_web_mm": 0.719,
+              "neighbor": [
+                "J1.slot-2"
+              ],
+              "shared_opening": [
+                "J1.SH2"
+              ],
+              "shared_other_named_nets": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}
