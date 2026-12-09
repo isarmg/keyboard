@@ -218,7 +218,7 @@
 
 (rule "Verified driver placement and switch projection"
   (layer F.Cu)
-  (condition "(A.Reference == 'SW6' && (B.Reference == 'U5' || B.Reference == 'C101')) || (B.Reference == 'SW6' && (A.Reference == 'U5' || A.Reference == 'C101')) || (A.Reference == 'C102' && B.Reference == 'SW7') || (B.Reference == 'C102' && A.Reference == 'SW7') || (A.Reference == 'R169' && B.Reference == 'C101') || (B.Reference == 'R169' && A.Reference == 'C101')")
+  (condition "(A.Reference == 'SW6' && (B.Reference == 'U5' || B.Reference == 'C101')) || (B.Reference == 'SW6' && (A.Reference == 'U5' || A.Reference == 'C101')) || (A.Reference == 'C102' && B.Reference == 'SW7') || (B.Reference == 'C102' && A.Reference == 'SW7') || (A.Reference == 'R10' && B.Reference == 'C101') || (B.Reference == 'R10' && A.Reference == 'C101')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 

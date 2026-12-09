@@ -225,5 +225,11 @@
   "End": {
     "base": "End",
     "fn": "Ins"
+  },
+  "PgUp": {
+    "base": "PgUp"
+  },
+  "PgDn": {
+    "base": "PgDn"
   }
 }

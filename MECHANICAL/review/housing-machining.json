@@ -8,7 +8,7 @@
     "clip_bearing_z": 6.5,
     "plate_top_z": 7.7
   },
-  "switch_count": 68,
+  "switch_count": 70,
   "switch": {
     "opening": 14.2,
     "corner_radius": 1.0,
@@ -17,6 +17,20 @@
     "plate_lug_span": 6.5,
     "plate_lug_width": 2.0,
     "clip_land_length": 7.5
+  },
+  "bottom_row_switch_centres_xy": {
+    "SW61": [
+      107.0,
+      12.0
+    ],
+    "SW69": [
+      88.0,
+      12.0
+    ],
+    "SW70": [
+      126.0,
+      12.0
+    ]
   },
   "controller_pocket": {
     "switches": [
@@ -34,27 +48,6 @@
       95.1
     ],
     "start_z": 4.2
-  },
-  "stabilizer": {
-    "centers_x": [
-      87.95,
-      126.05
-    ],
-    "center_y": 12.0,
-    "guide_width": 6.0,
-    "guide_length": 12.5,
-    "tongue_width": 1.7,
-    "tongue_extension": 1.1,
-    "corner_radius": 0.2,
-    "guide_bottom_z": 5.15,
-    "guide_top_z": 6.35,
-    "top_width": 6.7,
-    "top_length": 15.7,
-    "top_radius": 0.4,
-    "lower_width": 7.5,
-    "lower_length": 14.9,
-    "lower_radius": 0.5,
-    "lower_center_y_offset": 0.35
   },
   "indicator": {
     "x": 21.5,
@@ -118,7 +111,7 @@
     ]
   ],
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
-    "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"
+    "ATELIER65_UPPER.stp": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
+    "ATELIER65_BASE.stp": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f"
   }
 }

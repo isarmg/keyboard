@@ -1,5 +1,5 @@
 {
-  "keyboard_name": "Atelier 65 F446 1K Backlight",
+  "keyboard_name": "Atelier 65 F446 70-key",
   "manufacturer": "Private Prototype",
   "maintainer": "atelier65",
   "processor": "STM32F446",
@@ -8,7 +8,7 @@
   "usb": {
     "vid": "0xFEED",
     "pid": "0x676D",
-    "device_version": "0.4.1",
+    "device_version": "0.5.0",
     "max_power": 250,
     "polling_interval": 1
   },
@@ -100,9 +100,9 @@
         "C14",
         "E6",
         "F10",
-        null,
+        "G10",
         "F3",
-        null,
+        "D9",
         "C1",
         null,
         "A1",
@@ -117,7 +117,7 @@
     "debounce_type": "sym_defer_pk"
   },
   "layouts": {
-    "LAYOUT_ortho_68_ansi": {
+    "LAYOUT_ortho_70_ansi": {
       "layout": [
         {
           "label": "Esc",
@@ -663,11 +663,28 @@
           "label": "Space",
           "matrix": [
             4,
-            6
+            5
           ],
           "x": 4,
-          "y": 4,
-          "w": 3
+          "y": 4
+        },
+        {
+          "label": "PgUp",
+          "matrix": [
+            4,
+            6
+          ],
+          "x": 5,
+          "y": 4
+        },
+        {
+          "label": "PgDn",
+          "matrix": [
+            4,
+            7
+          ],
+          "x": 6,
+          "y": 4
         },
         {
           "label": "Home",

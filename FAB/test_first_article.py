@@ -37,7 +37,12 @@ def board_inputs(finding="courtyards_overlap"):
     files[app.REVIEW + "assembly-check.json"] = encoded({"projected_courtyard_review": reviewed})
     files["progress/current-clearance.json"] = encoded({"failures": [], "purchasing_sha256": sha[app.PURCHASING]})
     files["progress/current-usb-reference.json"] = encoded({"protected_pair_geometry_unchanged": True})
-    files[app.ROUTING] = encoded({"final_board_sha256": sha[app.BOARD], "pcb_sha256": sha[app.BOARD]})
+    renumbered = {"from": "R169", "to": "R10", "physical_uuid": "same physical part"}
+    files[app.ROUTING] = encoded({"final_board_sha256": sha[app.BOARD], "pcb_sha256": sha[app.BOARD],
+        "expected_68_to_70_change": {"matches_expected_change": True, "errors": [], "renumbered_footprint": renumbered},
+        "placements": {"added": ["LED169", "LED170", "R169", "R170", "SW69", "SW70"], "removed": [],
+                       "changed": {}, "renumbered": [renumbered]},
+        "pad_netlist": {"same_pad_uuid_number_and_connectivity": False}})
     return files
 
 
@@ -86,6 +91,10 @@ class FirstArticle(unittest.TestCase):
                              (app.ROUTING, {"pcb_sha256": app.Snapshot(files).sha[app.BOARD], "final_board_sha256": "stale"})]:
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.check_board(app.Snapshot({**files, path: encoded(report)}))
+        route = json.loads(files[app.ROUTING])
+        route["placements"]["added"][2] = "R10"
+        with self.assertRaisesRegex(ValueError, "two new key channels"):
+            app.check_board(app.Snapshot({**files, app.ROUTING: encoded(route)}))
 
     def test_warning_and_reviewed_pair_must_match(self):
         with self.assertRaisesRegex(ValueError, "track_dangling"):

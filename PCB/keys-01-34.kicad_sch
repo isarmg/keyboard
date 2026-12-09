@@ -7,7 +7,7 @@
 	(title_block
 		(title "Direct inputs and backlights / keys 01 to 34")
 		(company "Atelier65")
-		(comment 1 "68-key direct-solder version — first article")
+		(comment 1 "70-key direct-solder version — first article")
 	)
 	(lib_symbols
 		(symbol "Atelier:LED"

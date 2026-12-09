@@ -1,4 +1,4 @@
-"""Export the two custom cap solids and measure nominal motion against the PG1353 housing."""
+"""Export the custom 1u cap solid and measure nominal motion against the PG1353 housing."""
 import argparse
 from hashlib import sha256
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import cadquery as cq
 
 from .model import components
-from hardware_design import FRONT_LAYOUT, STABILIZER
+from hardware_design import FRONT_LAYOUT
 from .inspection.geometry import near, require, solid, volume
 from .inspection.keycap_fit import socket_fit
 from .inspection.keycap_outline import measure_exterior, read_outlines, skirt_thickness
@@ -15,7 +15,7 @@ from .inspection.keycap_outline import measure_exterior, read_outlines, skirt_th
 REVIEW = Path(__file__).resolve().parent / 'review'
 TRAVEL = 3.05  # CPG1353S01D01-07 full travel 2.80 ± 0.25 mm.
 LOWERED = .15  # Assembly-height sensitivity relative to the nominal fixed shell.
-UNITS = (1, 3)
+UNITS = (1,)
 
 
 def cap_path(output, units):
@@ -107,12 +107,10 @@ def measure_keycaps(output):
                                 'cap_to_housing_combined_0_30_mm': combined,
                                 'bottomed_skirt_above_plate_mm': round(bottomed_lip, 6),
                                 'bottomed_skirt_above_switch_flange_mm': round(bottomed_lip - flange_top, 6)}
-        if units == 3:
-            half_span = (STABILIZER.centers_x[1] - STABILIZER.centers_x[0]) / 2
-            results['3u']['satellite_socket_geometry'] = [socket_fit(cap, slider, x) for x in (-half_span, half_span)]
     positive = all(r['cap_to_fixed_switch_housing']['continuous_clearance_lower_bound_mm'] > 0 and
                    r['cap_to_housing_lowered_0_15_mm']['continuous_clearance_lower_bound_mm'] > 0 and
-                   r['outside_geometry']['pass'] and r['bottomed_skirt_above_switch_flange_mm'] > LOWERED for r in results.values())
+                   r['cap_to_housing_combined_0_30_mm']['continuous_clearance_lower_bound_mm'] > 0 and
+                   r['outside_geometry']['pass'] and r['bottomed_skirt_above_switch_flange_mm'] > 2 * LOWERED for r in results.values())
     return {'units': 'mm', 'tested_travel_mm': [0.0, TRAVEL], 'layout_svg': str(FRONT_LAYOUT.relative_to(REVIEW.parents[1])),
             'layout_svg_sha256': sha256(FRONT_LAYOUT.read_bytes()).hexdigest(), 'caps': results,
             'slider_to_fixed_housing': slider_result,
@@ -121,7 +119,7 @@ def measure_keycaps(output):
                                    'slider_vs_nominal_internal_housing_reference_only': slider_lowered,
                                    'scope': 'Translate moving parts 0.15 mm lower, or combine this with a 0.15 mm higher fixed shell. These are assembly-height sensitivity cases. Evaluate cap clearance over full travel. Unsectioned switch interiors are nominal.'},
             'basis': 'Reopened custom keycap STEP and nominal native switch geometry. Rigid vertical translation. The switched slider and cap translate together.',
-            'scope': 'The four central retention fingers are measured before elastic deflection. Physical samples are required for insertion and pull force, molding variation, stabilizer sliders and wire, and tilted presses.',
+            'scope': 'The four central retention fingers are measured before elastic deflection. Physical samples are required for insertion and pull force, molding variation, and tilted presses.',
             'status': 'pass' if positive and slider_result['continuous_clearance_lower_bound_mm'] > 0 else 'interference'}
 
 

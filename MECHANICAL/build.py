@@ -32,9 +32,11 @@ def nominal_dimensions():
                            "board_room_ceiling_z": design.PCB_POCKET_Z, "clip_bearing_z": design.CLIP_SEAT_Z,
                            "plate_top_z": design.STOCK_TOP},
         "switch_count": sum(1 for _ in design.key_sites()), "switch": asdict(design.SWITCH),
+        "bottom_row_switch_centres_xy": {ref: [x,y] for ref,x,y,_ in design.key_sites()
+                                        if ref in {"SW69","SW61","SW70"}},
         "controller_pocket": {**asdict(pocket), "bounds_xmin_xmax_ymin_ymax": pocket.bounds(),
                               "start_z": design.PCB_POCKET_Z},
-        "stabilizer": asdict(design.STABILIZER), "indicator": asdict(design.INDICATOR),
+        "indicator": asdict(design.INDICATOR),
         "usb": asdict(design.USB), "screw_centres_xy": design.screw_sites(),
     }
 
@@ -42,8 +44,9 @@ def nominal_dimensions():
 def export_manifest(board, upper, base, products, section=None):
     record = {"units": "mm", "pcb_sha256": sha(board), "upper_sha256": sha(upper),
               "base_sha256": sha(base), "purchasing_sha256": sha(design.ROOT / "FAB/sources/purchasing.csv"),
-              "layout_svg_sha256": sha(design.FRONT_LAYOUT),
-              "package_geometry": "Published supplier envelopes for all 176 SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
+              "layout_svg_sha256": sha(design.FRONT_LAYOUT), "pin_map_sha256": sha(design.PIN_MAP),
+              "firmware_layout_sha256": sha(design.ROOT / "FIRMWARE/layout-reference.json"),
+              "package_geometry": "Published supplier envelopes for all populated SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
               "published_files_sha256": {p.name: sha(p) for p in products}}
     if section is not None:
         record["side_cutaway"] = section
@@ -72,7 +75,8 @@ def generate_assembly(args, stage, upper, base):
     from .model.assembly import build_assembly
     from .keycaps import export_keycaps
     purchasing = design.ROOT / "FAB/sources/purchasing.csv"
-    inputs = {path: sha(path) for path in (args.board, upper, base, purchasing, design.FRONT_LAYOUT)}
+    inputs = {path: sha(path) for path in (args.board, upper, base, purchasing, design.FRONT_LAYOUT,
+                                                design.PIN_MAP, design.ROOT / "FIRMWARE/layout-reference.json")}
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
     products = [bare, populated, assembly, *export_keycaps(review)]
     if args.drawings:

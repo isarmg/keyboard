@@ -15,7 +15,7 @@ from .step import load_shape, model_leaves
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LAYOUT = 'LAYOUT_ortho_68_ansi'
+LAYOUT = 'LAYOUT_ortho_70_ansi'
 PCB_GREEN = (.04, .34, .20)
 PLASTIC = (.14, .16, .17)
 SHIELD = (.68, .72, .77)
@@ -51,13 +51,19 @@ def board_solid(board_path, kicad_cli):
     return body.translate((0, 0, -body.BoundingBox().zmin))
 
 
-def key_widths():
-    """Join QMK key widths to PCB references by the electrical matrix position."""
+def switch_references():
+    """Register the 1u key schedule against the official firmware matrix."""
     with (ROOT / 'PCB/key-pin-map.csv').open(encoding='utf-8-sig', newline='') as stream:
         references = {(int(row['matrix_row']), int(row['matrix_col'])): row['switch']
                       for row in csv.DictReader(stream)}
     layout = json.loads((ROOT / 'FIRMWARE/layout-reference.json').read_text())[LAYOUT]['layout']
-    return {references[tuple(k['matrix'])]: float(k.get('w', 1)) for k in layout}
+    positions = [tuple(key['matrix']) for key in layout]
+    if (len(positions) != design.KEY_COUNT or len(set(positions)) != design.KEY_COUNT
+            or set(positions) != set(references) or len(set(references.values())) != design.KEY_COUNT):
+        raise ValueError('Firmware and PCB must identify all 70 switch positions exactly once')
+    if any(key.get('w', 1) != 1 or key.get('h', 1) != 1 for key in layout):
+        raise ValueError('Each installed key must occupy one grid position')
+    return set(references.values())
 
 
 def case_position(item):
@@ -103,10 +109,10 @@ def export_keyboard(board, upper, base, pcba, output):
     add(assembly, 'Upper', load_shape(upper), (.56, .58, .60))
     add(assembly, 'Base', load_shape(base), (.41, .43, .45))
     assembly.add(pcba, name='Populated PCB')
-    caps = key_widths()
+    switches = switch_references()
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
-        if ref not in caps or fp.IsDNP():
+        if ref not in switches or fp.IsDNP():
             continue
         x, y = case_position(fp)
         position = cq.Location((x, y, design.STOCK_TOP))
@@ -118,12 +124,7 @@ def export_keyboard(board, upper, base, pcba, output):
         switch = components.switch(fp.GetOrientationDegrees(), legs)
         assembly.add(switch, name=ref, loc=position, color=cq.Color(.30, .34, .38))
 
-        if caps[ref] == 3:
-            left, right = design.STABILIZER.centers_x
-            if abs(x - (left + right) / 2) > 1e-6 or abs(y - design.STABILIZER.center_y) > 1e-6:
-                raise ValueError(f'{ref}: 3u keycap is not centered on the stabilizer guides')
-        # Reusing the local shape keeps one STEP part definition per key width.
-        assembly.add(components.keycap(caps[ref]), name='Keycap '+ref, loc=position,
+        assembly.add(components.keycap(1), name='Keycap '+ref, loc=position,
                      color=cq.Color(.82, .83, .81))
     for i, (x, y) in enumerate(design.screw_sites(), 1):
         assembly.add(components.screw(), name=f'Case screw H{i}',
@@ -144,7 +145,7 @@ def build_assembly(board_path, upper, base, output_dir, kicad_cli='kicad-cli'):
 
     pcba = cq.Assembly(name='Atelier65 Populated PCB')
     add(pcba, 'PCB', bare.translate((0, design.CASE_Y_DATUM, design.PCB_SEAT_Z)), PCB_GREEN)
-    switch_refs = key_widths()
+    switch_refs = switch_references()
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
         name = str(fp.GetFPID().GetLibItemName())

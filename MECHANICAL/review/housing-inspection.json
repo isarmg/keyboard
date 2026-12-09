@@ -2,10 +2,10 @@
   "record_type": "CAD dimensional inspection of released STEP solids",
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
-    "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
-    "Atelier65-Bare-PCB.step": "b4fce88ed03e5134cf0680fb5ee60981e205c80de7145ebdc5ac87edc53d4e5d",
-    "key-pin-map.csv": "bf76ea4bbaf26b0b3793be5a29ca8a61c15c69122b782e31c87ef9f1e67ee0ac"
+    "ATELIER65_UPPER.stp": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
+    "ATELIER65_BASE.stp": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f",
+    "Atelier65-Bare-PCB.step": "1e428c583cd47117ce18f25ac2827087ac2432a0f664257ecc43405c926a2f98",
+    "key-pin-map.csv": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2"
   },
   "top_plane_z": 7.7,
   "switch_clip_ledge_z": 6.5,
@@ -2390,9 +2390,79 @@
           "plate_thickness_mm": 1.2
         }
       ]
+    },
+    {
+      "switch": "SW69",
+      "center_xy_mm": [
+        88.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y",
+      "clip_lands": [
+        {
+          "side": -1,
+          "radial_flat_offset_mm": -7.6,
+          "radial_relief_mm": 0.5,
+          "straight_length_mm": 7.5,
+          "length_including_shoulders_mm": 9.23205,
+          "bearing_z_mm": 6.5,
+          "plate_thickness_mm": 1.2
+        },
+        {
+          "side": 1,
+          "radial_flat_offset_mm": 7.6,
+          "radial_relief_mm": 0.5,
+          "straight_length_mm": 7.5,
+          "length_including_shoulders_mm": 9.23205,
+          "bearing_z_mm": 6.5,
+          "plate_thickness_mm": 1.2
+        }
+      ]
+    },
+    {
+      "switch": "SW70",
+      "center_xy_mm": [
+        126.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y",
+      "clip_lands": [
+        {
+          "side": -1,
+          "radial_flat_offset_mm": -7.6,
+          "radial_relief_mm": 0.5,
+          "straight_length_mm": 7.5,
+          "length_including_shoulders_mm": 9.23205,
+          "bearing_z_mm": 6.5,
+          "plate_thickness_mm": 1.2
+        },
+        {
+          "side": 1,
+          "radial_flat_offset_mm": 7.6,
+          "radial_relief_mm": 0.5,
+          "straight_length_mm": 7.5,
+          "length_including_shoulders_mm": 9.23205,
+          "bearing_z_mm": 6.5,
+          "plate_thickness_mm": 1.2
+        }
+      ]
     }
   ],
-  "quarter_arcs_measured": 272,
+  "quarter_arcs_measured": 280,
   "clip_shoulder_pairs": [
     {
       "switch": "SW1",
@@ -5657,6 +5727,102 @@
         0.5,
         0.5
       ]
+    },
+    {
+      "switch": "SW69",
+      "quadrant": [
+        -1,
+        -1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW69",
+      "quadrant": [
+        1,
+        -1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW69",
+      "quadrant": [
+        1,
+        1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW69",
+      "quadrant": [
+        -1,
+        1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW70",
+      "quadrant": [
+        -1,
+        -1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW70",
+      "quadrant": [
+        1,
+        -1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW70",
+      "quadrant": [
+        1,
+        1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "switch": "SW70",
+      "quadrant": [
+        -1,
+        1
+      ],
+      "section_z_mm": 6.38,
+      "radii_mm": [
+        0.5,
+        0.5
+      ]
     }
   ],
   "controller_lower_switch_rounds": [
@@ -5962,141 +6128,58 @@
   "upper_tap": "M1.6 x 0.35",
   "upper_pilot_diameter": 1.25,
   "upper_pilot_floor_z": 6.85,
-  "spacebar_wire_channels": 1,
-  "spacebar_wire_channel_floor_z": 0.8,
-  "stabilizer_apertures": 2,
-  "stabilizer_guides": [
-    {
-      "center_x_mm": 87.95,
-      "vertical_corner_radii_mm": [
-        0.2,
-        0.4,
-        0.5
-      ],
-      "continuous_guide_z_mm": [
-        5.15,
-        6.35
-      ],
-      "template_section_z_mm": 5.75,
-      "keyed_profile": {
-        "body_width_mm": 6.0,
-        "body_length_mm": 12.5,
-        "tongue_width_mm": 1.7,
-        "tongue_extension_mm": 1.1,
-        "corner_radii_mm": [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
-        ]
+  "bottom_row_interfaces": {
+    "switch_comparison": [
+      {
+        "switch": "SW69",
+        "case_center_xy_mm": [
+          88.0,
+          12.0
+        ],
+        "symmetric_volume_difference_from_SW60_mm3": 0
       },
-      "lower_and_upper_openings": [
-        {
-          "section_z_mm": 4.675,
-          "center_xy_mm": [
-            87.95,
-            12.35
-          ],
-          "width_length_mm": [
-            7.5,
-            14.9
-          ],
-          "corner_radii_mm": [
-            0.5,
-            0.5,
-            0.5,
-            0.5
-          ]
-        },
-        {
-          "section_z_mm": 7.025,
-          "center_xy_mm": [
-            87.95,
-            12.0
-          ],
-          "width_length_mm": [
-            6.7,
-            15.7
-          ],
-          "corner_radii_mm": [
-            0.4,
-            0.4,
-            0.4,
-            0.4
-          ]
-        }
-      ]
-    },
-    {
-      "center_x_mm": 126.05,
-      "vertical_corner_radii_mm": [
-        0.2,
-        0.4,
-        0.5
-      ],
-      "continuous_guide_z_mm": [
-        5.15,
-        6.35
-      ],
-      "template_section_z_mm": 5.75,
-      "keyed_profile": {
-        "body_width_mm": 6.0,
-        "body_length_mm": 12.5,
-        "tongue_width_mm": 1.7,
-        "tongue_extension_mm": 1.1,
-        "corner_radii_mm": [
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2,
-          0.2
-        ]
+      {
+        "switch": "SW61",
+        "case_center_xy_mm": [
+          107.0,
+          12.0
+        ],
+        "symmetric_volume_difference_from_SW60_mm3": 0
       },
-      "lower_and_upper_openings": [
-        {
-          "section_z_mm": 4.675,
-          "center_xy_mm": [
-            126.05,
-            12.35
-          ],
-          "width_length_mm": [
-            7.5,
-            14.9
-          ],
-          "corner_radii_mm": [
-            0.5,
-            0.5,
-            0.5,
-            0.5
-          ]
-        },
-        {
-          "section_z_mm": 7.025,
-          "center_xy_mm": [
-            126.05,
-            12.0
-          ],
-          "width_length_mm": [
-            6.7,
-            15.7
-          ],
-          "corner_radii_mm": [
-            0.4,
-            0.4,
-            0.4,
-            0.4
-          ]
-        }
-      ]
-    }
-  ],
+      {
+        "switch": "SW70",
+        "case_center_xy_mm": [
+          126.0,
+          12.0
+        ],
+        "symmetric_volume_difference_from_SW60_mm3": 0
+      }
+    ],
+    "reference_switch": "SW60",
+    "comparison_xy_mm": [
+      19.0,
+      16.4
+    ],
+    "plate_test_z_mm": [
+      1.5,
+      7.7
+    ],
+    "base_floor_test_xy_mm": [
+      79.5,
+      4.5,
+      134.5,
+      19.5
+    ],
+    "base_full_thickness_mm": 1.5,
+    "missing_base_volume_mm3": 0,
+    "pcb_perimeter_test_xy_mm": [
+      82.5,
+      5.8,
+      131.5,
+      19.8
+    ],
+    "missing_board_outline_area_mm2": 0
+  },
   "indicator_pocket": {
     "component": "LED1",
     "center_xy_mm": [

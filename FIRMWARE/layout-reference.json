@@ -1,5 +1,5 @@
 {
-  "LAYOUT_ortho_68_ansi": {
+  "LAYOUT_ortho_70_ansi": {
     "layout": [
       {
         "label": "Esc",
@@ -545,11 +545,28 @@
         "label": "Space",
         "matrix": [
           4,
-          6
+          5
         ],
         "x": 4,
-        "y": 4,
-        "w": 3
+        "y": 4
+      },
+      {
+        "label": "PgUp",
+        "matrix": [
+          4,
+          6
+        ],
+        "x": 5,
+        "y": 4
+      },
+      {
+        "label": "PgDn",
+        "matrix": [
+          4,
+          7
+        ],
+        "x": 6,
+        "y": 4
       },
       {
         "label": "Home",

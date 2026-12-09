@@ -1,6 +1,6 @@
 {
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "baseline_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "baseline_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
   "protected_pair_geometry_unchanged": true,
   "measurements": {
     "USB_DP": [

@@ -1,26 +1,26 @@
 {
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "upper_sha256": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
-  "base_sha256": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "upper_sha256": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
+  "base_sha256": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f",
   "units": "mm",
   "models": "Released STEP boundary representations. Switches and keycaps are nominal external models; SMT uses package envelopes with 0.05 mm allowance. No physical sample or solder meniscus measured.",
-  "smt_placements": 176,
-  "switch_count": 68,
-  "keycap_count": 68,
+  "smt_placements": 180,
+  "switch_count": 70,
+  "keycap_count": 70,
   "native_pcb_to_step_registration": {
-    "smt_centers": 176,
-    "switch_centers": 68,
+    "smt_centers": 180,
+    "switch_centers": 70,
     "J1_datum": "center of shell mouth",
     "maximum_axis_center_error_mm": 0.0,
     "maximum_switch_blade_to_plated_pad_axis_error_mm": 0.0,
     "switch_interfaces": {
       "mount": "Through-hole direct solder, without hot-swap contacts",
       "drawing": "Kaihua KHA-PG1353S-001, CPG1353S01D01-07 page 1 (2024-04-01)",
-      "switch_count": 68,
-      "electrical_blade_count": 136,
+      "switch_count": 70,
+      "electrical_blade_count": 140,
       "footprint_rotation_counts": {
         "-90.0": 1,
-        "0.0": 48,
+        "0.0": 50,
         "90.0": 4,
         "180.0": 15
       },
@@ -3696,6 +3696,114 @@
             0.15,
             0.15
           ]
+        },
+        {
+          "switch": "SW69",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                84.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                82.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
+        },
+        {
+          "switch": "SW70",
+          "footprint_rotation_deg": 0.0,
+          "pins": [
+            {
+              "pin": "1",
+              "bore_center_xy_mm": [
+                122.2,
+                17.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.4,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.152786,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            },
+            {
+              "pin": "2",
+              "bore_center_xy_mm": [
+                120.1,
+                12.0
+              ],
+              "bore_diameter_mm": 1.2,
+              "angle_of_long_edge_deg_mod_180": 90.0,
+              "blade_width_mm": 0.8,
+              "blade_thickness_mm": 0.2,
+              "center_error_mm": 0.0,
+              "minimum_hole_wall_clearance_mm": 0.187689,
+              "exposed_below_board_mm": 0.8,
+              "distance_to_base_mm": 1.0
+            }
+          ],
+          "body_underside_to_pcb_top_mm": 1.4,
+          "center_post_diameter_mm": 4.8,
+          "center_hole_diameter_mm": 5.0,
+          "center_post_radial_clearance_mm": 0.1,
+          "center_post_to_base_mm": 0.7,
+          "shoulder_bearing_area_mm2": 22.982301,
+          "each_lug_under_ledge_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ],
+          "each_lug_axial_gap_mm": [
+            0.15,
+            0.15,
+            0.15,
+            0.15
+          ]
         }
       ],
       "nominal_minima_mm": {
@@ -3729,7 +3837,7 @@
   ],
   "reopened_step_files": {
     "Bare-PCB": {
-      "sha256": "b4fce88ed03e5134cf0680fb5ee60981e205c80de7145ebdc5ac87edc53d4e5d",
+      "sha256": "1e428c583cd47117ce18f25ac2827087ac2432a0f664257ecc43405c926a2f98",
       "solids": 1,
       "extents_mm": [
         260.6,
@@ -3738,8 +3846,8 @@
       ]
     },
     "Populated-PCB": {
-      "sha256": "17e5a38660440768ef06451ffa093be506878346b53740f16567fa9667ee6ded",
-      "solids": 210,
+      "sha256": "f9f2f768fc272227cabb062b8ea9ddf6e2aa276424b8ddcf9b56606d044041d7",
+      "solids": 214,
       "extents_mm": [
         260.6,
         92.9,
@@ -3747,8 +3855,8 @@
       ]
     },
     "Assembly": {
-      "sha256": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
-      "solids": 629,
+      "sha256": "4a8a79173a6f7ac1f78adaabf114085c317725433cb9f3229ba30214d98dc2aa",
+      "solids": 645,
       "extents_mm": [
         268.0,
         97.0,
@@ -3777,11 +3885,11 @@
   },
   "touching_or_interfering_smt_to_case_mm3": {},
   "projected_courtyard_review": {
-    "native_drc_sha256": "3430b913036be00046b22700a8a0db86d51042b2c3408347078ba4d267c80b82",
+    "native_drc_sha256": "f5f8e07993789546c3a2bb9440d87938059263b89838c2726fddbb10ca082654",
     "procedure": "Minimum Euclidean boundary distance of installed STEP geometry for every reported pair. A test point is an exposed front-copper disk at the actual PCB position with no populated body. Switch electrical blades are measured separately from the plastic housing, center guide and stem.",
-    "pairs": 188,
+    "pairs": 192,
     "counts": {
-      "switch / package": 172,
+      "switch / package": 176,
       "package / package": 11,
       "switch / exposed probe land": 5
     },
@@ -4781,6 +4889,16 @@
       },
       {
         "components": [
+          "LED170",
+          "SW70"
+        ],
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
           "LED125",
           "SW25"
         ],
@@ -5255,6 +5373,16 @@
       },
       {
         "components": [
+          "R170",
+          "SW70"
+        ],
+        "minimum_mm": 0.95,
+        "switch_plastic_to_other_mm": 0.95,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
           "C19",
           "U1"
         ],
@@ -5317,7 +5445,7 @@
       },
       {
         "components": [
-          "R169",
+          "R10",
           "SW20"
         ],
         "minimum_mm": 0.95,
@@ -5433,6 +5561,26 @@
         "minimum_mm": 0.95,
         "switch_plastic_to_other_mm": 0.95,
         "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R169",
+          "SW69"
+        ],
+        "minimum_mm": 0.95,
+        "switch_plastic_to_other_mm": 0.95,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED169",
+          "SW69"
+        ],
+        "minimum_mm": 0.7,
+        "switch_plastic_to_other_mm": 0.7,
+        "switch_electrical_blades_to_other_mm": 8.9078,
         "kind": "switch / package"
       },
       {
@@ -5648,18 +5796,12 @@
     ]
   },
   "keycap_registration": {
-    "artwork_sha256": "f47d4c37c613a1c3bd0922cef79874940c26a11d989c9d2eeefcd533180bac92",
+    "artwork_sha256": "28ccebdceae63a5f55093935d6f50d0d4c885e1999afdb6ee487e6dbc1f2eaa8",
     "part_sha256": {
-      "1u": "9349c87157630dad50a242af6b566845ef316b2ff8b4524bef914f3e119baf54",
-      "3u": "0f0e118631410047d65caf0a7759b349441202e4f736ab417413d9b45bf242fb"
+      "1u": "1d98f0b4e3f4259d835fe1f9ce21c357a8b0ab94fc7dc9c389560eb2519b0961"
     },
-    "verified_installed_caps": 68,
-    "1u_count": 67,
-    "3u_reference": "SW61",
-    "3u_case_center_xy_mm": [
-      107.0,
-      12.0
-    ],
+    "verified_installed_caps": 70,
+    "1u_count": 70,
     "maximum_xy_center_error_mm": 0.0,
     "maximum_artwork_width_or_height_error_mm": 1.04e-06,
     "maximum_sampled_top_outline_deviation_mm": 1e-05,
@@ -5667,11 +5809,6 @@
     "nominal_installed_skirt_z_mm": 12.600000000000001,
     "measured_heights": {
       "1u": {
-        "minimum_installed_skirt_z_mm": 12.6,
-        "minimum_installed_solid_z_mm": 12.15,
-        "maximum_projection_below_skirt_mm": 0.45
-      },
-      "3u": {
         "minimum_installed_skirt_z_mm": 12.6,
         "minimum_installed_solid_z_mm": 12.15,
         "maximum_projection_below_skirt_mm": 0.45
@@ -6280,10 +6417,28 @@
       "switch": "SW68",
       "switch_gap_mm": 0.7
     },
+    "LED169": {
+      "Upper": 1.72,
+      "Base": 2.6,
+      "switch": "SW69",
+      "switch_gap_mm": 0.7
+    },
+    "LED170": {
+      "Upper": 1.72,
+      "Base": 2.6,
+      "switch": "SW70",
+      "switch_gap_mm": 0.7
+    },
     "R1": {
       "Upper": 2.140823,
       "Base": 2.6,
       "switch": "SW7",
+      "switch_gap_mm": 0.95
+    },
+    "R10": {
+      "Upper": 1.375,
+      "Base": 2.6,
+      "switch": "SW20",
       "switch_gap_mm": 0.95
     },
     "R101": {
@@ -6695,9 +6850,15 @@
       "switch_gap_mm": 0.95
     },
     "R169": {
-      "Upper": 1.375,
+      "Upper": 0.47793,
       "Base": 2.6,
-      "switch": "SW20",
+      "switch": "SW69",
+      "switch_gap_mm": 0.95
+    },
+    "R170": {
+      "Upper": 0.47793,
+      "Base": 2.6,
+      "switch": "SW70",
       "switch_gap_mm": 0.95
     },
     "R2": {
@@ -6770,7 +6931,7 @@
     "caps_requiring_surface_distances": []
   },
   "keycap_to_switch_motion": "keycap-motion.json",
-  "unmodeled_hardware": "Stabilizer sliders and wire have no released supplier assembly dimensions. Solder fillets and formed screw threads are not modeled.",
+  "unmodeled_hardware": "Solder fillets and formed screw threads are not modeled.",
   "status": "pass",
   "motion_and_socket_tolerances": "USB-port-check.json"
 }

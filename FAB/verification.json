@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
   "layers": [
     "Copper,L4,Bot",
     "Soldermask,Bot",
@@ -12,12 +12,12 @@
     "Copper,L3,Inr"
   ],
   "plated_vias_by_layer": {
-    "F.Cu-B.Cu": 465,
+    "F.Cu-B.Cu": 477,
     "F.Cu-In1.Cu": 11,
     "In2.Cu-B.Cu": 10
   },
   "selective_filled_and_capped_vias": 31,
-  "leaded_switches": 68,
+  "leaded_switches": 70,
   "switch_references": [
     "SW1",
     "SW2",
@@ -86,11 +86,13 @@
     "SW65",
     "SW66",
     "SW67",
-    "SW68"
+    "SW68",
+    "SW69",
+    "SW70"
   ],
-  "key_pin_map_sha256": "bf76ea4bbaf26b0b3793be5a29ca8a61c15c69122b782e31c87ef9f1e67ee0ac",
-  "declared_no_connects": 39,
-  "front_placements": 176,
+  "key_pin_map_sha256": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2",
+  "declared_no_connects": 37,
+  "front_placements": 180,
   "manual_edge_receptacle": "HK-TYCF-J7C-0165B",
   "soldered_contact_tails": 14,
   "electrical_padstacks": 9,
@@ -100,9 +102,9 @@
     "port_lands": 7,
     "total": 31
   },
-  "firmware_sha256": "72fdc8031a439188d7eb9e660a6520944fb8b8a0db36cfc7c1140fa470664d59",
+  "firmware_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "a314a58f7a8bbeab89d9d1c1f98d284706ae70ed517abd4e533ab8b46b997028",
-    "Atelier65-PCB-assembly.zip": "fae2646f24cc137e4e0b04cf69d8474d930bb13865507dfec60dc3aeee3cc770"
+    "Atelier65-PCB-fabrication.zip": "b70cffd3fd2496a144f90de1c2375bec0a8bb580d1f34f4fd22aef7ecea28ac6",
+    "Atelier65-PCB-assembly.zip": "045e233b43fd2b7dc342497bd6daacda611b24582fd32af079a16379141e6744"
   }
 }

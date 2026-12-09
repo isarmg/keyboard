@@ -59,31 +59,11 @@ def switch_tools():
     strip = snap_relief()
     template = main.fuse(strip, strip.rotate((0, 0, 0), (0, 0, 1), 180)).clean()
     turned = template.rotate((0, 0, 0), (0, 0, 1), 90)
+    sites = list(design.key_sites())
+    if len({ref for ref, _, _, _ in sites}) != design.KEY_COUNT or len(sites) != design.KEY_COUNT:
+        raise ValueError(f'Expected {design.KEY_COUNT} unique switch sites')
     return [(turned if axis == 'X' else template).translate((x, y, 0))
-            for _, x, y, axis in design.key_sites()]
-
-
-def stabilizer_tools():
-    guide = design.STABILIZER
-    x, y = guide.guide_width / 2, guide.guide_length / 2
-    key = guide.tongue_width / 2
-    tip = y + guide.tongue_extension
-    # The mating tongue keys into one rectangular extension on the rear edge.
-    # Each change of direction takes one cutter radius, including the two shoulders.
-    keyed_outline = [(-x, -y), (x, -y), (x, y), (key, y), (key, tip),
-                     (-key, tip), (-key, y), (-x, y)]
-    middle = (cq.Workplane('XY', origin=(0, guide.center_y, guide.guide_bottom_z))
-              .polyline(keyed_outline).close().extrude(guide.guide_top_z - guide.guide_bottom_z)
-              .edges('|Z').fillet(guide.corner_radius).val())
-    lower_y = guide.center_y + guide.lower_center_y_offset
-    lower = rounded_block((-guide.lower_width / 2, guide.lower_width / 2,
-                           lower_y - guide.lower_length / 2, lower_y + guide.lower_length / 2),
-                          guide.lower_radius, design.PCB_POCKET_Z, guide.guide_bottom_z)
-    mouth = rounded_block((-guide.top_width / 2, guide.top_width / 2,
-                           guide.center_y - guide.top_length / 2, guide.center_y + guide.top_length / 2),
-                          guide.top_radius, guide.guide_top_z, design.STOCK_TOP)
-    template = lower.fuse(middle, mouth).clean()
-    return [template.translate((x, 0, 0)) for x in guide.centers_x]
+            for _, x, y, axis in sites]
 
 
 def build_upper():
@@ -116,7 +96,7 @@ def build_upper():
     port = cq.Workplane(obj=port).edges('|Y').fillet(usb.opening_radius).val()
 
     frame = stock.cut(plate_recess).cut(board_room).cut(controller).clean()
-    frame = frame.cut(*stabilizer_tools(), *pilots, counterbore, light_bore, port).clean()
+    frame = frame.cut(*pilots, counterbore, light_bore, port).clean()
     frame = frame.cut(*switch_tools())
     # Merge coplanar machining patches while keeping the measured spline corners
     # as independent, clamped curves at the mating rim.

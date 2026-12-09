@@ -9,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PIN_MAP = ROOT / "PCB/key-pin-map.csv"
-FRONT_LAYOUT = ROOT / "LAYOUT/Atelier65-Grid190-68-Front.svg"
+FRONT_LAYOUT = ROOT / "LAYOUT/Atelier65-Grid190-70-Front.svg"
+KEY_COUNT = 70
 CASE_Y_DATUM = 100.0
 BOARD_THICKNESS = 0.80
 BASE_TOP = 1.50
@@ -69,27 +70,6 @@ class IndicatorInterface:
 
 
 @dataclass(frozen=True)
-class StabilizerInterface:
-    """Both space-bar guides share this keyed opening above the wire channel."""
-    centers_x: tuple = (87.95, 126.05)
-    center_y: float = 12.00
-    guide_width: float = 6.00
-    guide_length: float = 12.50
-    tongue_width: float = 1.70
-    tongue_extension: float = 1.10
-    corner_radius: float = 0.20
-    guide_bottom_z: float = 5.15
-    guide_top_z: float = 6.35
-    top_width: float = 6.70
-    top_length: float = 15.70
-    top_radius: float = 0.40
-    lower_width: float = 7.50
-    lower_length: float = 14.90
-    lower_radius: float = 0.50
-    lower_center_y_offset: float = 0.35
-
-
-@dataclass(frozen=True)
 class ControllerPocket:
     switches: tuple = ("SW7", "SW8", "SW21", "SW22")
     radius: float = 5.00
@@ -107,7 +87,6 @@ CONTROLLER = ControllerPocket()
 SWITCH = SwitchInterface()
 USB = USBInterface()
 INDICATOR = IndicatorInterface()
-STABILIZER = StabilizerInterface()
 
 
 def pcb_to_case(x, y):

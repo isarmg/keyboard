@@ -7,7 +7,7 @@
 	(title_block
 		(title "STM32F446ZEJ6 / ball assignment")
 		(company "Atelier65")
-		(comment 1 "68-key direct-solder version — first article")
+		(comment 1 "70-key direct-solder version — first article")
 	)
 	(lib_symbols
 		(symbol "Atelier:STM32F446ZEJ6"
@@ -267,7 +267,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.86 -82.55 0)
+					(at 22.86 13.97 180)
 					(length 3.81)
 					(name "PA14"
 						(effects
@@ -285,7 +285,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at -22.86 -85.09 0)
+					(at 22.86 11.43 180)
 					(length 3.81)
 					(name "PA13"
 						(effects
@@ -321,7 +321,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -52.07 180)
+					(at 22.86 -54.61 180)
 					(length 3.81)
 					(name "PE4"
 						(effects
@@ -501,7 +501,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 11.43 180)
+					(at 22.86 6.35 180)
 					(length 3.81)
 					(name "PA12"
 						(effects
@@ -555,7 +555,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -57.15 180)
+					(at 22.86 -59.69 180)
 					(length 3.81)
 					(name "PF0"
 						(effects
@@ -663,7 +663,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -36.83 180)
+					(at 22.86 -41.91 180)
 					(length 3.81)
 					(name "PD4"
 						(effects
@@ -681,7 +681,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -11.43 180)
+					(at 22.86 -16.51 180)
 					(length 3.81)
 					(name "PC12"
 						(effects
@@ -717,7 +717,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 13.97 180)
+					(at 22.86 8.89 180)
 					(length 3.81)
 					(name "PA11"
 						(effects
@@ -789,7 +789,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -62.23 180)
+					(at 22.86 -64.77 180)
 					(length 3.81)
 					(name "PF2"
 						(effects
@@ -825,7 +825,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -8.89 180)
+					(at 22.86 -13.97 180)
 					(length 3.81)
 					(name "PB7"
 						(effects
@@ -861,7 +861,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -77.47 180)
+					(at -22.86 -82.55 0)
 					(length 3.81)
 					(name "PG10"
 						(effects
@@ -879,7 +879,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -34.29 180)
+					(at 22.86 -39.37 180)
 					(length 3.81)
 					(name "PD3"
 						(effects
@@ -897,7 +897,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -21.59 180)
+					(at 22.86 -26.67 180)
 					(length 3.81)
 					(name "PD1"
 						(effects
@@ -933,7 +933,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 8.89 180)
+					(at 22.86 3.81 180)
 					(length 3.81)
 					(name "PA9"
 						(effects
@@ -1005,7 +1005,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -64.77 180)
+					(at 22.86 -67.31 180)
 					(length 3.81)
 					(name "PF5"
 						(effects
@@ -1095,7 +1095,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -31.75 180)
+					(at 22.86 -36.83 180)
 					(length 3.81)
 					(name "PD2"
 						(effects
@@ -1113,7 +1113,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -19.05 180)
+					(at 22.86 -24.13 180)
 					(length 3.81)
 					(name "PD0"
 						(effects
@@ -1203,7 +1203,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -67.31 180)
+					(at 22.86 -69.85 180)
 					(length 3.81)
 					(name "PF6"
 						(effects
@@ -1419,7 +1419,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -69.85 180)
+					(at 22.86 -72.39 180)
 					(length 3.81)
 					(name "PF8"
 						(effects
@@ -1527,7 +1527,7 @@
 					)
 				)
 				(pin power_out line
-					(at 22.86 3.81 180)
+					(at 22.86 -1.27 180)
 					(length 3.81)
 					(name "VCAP_2"
 						(effects
@@ -1653,7 +1653,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -13.97 180)
+					(at 22.86 -19.05 180)
 					(length 3.81)
 					(name "PC3"
 						(effects
@@ -1707,7 +1707,7 @@
 					)
 				)
 				(pin power_out line
-					(at 22.86 6.35 180)
+					(at 22.86 1.27 180)
 					(length 3.81)
 					(name "VCAP_1"
 						(effects
@@ -1725,7 +1725,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -44.45 180)
+					(at 22.86 -46.99 180)
 					(length 3.81)
 					(name "PE11"
 						(effects
@@ -1743,7 +1743,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -26.67 180)
+					(at 22.86 -31.75 180)
 					(length 3.81)
 					(name "PD11"
 						(effects
@@ -1869,7 +1869,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -16.51 180)
+					(at 22.86 -21.59 180)
 					(length 3.81)
 					(name "PC4"
 						(effects
@@ -1887,7 +1887,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -6.35 180)
+					(at 22.86 -11.43 180)
 					(length 3.81)
 					(name "PB2"
 						(effects
@@ -1905,7 +1905,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -74.93 180)
+					(at 22.86 -77.47 180)
 					(length 3.81)
 					(name "PG1"
 						(effects
@@ -1923,7 +1923,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -41.91 180)
+					(at 22.86 -44.45 180)
 					(length 3.81)
 					(name "PE10"
 						(effects
@@ -1941,7 +1941,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -46.99 180)
+					(at 22.86 -49.53 180)
 					(length 3.81)
 					(name "PE12"
 						(effects
@@ -1959,7 +1959,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -24.13 180)
+					(at 22.86 -29.21 180)
 					(length 3.81)
 					(name "PD10"
 						(effects
@@ -2067,7 +2067,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -1.27 180)
+					(at 22.86 -6.35 180)
 					(length 3.81)
 					(name "PA5"
 						(effects
@@ -2103,7 +2103,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -59.69 180)
+					(at 22.86 -62.23 180)
 					(length 3.81)
 					(name "PF13"
 						(effects
@@ -2121,7 +2121,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -72.39 180)
+					(at 22.86 -74.93 180)
 					(length 3.81)
 					(name "PG0"
 						(effects
@@ -2139,7 +2139,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -54.61 180)
+					(at 22.86 -57.15 180)
 					(length 3.81)
 					(name "PE9"
 						(effects
@@ -2157,7 +2157,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -49.53 180)
+					(at 22.86 -52.07 180)
 					(length 3.81)
 					(name "PE13"
 						(effects
@@ -2175,7 +2175,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -39.37 180)
+					(at -22.86 -85.09 0)
 					(length 3.81)
 					(name "PD9"
 						(effects
@@ -2193,7 +2193,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -29.21 180)
+					(at 22.86 -34.29 180)
 					(length 3.81)
 					(name "PD13"
 						(effects
@@ -2265,7 +2265,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 1.27 180)
+					(at 22.86 -3.81 180)
 					(length 3.81)
 					(name "PA2"
 						(effects
@@ -2427,7 +2427,7 @@
 					)
 				)
 				(pin bidirectional line
-					(at 22.86 -3.81 180)
+					(at 22.86 -8.89 180)
 					(length 3.81)
 					(name "PB14"
 						(effects
@@ -2727,7 +2727,7 @@
 		)
 		(uuid "a68b6e96-d87b-5a99-bc40-ce679f6ca6e9")
 	)
-	(text "KEY_01–68 each connects one switch to GND."
+	(text "KEY_01–70 each connects one switch to GND."
 		(exclude_from_sim no)
 		(at 36.83 54.61 0)
 		(effects
@@ -2763,151 +2763,143 @@
 		(uuid "c3c84371-fbcc-549a-adaf-1f0c2e2243c0")
 	)
 	(no_connect
-		(at 222.25 237.49)
+		(at 222.25 232.41)
 		(uuid "004e4b2b-3911-550c-adb2-90c04870a728")
 	)
 	(no_connect
-		(at 222.25 222.25)
+		(at 222.25 217.17)
 		(uuid "09a1a522-a2c8-59af-8e2a-86b73d05c9f5")
 	)
 	(no_connect
-		(at 222.25 151.13)
-		(uuid "0b86f85d-9a59-5329-9bb2-0ef9df0c5d4f")
-	)
-	(no_connect
-		(at 222.25 181.61)
+		(at 222.25 176.53)
 		(uuid "0d2e0278-1fc0-58d2-a86b-5061f2db04c3")
 	)
 	(no_connect
-		(at 222.25 227.33)
+		(at 222.25 222.25)
 		(uuid "0db8009b-9478-5635-a1ad-3fc3ea54aa44")
 	)
 	(no_connect
-		(at 222.25 214.63)
+		(at 222.25 209.55)
 		(uuid "0f813e2f-cfbc-5cf6-ba55-b03595062fad")
 	)
 	(no_connect
-		(at 222.25 191.77)
+		(at 222.25 186.69)
 		(uuid "10b36a79-e026-55f1-804c-47771d63cf70")
 	)
 	(no_connect
-		(at 222.25 229.87)
+		(at 222.25 224.79)
 		(uuid "13fe7a8e-1c34-504a-97d8-9ff85bff8104")
 	)
 	(no_connect
-		(at 222.25 194.31)
+		(at 222.25 189.23)
 		(uuid "148f42f1-5c55-5d31-aa82-a62b3ad80932")
 	)
 	(no_connect
-		(at 222.25 232.41)
+		(at 222.25 227.33)
 		(uuid "2a75f8cb-fb78-594e-9d55-6dce47fd2f7f")
 	)
 	(no_connect
-		(at 222.25 168.91)
+		(at 222.25 163.83)
 		(uuid "2c3ca887-bbb2-5396-b114-ade1d6c639de")
 	)
 	(no_connect
-		(at 222.25 212.09)
+		(at 222.25 207.01)
 		(uuid "2cc5ecd9-312c-5dd6-b1e4-a93ad6d29d10")
 	)
 	(no_connect
-		(at 222.25 153.67)
-		(uuid "302d5df0-6640-5251-b139-304b1f8e06c4")
-	)
-	(no_connect
-		(at 222.25 199.39)
+		(at 222.25 194.31)
 		(uuid "3a81f431-714d-504a-87b4-d0ede64902c1")
 	)
 	(no_connect
-		(at 222.25 179.07)
+		(at 222.25 173.99)
 		(uuid "3a87d762-b179-50ad-ab37-2e3d1118f224")
 	)
 	(no_connect
-		(at 222.25 224.79)
+		(at 222.25 219.71)
 		(uuid "3d55aaea-bcf7-573d-8366-97b02de401fd")
 	)
 	(no_connect
-		(at 222.25 219.71)
+		(at 222.25 214.63)
 		(uuid "3ddd31a4-107e-5304-9fb3-677a4a06b80c")
 	)
 	(no_connect
-		(at 222.25 204.47)
+		(at 222.25 199.39)
 		(uuid "488741f9-057e-5fcf-9fa2-a83f5f230cc3")
 	)
 	(no_connect
-		(at 222.25 158.75)
+		(at 222.25 153.67)
 		(uuid "4ac7d0e9-acbb-5abb-b54d-ef684af00e81")
 	)
 	(no_connect
-		(at 222.25 163.83)
+		(at 222.25 158.75)
 		(uuid "50c4b514-b843-5b76-ace4-12f525acc6cd")
 	)
 	(no_connect
-		(at 222.25 161.29)
+		(at 222.25 156.21)
 		(uuid "541e2116-dee2-51fd-96ec-7815f215bac5")
 	)
 	(no_connect
-		(at 222.25 184.15)
+		(at 222.25 179.07)
 		(uuid "77084477-4bd9-5e9a-96c0-dd47da46ef24")
 	)
 	(no_connect
-		(at 222.25 196.85)
+		(at 222.25 191.77)
 		(uuid "787570d8-8a65-582b-9ac2-fcb1b526c7da")
 	)
 	(no_connect
-		(at 222.25 148.59)
-		(uuid "89a205aa-08d1-5a17-92e4-96f1ca8a0f9d")
+		(at 222.25 234.95)
+		(uuid "8aa6082c-a3e4-5d32-b314-1d74f8657c5d")
 	)
 	(no_connect
-		(at 222.25 189.23)
+		(at 222.25 184.15)
 		(uuid "8bb8bc2c-d2e7-5b56-a53a-d6387a11267e")
 	)
 	(no_connect
-		(at 222.25 173.99)
+		(at 222.25 168.91)
 		(uuid "9012654c-3231-5d68-ad50-30f281738e6b")
 	)
 	(no_connect
-		(at 222.25 171.45)
+		(at 222.25 166.37)
 		(uuid "94a2f105-c2be-5570-9bc2-e735805d0e81")
 	)
 	(no_connect
-		(at 222.25 201.93)
+		(at 222.25 196.85)
 		(uuid "98c25745-fb79-5339-96bd-80332ba36c2c")
 	)
 	(no_connect
-		(at 222.25 146.05)
-		(uuid "b977565b-7724-5d71-9e1c-391f4ddbecfd")
-	)
-	(no_connect
-		(at 222.25 186.69)
+		(at 222.25 181.61)
 		(uuid "bb3e9bcc-1fec-516b-9530-7a2c22505395")
 	)
 	(no_connect
-		(at 222.25 176.53)
+		(at 222.25 171.45)
 		(uuid "cab24a26-1613-59b3-b7dd-0cfb53392dc0")
 	)
 	(no_connect
-		(at 222.25 166.37)
+		(at 222.25 237.49)
+		(uuid "cc4c1755-4749-5a6f-84b8-7a4a6da8f0bb")
+	)
+	(no_connect
+		(at 222.25 161.29)
 		(uuid "dc38c12e-006a-5a49-ae86-0cfe38792c77")
 	)
 	(no_connect
-		(at 222.25 217.17)
+		(at 222.25 212.09)
 		(uuid "e752a4c2-0ae9-5041-85c7-a79ba4d80516")
 	)
 	(no_connect
-		(at 222.25 234.95)
+		(at 222.25 229.87)
 		(uuid "edd573c0-d8e3-55eb-8710-7d169e9a2426")
 	)
 	(no_connect
-		(at 222.25 156.21)
+		(at 222.25 151.13)
 		(uuid "f07b8cc7-0e05-5ae5-a009-90672cf788c9")
 	)
 	(no_connect
-		(at 222.25 207.01)
+		(at 222.25 201.93)
 		(uuid "f0ff16b6-3488-5d57-9dfc-468c6ddbae3f")
 	)
 	(no_connect
-		(at 222.25 209.55)
+		(at 222.25 204.47)
 		(uuid "f3024ab6-cd49-5767-b882-033a98baaf2e")
 	)
 	(wire
@@ -2939,6 +2931,16 @@
 			(type default)
 		)
 		(uuid "09a99e4f-3fc5-5ff7-919e-acad8e3950ef")
+	)
+	(wire
+		(pts
+			(xy 222.25 148.59) (xy 226.06 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b86f85d-9a59-5329-9bb2-0ef9df0c5d4f")
 	)
 	(wire
 		(pts
@@ -3672,6 +3674,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 146.05) (xy 226.06 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b977565b-7724-5d71-9e1c-391f4ddbecfd")
+	)
+	(wire
+		(pts
 			(xy 176.53 161.29) (xy 172.72 161.29)
 		)
 		(stroke
@@ -4266,7 +4278,7 @@
 			)
 		)
 	)
-	(global_label "USB_DN"
+	(global_label "SWCLK"
 		(shape bidirectional)
 		(at 226.06 133.35 0)
 		(effects
@@ -4332,7 +4344,7 @@
 			)
 		)
 	)
-	(global_label "USB_DP"
+	(global_label "SWDIO"
 		(shape bidirectional)
 		(at 226.06 135.89 0)
 		(effects
@@ -4442,7 +4454,29 @@
 			)
 		)
 	)
-	(global_label "VCAP1"
+	(global_label "VCAP2"
+		(shape bidirectional)
+		(at 226.06 148.59 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "302d5df0-6640-5251-b139-304b1f8e06c4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 226.06 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "USB_DP"
 		(shape bidirectional)
 		(at 226.06 140.97 0)
 		(effects
@@ -4596,7 +4630,7 @@
 			)
 		)
 	)
-	(global_label "USB_VBUS_SENSE"
+	(global_label "USB_DN"
 		(shape bidirectional)
 		(at 226.06 138.43 0)
 		(effects
@@ -4640,7 +4674,7 @@
 			)
 		)
 	)
-	(global_label "VCAP2"
+	(global_label "USB_VBUS_SENSE"
 		(shape bidirectional)
 		(at 226.06 143.51 0)
 		(effects
@@ -5388,7 +5422,7 @@
 			)
 		)
 	)
-	(global_label "SWCLK"
+	(global_label "KEY_69"
 		(shape bidirectional)
 		(at 172.72 229.87 180)
 		(effects
@@ -5466,6 +5500,28 @@
 		(uuid "899b26d0-edc4-5c04-8da0-ab1008a829a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "VCAP1"
+		(shape bidirectional)
+		(at 226.06 146.05 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "89a205aa-08d1-5a17-92e4-96f1ca8a0f9d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 226.06 146.05 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5894,7 +5950,7 @@
 			)
 		)
 	)
-	(global_label "SWDIO"
+	(global_label "KEY_70"
 		(shape bidirectional)
 		(at 172.72 232.41 180)
 		(effects
@@ -6601,11 +6657,11 @@
 		(pin "H2"
 			(uuid "56b1b0ce-e75e-5909-856a-301b57e1e02a")
 		)
-		(pin "A11"
-			(uuid "f9718c24-f325-533f-a869-703ae0500174")
+		(pin "D8"
+			(uuid "69f0597d-c860-5acb-bed4-da558291f15c")
 		)
-		(pin "A12"
-			(uuid "370e9f52-6b0d-5172-b6d1-25dc04c573f9")
+		(pin "K9"
+			(uuid "5ce4b68d-70b6-5079-b71b-ad02f82af59f")
 		)
 		(pin "B11"
 			(uuid "5c0e1352-7b57-598a-a2b3-89f776b9f544")
@@ -6703,6 +6759,12 @@
 		(pin "F1"
 			(uuid "0fb4340e-3b9d-53a9-8d0e-0a82cdb5a2af")
 		)
+		(pin "A11"
+			(uuid "f9718c24-f325-533f-a869-703ae0500174")
+		)
+		(pin "A12"
+			(uuid "370e9f52-6b0d-5172-b6d1-25dc04c573f9")
+		)
 		(pin "C12"
 			(uuid "7ec1b1c0-1e44-54e5-a4c6-43787825db2b")
 		)
@@ -6766,9 +6828,6 @@
 		(pin "C9"
 			(uuid "8d1dd318-ceed-5e6c-a46a-0f5c0b9e72fc")
 		)
-		(pin "K9"
-			(uuid "5ce4b68d-70b6-5079-b71b-ad02f82af59f")
-		)
 		(pin "J7"
 			(uuid "9fe0de7d-83db-5c6c-a4df-3dd8a95dae71")
 		)
@@ -6810,9 +6869,6 @@
 		)
 		(pin "J6"
 			(uuid "4a0c9142-f7a6-50c7-bc53-371206c01290")
-		)
-		(pin "D8"
-			(uuid "69f0597d-c860-5acb-bed4-da558291f15c")
 		)
 		(pin "C8"
 			(uuid "0bee8653-803f-5738-89a2-a71e43a2ebd2")

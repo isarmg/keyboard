@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-09T06:02:35",
+    "date": "2026-12-09T06:08:36",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -2338,6 +2338,29 @@
             "description": "Courtyards overlap",
             "items": [
                 {
+                    "description": "Footprint LED170",
+                    "pos": {
+                        "x": 130.93,
+                        "y": 88.0
+                    },
+                    "uuid": "56de0338-02f0-4450-b393-8d6aaec3e764"
+                },
+                {
+                    "description": "Footprint SW70",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 88.0
+                    },
+                    "uuid": "fed7e786-c5ea-4294-8c83-19dc2f8aee5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
                     "description": "Footprint LED125",
                     "pos": {
                         "x": 206.93,
@@ -3442,6 +3465,29 @@
             "description": "Courtyards overlap",
             "items": [
                 {
+                    "description": "Footprint R170",
+                    "pos": {
+                        "x": 129.3,
+                        "y": 81.25
+                    },
+                    "uuid": "7fec6771-be14-46a2-8f9d-21c44fb815a3"
+                },
+                {
+                    "description": "Footprint SW70",
+                    "pos": {
+                        "x": 126.0,
+                        "y": 88.0
+                    },
+                    "uuid": "fed7e786-c5ea-4294-8c83-19dc2f8aee5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
                     "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
@@ -3611,7 +3657,7 @@
                     "uuid": "84e59856-1b90-4c72-b7a5-f0e6b86f8a41"
                 },
                 {
-                    "description": "Footprint R169",
+                    "description": "Footprint R10",
                     "pos": {
                         "x": 112.2,
                         "y": 35.2
@@ -3870,6 +3916,52 @@
                         "y": 50.0
                     },
                     "uuid": "ecaa4b08-e1e5-4cfd-a553-7ffdc4d8c0d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW69",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 88.0
+                    },
+                    "uuid": "98dc7a87-4b1a-4de0-add5-4ea3ac1b17cf"
+                },
+                {
+                    "description": "Footprint R169",
+                    "pos": {
+                        "x": 91.3,
+                        "y": 81.25
+                    },
+                    "uuid": "d59d7a55-b372-4658-b259-fbbc6e85672a"
+                }
+            ],
+            "severity": "warning",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW69",
+                    "pos": {
+                        "x": 88.0,
+                        "y": 88.0
+                    },
+                    "uuid": "98dc7a87-4b1a-4de0-add5-4ea3ac1b17cf"
+                },
+                {
+                    "description": "Footprint LED169",
+                    "pos": {
+                        "x": 92.93,
+                        "y": 88.0
+                    },
+                    "uuid": "f56192ab-f089-4a5b-9057-83867b7c2d0b"
                 }
             ],
             "severity": "warning",

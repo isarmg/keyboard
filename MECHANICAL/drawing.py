@@ -139,7 +139,7 @@ def switches_page(upper):
     fig = sheet("Atelier65  /  轴孔定位板", "上壳成品尺寸，单位 mm。后壁朝 +Y。青色轴号的卡扣沿 X，其余沿 Y。")
     top = max((f for f in upper.Faces() if abs(f.BoundingBox().zmin-design.STOCK_TOP) < 1e-5
                and f.BoundingBox().zlen < 1e-5), key=lambda f:f.Area())
-    ax = panel(fig, (.05,.50,.90,.36), (-2,273,-3,102), "上壳顶面  ·  SW1–SW68")
+    ax = panel(fig, (.05,.50,.90,.36), (-2,273,-3,102), "上壳顶面  ·  SW1–SW70")
     draw_face(ax, top)
     for ref, x, y, direction in design.key_sites():
         ax.text(x, y, ref, ha="center", va="center", size=6, color=BOARD if direction=="X" else SECONDARY)
@@ -151,7 +151,7 @@ def switches_page(upper):
     overall, margin = clip_lengths()
     note(fig, .52, .385, ["轴孔对边 14.20 ±0.02，四角 R1.00 ±0.03。", "轴卡扣处板厚 1.20 ±0.03，底面 Z=6.50。",
                            f"凯华图 KHA-PG1353S-001 同侧两凸耳外跨 {switch.plate_lug_span:.2f}，单耳宽 {switch.plate_lug_width:.2f}。",
-                           f"68 轴全深平直段 {switch.clip_land_length:.2f}，相对两凸耳每端名义余量 {margin:.2f}。",
+                           f"70 轴全深平直段 {switch.clip_land_length:.2f}，相对两凸耳每端名义余量 {margin:.2f}。",
                            f"单侧退让 {switch.clip_relief:.2f}，含两端 R{switch.shoulder_radius:.2f} 过渡总长约 {overall:.2f}。",
                            "成品表面处理后检验。首件逐轴核对卡入、回弹与拔出。"])
     return fig
@@ -252,7 +252,7 @@ def clip_detail(upper):
     overall, margin = clip_lengths()
     solid = region(upper,cx-10,cx+10,cy-10,cy+10)
     fig = sheet("Atelier65  /  轴卡扣槽与 USB 侧壁",
-                "灰色区域取自本版上壳 STEP。卡扣槽的平直段、单侧退让及肩部半径适用于全部 68 个轴位。")
+                "灰色区域取自本版上壳 STEP。卡扣槽的平直段、单侧退让及肩部半径适用于全部 70 个轴位。")
     ax = panel(fig,(.07,.50,.44,.275),(cx-8.1,cx+8.1,wall-1.5,outer+1.8),
                "SW36 卡扣槽  ·  Z=6.38",grid=True)
     section(ax,solid,"XY",6.38)
@@ -283,34 +283,28 @@ def clip_detail(upper):
     return fig
 
 
-def stabilizer_page(upper):
-    g = design.STABILIZER
-    fig = sheet("Atelier65  /  空格键平衡器窗口", "从主板侧到键帽侧依次剖切左侧窗口。右侧窗口在相同高度使用同一轮廓。")
-    x = g.centers_x[0]
-    lim = (x-5.0,x+5.0,3.1,21.0)
-    local = region(upper,x-6,x+6,2.5,22.)
-    layers = [(4.70,"下入口"),((g.guide_bottom_z+g.guide_top_z)/2,"T 形导向壁"),(7.00,"上插入口")]
-    for i,(z,label) in enumerate(layers):
-        ax = panel(fig,(.08+i*.31,.33,.22,.48),lim,f"{label}  ·  Z={z:.2f}",grid=True)
-        section(ax,local,"XY",z)
-    note(fig,.066,.21,["下入口 7.50 × 14.90。","四角 R0.50，起铣面 Z=4.20。"])
-    note(fig,.38,.21,[f"主体 {g.guide_width:.2f} × {g.guide_length:.2f}，八角 R{g.corner_radius:.2f}。",
-                       f"+Y 单级短端宽 {g.tongue_width:.2f}、伸出 {g.tongue_extension:.2f}。",
-                       f"导向壁从 Z={g.guide_bottom_z:.2f} 延伸到 {g.guide_top_z:.2f}。"])
-    note(fig,.69,.21,[f"上口 {g.top_width:.2f} × {g.top_length:.2f}。","中心 Y=12.00，四角 R0.40。"])
-    return fig
-
-
-def stabilizer_ends(upper):
-    g = design.STABILIZER
-    z = (g.guide_bottom_z+g.guide_top_z)/2
-    fig = sheet("Atelier65  /  两个导向窗口的短端",f"上壳 STEP 同高截面 Z={z:.2f} mm。两个短端都朝 +Y，灰色为金属，空白为开口。")
-    for i,x in enumerate(g.centers_x):
-        solid = region(upper,x-5.5,x+5.5,14.0,21.5)
-        ax = panel(fig,(.080+i*.48,.29,.365,.43),(x-4.5,x+4.5,15.1,20.6),f"窗口中心 X={x:.2f}",grid=True)
-        section(ax,solid,"XY",z)
-        dimension(ax,(x-g.tongue_width/2,19.9),(x+g.tongue_width/2,19.9),f"{g.tongue_width:.2f}",(x,19.94))
-    note(fig,.08,.16,[f"主体宽 {g.guide_width:.2f}、长 {g.guide_length:.2f}。短端总伸出 {g.tongue_extension:.2f}，每个转角 R{g.corner_radius:.2f}。"])
+def bottom_row_page(upper, base, pcb):
+    keys = {ref: (x, y) for ref, x, y, _ in design.key_sites()}
+    refs = (("SW69", "Space"), ("SW61", "PgUp"), ("SW70", "PgDn"))
+    centers = [keys[ref] for ref, _ in refs]
+    cy = centers[0][1]
+    left, right = centers[0][0] - 12, centers[-1][0] + 12
+    limits = (left, right, cy-10.8, cy+10.8)
+    fig = sheet("Atelier65  /  底排三个独立轴位",
+                "沿同一组轴心剖切上壳、主板与底壳。坐标与尺寸单位均为 mm。")
+    top = panel(fig, (.08,.59,.84,.23), limits, "上壳顶面开口与轴心", grid=True)
+    section(top, upper, "XY", design.STOCK_TOP-.01)
+    for (ref, label), (x, y) in zip(refs, centers):
+        top.plot(x, y, "+", color=BOARD, ms=7)
+        top.text(x, y+2.8, f"{label}  /  {ref}", ha="center", color=INK, size=8)
+    middle = panel(fig, (.08,.32,.84,.20), limits, "主板钻孔  ·  PCB 实体截面", grid=True)
+    section(middle, pcb, "XY", design.PCB_SEAT_Z+design.BOARD_THICKNESS/2, color=BOARD)
+    under = panel(fig, (.08,.105,.84,.115), (left,right,-.6,8.7),
+                  f"穿过三个轴心的横剖  ·  Y={cy:.2f}", "XZ", True)
+    for body, color in ((base,BASE),(pcb,BOARD),(upper,METAL)):
+        section(under,body,"XZ",cy,color)
+    spacing = [centers[i+1][0]-centers[i][0] for i in range(2)]
+    note(fig,.08,.038,[f"轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}，相邻轴距 {spacing[0]:.2f} / {spacing[1]:.2f}。主板与平底壳连续穿过底排。"])
     return fig
 
 
@@ -372,8 +366,7 @@ def render(output, upper, base, pcb, board):
         (switches_page, (upper,), None),
         (chassis_page, (upper, base, pcb), None),
         (controller_page, (upper, pcb, board), "controller-pocket"),
-        (stabilizer_page, (upper,), "stabilizer-window"),
-        (stabilizer_ends, (upper,), "stabilizer-slots"),
+        (bottom_row_page, (upper, base, pcb), "bottom-row"),
     )
     with PdfPages(output / "Atelier65-case-machining.pdf") as document:
         for make_figure, args, image in pages:
@@ -395,34 +388,27 @@ def keycap_drawing(cap_dir, destination):
     from MECHANICAL.inspection.keycap_outline import read_outlines
     from MECHANICAL.model import components
 
-    caps = {u: cq.importers.importStep(str(cap_path(cap_dir, u))).val() for u in (1, 3)}
+    cap = cq.importers.importStep(str(cap_path(cap_dir, 1))).val()
     artwork = read_outlines(design.FRONT_LAYOUT)
     ivory, slider, fixed = "#e8d7b2", "#68aba3", "#aebfc4"
-    fig = plt.figure(figsize=(11.8, 8), facecolor=BACKGROUND)
-    fig.text(.07, .94, "Atelier65   /   iOS G4 键帽", size=24, weight="bold", color=INK)
-    fig.text(.07, .895, "成品 STEP 顶视与轴心剖面　·　单位 mm", size=11, color=SECONDARY)
-    ax = panel(fig, (.07,.54,.86,.30), (-12,77,-11,12), "顶视　／　虚线为原稿 G4 轮廓")
-    for units, x in ((1, 0), (3, 45)):
-        body = caps[units].translate((x,0,0))
-        top = max(body.Faces(), key=lambda f: f.Center().z)
-        draw_face(ax, top, color=ivory, width=1.0)
-        xy = artwork[units].points
-        ax.plot(x + xy[:,0], xy[:,1], color=ACCENT, dashes=(4, 3), linewidth=.8)
-        bounds = body.BoundingBox()
-        ax.text(x, 0, f"{units}u   {bounds.xlen:.2f} × {bounds.ylen:.2f}",
-                ha="center", va="center", size=10, color=INK)
-
-    ax = panel(fig, (.07,.265,.86,.215), (-12,46,-2.7,8.7), "1u 轴心横剖　／　装在 PG1353 上")
-    for x, travel, label in ((0,0,"释放"), (29,TRAVEL,"全按下")):
-        for body, dz, color in ((components.switch_housing(),0,fixed), (components.stem(),-travel,slider),
-                                (caps[1],components.KEYCAP_SKIRT_Z-travel,ivory)):
-            section(ax, body.translate((x,0,dz)), "XZ", 0, color=color)
-        ax.text(x + 10, 3.0, label, fontsize=9, color=SECONDARY)
-    skirt_length = caps[3].BoundingBox().zmax  # Standalone parts use the skirt lip as Z0.
-    ax = panel(fig, (.07,.085,.86,.12), (-30,30,-.9,skirt_length+1),
-               f"3u 长向中心剖面　／　垂直裙边 {skirt_length:.2f} mm")
-    section(ax, caps[3], "XZ", 0, color=ivory, width=.85)
-    fig.text(.07,.047, "米色　键帽　　 青色　活动轴心　　 灰色　固定轴壳", size=10, color=SECONDARY)
+    fig = sheet("Atelier65  /  1u iOS G4 键帽",
+                "70 个轴位共用的成品 STEP。米色为键帽，青色为活动轴心，灰色为固定轴壳。单位 mm。")
+    ax = panel(fig, (.07,.46,.36,.37), (-10.2,10.2,-10.2,10.2), "冠顶外形  ·  虚线为原稿轮廓")
+    top = max(cap.Faces(), key=lambda f: f.Center().z)
+    draw_face(ax, top, color=ivory, width=1.0)
+    xy = artwork[1].points
+    ax.plot(xy[:,0], xy[:,1], color=ACCENT, dashes=(4,3), linewidth=.8)
+    bounds = cap.BoundingBox()
+    ax.text(0,0,f"{bounds.xlen:.2f} × {bounds.ylen:.2f}",ha="center",va="center",color=INK)
+    ax = panel(fig, (.54,.46,.39,.37), (-10.2,10.2,-1.5,4.8),
+               "独立键帽中心剖面  ·  裙边为 Z0", "XZ", True)
+    section(ax, cap, "XZ", 0, color=ivory)
+    for i,(travel,label) in enumerate(((0,"释放"),(TRAVEL,"全按下"))):
+        ax = panel(fig,(.075+.47*i,.12,.38,.23),(-10.4,10.4,-2.8,9),
+                   f"凯华 PG1353 轴心横剖  ·  {label}  {travel:.2f}", "XZ", True)
+        for body,dz,color in ((components.switch_housing(),0,fixed),(components.stem(),-travel,slider),
+                              (cap,components.KEYCAP_SKIRT_Z-travel,ivory)):
+            section(ax,body.translate((0,0,dz)),"XZ",0,color=color)
     fig.savefig(destination, dpi=170, facecolor=BACKGROUND)
     plt.close(fig)
 
@@ -433,7 +419,7 @@ def main():
     parser.add_argument("--base", type=Path, default=HERE / "STP/ATELIER65_BASE.stp")
     parser.add_argument("--board", type=Path, default=HERE.parent / "PCB/Atelier65-F446-1k.kicad_pcb")
     parser.add_argument("--bare-board", type=Path, default=HERE / "review/Atelier65-Bare-PCB.step")
-    parser.add_argument("--keycap-dir", type=Path, help="Include the inspection view of both finished keycap STEP files.")
+    parser.add_argument("--keycap-dir", type=Path, help="Include the inspection view of the finished 1u keycap STEP file.")
     parser.add_argument("--output", type=Path, default=HERE / "review")
     parser.add_argument("--font", type=Path)
     args = parser.parse_args()

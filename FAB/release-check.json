@@ -1,10 +1,10 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-    "Atelier65-PCB-fabrication.zip": "a314a58f7a8bbeab89d9d1c1f98d284706ae70ed517abd4e533ab8b46b997028",
-    "Atelier65-PCB-assembly.zip": "fae2646f24cc137e4e0b04cf69d8474d930bb13865507dfec60dc3aeee3cc770",
-    "Atelier65-F446-1k-Backlight.bin": "72fdc8031a439188d7eb9e660a6520944fb8b8a0db36cfc7c1140fa470664d59",
-    "purchasing.csv": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a"
+    "Atelier65-F446-1k.kicad_pcb": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+    "Atelier65-PCB-fabrication.zip": "b70cffd3fd2496a144f90de1c2375bec0a8bb580d1f34f4fd22aef7ecea28ac6",
+    "Atelier65-PCB-assembly.zip": "045e233b43fd2b7dc342497bd6daacda611b24582fd32af079a16379141e6744",
+    "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
+    "purchasing.csv": "83a788e2a0df433bcda98a19283a6370f24bf3cc79c6b28f28b887465834b752"
   },
   "kicad": "10.0.8",
   "checks": {
@@ -81,27 +81,29 @@
         "SW65",
         "SW66",
         "SW67",
-        "SW68"
+        "SW68",
+        "SW69",
+        "SW70"
       ],
-      "switch_count": 68,
-      "schematic_no_connects": 39
+      "switch_count": 70,
+      "schematic_no_connects": 37
     },
     "gerber_and_outline": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 7486,
-        "Copper,L2,Inr": 36571,
-        "Copper,L3,Inr": 56568,
-        "Copper,L4,Bot": 51472,
+        "Copper,L1,Top": 7589,
+        "Copper,L2,Inr": 37279,
+        "Copper,L3,Inr": 57379,
+        "Copper,L4,Bot": 51969,
         "Legend,Bot": 13,
-        "Legend,Top": 2019,
-        "Paste,Top": 1072,
-        "Profile,NP": 874,
-        "Soldermask,Bot": 540,
-        "Soldermask,Top": 1656
+        "Legend,Top": 2043,
+        "Paste,Top": 1090,
+        "Profile,NP": 810,
+        "Soldermask,Bot": 554,
+        "Soldermask,Top": 1688
       },
       "edge_cuts": {
         "closed_loops": 1,
-        "lines": 424,
+        "lines": 392,
         "arcs": 2,
         "centerline_bounds_mm": [
           5.2,
@@ -121,12 +123,12 @@
     },
     "excellon": {
       "hits_by_file_function": {
-        "NonPlated,1,4,NPTH": 77,
-        "Plated,1,4,PTH": 608,
+        "NonPlated,1,4,NPTH": 79,
+        "Plated,1,4,PTH": 624,
         "Plated,1,2,Blind": 11,
         "Plated,3,4,Blind": 10
       },
-      "total": 706,
+      "total": 724,
       "coordinate_resolution_mm": 0.001,
       "routing_via_tools": [
         {
@@ -144,7 +146,7 @@
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.2,
-          "hits": 278,
+          "hits": 290,
           "smallest_nominal_ring_mm": 0.1
         },
         {
@@ -162,29 +164,29 @@
       ]
     },
     "ipc_d356": {
-      "records": 1247,
+      "records": 1273,
       "records_by_type": {
         "027": 21,
         "307": 21,
-        "317": 608,
-        "327": 520,
-        "367": 77
+        "317": 624,
+        "327": 528,
+        "367": 79
       },
-      "named_nets": 159,
-      "declared_no_connects": 39,
+      "named_nets": 163,
+      "declared_no_connects": 37,
       "coordinate_resolution_mm": 0.00254
     },
     "cam_connectivity": {
       "copper_components_after_drilling_by_layer": {
-        "4": 359,
-        "1": 647,
-        "2": 360,
-        "3": 364
+        "4": 371,
+        "1": 661,
+        "2": 373,
+        "3": 373
       },
-      "plated_barrels": 629,
-      "ipc_sites_mapped": 1149,
-      "named_nets": 159,
-      "isolated_no_connect_terminals": 39,
+      "plated_barrels": 645,
+      "ipc_sites_mapped": 1173,
+      "named_nets": 163,
+      "isolated_no_connect_terminals": 37,
       "isolated_terminal_ids": [
         "U1.B2",
         "U1.C10",
@@ -195,7 +197,6 @@
         "U1.D4",
         "U1.D6",
         "U1.D7",
-        "U1.D8",
         "U1.D9",
         "U1.E10",
         "U1.E4",
@@ -220,7 +221,6 @@
         "U1.K6",
         "U1.K7",
         "U1.K8",
-        "U1.K9",
         "U1.L11",
         "U1.L2",
         "U3.4",
@@ -229,8 +229,8 @@
       "open_nets": {},
       "shorted_nets": [],
       "exposed_terminal_centers_by_layer": {
-        "1": 661,
-        "4": 145
+        "1": 673,
+        "4": 149
       },
       "arc_chord_error_mm": 0.0005,
       "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings."
@@ -249,8 +249,8 @@
       "limiting_exposed_seat": "H3"
     },
     "stencil": {
-      "front_apertures": 507,
-      "front_components": 176,
+      "front_apertures": 515,
+      "front_components": 180,
       "bottom_apertures": 0,
       "foil_nominal_mm": 0.1,
       "foil_tolerance_mm": 0.005,
@@ -261,17 +261,17 @@
         "U4.1",
         "U4.2"
       ],
-      "apertures_within_exposed_top_copper": 507,
+      "apertures_within_exposed_top_copper": 515,
       "curve_chord_error_mm": 0.0005
     },
     "assembly": {
-      "fitted_designators": 245,
+      "fitted_designators": 251,
       "process_counts": {
-        "SMT": 176,
+        "SMT": 180,
         "Post-reflow edge solder": 1,
-        "Through-hole": 68
+        "Through-hole": 70
       },
-      "front_placements": 176,
+      "front_placements": 180,
       "excluded_from_population": [
         "H1",
         "H2",
@@ -292,7 +292,7 @@
         "TP8",
         "TP9"
       ],
-      "designators_with_purchasing_datasheet_link": 176,
+      "designators_with_purchasing_datasheet_link": 180,
       "purchasing_groups_without_fixed_mpn_or_manufacturer": [],
       "designators_without_fixed_mpn_or_manufacturer": 0,
       "probe_points": {
@@ -337,9 +337,9 @@
     },
     "order_instructions": {
       "text_templates_match": true,
-      "direct_solder_switches": 68,
-      "open_switch_plated_lead_holes": 136,
-      "unplated_switch_locating_holes": 68,
+      "direct_solder_switches": 70,
+      "open_switch_plated_lead_holes": 140,
+      "unplated_switch_locating_holes": 70,
       "receptacle": "HK-TYCF-J7C-0165B",
       "contact_lands_top_bottom": [
         7,

@@ -23,9 +23,7 @@ def span_at(shape, axis, fixed, z, opening):
     return right - left
 
 
-def socket_fit(cap, slider, center_x=0.):
-    secondary = center_x != 0.
-    cap = cap.translate((-center_x, 0, 0))
+def socket_fit(cap, slider):
     socket = cap.intersect(cq.Solid.makeBox(5.6, 5.6, 5.0, (-2.8, -2.8, 3.3)))
     axis_metal = intervals(socket, (0, 0, 3.3), (0, 0, 8.3), 'z')
     seat = axis_metal[0][0]
@@ -38,18 +36,13 @@ def socket_fit(cap, slider, center_x=0.):
     arm_gaps = [span_at(socket, a, 1.35, gauge_z, True) for a in ('x', 'y')]
     outside = intervals(socket, (-3.4, 0, gauge_z), (3.4, 0, gauge_z), 'x')
     outer_dia = outside[-1][1] - outside[0][0]
-    cup = {'center_x_mm': round(center_x, 6), 'mouth_above_switch_shoulder_mm': round(nose, 6),
+    cup = {'center_x_mm': 0., 'mouth_above_switch_shoulder_mm': round(nose, 6),
            'blind_stop_above_switch_shoulder_mm': round(seat, 6),
            'mouth_gauge_above_lip_mm': .001, 'mouth_cross_span_xy_mm': [round(v, 6) for v in entry],
            'body_gauge_z_mm': round(gauge_z, 6), 'cross_span_xy_mm': [round(v, 6) for v in widths],
            'unribbed_arm_width_xy_mm': [round(v, 6) for v in arm_gaps], 'outer_diameter_mm': round(outer_dia, 6)}
     require(all(near(v, 4.10) for v in widths) and all(near(v, 1.36) for v in arm_gaps)
             and all(4.29 < v < 4.31 for v in entry) and near(outer_dia, 5.30), 'Drive socket envelope or lead-in')
-    if secondary:
-        require(near(seat, 6.56) and near(span_at(socket, 'y', 1.35, 4.98, True), 1.36),
-                'Satellite socket stop or unintended retention rib')
-        return cup
-
     # Isolate the central post from the surrounding circular guard with axial gauges.
     slider_top = intervals(slider, (0, 0, 3.3), (0, 0, 8.3), 'z')[0][1]
     slider_span = [span_at(slider, a, 0., gauge_z, False) for a in ('x', 'y')]

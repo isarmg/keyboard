@@ -51,7 +51,11 @@ for f in board.GetFootprints():
         pads.append(dict(num=p.GetNumber(),net=p.GetNetname(),at=xy(p.GetPosition()),drill=drill,
                          plated=p.GetAttribute()==k.PAD_ATTRIB_PTH,cu=copper,mask=mask,
                          size=xy(p.GetSize()),uuid=p.m_Uuid.AsString(),layers=[i for i,l in enumerate(layers) if p.IsOnLayer(l)]))
-    parts[ref]=dict(at=pos,angle=f.GetOrientationDegrees(),side=board.GetLayerName(f.GetLayer()),fp=fp,body=dims,pads=pads)
+    if ref in parts:
+        raise ValueError(f"Duplicate footprint reference {ref}")
+    parts[ref]=dict(at=pos,angle=f.GetOrientationDegrees(),side=board.GetLayerName(f.GetLayer()),
+                    fp=fp, fpid=f.GetFPID().GetUniStringLibId(), value=f.GetValue(),
+                    uuid=f.m_Uuid.AsString(), body=dims, pads=pads)
 tracks=[]
 for t in board.GetTracks():
     via=isinstance(t,k.PCB_VIA)

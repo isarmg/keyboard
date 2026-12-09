@@ -1,5 +1,6 @@
 """Regression cases for physical PCBA defects with valid placement and IPC positions."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import re
 import unittest
 from zipfile import ZipFile
@@ -7,6 +8,7 @@ from zipfile import ZipFile
 import pcbnew as pcb
 from check_release import csv_rows, member, mounting_seats
 from stencil import inspect_stencil
+from design_population import switch_population
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +27,14 @@ class ProcessTests(unittest.TestCase):
 
     def stencil(self, paste):
         return inspect_stencil(self.board, paste, self.copper, self.mask, self.refs, self.notes)
+
+    def test_missing_declared_switch(self):
+        rows = (ROOT / "PCB/key-pin-map.csv").read_text().splitlines()
+        with TemporaryDirectory() as work:
+            altered = Path(work) / "keys.csv"
+            altered.write_text("\n".join(rows[:-1]) + "\n")
+            with self.assertRaisesRegex(ValueError, "Switch population differs from declared key map"):
+                switch_population(self.board, altered)
 
     def test_undersize_bga_aperture(self):
         # Keep every ball, XY, ref and flash. Reduce the D-code's circle without

@@ -10,7 +10,7 @@ from shapely.geometry import LineString, MultiLineString
 from svgpathtools import Arc, CubicBezier, Line, parse_path
 from svgpathtools.parser import parse_transform
 
-from hardware_design import PIN_MAP
+from hardware_design import KEY_COUNT, PIN_MAP
 from .geometry import require, section_at
 
 CHORD_ERROR = .00001
@@ -55,7 +55,7 @@ def read_outlines(source):
     require(group is not None and not group.get('transform'), 'Missing or transformed SVG keycap outlines')
     with PIN_MAP.open(encoding='utf-8-sig', newline='') as keys:
         sites = {k['base']: (float(k['native_x_mm']), float(k['native_y_mm'])) for k in csv.DictReader(keys)}
-    references = {}
+    ref = None
     for path in group:
         label = path.attrib['data-label']
         require(path.tag.rsplit('}', 1)[-1] == 'path', f'{label} SVG outline')
@@ -70,25 +70,23 @@ def read_outlines(source):
         sx, sy = (svg_lo + svg_hi) / 2
         points = (points - [x - 1.50, y - 1.50]) * [1., -1.]
         lo, hi = points.min(axis=0), points.max(axis=0)
-        units = 3 if label == 'Space' else 1
         require(np.max(np.abs(lo + hi)) < 2 * OUTLINE_TOLERANCE
-                and np.allclose(hi - lo, [55 if units == 3 else 17, 17], atol=OUTLINE_TOLERANCE, rtol=0),
+                and np.allclose(hi - lo, [17, 17], atol=OUTLINE_TOLERANCE, rtol=0),
                 f'{label} SVG centre or physical size')
-        if units not in references:
-            references[units] = Reference(points, [])
-        ref = references[units]
+        if ref is None:
+            ref = Reference(points, [])
         # Congruence of all samples is a stronger check than equality of the two bounds.
         if ref.points.shape == points.shape:
             delta = np.linalg.norm(ref.points - points, axis=1).max().item()
         else:
             delta = float(hausdorff_distance(LineString(ref.points), LineString(points)))
-        require(delta <= OUTLINE_TOLERANCE, f'{label} differs from its per-size SVG reference by {delta} mm')
+        require(delta <= OUTLINE_TOLERANCE, f'{label} differs from the 1u SVG reference by {delta} mm')
         ref.largest_path_difference = max(ref.largest_path_difference, delta)
         ref.labels.append(label)
         ref.sites_by_label[label] = (float(sx + 1.5), float(98.5 - sy), *map(float, svg_hi - svg_lo))
-    require(not sites and len(references[1].labels) == 67 and references[3].labels == ['Space'],
-            'The source must match all 67 1u keys and the 3u space bar')
-    return references
+    require(not sites and ref is not None and len(ref.labels) == KEY_COUNT,
+            'The source must match all 70 1u keys')
+    return {1: ref}
 
 
 def measure_wire(wire, reference, scale=(1., 1.)):
@@ -210,7 +208,7 @@ def skirt_thickness(solid, surface):
                             'min_skirt_thickness_mm': round(ring.outerWire().distance(inner), 6)})
     require(samples and min(row['min_skirt_thickness_mm'] for row in samples) > 0,
             'Open or broken cap skirt')
-    # The axial gauge is inside the hollow, clear of the central and satellite bosses.
+    # The axial gauge is inside the hollow, clear of the central boss.
     import cadquery as cq
     gauge = cq.Edge.makeLine((0., 4., bottom + .0001), (0., 4., top + .0001))
     roof, = solid.intersect(gauge).Edges()

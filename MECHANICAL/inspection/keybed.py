@@ -1,12 +1,12 @@
-"""Switch apertures, clip bearing surfaces, space-bar guides and the optical bore."""
+"""Switch apertures, clip bearing surfaces, bottom-row continuity and the optical bore."""
 import math
 from collections import defaultdict
 
 import cadquery as cq
 
-from hardware_design import (CLIP_SEAT_Z, CONTROLLER, INDICATOR, PCB_POCKET_Z, STABILIZER,
+from hardware_design import (BASE_TOP, BOARD_THICKNESS, CLIP_SEAT_Z, CONTROLLER, INDICATOR, KEY_COUNT, PCB_POCKET_Z, PCB_SEAT_Z,
                              STOCK_TOP, SWITCH, key_sites, pcb_to_case)
-from .geometry import contains, near, openings_by_center, require, rounded_rectangle, section_at, vertical_cylinder, volume
+from .geometry import contains, near, openings_by_center, require, rounded_rectangle, section_at, volume
 
 SHOULDER_SECTION_Z = 6.38
 
@@ -118,9 +118,9 @@ def switch_apertures(upper, upper_faces, board_rings, pin_map):
         apertures.append({'switch': ref, 'center_xy_mm': [x, y], 'flat_to_flat_mm': size[0],
                           'four_corner_radii_mm': radii, 'clip_axis': axis, 'clip_lands': lands})
         pairs.extend(shoulder_rows)
-    require(len(apertures) == 68 and len(pairs) == 272, 'Switch and clip shoulder counts')
+    require(len(apertures) == KEY_COUNT and len(pairs) == 4 * KEY_COUNT, 'Switch and clip shoulder counts')
     extra = sorted((round(w.BoundingBox().xlen, 2), round(w.BoundingBox().ylen, 2)) for w in top.values())
-    expected_top = [(INDICATOR.bore_diameter,) * 2] + [(STABILIZER.top_width, STABILIZER.top_length)] * len(STABILIZER.centers_x)
+    expected_top = [(INDICATOR.bore_diameter,) * 2]
     require(extra == sorted(expected_top),
             f'Unexpected openings in the upper plate: {extra}')
     controller = {a['switch']: shoulders[tuple(a['center_xy_mm'])] for a in apertures if a['switch'] in CONTROLLER.switches}
@@ -189,98 +189,50 @@ def controller_pocket(upper, apertures, switch_profiles):
                       'extra_void_area_mm2': round(extra, 6), 'missing_void_area_mm2': round(missing, 6)}
 
 
-def keyed_stabilizer_profile(wire, x):
-    """Measure the T opening from its eight flats and single-arc corner transitions."""
-    guide = STABILIZER
-    y = guide.center_y
-    body_edge, tongue_edge = guide.guide_width / 2, guide.tongue_width / 2
-    body_end = guide.guide_length / 2
-    vertical, horizontal, radii = [], [], []
-    for edge in wire.Edges():
-        if edge.geomType() == 'CIRCLE':
-            radius = edge.radius()
-            require(near(radius, guide.corner_radius) and near(edge.Length(), math.pi * radius / 2),
-                    f'Stabilizer at {x} has an unexpected transition')
-            radii.append(round(radius, 5))
-        else:
-            require(edge.geomType() == 'LINE', 'Stabilizer guide must use circular arcs and straight lands')
-            b = edge.BoundingBox()
-            if near(b.xlen, 0):
-                vertical.append(round(b.xmin - x, 5))
-            elif near(b.ylen, 0):
-                horizontal.append(round(b.ymin - y, 5))
-            else:
-                raise ValueError(f'Stabilizer at {x} has a nonaxial land')
-    require(len(radii) == 8 and sorted(vertical) == [-body_edge, -tongue_edge, tongue_edge, body_edge]
-            and sorted(horizontal) == [-body_end, body_end, body_end, round(body_end + guide.tongue_extension, 5)],
-            f'Stabilizer at {x} has an incorrect T profile')
-    return {'body_width_mm': round(max(vertical) - min(vertical), 5),
-            'body_length_mm': round(sorted(horizontal)[1] - min(horizontal), 5),
-            'tongue_width_mm': round(sorted(vertical)[2] - sorted(vertical)[1], 5),
-            'tongue_extension_mm': round(max(horizontal) - sorted(horizontal)[1], 5),
-            'corner_radii_mm': radii}
+def bottom_row_interfaces(upper, base, installed_board, apertures):
+    """Compare the complete local plate thickness and front-row stock on released solids."""
+    rows = {row['switch']: row for row in apertures}
+    ref = rows['SW60']
+    reference_xy = ref['center_xy_mm']
+    require(ref['clip_axis'] == 'Y', 'The neighbouring Alt switch must have Y-axis clips')
+    # Use the ordinary Alt aperture on the same row as the machining reference.
+    # Cover the full 19 mm pitch, including both webs between these keys.
+    # The depth encloses both clip pockets and the complete front-side rim.
+    width, depth = 19., 16.4
+    def plate_patch(x, y):
+        box = cq.Solid.makeBox(width, depth, STOCK_TOP - BASE_TOP,
+                               (x - width / 2, y - depth / 2, BASE_TOP))
+        return upper.intersect(box).translate((-x, -y, 0))
 
+    template = plate_patch(*reference_xy)
+    patches = []
+    for ref, x in (('SW69', 88.), ('SW61', 107.), ('SW70', 126.)):
+        y = 12.
+        require(rows[ref]['clip_axis'] == 'Y' and rows[ref]['center_xy_mm'] == [x, y],
+                f'{ref} bottom-row switch registration')
+        actual = plate_patch(x, y)
+        difference = volume(actual.cut(template)) + volume(template.cut(actual))
+        require(difference < .00001, f'{ref} differs from the adjacent 1u aperture by {difference} mm³')
+        patches.append({'switch': ref, 'case_center_xy_mm': [x, y],
+                        'symmetric_volume_difference_from_SW60_mm3': round(difference, 7)})
 
-def stabilizer_guides(upper):
-    results = []
-    spec = STABILIZER
-    sections = (
-        ((PCB_POCKET_Z + spec.guide_bottom_z) / 2, spec.center_y + spec.lower_center_y_offset,
-         spec.lower_width, spec.lower_length, spec.lower_radius),
-        ((spec.guide_top_z + STOCK_TOP) / 2, spec.center_y, spec.top_width, spec.top_length, spec.top_radius),
-    )
-    for x in spec.centers_x:
-        # Isolate the mounting web so the guide and any secondary cavities are both measured.
-        window = cq.Solid.makeBox(8.60, 16.30, STOCK_TOP - PCB_POCKET_Z, (x - 4.30, 3.80, PCB_POCKET_Z))
-        web = upper.intersect(window)
-        radii = set()
-        for face in web.Faces():
-            cylinder = vertical_cylinder(face)
-            if cylinder is not None:
-                radii.add(round(cylinder.Radius(), 5))
-        expected_radii = {spec.lower_radius, spec.top_radius, spec.corner_radius}
-        require(radii == expected_radii, f'Stabilizer at {x} has radii {radii}')
-        outer_profiles = []
-        for height, y, width, length, radius in sections:
-            profiles = openings_by_center(section_at(web, height).Faces())
-            require(set(profiles) == {(x, y)}, f'Stabilizer opening(s) at Z={height}: {list(profiles)}')
-            size, arcs = rounded_rectangle(profiles[x, y], width, length, radius, f'Stabilizer at {x}, Z={height}')
-            outer_profiles.append({'section_z_mm': round(height, 5), 'center_xy_mm': [x, y],
-                                   'width_length_mm': size, 'corner_radii_mm': arcs})
+    # Between the two screw rows the bottom must retain its full planar stock.
+    base_region = cq.Solid.makeBox(55., 15., BASE_TOP, (79.5, 4.5, 0.))
+    missing = volume(base_region.cut(base))
+    require(missing < .00001, f'Bottom-row base plate is missing {missing} mm³')
 
-        # The middle layer must be an extrusion of one clip opening through the complete bearing height.
-        bottom, top = spec.guide_bottom_z, spec.guide_top_z
-        guide_z = (bottom + top) / 2
-        guide, = openings_by_center(section_at(web, guide_z).Faces()).values()
-        keyed_profile = keyed_stabilizer_profile(guide, x)
-        bearing = cq.Solid.makeBox(8.60, 16.30, top - bottom, (x - 4.30, 3.80, bottom))
-        opening = cq.Solid.extrudeLinear(guide.translate((0, 0, bottom - guide_z)), [], (0, 0, top - bottom))
-        expected = bearing.cut(opening)
-        actual = web.intersect(bearing)
-        require(near(volume(expected.cut(actual)), 0) and near(volume(actual.cut(expected)), 0),
-                f'Stabilizer at {x} has a discontinuous guide wall')
-        # Measure the two actual change-of-section planes in the intact metal.
-        # This strip is inside both outer openings and outside the central guide.
-        probe_x = x + (spec.top_width + spec.guide_width) / 4
-        gauge = cq.Edge.makeLine((probe_x, spec.center_y, PCB_POCKET_Z), (probe_x, spec.center_y, STOCK_TOP))
-        land, = web.intersect(gauge).Edges()
-        extent = land.BoundingBox()
-        require(near(extent.zmin, bottom) and near(extent.zmax, top), f'Stabilizer {x} guide height')
-        results.append({'center_x_mm': x, 'vertical_corner_radii_mm': sorted(radii),
-                        'continuous_guide_z_mm': [round(extent.zmin, 5), round(extent.zmax, 5)],
-                        'template_section_z_mm': guide_z, 'keyed_profile': keyed_profile,
-                        'lower_and_upper_openings': outer_profiles})
-    return results
-
-
-def stabilizer_comparison(previous, upper):
-    results = []
-    for x in STABILIZER.centers_x:
-        window = cq.Solid.makeBox(9.60, 16.60, STOCK_TOP - PCB_POCKET_Z + .001, (x - 4.80, 3.70, PCB_POCKET_Z))
-        old, new = previous.intersect(window), upper.intersect(window)
-        results.append({'center_x_mm': x, 'metal_added_mm3': round(volume(new.cut(old)), 7),
-                        'metal_removed_mm3': round(volume(old.cut(new)), 7)})
-    return results
+    # Read the external perimeter from a mid-core slice. Interior component,
+    # via and mounting drills are intentionally excluded from an edge inspection.
+    mid = PCB_SEAT_Z + BOARD_THICKNESS / 2
+    face, = section_at(installed_board, mid).Faces()
+    outer_stock = cq.Solid.extrudeLinear(face.outerWire(), [], (0, 0, 1.))
+    edge_region = cq.Solid.makeBox(49., 14., 1., (82.5, 5.8, mid))
+    edge_void = volume(edge_region.cut(outer_stock))
+    require(edge_void < .00001, f'Bottom-row PCB outer edge intrudes into the switch span by {edge_void} mm³')
+    return {'switch_comparison': patches, 'reference_switch': 'SW60', 'comparison_xy_mm': [width, depth],
+            'plate_test_z_mm': [BASE_TOP, STOCK_TOP], 'base_floor_test_xy_mm': [79.5, 4.5, 134.5, 19.5],
+            'base_full_thickness_mm': BASE_TOP, 'missing_base_volume_mm3': round(missing, 7),
+            'pcb_perimeter_test_xy_mm': [82.5, 5.8, 131.5, 19.8], 'missing_board_outline_area_mm2': round(edge_void, 7)}
 
 
 def indicator_pocket(faces, upper):

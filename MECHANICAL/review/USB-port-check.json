@@ -75,11 +75,11 @@
     }
   },
   "units": "mm",
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "source_assembly_sha256": "779eb39543eb011c537b152cf8ca811c0a8a87f60f88cf942201034a34098ed9",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "source_assembly_sha256": "4a8a79173a6f7ac1f78adaabf114085c317725433cb9f3229ba30214d98dc2aa",
   "housing_sha256": {
-    "ATELIER65_UPPER.stp": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
-    "ATELIER65_BASE.stp": "bb7ee630b93c3f8aaa537e9309990525f30ce1d83555e54c09ecc78f4a6471de"
+    "ATELIER65_UPPER.stp": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
+    "ATELIER65_BASE.stp": "3fbbf7a62daf97c54d01aada18b859ebb32ab75b70e6f2875f4e98925259ff1f"
   },
   "socket_mpn": "HK-TYCF-J7C-0165B",
   "gauge_source": "Hongkang drawing A0-06-002-A/0; drawing envelope plus modeled shell corner radii.",
@@ -201,7 +201,7 @@
       0.035
     ],
     "independent_finished_board_thickness_plus_minus_mm": 0.05,
-    "smt_placements": 176,
+    "smt_placements": 180,
     "shell_continuous_clearance": {
       "nominal": {
         "status": "pass",

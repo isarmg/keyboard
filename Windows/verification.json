@@ -1,0 +1,35 @@
+{
+  "artifact": "Atelier65-Configurator.exe",
+  "exe_sha256": "1ee1af9a6f012f981f5c9b40525d70aef1302d24f6cd029b881e735a24c27706",
+  "size_bytes": 6130176,
+  "source_sha256": {
+    "browser_windows.go": "aa3a22e05c041a127fc30dbe23251a7d975a920e76137a0e9b7f2ae2ed0463da",
+    "go.mod": "338afcf64b0ef520567d90ff56d216f45cce9208f9e11eb9b2c98fcd76c356c9",
+    "main_windows.go": "479324edd02995f9ba1161d9b95685c59fdfa6645dbe7cd1ad4708b0935c5867",
+    "server.go": "15f60a25514f6560efe444ee548a66e0657c414aed4c3316c26ae5cbb0edd04e",
+    "server_test.go": "1424ce48f762f09dc3dfd190a54841631e268753c22215919f26575718d03d8a",
+    "verify_launcher.py": "b0d8a113cc1cdf4f0d2f5d36ee086385f96d314ff5922fe27dc960ef9f0a8b7f",
+    "web/app.js": "0cf7c4599d56d6dd2fcbe2b8336965e41e66a76cce97a0af55f8fa1af3222752",
+    "web/index.html": "d8c860131c11e46af03f054ab9e664bfb5da7f73545c35d02b7b4ec53b013f99",
+    "web/keycodes.mjs": "981e00bb457a482637de3e44f247c0eed9e2e86c9d4c31e977ce14916e9a1570",
+    "web/layers.mjs": "01ecced58c3354f5de95381ca5108081e1913d2e5ae85dbf90c6adf2c1253b33",
+    "web/layout.json": "e9b6ab0f07a5dc7f5f0ccd2fc18655cd6645652f2757f271a6a49bb9471fc732",
+    "web/protocol.mjs": "a27e8d2d2cf2d949239332747654767f2394f8cc789046a24edc426155fabb5e",
+    "web/style.css": "7748c7675b2d1da9b88a75497071968de20290f9003f2126a4575ed4b8145c15"
+  },
+  "target": "windows/amd64",
+  "pe_subsystem": "Windows GUI",
+  "pe_format": "PE32+",
+  "go": "go version go1.27.5 linux/amd64",
+  "go_flags": [
+    "-trimpath",
+    "-buildvcs=false",
+    "-ldflags=-s -w -H=windowsgui -buildid="
+  ],
+  "external_go_modules": [],
+  "host": "Linux",
+  "host_http_tests_passed": true,
+  "windows_go_vet_passed": true,
+  "two_output_paths_byte_identical": true,
+  "physical_windows_browser_and_device_tested": false
+}

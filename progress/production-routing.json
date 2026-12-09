@@ -1,18 +1,9 @@
 {
-  "baseline_pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "final_board_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "baseline_pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "final_board_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
   "board": {
     "before": {
-      "planar_centerline_mm": 9018.68167,
-      "native_segments": 3634,
-      "through_vias": 475,
-      "microvias": 21,
-      "blind_or_buried_vias": 0,
-      "coincident_centerline_mm": 9.83797,
-      "unique_centerline_mm": 9008.84371
-    },
-    "after": {
       "planar_centerline_mm": 8929.04244,
       "native_segments": 3582,
       "through_vias": 465,
@@ -21,120 +12,38 @@
       "coincident_centerline_mm": 0,
       "unique_centerline_mm": 8929.04244
     },
-    "planar_centerline_change_mm": -89.63923,
-    "unique_centerline_change_mm": -79.80127
+    "after": {
+      "planar_centerline_mm": 9178.07785,
+      "native_segments": 3641,
+      "through_vias": 477,
+      "microvias": 21,
+      "blind_or_buried_vias": 0,
+      "coincident_centerline_mm": 0,
+      "unique_centerline_mm": 9178.07785
+    },
+    "planar_centerline_change_mm": 249.03541,
+    "unique_centerline_change_mm": 249.03541
   },
   "by_changed_net": {
-    "KEY_01": {
-      "before_mm": 123.81349,
-      "after_mm": 122.9592,
-      "length_change_mm": -0.85428,
+    "GND": {
+      "before_mm": 177.65839,
+      "after_mm": 179.05839,
+      "length_change_mm": 1.4,
       "segments": [
-        44,
-        36
+        356,
+        358
       ],
       "through_vias": [
-        3,
-        3
+        131,
+        133
       ]
     },
-    "KEY_02": {
-      "before_mm": 115.14351,
-      "after_mm": 113.82929,
-      "length_change_mm": -1.31421,
-      "segments": [
-        39,
-        35
-      ],
-      "through_vias": [
-        4,
-        4
-      ]
-    },
-    "KEY_04": {
-      "before_mm": 124.66703,
-      "after_mm": 76.40757,
-      "length_change_mm": -48.25946,
-      "segments": [
-        31,
-        27
-      ],
-      "through_vias": [
-        5,
-        4
-      ]
-    },
-    "KEY_05": {
-      "before_mm": 106.42315,
-      "after_mm": 105.89954,
-      "length_change_mm": -0.5236,
-      "segments": [
-        29,
-        22
-      ],
-      "through_vias": [
-        4,
-        4
-      ]
-    },
-    "KEY_09": {
-      "before_mm": 35.45972,
-      "after_mm": 34.52337,
-      "length_change_mm": -0.93635,
-      "segments": [
-        18,
-        11
-      ],
-      "through_vias": [
-        1,
-        1
-      ]
-    },
-    "KEY_12": {
-      "before_mm": 93.33115,
-      "after_mm": 93.33115,
+    "KEY_60": {
+      "before_mm": 97.12547,
+      "after_mm": 97.12547,
       "length_change_mm": 0.0,
       "segments": [
-        22,
-        20
-      ],
-      "through_vias": [
-        3,
-        2
-      ]
-    },
-    "KEY_21": {
-      "before_mm": 26.89793,
-      "after_mm": 26.34003,
-      "length_change_mm": -0.5579,
-      "segments": [
-        16,
-        17
-      ],
-      "through_vias": [
-        1,
-        1
-      ]
-    },
-    "KEY_29": {
-      "before_mm": 131.30294,
-      "after_mm": 129.21121,
-      "length_change_mm": -2.09173,
-      "segments": [
-        34,
-        32
-      ],
-      "through_vias": [
-        6,
-        6
-      ]
-    },
-    "KEY_30": {
-      "before_mm": 121.51818,
-      "after_mm": 121.11848,
-      "length_change_mm": -0.39971,
-      "segments": [
-        29,
+        26,
         28
       ],
       "through_vias": [
@@ -142,130 +51,52 @@
         4
       ]
     },
-    "KEY_34": {
-      "before_mm": 36.81576,
-      "after_mm": 36.38634,
-      "length_change_mm": -0.42942,
+    "KEY_69": {
+      "before_mm": 0,
+      "after_mm": 126.52944,
+      "length_change_mm": 126.52944,
       "segments": [
-        18,
-        13
+        0,
+        23
       ],
       "through_vias": [
-        3,
-        2
-      ]
-    },
-    "KEY_45": {
-      "before_mm": 114.17075,
-      "after_mm": 113.20127,
-      "length_change_mm": -0.96948,
-      "segments": [
-        35,
-        38
-      ],
-      "through_vias": [
-        6,
+        0,
         5
       ]
     },
-    "KEY_52": {
-      "before_mm": 69.14724,
-      "after_mm": 68.95983,
-      "length_change_mm": -0.18741,
+    "KEY_70": {
+      "before_mm": 0,
+      "after_mm": 89.3762,
+      "length_change_mm": 89.3762,
       "segments": [
-        27,
-        22
+        0,
+        24
       ],
       "through_vias": [
-        5,
-        3
+        0,
+        5
       ]
     },
-    "KEY_53": {
-      "before_mm": 78.38807,
-      "after_mm": 77.04077,
-      "length_change_mm": -1.34731,
+    "KEY_LED_A_69": {
+      "before_mm": 0,
+      "after_mm": 6.84892,
+      "length_change_mm": 6.84892,
       "segments": [
-        20,
-        19
-      ],
-      "through_vias": [
-        1,
-        1
-      ]
-    },
-    "KEY_57": {
-      "before_mm": 153.66591,
-      "after_mm": 151.58117,
-      "length_change_mm": -2.08475,
-      "segments": [
-        33,
-        30
-      ],
-      "through_vias": [
-        4,
+        0,
         2
-      ]
-    },
-    "KEY_59": {
-      "before_mm": 176.89661,
-      "after_mm": 162.33623,
-      "length_change_mm": -14.56038,
-      "segments": [
-        43,
-        42
-      ],
-      "through_vias": [
-        5,
-        4
-      ]
-    },
-    "KEY_60": {
-      "before_mm": 98.03905,
-      "after_mm": 97.12547,
-      "length_change_mm": -0.91358,
-      "segments": [
-        29,
-        26
-      ],
-      "through_vias": [
-        5,
-        4
-      ]
-    },
-    "KEY_67": {
-      "before_mm": 58.73664,
-      "after_mm": 58.32474,
-      "length_change_mm": -0.41189,
-      "segments": [
-        11,
-        12
-      ],
-      "through_vias": [
-        2,
-        2
-      ]
-    },
-    "KEY_LED_A_08": {
-      "before_mm": 12.73349,
-      "after_mm": 12.52349,
-      "length_change_mm": -0.21,
-      "segments": [
-        7,
-        7
       ],
       "through_vias": [
         0,
         0
       ]
     },
-    "KEY_LED_A_22": {
-      "before_mm": 18.00258,
-      "after_mm": 17.99127,
-      "length_change_mm": -0.01131,
+    "KEY_LED_A_70": {
+      "before_mm": 0,
+      "after_mm": 6.84892,
+      "length_change_mm": 6.84892,
       "segments": [
-        17,
-        17
+        0,
+        2
       ],
       "through_vias": [
         0,
@@ -273,12 +104,12 @@
       ]
     },
     "LED_5V_SW": {
-      "before_mm": 1421.48612,
-      "after_mm": 1407.90967,
-      "length_change_mm": -13.57645,
+      "before_mm": 1407.90967,
+      "after_mm": 1425.94161,
+      "length_change_mm": 18.03194,
       "segments": [
-        525,
-        521
+        521,
+        525
       ],
       "through_vias": [
         38,
@@ -286,20 +117,7 @@
       ]
     }
   },
-  "coincident_centerline_by_net_mm": {
-    "KEY_LED_A_08": [
-      0.21,
-      0
-    ],
-    "KEY_LED_A_22": [
-      0.01131,
-      0
-    ],
-    "LED_5V_SW": [
-      9.61665,
-      0
-    ]
-  },
+  "coincident_centerline_by_net_mm": {},
   "protected_conductors_equal": {
     "USB_DP": true,
     "USB_DN": true,
@@ -310,17 +128,96 @@
   },
   "placements": {
     "changed": {},
-    "added": [],
+    "renumbered": [
+      {
+        "from": "R169",
+        "to": "R10",
+        "physical_uuid": "8dac651a-798e-42cb-beed-9dcfe0d1ebd2"
+      }
+    ],
+    "added": [
+      "LED169",
+      "LED170",
+      "R169",
+      "R170",
+      "SW69",
+      "SW70"
+    ],
     "removed": []
   },
   "pad_netlist": {
     "before": 740,
-    "after": 740,
+    "after": 754,
     "same_pad_uuid_number_and_net": false,
-    "same_pad_uuid_number_and_connectivity": true,
-    "isolated_pads_with_native_nc_name_change": 39
+    "same_pad_uuid_number_and_connectivity": false,
+    "isolated_pads_with_native_nc_name_change": 0
   },
   "measurement": "Planar centerline summed over four copper layers. Unique centerline counts collinear copper once per layer and net, independent of track width; via barrels contribute zero planar length.",
+  "expected_68_to_70_change": {
+    "matches_expected_change": true,
+    "errors": [],
+    "renumbered_footprint": {
+      "from": "R169",
+      "to": "R10",
+      "physical_uuid": "8dac651a-798e-42cb-beed-9dcfe0d1ebd2"
+    },
+    "reassigned_controller_balls": {
+      "D8": [
+        "unconnected-(U1-PG10-PadD8)",
+        "KEY_69"
+      ],
+      "K9": [
+        "unconnected-(U1-PD9-PadK9)",
+        "KEY_70"
+      ]
+    },
+    "added_footprints": {
+      "SW69": {
+        "prototype": "SW68",
+        "pads": {
+          "": "",
+          "1": "KEY_69",
+          "2": "GND"
+        }
+      },
+      "LED169": {
+        "prototype": "LED168",
+        "pads": {
+          "1": "GND",
+          "2": "KEY_LED_A_69"
+        }
+      },
+      "R169": {
+        "prototype": "R168",
+        "pads": {
+          "1": "KEY_LED_A_69",
+          "2": "LED_5V_SW"
+        }
+      },
+      "SW70": {
+        "prototype": "SW68",
+        "pads": {
+          "": "",
+          "1": "KEY_70",
+          "2": "GND"
+        }
+      },
+      "LED170": {
+        "prototype": "LED168",
+        "pads": {
+          "1": "GND",
+          "2": "KEY_LED_A_70"
+        }
+      },
+      "R170": {
+        "prototype": "R168",
+        "pads": {
+          "1": "KEY_LED_A_70",
+          "2": "LED_5V_SW"
+        }
+      }
+    }
+  },
   "oscillator_adjacent_ground_projection": {
     "before": {
       "HSE_IN": [
@@ -363,18 +260,10 @@
       ]
     }
   },
-  "design_notes": {
-    "baseline_commit": "318c363d3c447be4041837adaf6ba16b0afdff93",
-    "schematic_paths_assigned_and_verified": 263,
-    "all_footprint_position_orientation_side_library_value_invariant": true,
-    "native_uuid_geometry_preserved_for_usb_hse_swd_clock": true,
-    "native_coordinates_and_padstack_of_all_filled_vias_and_microvias_preserved": true,
-    "courtyard_footprint_uuid_pairs_unchanged": 188,
-    "disconnected_end_copper_removed": {
-      "net": "LED_5V_SW",
-      "segments": 4,
-      "centerline_mm": 3.9598
-    },
-    "explicit_schematic_singleton_pads": 39
-  }
+  "design_notes": [
+    "The prior 3u spacebar and stabilizer cutouts were replaced by three 1u switch positions at PCB X=88, 107 and 126 mm, Y=88 mm. The middle physical channel SW61 keeps its existing copper and now serves Page Up.",
+    "SW69 Space and SW70 Page Down use previously isolated U1 balls D8 (PG10) and K9 (PD9). Both have 0.13 mm signal traces, five 0.40/0.20 mm through vias each and no traces on the In1.Cu ground reference.",
+    "The two new optical cells are centered at the same +4.93 mm offset from their switch axes. Each 2.7 k\u03a9 resistor is at local (+3.30, \u22126.75) mm. The new LED supply branches use 0.30 mm front copper and the new ground returns use one ordinary through via each.",
+    "The existing KEY_60 route shifts locally on In2.Cu to clear the added SW69 signal land. Its planar length and via count are unchanged, and its nearest copper edge is 1.94753 mm from the SW69 pad opening."
+  ]
 }

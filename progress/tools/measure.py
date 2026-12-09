@@ -37,7 +37,7 @@ def evaluate(data):
             wall=sh.distance(h['axis'])-h['r']
             ring=sh.distance(h['land']) if h['land'] is not None else wall
             sm.append((round(ring,5),round(wall,5),ref,h['ref'],h['pin'],h['family']))
-    for i in range(101,169):
+    for i in sorted(100+int(ref[2:]) for ref in parts if ref.startswith("SW") and ref[2:].isdigit()):
         led,r='LED'+str(i),'R'+str(i)
         pairs.append((round(surface[led].distance(surface[r]),5),led,r))
     for t in data['tracks']:

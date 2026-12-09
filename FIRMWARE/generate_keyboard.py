@@ -30,11 +30,12 @@ def backlight_gpio():
 def make_keyboard(pin_map):
     with Path(pin_map).open(encoding="utf-8-sig", newline="") as stream:
         pins = list(csv.DictReader(stream))
-    if len(pins) != 68 or {pin["switch"] for pin in pins} != {f"SW{i}" for i in range(1, 69)}:
-        raise ValueError("Expected 68 unique switches, SW1–SW68")
+    if len(pins) != 70 or {pin["switch"] for pin in pins} != {f"SW{i}" for i in range(1, 71)}:
+        raise ValueError("Expected 70 unique switches, SW1–SW70")
 
     layout = layouts()
-    positions = {tuple(key["matrix"]) for key in layout["LAYOUT_ortho_68_ansi"]["layout"]}
+    keys = layout["LAYOUT_ortho_70_ansi"]["layout"]
+    positions = {tuple(key["matrix"]): key for key in keys}
     direct = [[None] * 15 for _ in range(5)]
     used = RESERVED | {backlight_gpio()}
     for pin in pins:
@@ -42,7 +43,11 @@ def make_keyboard(pin_map):
         gpio = pin["gpio"].strip().upper()
         if (row, col) not in positions:
             raise ValueError(f"Unexpected matrix position {row},{col} ({pin['switch']})")
-        positions.remove((row, col))
+        key = positions.pop((row, col))
+        if (pin["base"] != key["label"] or
+                (float(pin["native_x_mm"]), float(pin["native_y_mm"])) !=
+                (12 + 19 * key["x"], 12 + 19 * key["y"])):
+            raise ValueError(f"{pin['switch']}: layout label or physical position differs from PCB")
         if not re.fullmatch(r"P[A-GH](?:[0-9]|1[0-5])", gpio) or gpio in used:
             raise ValueError(f"Invalid, duplicated or reserved GPIO {gpio} ({pin['switch']})")
         used.add(gpio)
@@ -51,13 +56,13 @@ def make_keyboard(pin_map):
         raise ValueError(f"Unmapped key positions {sorted(positions)}")
 
     return {
-        "keyboard_name": "Atelier 65 F446 1K Backlight",
+        "keyboard_name": "Atelier 65 F446 70-key",
         "manufacturer": "Private Prototype",
         "maintainer": "atelier65",
         "processor": "STM32F446",
         "bootloader": "stm32-dfu",
         "board": "GENERIC_STM32_F446XE",
-        "usb": {"vid": "0xFEED", "pid": "0x676D", "device_version": "0.4.1",
+        "usb": {"vid": "0xFEED", "pid": "0x676D", "device_version": "0.5.0",
                 "max_power": 250, "polling_interval": 1},
         "indicators": {"caps_lock": "C2"},
         "features": {"bootmagic": True, "nkro": True},
@@ -68,9 +73,26 @@ def make_keyboard(pin_map):
     }
 
 
+def vial_definition(keyboard):
+    positions = keyboard["layouts"]["LAYOUT_ortho_70_ansi"]["layout"]
+    rows = [[f"{k['matrix'][0]},{k['matrix'][1]}" for k in sorted(positions, key=lambda k: k["x"])
+             if k["y"] == row] for row in range(5)]
+    if any(len(row) != 14 for row in rows) or any(k.get("w", 1) != 1 for k in positions):
+        raise ValueError("Vial layout must describe five rows of 14 single-unit positions")
+    return {"name": keyboard["keyboard_name"], "vendorId": keyboard["usb"]["vid"],
+            "productId": keyboard["usb"]["pid"], "lighting": "none",
+            "matrix": {"rows": 5, "cols": 15}, "layouts": {"keymap": rows},
+            "customKeycodes": [{"name": "BL_TOGGLE", "title": "Toggle all key backlights",
+                               "shortName": "BL Toggle"}]}
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--pins", type=Path, default=HERE.parent / "PCB" / "key-pin-map.csv")
     cli.add_argument("--out", type=Path, default=HERE / KEYBOARD / "keyboard.json")
+    cli.add_argument("--vial", type=Path, default=HERE / KEYBOARD / "keymaps/default/vial.json")
     args = cli.parse_args()
-    args.out.write_text(json.dumps(make_keyboard(args.pins), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    board = make_keyboard(args.pins)
+    for output, data in [(args.out, board), (args.vial, vial_definition(board))]:
+        output.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8",
+                          newline="\r\n" if output == args.out else "\n")

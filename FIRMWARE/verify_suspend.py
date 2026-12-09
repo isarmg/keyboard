@@ -44,11 +44,11 @@ def verify_suspend(firmware, symbol):
     cpu.mem_write(keyrecord, bytes([1]) * 64)
     call("keyboard_pre_init_user")
     call("usb_device_state_init")
-    call("process_record_user", 0x7E40, keyrecord)
+    call("process_record_user", 0x7E00, keyrecord)
     expect(False, "Fn+L before configuration")
     call("usb_device_state_set_configuration", 1, 1)
     expect(False, "initial configuration")
-    call("process_record_user", 0x7E40, keyrecord)
+    call("process_record_user", 0x7E00, keyrecord)
     expect(True, "configured Fn+L")
 
     # Model the hardware/RTOS boundary only. The QMK queue, protocol_pre_task,

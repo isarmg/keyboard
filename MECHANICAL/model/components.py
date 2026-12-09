@@ -102,16 +102,17 @@ def retention_features():
             [relief, relief.mirror('XZ'), relief.mirror('YZ'), relief.rotate((0,0,0), (0,0,1), 180)])
 
 
-@lru_cache(maxsize=2)
-def keycap(units):
+@lru_cache(maxsize=1)
+def keycap(units=1):
     """Straight-sided G4 artwork, with the keycap on its central switch stop."""
-    width = {1: 17., 3: 55.}[units]
-    outer = profile(units)
+    if units != 1:
+        raise ValueError('The released keyboard uses 1u keycaps')
+    outer = profile()
     # The inside changes from the relieved skirt mouth to a thicker upper wall.
     # Both profiles have axial straight lands and round internal corners, so the
     # mouth opens towards the tool. The outside is a single straight extrusion.
     def cavity_section(inset, radius, z):
-        wire = cq.Workplane('XY', origin=(0, 0, z)).rect(width - 2 * inset, 17. - 2 * inset).val()
+        wire = cq.Workplane('XY', origin=(0, 0, z)).rect(17. - 2 * inset, 17. - 2 * inset).val()
         return wire.fillet2D(radius, wire.Vertices())
 
     mouth = cavity_section(.90, 3.05, KEYCAP_SKIRT_Z)
@@ -124,15 +125,7 @@ def keycap(units):
     boss = cylinder(2.65, KEYCAP_SOCKET_Z, KEYCAP_INNER_ROOF_Z + .02)
     teeth, slots = retention_features()
     center = boss.cut(socket_opening(6.40), *slots).fuse(*teeth).clean()
-    if units == 1:
-        return shell.fuse(center).clean()
-    left, right = design.STABILIZER.centers_x
-    spacing = (right - left) / 2
-    # The two unqualified stabilizer sliders use smooth sample sockets. Their
-    # sockets have no centre-switch retention fingers or axial stop at Z6.40.
-    outboard = boss.cut(socket_opening(6.56))
-    return shell.fuse(center, outboard.translate((-spacing, 0, 0)),
-                      outboard.translate((spacing, 0, 0))).clean()
+    return shell.fuse(center).clean()
 
 
 @lru_cache(maxsize=None)

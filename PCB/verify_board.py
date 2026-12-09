@@ -65,25 +65,6 @@ def has_straight_edge(edges, axis, fixed, first, last):
     return end >= k.FromMM(last)
 
 
-def stabilizer_cutouts(edges, polygon):
-    """Measure both open-ended notches and the nominal R0.90 roots, including polygonal arc exports."""
-    root, tangent_y, front, radius = 80.20, 81.10, 94.40, .90
-    for cx in (87.95, 126.05):
-        left, right = cx-3.75, cx+3.75
-        check(has_straight_edge(edges, 1, root, left+radius, right-radius),
-              f"Missing stabilizer root at X={cx}")
-        for wall_x, sign in ((left, -1), (right, 1)):
-            check(has_straight_edge(edges, 0, wall_x, tangent_y, front),
-                  f"Stabilizer entrance at X={wall_x} differs")
-            arc_x = wall_x - sign*radius
-            for degrees in (15, 30, 45, 60, 75):
-                angle = math.radians(degrees)
-                for r, material in ((radius-.02, False), (radius+.02, True)):
-                    point = mm_point(arc_x+sign*r*math.cos(angle), tangent_y-r*math.sin(angle))
-                    check(polygon.Contains(k.VECTOR2I(*point)) == material,
-                          f"Stabilizer corner at X={wall_x} differs from R0.90")
-
-
 def profile(board):
     polygon = k.SHAPE_POLY_SET()
     check(board.GetBoardPolygonOutlines(polygon, False), "Open or invalid Edge.Cuts")
@@ -102,10 +83,8 @@ def profile(board):
     radius = .50
     for x in (5.20, 265.80):
         check(has_straight_edge(edges, 0, x, 8.20, 91.40), "Side rail differs from the case")
-    for y, lo, hi in ((edge, 8.32, left), (edge, right, 262.68), (94.40, 8.32, 84.20),
-                      (94.40, 91.70, 122.30), (94.40, 129.80, 262.68)):
+    for y, lo, hi in ((edge, 8.32, left), (edge, right, 262.68), (94.40, 8.32, 262.68)):
         check(has_straight_edge(edges, 1, y, lo, hi), "Front or rear perimeter rail differs")
-    stabilizer_cutouts(edges, polygon)
     for x in (left, right):
         check(has_straight_edge(edges, 0, x, edge, rear-radius), "USB slot sidewall differs")
     check(has_straight_edge(edges, 1, rear, left+radius, right-radius), "USB slot root differs")
@@ -116,7 +95,7 @@ def profile(board):
         mid = mm_point(x+sign*inset, rear-inset)
         check(any([a,b] == ends and math.dist(m, mid) <= 3 for _,a,b,m in corners),
               "USB slot needs two tangent R0.50 corners")
-    return {"bounds_mm": [5.20, 5.20, 265.80, 94.40], "stabilizer_slots": 2, "slot_width_mm": usb.slot_width,
+    return {"bounds_mm": [5.20, 5.20, 265.80, 94.40], "stabilizer_slots": 0, "slot_width_mm": usb.slot_width,
             "slot_root_y_pcb_mm": rear, "slot_corner_radius_mm": radius}
 
 
@@ -261,9 +240,9 @@ def direct_keys(footprints, by_net, pin_map_path, firmware_path):
                  if pin is not None}
     with pin_map_path.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
-    check(len(rows) == 68 and {row["switch"] for row in rows} == expected_refs, "Incomplete switch map")
+    check(len(rows) == design.KEY_COUNT and {row["switch"] for row in rows} == expected_refs, "Incomplete switch map")
     for column in ("gpio", "ball", "net"):
-        check(len({row[column] for row in rows}) == 68, f"Duplicate {column} in switch map")
+        check(len({row[column] for row in rows}) == design.KEY_COUNT, f"Duplicate {column} in switch map")
     for row in rows:
         position = (int(row["matrix_row"]), int(row["matrix_col"]))
         check(positions.pop(position, None) == row["gpio"].removeprefix("P"),
@@ -289,14 +268,14 @@ def check_lights(footprints, by_net):
     for ref, value, expected_nets in (
         ("C101", "1uF", {"VBUS", "GND"}),
         ("C102", "100nF", {"LED_5V_SW", "GND"}),
-        ("R169", "2.2k", {"BL_EN", "GND"}),
+        ("R10", "2.2k", {"BL_EN", "GND"}),
     ):
         part = footprints[ref]
         check(part.GetValue() == value, f"{ref} value differs from the backlight supply design")
         check({p.GetNetname() for p in part.Pads()} == expected_nets, f"{ref} has unexpected nets")
 
     channels = set()
-    for index in range(1, 69):
+    for index in range(1, design.KEY_COUNT + 1):
         led_ref, resistor_ref = f"LED{100+index}", f"R{100+index}"
         led = footprints[led_ref]
         led_pads = pads_of(led)
@@ -336,8 +315,8 @@ def write_placements(placement_path, footprints):
         csv_writer = csv.writer(stream)
         csv_writer.writerow(("reference", "value", "footprint", "side", "kicad_x_mm",
                              "kicad_y_mm", "kicad_angle_deg"))
-        references = [ref for i in range(101, 169) for ref in (f"LED{i}", f"R{i}")]
-        for ref in references + ["U5", "C101", "C102", "R169"]:
+        references = [ref for i in range(101, 101 + design.KEY_COUNT) for ref in (f"LED{i}", f"R{i}")]
+        for ref in references + ["U5", "C101", "C102", "R10"]:
             part = footprints[ref]
             x, y = (k.ToMM(axis) for axis in xy(part.GetPosition()))
             csv_writer.writerow((ref, part.GetValue(), part.GetFPID().GetLibItemName(),
@@ -385,9 +364,9 @@ def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
     check(len(parts) == len(list(board.GetFootprints())), "Duplicate footprint references")
     back = sorted(ref for ref, fp in parts.items() if fp.GetLayer() == k.B_Cu)
     check(not back, f"Unexpected backside placements: {back}")
-    expected = {f"SW{i}" for i in range(1, 69)}
-    check({r for r in parts if re.fullmatch(r"SW\d+", r)} == expected, "Expected SW1 to SW68")
-    check(not any(re.fullmatch(r"D(?:[1-9]|[1-5]\d|6[0-8])", ref) for ref in parts),
+    expected = {f"SW{i}" for i in range(1, design.KEY_COUNT + 1)}
+    check({r for r in parts if re.fullmatch(r"SW\d+", r)} == expected, "Expected SW1 to SW70")
+    check(not any(re.fullmatch(r"D\d+", ref) for ref in parts),
           "Legacy matrix diodes are incompatible with direct inputs")
     check("STM32F446" in parts["U1"].GetValue(), "Unexpected controller")
     c2 = parts["C2"]
@@ -435,7 +414,7 @@ def drc_inputs(board):
     """The native DRC JSON identifies a board by name only. Bind all local design inputs by content."""
     names = [board.name, board.with_suffix(".kicad_pro").name, board.with_suffix(".kicad_dru").name,
              board.with_suffix(".kicad_sch").name, "controller.kicad_sch", "keys-01-34.kicad_sch",
-             "keys-35-68.kicad_sch", "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table"]
+             "keys-35-70.kicad_sch", "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table"]
     return {name: digest(board.parent / name) for name in names}
 
 

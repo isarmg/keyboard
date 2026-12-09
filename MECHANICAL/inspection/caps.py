@@ -1,4 +1,4 @@
-"""Register the installed cap solids to the front artwork and the two released cap parts."""
+"""Register the installed cap solids to the front artwork and the released 1u cap."""
 import csv
 from hashlib import sha256
 from math import dist
@@ -42,7 +42,7 @@ def check(assembly, bounds, review):
     with design.PIN_MAP.open(encoding='utf-8-sig', newline='') as stream:
         labels = {row['base']: row['switch'] for row in csv.DictReader(stream)}
     switches = {ref: (x, y) for ref, x, y, _ in design.key_sites()}
-    require(len(labels) == len(switches) == 68, 'Expected 68 unique cap labels and axes')
+    require(len(labels) == len(switches) == design.KEY_COUNT, 'Expected 70 unique cap labels and axes')
     templates = {}
     results = {}
     checked = {}
@@ -54,7 +54,6 @@ def check(assembly, bounds, review):
         ref = labels[label]
         require(ref not in results, f'Duplicate artwork cap {ref}')
         name = f'Keycap {ref}'
-        require(units == 1 or ref == 'SW61', '3u space must be on SW61')
         cap, = assembly[name].Solids()
         box = bounds[name]
         cx, cy = switches[ref]
@@ -96,7 +95,6 @@ def check(assembly, bounds, review):
     return {'artwork_sha256': sha256(design.FRONT_LAYOUT.read_bytes()).hexdigest(),
             'part_sha256': {f'{u}u': sha256(cap_path(review, u).read_bytes()).hexdigest() for u in templates},
             'verified_installed_caps': len(results), '1u_count': sum(i[0] == 1 for i in results.values()),
-            '3u_reference': 'SW61', '3u_case_center_xy_mm': list(switches['SW61']),
             'maximum_xy_center_error_mm': round(max(i[1] for i in results.values()), 8),
             'maximum_artwork_width_or_height_error_mm': round(max(i[2] for i in results.values()), 8),
             'maximum_sampled_top_outline_deviation_mm': round(max(i[3] for i in results.values()), 6),

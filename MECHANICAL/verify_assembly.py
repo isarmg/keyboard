@@ -221,7 +221,7 @@ def measure(files=AssemblyFiles()):
             'minimum_skirt_to_upper_z_gap_at_3_05_mm_travel': round(skirt_gap, 6),
             'keycap_stroke_to_upper': cap_motion,
             'keycap_to_switch_motion': 'keycap-motion.json',
-            'unmodeled_hardware': 'Stabilizer sliders and wire have no released supplier assembly dimensions. Solder fillets and formed screw threads are not modeled.',
+            'unmodeled_hardware': 'Solder fillets and formed screw threads are not modeled.',
             'status': 'pass' if max([mismatch, *seated.values()]) <= INTERFERENCE_LIMIT
                       and spacings['mm'] > 0 and cap_motion['minimum_clearance_lower_bound_mm'] > 0 and
                       (warnings['minimum_mm'] is None or warnings['minimum_mm'] > 0) and

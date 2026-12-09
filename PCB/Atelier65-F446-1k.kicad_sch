@@ -7,7 +7,7 @@
 	(title_block
 		(title "USB interface, power and service")
 		(company "Atelier65")
-		(comment 1 "68-key direct-solder version — first article")
+		(comment 1 "70-key direct-solder version — first article")
 	)
 	(lib_symbols
 		(symbol "Atelier:C"
@@ -7298,84 +7298,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Atelier:R")
-		(at 138.43 154.94 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "548066e4-40d5-56aa-bb41-578e3b3cd617")
-		(property "Reference" "R169"
-			(at 138.43 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Value" "2.2k"
-			(at 138.43 151.765 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 138.43 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 138.43 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 138.43 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "bd8d7515-df91-5e62-b83c-0debbd7522ee")
-		)
-		(pin "1"
-			(uuid "cde3dbf8-f6f9-599e-a188-1f3cb1cb9f61")
-		)
-		(instances
-			(project "Atelier65-F446-1k"
-				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
-					(reference "R169")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Atelier:Mount")
 		(at 321.31 321.31 0)
 		(unit 1)
@@ -7762,6 +7684,84 @@
 			(project "Atelier65-F446-1k"
 				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 138.43 154.94 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "746691d7-5200-579b-a4e0-c2d5d9f35103")
+		(property "Reference" "R10"
+			(at 138.43 149.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 138.43 151.765 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 138.43 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 138.43 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "fc31aa78-86cf-5d1a-a825-efd224a5838b")
+		)
+		(pin "1"
+			(uuid "2084fd06-b2da-528b-b3bf-53748b157d32")
+		)
+		(instances
+			(project "Atelier65-F446-1k"
+				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -10531,51 +10531,6 @@
 		)
 	)
 	(sheet
-		(at 502.92 326.39)
-		(size 58.42 22.86)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke
-			(width 0.254)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "750f3973-5ab7-505f-b07e-152bed7286e3")
-		(property "Sheetname" "Keys 35-68"
-			(at 502.92 324.739 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.3 1.3)
-				)
-				(justify left)
-			)
-		)
-		(property "Sheetfile" "keys-35-68.kicad_sch"
-			(at 502.92 351.028 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.9 0.9)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "Atelier65-F446-1k"
-				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
-					(page "4")
-				)
-			)
-		)
-	)
-	(sheet
 		(at 434.34 326.39)
 		(size 58.42 22.86)
 		(exclude_from_sim no)
@@ -10616,6 +10571,51 @@
 			(project "Atelier65-F446-1k"
 				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
 					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 502.92 326.39)
+		(size 58.42 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "dda605b3-62e2-59cf-a149-319fa573ff12")
+		(property "Sheetname" "Keys 35-70"
+			(at 502.92 324.739 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.3 1.3)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "keys-35-70.kicad_sch"
+			(at 502.92 351.028 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.9 0.9)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "Atelier65-F446-1k"
+				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
+					(page "4")
 				)
 			)
 		)

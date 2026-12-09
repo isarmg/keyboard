@@ -1,8 +1,8 @@
 {
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "routing_items": 4068,
+  "routing_items": 4139,
   "backside_footprints": 0,
   "profile": {
     "bounds_mm": [
@@ -11,14 +11,14 @@
       265.8,
       94.4
     ],
-    "stabilizer_slots": 2,
+    "stabilizer_slots": 0,
     "slot_width_mm": 9.96,
     "slot_root_y_pcb_mm": 10.400000000000006,
     "slot_corner_radius_mm": 0.5
   },
   "drilling": {
     "vias_by_span": {
-      "through": 465,
+      "through": 477,
       "L1-L2": 11,
       "L3-L4": 10
     },
@@ -30,17 +30,17 @@
     "footprint": "C_0603_1608Metric",
     "value": "4.7 \u00b5F"
   },
-  "direct_switches": 68,
+  "direct_switches": 70,
   "controller": {
     "ball_count": 144,
-    "unused_balls": 37,
+    "unused_balls": 35,
     "pinout_source": "https://github.com/STMicroelectronics/STM32_open_pin_data/blob/45c04599e2e0a788c5ed9b6218dc5a28a36041f7/mcu/STM32F446Z%28C-E%29Jx.xml",
     "pinout_sha256": "a7fcee911f6f4dc2a46b1b6870a81862c51f54d1459e416fb126fa4307a38c3b",
     "verified_support_components": 30
   },
   "netlist": {
-    "functional_nets": 159,
-    "isolated_no_connect_pads": 39
+    "functional_nets": 163,
+    "isolated_no_connect_pads": 37
   },
   "j1": {
     "mpn": "HK-TYCF-J7C-0165B",
@@ -117,41 +117,41 @@
       ]
     }
   },
-  "individual_backlight_emitters": 68,
+  "individual_backlight_emitters": 70,
   "inner_ground_pour_mm2": {
-    "In1.Cu": 16066.803,
-    "In2.Cu": 15084.338
+    "In1.Cu": 16109.497,
+    "In2.Cu": 15133.587
   },
   "historical_comparison": {
     "file": "Atelier65-F446-1k.kicad_pcb",
-    "source_pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
-    "outline_edges_removed": 0,
-    "outline_edges_added": 0,
+    "source_pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
+    "outline_edges_removed": 33,
+    "outline_edges_added": 1,
     "switch_and_mount_drills_match": true
   },
-  "source_pcb_sha256": "4072066ff70c4fad20b7ae3377aa2eb979bea7e0b6bc21c27b50a9317cebfd61",
+  "source_pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
   "reference_board": "checkpoint",
   "switch_and_case_mount_drills_match_source": true,
   "drc_severities": {
-    "warning": 188
+    "warning": 192
   },
   "drc_unconnected": 0,
   "drc_schematic_parity": 0,
   "drc_source": {
     "schematic_parity_enabled": true,
     "input_sha256": {
-      "Atelier65-F446-1k.kicad_pcb": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-      "Atelier65-F446-1k.kicad_pro": "d65dd98148a69b265a28e5210558407802eb31781ac55d5e38f51a595b38f660",
-      "Atelier65-F446-1k.kicad_dru": "9da213c73559a62c2e6b46a9e4733dd74a9d5c848d4427de61cdf2b7000e5d36",
-      "Atelier65-F446-1k.kicad_sch": "08c04103a5c2ac9efe4f3bdafeed7e1f040fa2e3f56651ee2f761ed8713b18c9",
-      "controller.kicad_sch": "4ce8093c30bad415231f5c502bbf1b41602cc76972d56f771e9d91ab252a5202",
-      "keys-01-34.kicad_sch": "5749acb78d383d635fb70a3f253729bf9e5836afffe346d2f2e9b0968a888979",
-      "keys-35-68.kicad_sch": "c10445d41a306bfa77a5a852c87091abd348fb89c1fa3ad320e4db0e23baca34",
-      "Atelier.kicad_sym": "fe8820294608d0091fae1beb3b2db1f2e3f8ba1fd6466ff13f7c961d0dd6ce76",
+      "Atelier65-F446-1k.kicad_pcb": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+      "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
+      "Atelier65-F446-1k.kicad_dru": "40bc97c99e9023aaefe303bfcc439849225f5a10107eda531a217f5983ffc729",
+      "Atelier65-F446-1k.kicad_sch": "8011ef1277914995d04113e469d8a32219668f8b9b1f646e0ea8d657080ffbd4",
+      "controller.kicad_sch": "d6401631a04eb5af673786849aa6a9aed0085db6c0d4242215173d6fd612d9e6",
+      "keys-01-34.kicad_sch": "746c93b7d88ea4f93523418b7b022096131a3c7814e24449b7572f377b7e2d05",
+      "keys-35-70.kicad_sch": "11265e4aede92f14cee6a0c3000a7143fc116d7a274d8d17c82de1fd95328e56",
+      "Atelier.kicad_sym": "f8f6bed78812e08d3aa41d29606365754eed0d6c962943898b9ad673f305c190",
       "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
       "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840"
     },
-    "report_sha256": "3430b913036be00046b22700a8a0db86d51042b2c3408347078ba4d267c80b82"
+    "report_sha256": "f5f8e07993789546c3a2bb9440d87938059263b89838c2726fddbb10ca082654"
   },
   "drc_kicad_version": "10.0.8"
 }

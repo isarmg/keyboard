@@ -19,7 +19,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 NAME = "Atelier65-F446-1k"
 BOARD = NAME + ".kicad_pcb"
-SHEETS = (NAME + ".kicad_sch", "controller.kicad_sch", "keys-01-34.kicad_sch", "keys-35-68.kicad_sch")
+SHEETS = (NAME + ".kicad_sch", "controller.kicad_sch", "keys-01-34.kicad_sch", "keys-35-70.kicad_sch")
 LOCAL_FOOTPRINTS = tuple("Atelier.pretty/" + name + ".kicad_mod" for name in (
     "C_0402_1005Metric_CompactSilk", "Crystal_SMD_3225-4Pin_CompactSilk", "MountingHole_2.00mm_4mm_Seat",
     "SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered", "USB_C_HK_J7C_0165B_Straddle"))
@@ -126,6 +126,8 @@ def compare_netlist(xml, board_path):
     require(physical.keys() == netlist.keys(), f"Unexpected schematic pins: {sorted(netlist.keys() - physical.keys())}")
     return {"components": len(result), "numbered_pins": len(physical), "no_connect_pins": sum(n is None for n in physical.values()),
             "connected_nets": len(set(physical.values()) - {None}), "test_points": sorted(r for r in result if r.startswith("TP")),
+            "switch_centers_mm": {r: [pcbnew.ToMM(c) for c in footprints[r].GetPosition()]
+                                  for r in sorted(result) if r.startswith("SW")},
             "mechanical_only": sorted(r for r, part in result.items() if not part[3]),
             "component_and_pin_sha256": hexdigest(json.dumps(result, sort_keys=True, ensure_ascii=False).encode())}
 

@@ -166,7 +166,7 @@ def inspect(assembly, footprints, switches, base_skin):
                         'center_post_radial_clearance_mm': round(post_hole_r-post_r, 6),
                         'center_post_to_base_mm': round(post_gap, 6),
                         **clip_interface(ref, body, roof_outline, plate_holes, seats)})
-    require(len(results) == 68, 'Incomplete PG1353 inspection')
+    require(len(results) == design.KEY_COUNT, 'Incomplete PG1353 inspection')
     pins = [pin for row in results for pin in row['pins']]
     # KHA-PG1353S-001 title block: 14.50 ±0.20. The moulded body is
     # explicitly 13.95 ±0.05. CASE.md specifies 14.20 ±0.02 and 1.20 ±0.03.

@@ -34,16 +34,14 @@ def arc_midpoint(start, end, radius):
     return mx + dy * sagitta / chord, my - dx * sagitta / chord
 
 
-@lru_cache(maxsize=2)
-def profile(units):
+@lru_cache(maxsize=1)
+def profile():
     """One exact rational spline per shoulder and one edge per straight side, at Z0."""
-    label = {1: 'Esc', 3: 'Space'}[units]
+    label = 'Esc'
     svg = ET.parse(design.FRONT_LAYOUT)
     path = svg.find(f".//s:g[@id='keycap-outlines']/s:path[@data-label='{label}']", SVG_NS)
     if path is None:
         raise ValueError(f'Missing original {label} keycap outline in {design.FRONT_LAYOUT}')
-    # Both reference paths are absolute SVG geometry. Space's placement translate
-    # cancels exactly when the cap is centered on its own axis.
     transform = path.get('transform', '')
     if transform and not re.fullmatch(r'translate\([^()]+\)', transform):
         raise ValueError(f'Unsupported keycap transform {transform}')

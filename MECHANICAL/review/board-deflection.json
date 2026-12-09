@@ -1,15 +1,15 @@
 {
-  "pcb_sha256": "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da",
-  "upper_sha256": "25c77f8fc1fb69a57599f93ff9755dc932f0cec3fa073c12c6e5f1e3163e1c18",
-  "purchasing_sha256": "7ac4281e33a7fc1c5565940b2c7c06e53f9931ef0271b678ea4588d4e068353a",
+  "pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
+  "upper_sha256": "ca50fafac4c416d5a2c4017a6e98aa1e3531d9304ea08972f4c1e83b7d4ad6a7",
+  "purchasing_sha256": "83a788e2a0df433bcda98a19283a6370f24bf3cc79c6b28f28b887465834b752",
   "native_model_sha256": {
-    "hardware_design.py": "6c2e855ff3193e267bac0f0e74360159c118d14be62d48e802a746eae2b670bf",
-    "MECHANICAL/model/components.py": "91fd87f6913593ac838125d4993af2476df033a117495e2e5dcd57192858bafc",
+    "hardware_design.py": "b915bf4eb1fb6f254f2f674176b97cb512540a05b056ee959328318b12a62829",
+    "MECHANICAL/model/components.py": "a035d2acbf10e8f41efc9e0508ef28289177f5f112ba7748dc1fad23f0b2e134",
     "MECHANICAL/model/packages.py": "6b2f1118fd48f4c776e33fb098817ab2eb96ca0e14f688bd5223a1a893aea4bf"
   },
   "units": "mm",
-  "packages_examined_per_case": 176,
-  "switches": 68,
+  "packages_examined_per_case": 180,
+  "switches": 70,
   "reported_distance_limit_mm": 0.5,
   "basis": "Native board coordinates and rotations, purchased maximum SMT dimensions with the assembly model allowance, native switch solids, and the published upper STEP. Coordinates at the package site are relative to the shell. Rows omitted from each close-package list exceed the reporting limit for both the upper and the switches.",
   "interpretation": "Independent local rigid translations. Board bending, plated pad protrusions, solder fillets and fastener clamping loads are not physically simulated. Nonzero overlap identifies a potentially colliding displacement in this envelope.",
@@ -104,6 +104,14 @@
         },
         {
           "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R169",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R170",
           "upper_mm": 0.47793
         },
         {
@@ -223,6 +231,14 @@
         },
         {
           "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R169",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R170",
           "upper_mm": 0.47793
         },
         {
@@ -629,6 +645,16 @@
           "switch_mm": 0.5
         },
         {
+          "ref": "LED169",
+          "switch": "SW69",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED170",
+          "switch": "SW70",
+          "switch_mm": 0.5
+        },
+        {
           "ref": "R114",
           "upper_mm": 0.306305
         },
@@ -686,6 +712,14 @@
         },
         {
           "ref": "R168",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R169",
+          "upper_mm": 0.47793
+        },
+        {
+          "ref": "R170",
           "upper_mm": 0.47793
         },
         {
@@ -1092,6 +1126,16 @@
           "switch_mm": 0.5
         },
         {
+          "ref": "LED169",
+          "switch": "SW69",
+          "switch_mm": 0.5
+        },
+        {
+          "ref": "LED170",
+          "switch": "SW70",
+          "switch_mm": 0.5
+        },
+        {
           "ref": "R114",
           "upper_mm": 0.168523
         },
@@ -1157,6 +1201,14 @@
         },
         {
           "ref": "R168",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R169",
+          "upper_mm": 0.338535
+        },
+        {
+          "ref": "R170",
           "upper_mm": 0.338535
         },
         {

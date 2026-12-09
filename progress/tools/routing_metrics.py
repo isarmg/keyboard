@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from math import dist, gcd, hypot
 
 PROTECTED = ("USB_DP", "USB_DN", "PORT_DP", "PORT_DN", "HSE_IN", "HSE_OUT")
+BASELINE_68 = "db3d475ba1a6c4247a344df052199be85ceeace5e05a33f0ee5b155c781680da"
 
 
 def line_interval(a, b):
@@ -73,6 +74,80 @@ def isolated_nc_pins(board):
             and p["net"].endswith(f"-Pad{p['num']})") and counts[p["net"]] == 1 and p["net"] not in copper}
 
 
+def expansion_68_to_70(before, after):
+    """Compare the two new key channels with an explicit netlist change to the released 68-key board."""
+    old, new = before["parts"], after["parts"]
+    changed_balls = {"D8": ("unconnected-(U1-PG10-PadD8)", "KEY_69"),
+                     "K9": ("unconnected-(U1-PD9-PadK9)", "KEY_70")}
+    new_parts = {}
+    for key in (69, 70):
+        new_parts[f"SW{key}"] = ("SW68", {"": "", "1": f"KEY_{key}", "2": "GND"})
+        new_parts[f"LED{100 + key}"] = ("LED168", {"1": "GND", "2": f"KEY_LED_A_{key}"})
+        new_parts[f"R{100 + key}"] = ("R168", {"1": f"KEY_LED_A_{key}", "2": "LED_5V_SW"})
+    errors = []
+    if before["hash"] != BASELINE_68:
+        errors.append("Reference is not the released 68-key PCB")
+    expected_refs = (set(old) - {"R169"}) | {"R10"} | set(new_parts)
+    if set(new) != expected_refs:
+        errors.append(f"Unexpected footprint reference difference: {sorted(set(new) ^ expected_refs)}")
+    for ref, previous in old.items():
+        dest = "R10" if ref == "R169" else ref
+        current = new.get(dest)
+        if current is None:
+            continue
+        if any(previous[k] != current[k] for k in ("uuid", "fpid", "value")):
+            errors.append(f"{ref} to {dest}: changed physical footprint identity, library footprint or value")
+        if ref == "R169" and any(previous[k] != current[k] for k in ("at", "angle", "side")):
+            errors.append("Renumbered BL_EN resistor moved")
+        expected = Counter()
+        for pad in previous["pads"]:
+            net = pad["net"]
+            if ref == "U1" and pad["num"] in changed_balls:
+                original, net = changed_balls[pad["num"]]
+                if pad["net"] != original:
+                    errors.append(f"Unexpected former U1.{pad['num']} no-connect")
+            expected[pad["uuid"], pad["num"], net] += 1
+        actual = Counter((p["uuid"], p["num"], p["net"]) for p in current["pads"])
+        if expected != actual:
+            errors.append(f"{dest}: expected {list((expected - actual).elements())}, found {list((actual - expected).elements())}")
+    for ref, (prototype, pins) in new_parts.items():
+        if ref not in new:
+            continue
+        part = new[ref]
+        actual = Counter((p["num"], p["net"]) for p in part["pads"])
+        if actual != Counter(pins.items()) or any(part[k] != old[prototype][k] for k in ("fpid", "value")):
+            errors.append(f"{ref}: new footprint, value or pin assignment differs")
+    ids = [v for f in new.values() for v in (f["uuid"], *(p["uuid"] for p in f["pads"]))]
+    if len(ids) != len(set(ids)):
+        errors.append("Duplicate footprint or pad UUID")
+    return {"matches_expected_change": not errors, "errors": errors,
+            "renumbered_footprint": {"from": "R169", "to": "R10", "physical_uuid": old["R169"]["uuid"]},
+            "reassigned_controller_balls": {pad: list(nets) for pad, nets in changed_balls.items()},
+            "added_footprints": {ref: {"prototype": proto, "pads": pads} for ref, (proto, pads) in new_parts.items()}}
+
+
+def compare_placements(before, after):
+    parts = (before["parts"], after["parts"])
+    # Earlier exported geometry lacks footprint UUIDs. Only those snapshots
+    # must fall back to the reference as the identity of a placed component.
+    by_uuid = all(f.get("uuid") for board in parts for f in board.values())
+    first, last = ({(f["uuid"] if by_uuid else ref): (ref, f) for ref, f in board.items()}
+                   for board in parts)
+    if len(first) != len(parts[0]) or len(last) != len(parts[1]):
+        raise ValueError("Duplicate physical footprint UUID")
+    changed, renamed = {}, []
+    for identity in sorted(first.keys() & last.keys()):
+        old_ref, old = first[identity]
+        new_ref, new = last[identity]
+        if old_ref != new_ref:
+            renamed.append({"from": old_ref, "to": new_ref, "physical_uuid": identity})
+        if any(old[k] != new[k] for k in ("at", "angle", "side")):
+            changed[new_ref] = {k: [old[k], new[k]] for k in ("at", "angle", "side")}
+    return {"changed": changed, "renumbered": renamed,
+            "added": sorted(last[i][0] for i in last.keys() - first.keys()),
+            "removed": sorted(first[i][0] for i in first.keys() - last.keys())}
+
+
 def compare(before, after):
     boards = (before, after)
     groups = [defaultdict(list), defaultdict(list)]
@@ -102,12 +177,6 @@ def compare(before, after):
                 legacy_nc.update((pad, blank))
     same_topology = not ((pins_before ^ pins_after) - legacy_nc)
     protection = {n: bool(geometry[0].get(n)) and geometry[0].get(n) == geometry[1].get(n) for n in PROTECTED}
-    refs = [set(b["parts"]) for b in boards]
-    placements = {}
-    for ref in sorted(refs[0] & refs[1]):
-        first, last = (b["parts"][ref] for b in boards)
-        if (first["at"], first["angle"], first["side"]) != (last["at"], last["angle"], last["side"]):
-            placements[ref] = {key: [first[key], last[key]] for key in ("at", "angle", "side")}
     return {"baseline_pcb_sha256": before["hash"], "pcb_sha256": after["hash"],
             "final_board_sha256": after["hash"], "board": {"before": totals[0], "after": totals[1],
                 "planar_centerline_change_mm": round(change, 5),
@@ -115,8 +184,7 @@ def compare(before, after):
             "by_changed_net": changed, "coincident_centerline_by_net_mm":
                 {n: [round(o[n], 5) for o in overlaps] for n in sorted(set(overlaps[0]) | set(overlaps[1]))},
             "protected_conductors_equal": protection,
-            "placements": {"changed": placements, "added": sorted(refs[1] - refs[0]),
-                           "removed": sorted(refs[0] - refs[1])},
+            "placements": compare_placements(before, after),
             "pad_netlist": {"before": len(pins_before), "after": len(pins_after),
                             "same_pad_uuid_number_and_net": pins_before == pins_after,
                             "same_pad_uuid_number_and_connectivity": same_topology,
