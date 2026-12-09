@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
+  "pcb_sha256": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
   "units": "mm",
   "surface_geometry": "Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and plated shield anchors. Unnumbered plated alignment rings on J1 are electrically isolated. Mechanical CAD measures the shield.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
@@ -101,12 +101,17 @@
   "usb_slots": 4,
   "usb_plated_guides": 2,
   "led_to_own_resistor": {
-    "minimum": 5.11698,
-    "median": 5.46338,
+    "minimum": 5.11683,
+    "median": 5.42249,
     "maximum": 11.25295,
     "count": 70
   },
   "led_resistor_by_key": [
+    [
+      5.11683,
+      "LED137",
+      "R137"
+    ],
     [
       5.11698,
       "LED114",
@@ -423,11 +428,6 @@
       "R122"
     ],
     [
-      9.09264,
-      "LED137",
-      "R137"
-    ],
-    [
       9.1154,
       "LED108",
       "R108"
@@ -608,14 +608,6 @@
       3.91868,
       "R115",
       "SW15",
-      "2",
-      "leg"
-    ],
-    [
-      3.54846,
-      3.92438,
-      "R137",
-      "SW37",
       "2",
       "leg"
     ],
@@ -1208,6 +1200,14 @@
       6.89596,
       "R147",
       "SW47",
+      "2",
+      "leg"
+    ],
+    [
+      6.52831,
+      6.9037,
+      "R137",
+      "SW37",
       "2",
       "leg"
     ],

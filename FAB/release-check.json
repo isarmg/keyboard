@@ -1,8 +1,8 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
-    "Atelier65-PCB-fabrication.zip": "4fd8df6858f5dc8becde7cb0f509200779d5df35ccd158d910cd240a78fb82c3",
-    "Atelier65-PCB-assembly.zip": "f6a7fd7af863fe1c139083c12b4c32135e1a59bcf672214bfeb8d97ec31f8b4e",
+    "Atelier65-F446-1k.kicad_pcb": "7035dfd7aefb299b0e563ef69379d0cb04846f300852b934c6c8bda64d9c52f2",
+    "Atelier65-PCB-fabrication.zip": "be56d3da6f8f426e5af49ee20bc7ae76f5b5179a1b156f58439007f7ec59459d",
+    "Atelier65-PCB-assembly.zip": "86ba66cd27bc9b8f9b0f03968a149ad65a0f9c6de6ab433e51e4e07aa0c36aca",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
     "purchasing.csv": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
@@ -90,10 +90,10 @@
     },
     "gerber_and_outline": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 7688,
-        "Copper,L2,Inr": 37446,
-        "Copper,L3,Inr": 57211,
-        "Copper,L4,Bot": 52128,
+        "Copper,L1,Top": 7678,
+        "Copper,L2,Inr": 37422,
+        "Copper,L3,Inr": 57188,
+        "Copper,L4,Bot": 52063,
         "Legend,Bot": 13,
         "Legend,Top": 2043,
         "Paste,Top": 1110,
@@ -126,11 +126,11 @@
     "excellon": {
       "hits_by_file_function": {
         "NonPlated,1,4,NPTH": 79,
-        "Plated,1,4,PTH": 626,
+        "Plated,1,4,PTH": 625,
         "Plated,1,2,Blind": 11,
         "Plated,3,4,Blind": 10
       },
-      "total": 726,
+      "total": 725,
       "routed_slots": 4,
       "coordinate_resolution_mm": 0.001,
       "routing_via_tools": [
@@ -143,7 +143,7 @@
         {
           "span": "Plated,1,4,PTH",
           "bore_mm": 0.15,
-          "hits": 185,
+          "hits": 184,
           "smallest_nominal_ring_mm": 0.1
         },
         {
@@ -179,11 +179,11 @@
       ]
     },
     "ipc_d356": {
-      "records": 1283,
+      "records": 1282,
       "records_by_type": {
         "027": 21,
         "307": 21,
-        "317": 626,
+        "317": 625,
         "327": 536,
         "367": 79
       },
@@ -195,11 +195,11 @@
       "copper_components_after_drilling_by_layer": {
         "4": 371,
         "1": 665,
-        "2": 374,
-        "3": 375
+        "2": 373,
+        "3": 374
       },
-      "plated_barrels": 647,
-      "ipc_sites_mapped": 1183,
+      "plated_barrels": 646,
+      "ipc_sites_mapped": 1182,
       "named_nets": 163,
       "unassigned_isolated_plated_alignment_holes": [
         "P1",

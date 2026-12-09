@@ -5,7 +5,7 @@
 已恢复 `84ef4d7` 的上壳与相关孔径、小腔尺寸。底壳仅叠加去下支承圆台、0.50 mm 平底避位。绝缘膜未建模。完整 PCB 为 260.60 × 89.20 mm。
 
 - [壳体与螺钉核对](MECHANICAL/review/BASELINE-REVIEW.md)：机械首件暂停。原 M1.6 × 6 螺钉会顶盲孔底。
-- [CAM 核对](FAB/release-check.json)：电路、制板、贴装与固件未改。
+- [CAM 核对](FAB/release-check.json)：完整板已按两条背光支线及 R137 新坐标重新导出制板、贴装包；原理图、料号和固件不变。
 - [USB13 样板](Atelier65-USB13/README.md)独立交付，不受这次纠正影响。
 
 ## 键盘与机壳
@@ -18,7 +18,7 @@
 
 STM32F446ZEJ6 直连 70 个轴。每轴的信号和接地焊盘、每颗白色背光和其 2.7 kΩ 限流电阻，在四页 KiCad 原理图与对应 PCB 中逐一绑定。独立的 Caps Lock 指示灯位于正面，背光总开关用 R10 下拉。固件从片内存储器读取用户映射。[原理图](PCB/Atelier65-schematic.pdf) · [板图核对](PCB/schematic-check.json) · [生产 PCB](PCB/Atelier65-F446-1k.kicad_pcb)
 
-与上一版 70 键主板相比，替换 J1 后其余 268 个器件的位置和角度相同。原 KEY_03、KEY_04 和第 8 键背光走线经过新壳脚铜盘，原 KEY_07 的过孔也占用壳脚位置，因此这些线局部改道。ESD 器件至主控的两条 USB 数据线和两条晶振线保留原走向。板上原生规则、制板铜层开短路、钢网开口和器件立体净距分别记录在下面的报告中。[布线对照](progress/production-routing.json) · [KiCad DRC](PCB/drc.json) · [制造核对](FAB/release-check.json) · [上壳复核](MECHANICAL/review/BASELINE-REVIEW.md)
+本轮只移动第 37 键限流电阻 R137，并调整第 21、37 键背光支线。R137 至最近轴脚焊接开窗从 3.548 增至 6.528 mm；全板少一个贯通过孔，走线缩短 4.945 mm。按键、LED、USB 母座、螺钉孔和六条 USB / 晶振受保护线路均保持原状。[焊接空间与壳体距离](progress/backlight-setback.json) · [逐网对照](progress/production-routing.json) · [KiCad DRC](PCB/drc.json) · [制造核对](FAB/release-check.json)
 
 ## 固件与 Windows 工具
 
