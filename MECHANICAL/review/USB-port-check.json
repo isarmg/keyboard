@@ -1,0 +1,67 @@
+{
+  "units": "mm",
+  "mouth_center_case_xyz": [
+    135.5,
+    98.5,
+    3.7
+  ],
+  "rear_wall_y": 98.5,
+  "mouth_to_exterior": 0.0,
+  "flush_acceptance_after_cure_mm": [
+    -0.1,
+    0.1
+  ],
+  "body_to_pcb_root_assembly_gap": 0.3,
+  "case_bore_nominal_radial_clearance": 0.07,
+  "carrier_flange_axial_clearance_per_side": 0.05,
+  "shell_to_bond_bore_horizontal_per_side": 0.13,
+  "shell_to_bond_bore_vertical_per_side": 0.13,
+  "fork_positions_board_xy": [
+    [
+      131.17,
+      11.59
+    ],
+    [
+      139.83,
+      11.59
+    ]
+  ],
+  "shell_w_mm": 8.96,
+  "shell_h_mm": 3.16,
+  "shell_width_height_tolerance_mm": 0.05,
+  "body_root_from_mouth_mm": 8.6,
+  "contact_tail_projection_from_root_mm": 2.0,
+  "gauge_shell_max_w_h": [
+    8.28,
+    2.43
+  ],
+  "gauge_insert_depth": 6.4,
+  "minimum_right_angle_overmold_clearance_nominal": 0.11,
+  "clashes_mm3": {
+    "case_upper_to_base": 0,
+    "metal_to_sleeve": 0,
+    "socket_to_upper": 0,
+    "carrier_to_upper": 0,
+    "socket_to_base": 0,
+    "carrier_to_base": 0,
+    "plug_gauge_0_to_upper": 0,
+    "plug_gauge_0_to_base": 0,
+    "plug_gauge_0_to_sleeve": 0,
+    "plug_gauge_0_to_socket_shell": 0,
+    "overmold_0_to_upper": 0,
+    "overmold_0_to_base": 0,
+    "overmold_0_to_sleeve": 0,
+    "plug_gauge_180_to_upper": 0,
+    "plug_gauge_180_to_base": 0,
+    "plug_gauge_180_to_sleeve": 0,
+    "plug_gauge_180_to_socket_shell": 0,
+    "overmold_180_to_upper": 0,
+    "overmold_180_to_base": 0,
+    "overmold_180_to_sleeve": 0
+  },
+  "capture_challenge_shift_mm_to_interference_mm3": {
+    "-0.25": 2.10378,
+    "0.25": 2.10378
+  },
+  "scope": "Nominal public-drawing envelope. The gauge verifies housing access. Pin continuity, actual plug mating, torque and cured bond strength require first articles."
+}

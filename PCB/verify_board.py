@@ -66,6 +66,56 @@ def trimmed_outline(source):
     return original - removed + Counter({straight: 1})
 
 
+def port_outline(left, right, rear):
+    """Two rear-edge lines and the R0.50 corners of the connector opening."""
+    def point(x, y):
+        return (round(x * 1_000_000), round(y * 1_000_000))
+    def item(a, b, mid=None):
+        kind = k.SHAPE_T_ARC if mid else k.SHAPE_T_SEGMENT
+        return (int(kind), *sorted((a,b)), mid)
+    y = rear - 0.50
+    d = 0.50 - 0.50 / math.sqrt(2)
+    return Counter([
+        item((8_311_621, 5_200_000), point(left, 5.20)),
+        item(point(left,5.20),point(left,y)),
+        item(point(left,y), point(left+.50,rear), point(left+d,rear-d)),
+        item(point(left+.50,rear),point(right-.50,rear)),
+        item(point(right-.50,rear),point(right,y),point(right-d,rear-d)),
+        item(point(right,y),point(right,5.20)),
+        item(point(right,5.20),(262_688_379,5_200_000)),
+    ])
+
+
+def check_port(footprint, parts):
+    check(footprint.GetValue() == "HK-TYCF-J7C-0165B", "Wrong edge receptacle")
+    check(xy(footprint.GetPosition()) == (135_500_000, 1_500_000)
+          and footprint.GetOrientationDegrees() == 0, "Wrong USB mating-face datum")
+    contacts = pads_of(footprint)
+    dual = {"A12_B1":(-2.73,"GND"), "A9_B4":(-1.82,"VBUS"),
+            "A6_B6":(0,"PORT_DP"), "A4_B9":(1.82,"VBUS"), "A1_B12":(2.73,"GND"),
+            "SH1":(-4.33,"GND"), "SH2":(4.33,"GND")}
+    single = {"A7":(-.91,k.F_Cu,"PORT_DN"), "A5":(.91,k.F_Cu,"CC1"),
+              "B5":(-.91,k.B_Cu,"CC2"), "B7":(.91,k.B_Cu,"PORT_DN")}
+    check(set(contacts) == set(dual) | set(single), "USB contact count or names differ")
+    for num, (dx, net) in dual.items():
+        pad = contacts[num]
+        check(pad.GetNetname()==net and xy(pad.GetPosition())==(round((135.5+dx)*1_000_000),k.FromMM(11.45))
+              and xy(pad.GetDrillSize())==(200_000,200_000)
+              and all(pad.IsOnLayer(layer) for layer in [k.F_Cu,k.B_Cu]), f"Shared land {num} differs")
+    for num, (dx, layer, net) in single.items():
+        pad = contacts[num]
+        check(pad.GetNetname()==net and xy(pad.GetPosition())==(round((135.5+dx)*1_000_000),k.FromMM(11.59))
+              and not pad.GetDrillSize().x and pad.IsOnLayer(layer)
+              and not pad.IsOnLayer(k.B_Cu if layer==k.F_Cu else k.F_Cu), f"Single-sided USB land {num} differs")
+    for ref, cc in [("R1","CC1"),("R2","CC2")]:
+        check(parts[ref].GetValue().lower().replace(" ", "").removesuffix("ω") in ("5.1k", "5k1")
+              and {p.GetNetname() for p in parts[ref].Pads()} == {cc,"GND"}, f"Missing separate Rd on {cc}")
+    esd=pads_of(parts["U4"])
+    check(all(esd[n].GetNetname()==target for n,target in
+              {"6":"PORT_DP","4":"PORT_DN","1":"USB_DP","3":"USB_DN"}.items()), "USB ESD data mapping")
+
+
+
 def pads_of(footprint):
     return {pad.GetNumber(): pad for pad in footprint.Pads() if pad.GetNumber()}
 
@@ -85,13 +135,18 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
     check(board.GetCopperLayerCount() == 4, "Expected four copper layers")
     check(board.GetDesignSettings().GetBoardThickness() == k.FromMM(0.80), "Expected 0.80 mm board")
     reference_outline = outline(source) if source_is_checkpoint else trimmed_outline(source)
+    old_port = port_outline(130.88,140.12,11.35)
+    new_port = port_outline(129.40,141.60,10.40)
+    check(old_port <= reference_outline, "Unexpected reference USB port")
+    reference_outline = reference_outline - old_port + new_port
     check(outline(board) == reference_outline, "Edge.Cuts differ from the validated mechanical outline")
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    check_port(footprints["J1"], footprints)
     backside_footprints = sorted(ref for ref, fp in footprints.items() if fp.GetLayer() == k.B_Cu)
     check(not backside_footprints, f"Backside component placements: {', '.join(backside_footprints)}")
     source_footprints = {fp.GetReference(): fp for fp in source.GetFootprints()}
     for ref, original in source_footprints.items():
-        keep = ref == "J1" or re.fullmatch(r"SW\d+", ref) or any(
+        keep = re.fullmatch(r"SW\d+", ref) or any(
             pad.GetAttribute() == k.PAD_ATTRIB_NPTH and pad.GetDrillSize().x > 0
             for pad in original.Pads()
         )
@@ -189,8 +244,11 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
         "routing_items": len(list(board.GetTracks())),
         "direct_switches": len(rows),
         "individual_backlight_emitters": len(channels),
-        "edge_cuts_match_led166_trim": True,
-        "mechanical_drills_match_source": True,
+        "edge_cuts_match_led166_trim_and_straddle_port": True,
+        "switch_and_case_mount_drills_match_source": True,
+        "j1": {"mpn":"HK-TYCF-J7C-0165B","electrical_lands":9,
+               "metal_terminals":14,"rear_shell_mount_sites":2,
+               "filled_plated_interconnects_in_dual_face_lands":7},
         "right_edge_trim": {"x_mm": 265.8, "y_mm": [85.5, 90.5], "removed_peak_mm": 0.4},
         "backside_footprints": len(backside_footprints),
     }
@@ -201,15 +259,18 @@ def main():
     parser.add_argument("--board", type=Path, default=HERE / "Atelier65-F446-1k.kicad_pcb")
     parser.add_argument("--pin-map", type=Path, default=HERE / "key-pin-map.csv")
     reference = parser.add_mutually_exclusive_group()
-    reference.add_argument("--source", type=Path, default=SOURCE)
+    reference.add_argument("--source", type=Path)
     reference.add_argument("--checkpoint", type=Path,
                            help="Previously trimmed PCB used to check the outline and fixed drills")
     parser.add_argument("--drc", type=Path)
     parser.add_argument("--backlight-placement", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    result = audit(args.board, args.pin_map, args.checkpoint or args.source, args.backlight_placement,
-                   source_is_checkpoint=args.checkpoint is not None)
+    checkpoint = args.checkpoint
+    if not checkpoint and not args.source and not SOURCE.exists():
+        checkpoint = HERE.parent / "progress" / "second.kicad_pcb"
+    result = audit(args.board, args.pin_map, checkpoint or args.source or SOURCE, args.backlight_placement,
+                   source_is_checkpoint=checkpoint is not None)
     if args.drc:
         report = json.loads(args.drc.read_text(encoding="utf-8-sig"))
         result["drc_severities"] = dict(Counter(item["severity"] for item in report["violations"]))

@@ -18,6 +18,8 @@ def physical(part):
 def holes(data):
     for ref,f in data['parts'].items():
         for p in f['pads']:
+            if f.get('fp')=='USB_C_HK_J7C_0165B_Straddle' and p['drill'] and p['drill'][2]==.10:
+                continue  # Capped layer interconnect in a bilateral solder land.
             if p['drill']:
                 a,b,r=p['drill']
                 yield dict(ref=ref,pin=p['num'],net=p['net'],a=a,b=b,r=r,

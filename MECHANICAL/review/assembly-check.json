@@ -1,7 +1,7 @@
 {
-  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
-  "upper_sha256": "b9760831dd0b3aa0c987498ddf8cee564613418d221e7dec29fa9a05f2a0a65c",
-  "base_sha256": "281538cc51faf7ef93ed68bff0819d0aca05d2014ea57d2eb4bb57bbc67f1d48",
+  "pcb_sha256": "7775701b51c362e3ee616f2771dc8295a1cd45ae7b083c5daca5c2e0618994c8",
+  "upper_sha256": "1aad977150f3562c464d6f4e7975ecef88bd9fcc3ec3dfd2356710085d60b9dc",
+  "base_sha256": "2a6c6b2e20f58cd2a4e94870362a4e062b94a899788d91b775ce328b4557956c",
   "pcb_nominal_thickness_mm": 0.8,
   "component_count": 183,
   "smt_sweeps": "continuous for lift, slide and rise",
@@ -21,59 +21,7 @@
     "rise": []
   },
   "c6_to_installed_upper_mm": 1.375682,
-  "geometry_scope": "Nominal package envelopes with 0.05 mm seated allowance and a rounded connector shell.",
-  "reopened_step_files": {
-    "Bare-PCB": {
-      "solids": 1,
-      "extents_mm": [
-        260.6,
-        89.2,
-        0.8
-      ],
-      "sha256": "328e5f5f288c3accf6da94cf05ab9e824e3499cb055601d6ccd57f303c0e9c8b"
-    },
-    "Populated-PCB": {
-      "solids": 184,
-      "extents_mm": [
-        260.6,
-        89.75,
-        3.6
-      ],
-      "sha256": "49d058e1e78c03f302a9856f454804d8d6e187e26452a64673644079785c5dc2"
-    },
-    "Assembly": {
-      "solids": 662,
-      "extents_mm": [
-        268.0,
-        97.0,
-        14.9
-      ],
-      "sha256": "cfe6a6236c333d41c9a652cfac0caffa8c5e242212e2263d702bdaa02ce3a9cf"
-    }
-  },
-  "minimum_smt_envelope_to_switch_model": {
-    "distance_mm": 0.2,
-    "component": "C2",
-    "switch": "SW21",
-    "switch_models": 68,
-    "smt_and_connector_envelopes": 183
-  },
-  "side_section": {
-    "image": "Atelier65-side-cutaway.png",
-    "image_sha256": "4721356640c468eb3456ac4f0b3f2a96c90ee35965a85b528ffe996f401f7945",
-    "source_step_sha256": "cfe6a6236c333d41c9a652cfac0caffa8c5e242212e2263d702bdaa02ce3a9cf",
-    "cut_plane_x_mm": 145.0,
-    "switch_centers": [
-      "SW8",
-      "SW22",
-      "SW36",
-      "SW50",
-      "SW67"
-    ],
-    "electronics_on_cut": [
-      "LED122",
-      "R136"
-    ],
-    "geometry": "Boolean section of the complete assembly STEP. Switches, keycaps and SMT parts use their nominal package models."
-  }
+  "geometry_scope": "Nominal package envelopes and public-drawing USB connector. The port assembly rises vertically into the upper pocket with the base removed.",
+  "assembly_path": "Vertical from the underside at final X/Y. Install the base afterwards.",
+  "connector_reference": "HK-TYCF-J7C-0165B, manufacturer A0-06-002-A/0"
 }

@@ -1,14 +1,21 @@
 {
-  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
-  "source_pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
+  "pcb_sha256": "7775701b51c362e3ee616f2771dc8295a1cd45ae7b083c5daca5c2e0618994c8",
+  "source_pcb_sha256": "669140ad36f8d37328dfcecde1af252ab476bfef8a4515d59b8ef0fe3c9474be",
   "reference_board": "trimmed checkpoint",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
-  "routing_items": 4447,
+  "routing_items": 4436,
   "direct_switches": 68,
   "individual_backlight_emitters": 68,
-  "edge_cuts_match_led166_trim": true,
-  "mechanical_drills_match_source": true,
+  "edge_cuts_match_led166_trim_and_straddle_port": true,
+  "switch_and_case_mount_drills_match_source": true,
+  "j1": {
+    "mpn": "HK-TYCF-J7C-0165B",
+    "electrical_lands": 9,
+    "metal_terminals": 14,
+    "rear_shell_mount_sites": 2,
+    "filled_plated_interconnects_in_dual_face_lands": 7
+  },
   "right_edge_trim": {
     "x_mm": 265.8,
     "y_mm": [

@@ -1,19 +1,15 @@
 # Atelier65 四层键盘
 
-0.80 mm 四层板，STM32F446ZEJ6，68 键 GPIO 直连，每键白光背光，QMK 1 kHz。
+68 键 GPIO 直连，STM32F446ZEJ6，独立白色背光，QMK 1 kHz，0.80 mm 四层主板。
 
-**布线和布局优化版已通过 KiCad 10.0.8 全板复核。** 0 项错误，0 项未连接，0 项走线末端警告。[生产文件](FAB/README.md) · [KiCad 工程](PCB/Atelier65-F446-1k.kicad_pro) · [全板 DRC](PCB/drc.json)
+USB 2.0 Type-C 裸母座直接夹焊在主板上，金属口面与后壁标称齐平。两个后伸固定耳位于引脚端，机壳通过固定套的挡肩承受插拔力。接口以虹康 SHK-31604 为结构参考，采购裸座 **HK-TYCF-J7C-0165B**。[装配说明和厂家图纸](MECHANICAL/USB/README.md) · [KiCad 工程](PCB/Atelier65-F446-1k.kicad_pro)
 
-全板走线缩短 411.75 mm，减少 12 个过孔，调整了 69 个贴装器件。[优化前后对比](TASK_PROGRESS.md)
+![USB-C 装配纵剖及主板上的两个根部固定耳](MECHANICAL/review/Atelier65-USB-port-section.png)
 
-- 制板包包含四层 Gerber、铣边、通孔和激光盲孔、树脂塞孔及铜填孔位置，以及裸板电测网表。[下载制板包](FAB/Atelier65-PCB-fabrication.zip)
-- 贴装包包含正面钢网、177 个贴装坐标、采购 BOM、68 个插件轴位和刷写镜像。[下载贴装包](FAB/Atelier65-PCB-assembly.zip)
-- 裸板、贴装板和整机 STEP 对应同一版主板。装配检查使用标称器件包络。[整机 STEP](MECHANICAL/review/Atelier65-Assembly.step) · [装配检查](MECHANICAL/review/assembly-check.json)
-
-本版完成布线、电气规则和 CAD 装配验证。首件实物的刷写、USB、按键、背光和装壳尚待工厂检验。目前固件使用私有样机 VID/PID。[任务进度](TASK_PROGRESS.md) · [固件](FIRMWARE/README.md)
+KiCad 10.0.8 全板报告 0 个错误、0 个未连接，保留 185 个封装庭院投影警告。当前制板、贴装和 CNC 文件用于首件。批量放行待实测端子连续性、正反插枚举、齐平度和抗拔力。[生产文件](FAB/README.md) · [全板 DRC](PCB/drc.json) · [任务进度](TASK_PROGRESS.md)
 
 ## 整机侧剖
 
-剖面穿过五颗轴的中心。象牙白为键帽，琥珀色为轴壳，青色为轴心，绿色为主板，灰色为上下壳。键帽、轴体和电子器件取自装配模型的标称外形。[整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
+上一版整机侧剖沿 X=145.00 mm 穿过五排轴体中心，可见上下壳、主板、轴体、轴心和键帽。当前 USB 接口见上图，完整装配几何见本版 STEP。[整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
 
-![Atelier65 整机侧剖，包含五排键帽、轴体、主板和外壳](MECHANICAL/review/Atelier65-side-cutaway.png)
+![上一版五排按键的整机 CAD 侧剖](https://raw.githubusercontent.com/isarmg/keyboard/54277c7a035daefdf9e7011b3c508101edadaede/MECHANICAL/review/Atelier65-side-cutaway.png)

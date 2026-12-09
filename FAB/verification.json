@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
+  "pcb_sha256": "7775701b51c362e3ee616f2771dc8295a1cd45ae7b083c5daca5c2e0618994c8",
   "layers": [
     "Profile,NP",
     "Soldermask,Bot",
@@ -12,31 +12,25 @@
     "Copper,L2,Inr"
   ],
   "plated_vias_by_layer": {
-    "F.Cu-B.Cu": 496,
+    "F.Cu-B.Cu": 491,
     "F.Cu-In1.Cu": 11,
     "In2.Cu-B.Cu": 10
   },
-  "selective_filled_and_capped_vias": 31,
+  "selective_filled_and_capped_vias": 33,
   "leaded_switches": 68,
-  "front_placements": 177,
+  "front_placements": 176,
+  "manual_edge_receptacle": "HK-TYCF-J7C-0165B",
+  "soldered_contact_tails": 14,
+  "electrical_padstacks": 9,
+  "rear_shell_fork_sites": 2,
+  "fill_breakdown": {
+    "routing_vias": 26,
+    "port_lands": 7,
+    "total": 33
+  },
   "firmware_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "248ba6a3482d97748d1121b9827946fd15ade22ded6eb84ed0bf8834c81ee088",
-    "Atelier65-PCB-assembly.zip": "b21c95a70e95738a048e90fbcbcd2033f40aff96f2f7a6431c58a7ff1250b117"
-  },
-  "front_smd_drill_overlaps": 29,
-  "additional_marked_bga_escape_vias": [
-    {
-      "net": "KEY_40",
-      "ball": "M8",
-      "hole_edge_to_copper_land_mm": 0.02,
-      "drill_overlaps_solder_mask_opening": true
-    },
-    {
-      "net": "KEY_65",
-      "ball": "M4",
-      "hole_edge_to_copper_land_mm": 0.02,
-      "drill_overlaps_solder_mask_opening": true
-    }
-  ]
+    "Atelier65-PCB-fabrication.zip": "bceb09fd8e7510fcb50c61dbfb1cdbe14e393a3eccac562c5a78b3ad4a71c916",
+    "Atelier65-PCB-assembly.zip": "5d00f7e068b299afaedc724f65717b35fc1de0722f6a7c6559df1c336d2fa8f4"
+  }
 }

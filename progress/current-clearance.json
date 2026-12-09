@@ -1,27 +1,9 @@
 {
-  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
+  "pcb_sha256": "7775701b51c362e3ee616f2771dc8295a1cd45ae7b083c5daca5c2e0618994c8",
   "units": "mm",
   "surface_geometry": "Union of top mask opening, land and worst-case package envelope; USB receptacle measured at its actual exposed lands. Fixed receptacle shell is checked in mechanical CAD.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
   "surface_to_hole": {
-    "leg": {
-      "nearest": [
-        2.20537,
-        2.58129,
-        "C11",
-        "SW7",
-        "2",
-        "leg"
-      ],
-      "nearest_excluding_fixed_J1": [
-        2.20537,
-        2.58129,
-        "C11",
-        "SW7",
-        "2",
-        "leg"
-      ]
-    },
     "mount": {
       "nearest": [
         5.03438,
@@ -42,10 +24,10 @@
     },
     "locator": {
       "nearest": [
-        1.02114,
-        1.02114,
-        "J1",
-        "SW7",
+        1.74399,
+        1.74399,
+        "LED108",
+        "SW8",
         "",
         "locator"
       ],
@@ -58,29 +40,29 @@
         "locator"
       ]
     },
-    "usb": {
+    "leg": {
       "nearest": [
-        1.64933,
-        1.79973,
-        "LED108",
-        "J1",
-        "SH",
-        "usb"
+        2.20537,
+        2.58129,
+        "C11",
+        "SW7",
+        "2",
+        "leg"
       ],
       "nearest_excluding_fixed_J1": [
-        1.64933,
-        1.79973,
-        "LED108",
-        "J1",
-        "SH",
-        "usb"
+        2.20537,
+        2.58129,
+        "C11",
+        "SW7",
+        "2",
+        "leg"
       ]
     }
   },
   "switch_solder_lands": 136,
   "locators": 68,
   "mounts": 9,
-  "usb_slots": 4,
+  "usb_slots": 0,
   "led_to_own_resistor": {
     "minimum": 5.16951,
     "median": 8.32833,
@@ -1103,6 +1085,14 @@
       "leg"
     ],
     [
+      6.1761,
+      6.55198,
+      "J1",
+      "SW7",
+      "2",
+      "leg"
+    ],
+    [
       6.27057,
       6.64594,
       "R114",
@@ -1132,14 +1122,6 @@
       "C17",
       "SW22",
       "1",
-      "leg"
-    ],
-    [
-      6.36067,
-      6.73567,
-      "J1",
-      "SW7",
-      "2",
       "leg"
     ],
     [
@@ -3403,54 +3385,6 @@
       "nearest_uuid": "2c9c020a-0029-4930-a065-83a9bea3e983"
     },
     {
-      "ref": "J1",
-      "pin": "SH",
-      "family": "usb",
-      "xy": [
-        141.12,
-        11.15
-      ],
-      "copper_edge_to_ring_or_bore_mm": 1.55042,
-      "copper_edge_to_bore_mm": 1.70057,
-      "nearest_uuid": "59e07d17-008a-4ce1-a399-5d075e5d0048"
-    },
-    {
-      "ref": "J1",
-      "pin": "SH",
-      "family": "usb",
-      "xy": [
-        141.12,
-        7.35
-      ],
-      "copper_edge_to_ring_or_bore_mm": 4.99442,
-      "copper_edge_to_bore_mm": 5.19478,
-      "nearest_uuid": "59e07d17-008a-4ce1-a399-5d075e5d0048"
-    },
-    {
-      "ref": "J1",
-      "pin": "SH",
-      "family": "usb",
-      "xy": [
-        129.88,
-        11.15
-      ],
-      "copper_edge_to_ring_or_bore_mm": 1.56568,
-      "copper_edge_to_bore_mm": 1.71621,
-      "nearest_uuid": "d4af79ae-c5eb-49de-9295-e21e770b72ef"
-    },
-    {
-      "ref": "J1",
-      "pin": "SH",
-      "family": "usb",
-      "xy": [
-        129.88,
-        7.35
-      ],
-      "copper_edge_to_ring_or_bore_mm": 4.1025,
-      "copper_edge_to_bore_mm": 4.3025,
-      "nearest_uuid": "5d2878ec-ca13-4c63-91a2-c61d890c3274"
-    },
-    {
       "ref": "SW11",
       "pin": "",
       "family": "locator",
@@ -4434,7 +4368,7 @@
     ],
     "VBUS-LOCAL|locator": [
       1.7505,
-      "SW8",
+      "SW7",
       "",
       3
     ],
@@ -4447,6 +4381,12 @@
     "3V3-LOCAL|locator": [
       1.7505,
       "SW34",
+      "",
+      2
+    ],
+    "GND-USB-ROOT|locator": [
+      3.45,
+      "SW8",
       "",
       2
     ],
@@ -4474,6 +4414,12 @@
       "1",
       2
     ],
+    "GND-USB-ROOT|leg": [
+      9.39798,
+      "SW8",
+      "1",
+      2
+    ],
     "GND-BOTTOM|mount": [
       2.5005,
       "H1",
@@ -4493,21 +4439,15 @@
       1
     ],
     "3V3-LOCAL|mount": [
-      26.58341,
+      26.59459,
       "H2",
       "",
       2
     ],
-    "VBUS-LOCAL|usb": [
-      0.2187,
-      "J1",
-      "SH",
-      3
-    ],
-    "3V3-LOCAL|usb": [
-      2.70041,
-      "J1",
-      "SH",
+    "GND-USB-ROOT|mount": [
+      53.05141,
+      "H3",
+      "",
       2
     ]
   },
@@ -4520,7 +4460,7 @@
     ],
     "VBUS-LOCAL|locator": [
       1.7505,
-      "SW8",
+      "SW7",
       "",
       3
     ],
@@ -4533,6 +4473,12 @@
     "3V3-LOCAL|locator": [
       1.7505,
       "SW34",
+      "",
+      2
+    ],
+    "GND-USB-ROOT|locator": [
+      3.45,
+      "SW8",
       "",
       2
     ],
@@ -4560,6 +4506,12 @@
       "1",
       2
     ],
+    "GND-USB-ROOT|leg": [
+      9.77298,
+      "SW8",
+      "1",
+      2
+    ],
     "GND-BOTTOM|mount": [
       2.5005,
       "H1",
@@ -4579,21 +4531,15 @@
       1
     ],
     "3V3-LOCAL|mount": [
-      26.58341,
+      26.59459,
       "H2",
       "",
       2
     ],
-    "VBUS-LOCAL|usb": [
-      0.36937,
-      "J1",
-      "SH",
-      3
-    ],
-    "3V3-LOCAL|usb": [
-      2.85093,
-      "J1",
-      "SH",
+    "GND-USB-ROOT|mount": [
+      53.05141,
+      "H3",
+      "",
       2
     ]
   },
@@ -4638,20 +4584,6 @@
         "median": 2.81741,
         "maximum": 8.535,
         "count": 136
-      }
-    },
-    "usb": {
-      "copper_edge_to_ring_or_bore_mm": {
-        "minimum": 1.55042,
-        "median": 2.83409,
-        "maximum": 4.99442,
-        "count": 4
-      },
-      "copper_edge_to_bore_mm": {
-        "minimum": 1.70057,
-        "median": 3.00936,
-        "maximum": 5.19478,
-        "count": 4
       }
     }
   },

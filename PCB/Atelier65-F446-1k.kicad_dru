@@ -1,9 +1,9 @@
 (version 1)
 
-# Preserved USB4520 pad-to-notch geometry from the Grouped version.
-(rule "GCT USB4520 SMD pads at the mid-mount notch edge"
-  (condition "(A.memberOfFootprint('J1') && A.Pad_Type == 'SMD') || (B.memberOfFootprint('J1') && B.Pad_Type == 'SMD')")
-  (constraint edge_clearance (min 0.18mm)))
+# Direct edge-solder lands of the HK straddle receptacle, on both faces.
+(rule "USB straddle solder land routed-edge setback"
+  (condition "(A.memberOfFootprint('J1') && A.Type == 'Pad') || (B.memberOfFootprint('J1') && B.Type == 'Pad')")
+  (constraint edge_clearance (min 0.20mm)))
 
 # Switch bodies are above the surface-mount parts in the verified mechanical
 # stack. Limit the 2D courtyard exceptions to the actual projected pairs.

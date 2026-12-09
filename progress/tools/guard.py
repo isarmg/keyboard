@@ -16,6 +16,7 @@ def check(d):
             if not polys:continue
             zones.append((z['name'],z['net'],l,make_valid(poly(polys))))
     allowed={'mount':2.5,'locator':1.75,'leg':1.80,'usb':1.0}
+    allowed={key:value for key,value in allowed.items() if any(h['family']==key for h in hs)}
     for h in hs:
         ref=h['ref']; pin=h['pin'];cat=h['family'];land=h['land']
         closest=(999,None);wall=(999,None);same=[]
@@ -52,12 +53,12 @@ def check(d):
                 if k not in table or gap<table[k][0]:table[k]=[round(gap,5),ref,pin,int(l)]
         hrows.append(dict(ref=ref,pin=pin,family=cat,xy=h['a'],copper_edge_to_ring_or_bore_mm=round(closest[0],5),copper_edge_to_bore_mm=round(wall[0],5),nearest_uuid=closest[1]))
     surface={}
-    for cat in ('leg','mount','locator','usb'):
+    for cat in allowed:
         all_=[r for r in smd if r[-1]==cat]
         surface[cat]=dict(nearest=all_[0],nearest_excluding_fixed_J1=next(r for r in all_ if r[2]!='J1'))
     metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union of top mask opening, land and worst-case package envelope; USB receptacle measured at its actual exposed lands. Fixed receptacle shell is checked in mechanical CAD.',
       'reference':'Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.',
-      'surface_to_hole':surface,'switch_solder_lands':136,'locators':68,'mounts':9,'usb_slots':4,
+      'surface_to_hole':surface,'switch_solder_lands':136,'locators':68,'mounts':9,'usb_slots':sum(h['family']=='usb' for h in hs),
       'led_to_own_resistor':profile([r[0] for r in pairs]),'led_resistor_by_key':pairs,
       'surface_to_switch_ring':sorted(r for r in smd if r[-1]=='leg' and r[0]<7),
       'nearest_other_footprints_by_assembly_envelope':report['near_parts'][:16],
