@@ -1,0 +1,645 @@
+{
+  "kind": "CAD design-time placement and routing data",
+  "length_units": "mm",
+  "board_y_to_case_y": "Ycase = 100 − Ypcb",
+  "source_commit": "01ebf9b1869db8f1bec1ca387c58d15560c29a0f",
+  "source_pcb_sha256": "1dc0f79ac0ed6c4ed826c9bb25d60f67a21df6ca94981617c71d9dd765548866",
+  "pcb_sha256": "0f33c7119669eeef3125ab2a9e429e5451cdc6528e632b9e2d1c2c6ef562f722",
+  "chamber_case_xy_extents_mm": [
+    [
+      118.9,
+      61.9
+    ],
+    [
+      152.1,
+      95.1
+    ]
+  ],
+  "chamber_r_mm": 5.0,
+  "chamber_ceiling_z_mm": 6.0,
+  "envelope_method": "Nominal switch and maximum soldered package envelopes. For upper-shell placement, model the 33.20 mm R5 chamber and 14.20 mm R1 switch apertures in the Z4.20 ceiling. Distances to this local design solid include the 3.2-degree insertion and 4.10 mm setback. This is design synthesis, not a production inspection or a post-routing DRC.",
+  "placements": {
+    "C1": {
+      "old_pcb_xy_mm": [
+        117.45,
+        20.75
+      ],
+      "new_pcb_xy_mm": [
+        120.8,
+        27.6
+      ],
+      "old_rotation_deg": 180.0,
+      "new_rotation_deg": 90,
+      "side": "front",
+      "reason": "Keep the LDO input capacitor on the front and inside the rectangular control chamber. Connect to the local VBUS feeder and a nearby ground connection; the sealed-off area to the left of U3 is vacated.",
+      "installed_body_top_z_mm": 5.05,
+      "ceiling_or_wall_gap_mm_by_phase": {
+        "seated": 1.425,
+        "raise_pitched": 1.58375,
+        "insert_pitched": 1.49809,
+        "swing_level": 1.425
+      },
+      "nearest_nominal_switch": "SW21",
+      "switch_to_body_mm": 0.45,
+      "pad_extent_board_xy_mm": [
+        120.325,
+        26.375,
+        121.275,
+        28.825
+      ],
+      "routes_removed": [
+        "9d266f1b-4099-4cce-9717-ea2b6fef1785",
+        "be12a79f-e23f-4bc3-8c13-93384bd93de6"
+      ],
+      "routes_added": [
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            119.375,
+            27.75
+          ],
+          "end_xy_mm": [
+            118.5,
+            26.875
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.5,
+            26.875
+          ],
+          "end_xy_mm": [
+            118.5,
+            26.75
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.5,
+            26.75
+          ],
+          "end_xy_mm": [
+            118.375,
+            26.625
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.375,
+            26.625
+          ],
+          "end_xy_mm": [
+            118.375,
+            26.5
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.375,
+            26.5
+          ],
+          "end_xy_mm": [
+            117.875,
+            26.0
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            117.875,
+            26.0
+          ],
+          "end_xy_mm": [
+            117.875,
+            25.75
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            117.875,
+            25.75
+          ],
+          "end_xy_mm": [
+            118.0,
+            25.625
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.0,
+            25.625
+          ],
+          "end_xy_mm": [
+            118.0,
+            25.5
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.0,
+            25.5
+          ],
+          "end_xy_mm": [
+            118.125,
+            25.375
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "B.Cu",
+          "start_xy_mm": [
+            118.125,
+            25.375
+          ],
+          "end_xy_mm": [
+            118.125,
+            25.0
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "In2.Cu",
+          "start_xy_mm": [
+            118.125,
+            25.0
+          ],
+          "end_xy_mm": [
+            118.125,
+            24.0
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "In2.Cu",
+          "start_xy_mm": [
+            118.125,
+            24.0
+          ],
+          "end_xy_mm": [
+            118.03,
+            23.905
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "In2.Cu",
+          "start_xy_mm": [
+            118.03,
+            23.905
+          ],
+          "end_xy_mm": [
+            118.03,
+            23.75
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            120.8,
+            28.375
+          ],
+          "end_xy_mm": [
+            120.625,
+            28.375
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            120.625,
+            28.375
+          ],
+          "end_xy_mm": [
+            120.0,
+            27.75
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "VBUS",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            120.0,
+            27.75
+          ],
+          "end_xy_mm": [
+            119.375,
+            27.75
+          ],
+          "width_mm": 0.19
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            120.8,
+            26.825
+          ],
+          "end_xy_mm": [
+            120.925,
+            26.825
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            120.925,
+            26.825
+          ],
+          "end_xy_mm": [
+            121.0,
+            26.75
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            121.0,
+            26.75
+          ],
+          "end_xy_mm": [
+            121.75,
+            26.75
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            121.75,
+            26.75
+          ],
+          "end_xy_mm": [
+            121.78,
+            26.72
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            121.78,
+            26.72
+          ],
+          "end_xy_mm": [
+            122.02,
+            26.72
+          ],
+          "width_mm": 0.18
+        }
+      ],
+      "new_through_vias": [
+        {
+          "net": "VBUS",
+          "xy_mm": [
+            119.375,
+            27.75
+          ],
+          "copper_diameter_mm": 0.35,
+          "drill_mm": 0.15,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        },
+        {
+          "net": "VBUS",
+          "xy_mm": [
+            118.125,
+            25.0
+          ],
+          "copper_diameter_mm": 0.35,
+          "drill_mm": 0.15,
+          "span": [
+            "F.Cu",
+            "B.Cu"
+          ]
+        }
+      ],
+      "local_trace_lengths_mm": {
+        "GND": {
+          "removed": 0.755,
+          "added": 1.263492,
+          "net_change": 0.508492
+        },
+        "VBUS": {
+          "removed": 0.754999,
+          "added": 6.448107,
+          "net_change": 5.693108
+        }
+      },
+      "center_distance_to_U3_mm": {
+        "before": 3.7483,
+        "after": 6.2598
+      }
+    },
+    "C102": {
+      "old_pcb_xy_mm": [
+        117.2,
+        27.6
+      ],
+      "new_pcb_xy_mm": [
+        113.4,
+        28.5
+      ],
+      "old_rotation_deg": 0.0,
+      "new_rotation_deg": -90,
+      "side": "front",
+      "reason": "Move the switched-rail output capacitor under the existing SW20 aperture next to U5, freeing the former side pocket.",
+      "installed_body_top_z_mm": 4.7,
+      "ceiling_or_wall_gap_mm_by_phase": {
+        "seated": 0.4,
+        "raise_pitched": 1.17756,
+        "insert_pitched": 0.96544,
+        "swing_level": 0.4
+      },
+      "nearest_nominal_switch": "SW20",
+      "switch_to_body_mm": 0.8,
+      "pad_extent_board_xy_mm": [
+        113.09,
+        27.74,
+        113.71,
+        29.26
+      ],
+      "routes_removed": [],
+      "routes_added": [
+        {
+          "net": "LED_5V_SW",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            113.4,
+            28.02
+          ],
+          "end_xy_mm": [
+            113.4,
+            27.76
+          ],
+          "width_mm": 0.25
+        },
+        {
+          "net": "LED_5V_SW",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            113.4,
+            27.76
+          ],
+          "end_xy_mm": [
+            113.02,
+            27.38
+          ],
+          "width_mm": 0.25
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            113.4,
+            28.98
+          ],
+          "end_xy_mm": [
+            114.0853,
+            28.2947
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            114.0853,
+            28.2947
+          ],
+          "end_xy_mm": [
+            116.2816,
+            28.2947
+          ],
+          "width_mm": 0.18
+        }
+      ],
+      "new_through_vias": [],
+      "local_trace_lengths_mm": {
+        "GND": {
+          "removed": 0,
+          "added": 3.165461,
+          "net_change": 3.165461
+        },
+        "LED_5V_SW": {
+          "removed": 0,
+          "added": 0.797401,
+          "net_change": 0.797401
+        }
+      },
+      "center_distance_to_U5_mm": {
+        "before": 5.2,
+        "after": 3.0676
+      }
+    },
+    "C26": {
+      "old_pcb_xy_mm": [
+        132.85,
+        35.22
+      ],
+      "new_pcb_xy_mm": [
+        132.7,
+        34.0
+      ],
+      "old_rotation_deg": 0.0,
+      "new_rotation_deg": -90,
+      "side": "front",
+      "reason": "Move the reset filter toward U1 inside the shared chamber and shorten its MCU-side NRST leg, retaining the two fixed reset vias.",
+      "installed_body_top_z_mm": 4.7,
+      "ceiling_or_wall_gap_mm_by_phase": {
+        "seated": 1.30384,
+        "raise_pitched": 1.41456,
+        "insert_pitched": 1.44293,
+        "swing_level": 1.3007
+      },
+      "nearest_nominal_switch": "SW21",
+      "switch_to_body_mm": 0.8,
+      "pad_extent_board_xy_mm": [
+        132.39,
+        33.24,
+        133.01,
+        34.76
+      ],
+      "routes_removed": [
+        "4688806d-3f19-4305-a7cf-ae1921f0c60e",
+        "63fd2171-c38a-436f-b2a4-b7b9a5cd9ef7",
+        "d5284749-786c-4189-84e4-8542277baff0",
+        "ecabfa73-503e-4404-818a-73b0d138bd24"
+      ],
+      "routes_added": [
+        {
+          "net": "NRST",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            132.38,
+            33.02
+          ],
+          "end_xy_mm": [
+            132.38,
+            33.2
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "NRST",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            132.38,
+            33.2
+          ],
+          "end_xy_mm": [
+            132.7,
+            33.52
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "NRST",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            132.4,
+            36.02
+          ],
+          "end_xy_mm": [
+            132.12,
+            35.74
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "NRST",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            132.12,
+            35.74
+          ],
+          "end_xy_mm": [
+            132.12,
+            34.1
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "NRST",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            132.12,
+            34.1
+          ],
+          "end_xy_mm": [
+            132.7,
+            33.52
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            133.33,
+            35.22
+          ],
+          "end_xy_mm": [
+            133.33,
+            35.11
+          ],
+          "width_mm": 0.13
+        },
+        {
+          "net": "GND",
+          "layer": "F.Cu",
+          "start_xy_mm": [
+            133.33,
+            35.11
+          ],
+          "end_xy_mm": [
+            132.7,
+            34.48
+          ],
+          "width_mm": 0.13
+        }
+      ],
+      "new_through_vias": [],
+      "local_trace_lengths_mm": {
+        "GND": {
+          "removed": 0,
+          "added": 1.000955,
+          "net_change": 1.000955
+        },
+        "NRST": {
+          "removed": 3.030499,
+          "added": 3.488772,
+          "net_change": 0.458273
+        }
+      },
+      "MCU_side_NRST_trace_mm": {
+        "before": 2.2005,
+        "after": 0.63255
+      }
+    }
+  },
+  "signal_tracks_modified_other_than_listed": false,
+  "LDO_U3": {
+    "board_xy_mm": [
+      121.15,
+      21.35
+    ],
+    "side": "front",
+    "reason": "The regulator fits the common cavity with its soldered pins and package; no local side pocket is required.",
+    "installed_body_top_z_mm": 5.6,
+    "ceiling_or_wall_gap_mm_by_phase": {
+      "seated": 0.4,
+      "raise_pitched": 0.775,
+      "insert_pitched": 0.775,
+      "swing_level": 0.39804
+    },
+    "nearest_nominal_switch": "SW7",
+    "switch_to_body_mm": 1.5,
+    "pad_extent_board_xy_mm": [
+      119.35,
+      20.1,
+      122.95,
+      22.6
+    ]
+  }
+}

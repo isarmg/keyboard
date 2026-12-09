@@ -7,8 +7,26 @@
 | [上壳和底壳](../MECHANICAL/CASE.md) | 68 个 R1.00 轴位、九组螺钉座、后侧壁 USB 轮廓通孔及加工检验图 |
 | [版本校验](verification.json) | 主板、固件、制板包及贴装包 SHA-256 |
 
-PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。486 个通孔过孔、11 个 L1–L2 及 10 个 L3–L4 激光盲孔。填孔表共 31 处，包括 24 个布线过孔和 J1 的 7 个双面焊盘层间孔。J1 的两个后伸鱼叉耳夹焊在板边，板边到 J1 焊盘铜箔的标称退让为 0.20 mm。USB 开槽以 X=135.50 mm 对称，槽宽 9.96 ±0.05 mm，两内角 R0.50 mm。主板与金属壳左右各留 0.50 mm，距母座根部 0.30 mm。[开槽装配横剖，第 2 页](../MECHANICAL/review/Atelier65-case-machining.pdf)
+PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。488 个通孔过孔、11 个 L1–L2 及 10 个 L3–L4 激光盲孔。填孔表共 31 处，包括 24 个布线过孔和 J1 的 7 个双面焊盘层间孔。J1 的两个后伸鱼叉耳夹焊在板边，板边到 J1 焊盘铜箔的标称退让为 0.20 mm。USB 开槽以 X=135.50 mm 对称，槽宽 9.96 ±0.05 mm，两内角 R0.50 mm。主板与金属壳左右各留 0.50 mm，距母座根部 0.30 mm。[开槽装配横剖，第 2 页](../MECHANICAL/review/Atelier65-case-machining.pdf)
 
-本轮制板包包含同层修整的按键信号与背光支路。贴装包使用 R9 的新位置，主板坐标为 (26.50, 37.25) mm。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本轮未重跑 DRC，仓库中已有的报告对应上一版设计提交 `e5adb4b`。[本轮主板改动](../progress/routing-refinement.json) · [上版 DRC](../PCB/drc.json)
+本版贴装包中，C1、C102、C26 均在正面。KiCad 主板坐标分别为 C1 (120.80, 27.60) mm、90°，C102 (113.40, 28.50) mm、−90°，C26 (132.70, 34.00) mm、−90°。C1 的布线新增两颗普通通孔过孔。Caps Lock 限流电阻 R9 位于 Q 键轴座下的原有空间，主板坐标 (26.50, 37.25) mm、180°。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本轮未重跑 DRC，仓库中已有的报告对应上一版设计提交 `e5adb4b`。[本版制板清单](verification.json) · [本版正面俯视图](../progress/board-top.png) · [上版 DRC](../PCB/drc.json)
 
 裸座型号为 HK-TYCF-J7C-0165B。C2 使用 Murata GRM188Z71A475KE15D，0603，最高 0.95 mm。正面回流后将裸座夹焊到主板。接口端倾斜送入上壳后侧壁的通孔，再抬平主板、装轴、焊接、合上平底板。固件写入 0x08000000，当前使用样机 USB VID/PID FEED:676D。首件记录须覆盖正反插枚举、68 键、背光、挂起恢复、电流、齐平度和接口焊耳的轴向承载力。[接口装配及实测项目](../MECHANICAL/USB/README.md) · [固件](../FIRMWARE/README.md)
+
+## 从源文件生成生产包
+
+从仓库根目录执行以下命令。使用能导入 KiCad 10 `pcbnew` 的 Python 3，并将同版 `kicad-cli` 加入 PATH。
+
+```sh
+python3 FAB/export.py --output build/fab
+```
+
+输出目录包含制板 ZIP、贴装 ZIP 和记录源板、固件及压缩包 SHA-256 的 `verification.json`。可用 `--kicad-cli` 指定可执行文件，用 `--board` 和 `--firmware` 指定输入。默认输入是仓库中的主板及配套 BIN。
+
+从同一主板导出正反面俯视图时，使用 KiCad 10 命令行与 Inkscape。以下命令将底面镜像，按 1800 像素宽、白色背景写入 `progress/board-top.png` 和 `progress/board-bottom.png`。
+
+```sh
+python3 progress/tools/board_views.py
+```
+
+制板导出读取实际铜层、钻孔、IPC 网表和过孔工艺属性。J1 的七个镀孔焊盘按裸座工艺单独写入填孔表。贴装导出从主板生成正面钢网和贴装坐标，按板上位号、封装、料值和 DNP 状态生成订购清单。更换料号或封装时，同步维护采购表中的规格。工艺标注和采购数据均以明文保存。[采购规格](sources/purchasing.csv) · [制板工艺](sources/Fabrication-notes.txt) · [贴装工艺](sources/Assembly-notes.txt) · [导出脚本](export.py)

@@ -1,4 +1,4 @@
-"""Verify the F446 board against the source mechanics and its firmware pin map."""
+"""Check the manufactured keyboard interface, channel wiring, firmware map and dated DRC evidence."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -8,20 +8,18 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 import pcbnew as k
 
-
 HERE = Path(__file__).resolve().parent
-SOURCE = (
-    HERE.parent.parent
-    / "Atelier65-USB-C-Grid190-iOSG4-68-Kailh-149-M2-CNC-USB-Z6-Grouped"
-    / "PCB"
-    / "Atelier65-Matrix.kicad_pcb"
-)
-TRIM_START = (265_800_000, 85_500_000)
-TRIM_END = (265_800_000, 90_500_000)
-TRIM_ORIGINAL_PEAK_X = 266_200_000
+sys.path.insert(0, str(HERE.parent))
+import hardware_design as design
+
+FIRMWARE = HERE.parent / "FIRMWARE" / "atelier65_f446_1k_backlight" / "keyboard.json"
+LAYERS = (k.F_Cu, k.In1_Cu, k.In2_Cu, k.B_Cu)
 
 
 def check(condition, description):
@@ -33,177 +31,237 @@ def xy(position):
     return position.x, position.y
 
 
+def mm_point(x, y):
+    return round(x * 1_000_000), round(y * 1_000_000)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def outline(board):
-    geometry = []
+    edges = Counter()
     for drawing in board.GetDrawings():
-        if drawing.GetLayer() != k.Edge_Cuts:
-            continue
-        ends = sorted((xy(drawing.GetStart()), xy(drawing.GetEnd())))
-        mid = xy(drawing.GetArcMid()) if drawing.GetShape() == k.SHAPE_T_ARC else None
-        geometry.append((int(drawing.GetShape()), *ends, mid))
-    return Counter(geometry)
+        if drawing.GetLayer() == k.Edge_Cuts:
+            shape = drawing.GetShape()
+            check(shape in (k.SHAPE_T_SEGMENT, k.SHAPE_T_ARC), "Unexpected PCB profile primitive")
+            ends = sorted((xy(drawing.GetStart()), xy(drawing.GetEnd())))
+            mid = xy(drawing.GetArcMid()) if shape == k.SHAPE_T_ARC else None
+            edges[(int(shape), *ends, mid)] += 1
+    return edges
 
 
-def trim_segment(shape, start, end):
-    return shape == int(k.SHAPE_T_SEGMENT) and all(
-        TRIM_START[0] <= x <= TRIM_ORIGINAL_PEAK_X and TRIM_START[1] <= y <= TRIM_END[1]
-        for x, y in (start, end)
-    )
+def has_straight_edge(edges, axis, fixed, first, last):
+    """A straight edge may be split into any number of abutting KiCad segments."""
+    intervals = []
+    for (kind, a, b, _), count in edges.items():
+        if kind == k.SHAPE_T_SEGMENT and a[axis] == b[axis] == k.FromMM(fixed):
+            intervals.append(sorted((a[1-axis], b[1-axis])))
+    end = k.FromMM(first)
+    for low, high in sorted(intervals):
+        if low <= end <= high:
+            end = high
+    return end >= k.FromMM(last)
 
 
-def trimmed_outline(source):
-    original = outline(source)
-    removed = Counter({edge: count for edge, count in original.items()
-                       if trim_segment(*edge[:3])})
-    check(removed.total() == 21, "Unexpected original right-edge protrusion")
-    visits = Counter(point for (_, start, end, _), copies in removed.items()
-                     for point in (start, end) for _ in range(copies))
-    check({point for point, count in visits.items() if count == 1} == {TRIM_START, TRIM_END}
-          and all(count in (1, 2) for count in visits.values())
-          and max(point[0] for point in visits) == TRIM_ORIGINAL_PEAK_X,
-          "Original right-edge protrusion endpoints differ")
-    straight = (int(k.SHAPE_T_SEGMENT), TRIM_START, TRIM_END, None)
-    return original - removed + Counter({straight: 1})
+def stabilizer_cutouts(edges, polygon):
+    """Measure both open-ended notches and the nominal R0.90 roots, including polygonal arc exports."""
+    root, tangent_y, front, radius = 80.20, 81.10, 94.40, .90
+    for cx in (87.95, 126.05):
+        left, right = cx-3.75, cx+3.75
+        check(has_straight_edge(edges, 1, root, left+radius, right-radius),
+              f"Missing stabilizer root at X={cx}")
+        for wall_x, sign in ((left, -1), (right, 1)):
+            check(has_straight_edge(edges, 0, wall_x, tangent_y, front),
+                  f"Stabilizer entrance at X={wall_x} differs")
+            arc_x = wall_x - sign*radius
+            for degrees in (15, 30, 45, 60, 75):
+                angle = math.radians(degrees)
+                for r, material in ((radius-.02, False), (radius+.02, True)):
+                    point = mm_point(arc_x+sign*r*math.cos(angle), tangent_y-r*math.sin(angle))
+                    check(polygon.Contains(k.VECTOR2I(*point)) == material,
+                          f"Stabilizer corner at X={wall_x} differs from R0.90")
 
 
-def port_outline(left, right, rear):
-    """Two rear-edge lines and the R0.50 corners of the connector opening."""
-    def point(x, y):
-        return (round(x * 1_000_000), round(y * 1_000_000))
-    def item(a, b, mid=None):
-        kind = k.SHAPE_T_ARC if mid else k.SHAPE_T_SEGMENT
-        return (int(kind), *sorted((a,b)), mid)
-    y = rear - 0.50
-    d = 0.50 - 0.50 / math.sqrt(2)
-    return Counter([
-        item((8_311_621, 5_200_000), point(left, 5.20)),
-        item(point(left,5.20),point(left,y)),
-        item(point(left,y), point(left+.50,rear), point(left+d,rear-d)),
-        item(point(left+.50,rear),point(right-.50,rear)),
-        item(point(right-.50,rear),point(right,y),point(right-d,rear-d)),
-        item(point(right,y),point(right,5.20)),
-        item(point(right,5.20),(262_688_379,5_200_000)),
-    ])
-
-
-def check_port(footprint, parts):
-    check(footprint.GetValue() == "HK-TYCF-J7C-0165B", "Wrong edge receptacle")
-    check(xy(footprint.GetPosition()) == (135_500_000, 1_500_000)
-          and footprint.GetOrientationDegrees() == 0, "Wrong USB mating-face datum")
-    contacts = pads_of(footprint)
-    dual = {"A12_B1":(-2.73,"GND"), "A9_B4":(-1.82,"VBUS"),
-            "A6_B6":(0,"PORT_DP"), "A4_B9":(1.82,"VBUS"), "A1_B12":(2.73,"GND"),
-            "SH1":(-4.33,"GND"), "SH2":(4.33,"GND")}
-    single = {"A7":(-.91,k.F_Cu,"PORT_DN"), "A5":(.91,k.F_Cu,"CC1"),
-              "B5":(-.91,k.B_Cu,"CC2"), "B7":(.91,k.B_Cu,"PORT_DN")}
-    check(set(contacts) == set(dual) | set(single), "USB contact count or names differ")
-    for num, (dx, net) in dual.items():
-        pad = contacts[num]
-        check(pad.GetNetname()==net and xy(pad.GetPosition())==(round((135.5+dx)*1_000_000),k.FromMM(11.45))
-              and xy(pad.GetDrillSize())==(200_000,200_000)
-              and all(pad.IsOnLayer(layer) for layer in [k.F_Cu,k.B_Cu]), f"Shared land {num} differs")
-    for num, (dx, layer, net) in single.items():
-        pad = contacts[num]
-        check(pad.GetNetname()==net and xy(pad.GetPosition())==(round((135.5+dx)*1_000_000),k.FromMM(11.59))
-              and not pad.GetDrillSize().x and pad.IsOnLayer(layer)
-              and not pad.IsOnLayer(k.B_Cu if layer==k.F_Cu else k.F_Cu), f"Single-sided USB land {num} differs")
-    for ref, cc in [("R1","CC1"),("R2","CC2")]:
-        check(parts[ref].GetValue().lower().replace(" ", "").removesuffix("ω") in ("5.1k", "5k1")
-              and {p.GetNetname() for p in parts[ref].Pads()} == {cc,"GND"}, f"Missing separate Rd on {cc}")
-    esd=pads_of(parts["U4"])
-    check(all(esd[n].GetNetname()==target for n,target in
-              {"6":"PORT_DP","4":"PORT_DN","1":"USB_DP","3":"USB_DN"}.items()), "USB ESD data mapping")
-
+def profile(board):
+    polygon = k.SHAPE_POLY_SET()
+    check(board.GetBoardPolygonOutlines(polygon, False), "Open or invalid Edge.Cuts")
+    check(polygon.OutlineCount() == 1 and polygon.HoleCount(0) == 0
+          and not polygon.IsSelfIntersecting(), "Expected one simple outer PCB contour")
+    bounds = polygon.BBox()
+    check(math.dist((bounds.GetLeft(), bounds.GetTop()), mm_point(5.20, 5.20)) <= 3
+          and math.dist((bounds.GetRight(), bounds.GetBottom()), mm_point(265.80, 94.40)) <= 3,
+          "Board extents disagree with the case")
+    edges = outline(board)
+    usb = design.USB
+    left, right = usb.x-usb.slot_width/2, usb.x+usb.slot_width/2
+    # The case/PCB XY reflection is its own inverse.
+    _, rear = design.pcb_to_case(usb.x, usb.slot_root_y)
+    _, edge = design.pcb_to_case(usb.x, usb.board_edge_y)
+    radius = .50
+    for x in (5.20, 265.80):
+        check(has_straight_edge(edges, 0, x, 8.20, 91.40), "Side rail differs from the case")
+    for y, lo, hi in ((edge, 8.32, left), (edge, right, 262.68), (94.40, 8.32, 84.20),
+                      (94.40, 91.70, 122.30), (94.40, 129.80, 262.68)):
+        check(has_straight_edge(edges, 1, y, lo, hi), "Front or rear perimeter rail differs")
+    stabilizer_cutouts(edges, polygon)
+    for x in (left, right):
+        check(has_straight_edge(edges, 0, x, edge, rear-radius), "USB slot sidewall differs")
+    check(has_straight_edge(edges, 1, rear, left+radius, right-radius), "USB slot root differs")
+    corners = [shape for shape in edges if shape[0] == k.SHAPE_T_ARC]
+    inset = radius * (1 - math.sqrt(.5))
+    for x, sign in ((left, 1), (right, -1)):
+        ends = sorted((mm_point(x, rear-radius), mm_point(x+sign*radius, rear)))
+        mid = mm_point(x+sign*inset, rear-inset)
+        check(any([a,b] == ends and math.dist(m, mid) <= 3 for _,a,b,m in corners),
+              "USB slot needs two tangent R0.50 corners")
+    return {"bounds_mm": [5.20, 5.20, 265.80, 94.40], "stabilizer_slots": 2, "slot_width_mm": usb.slot_width,
+            "slot_root_y_pcb_mm": rear, "slot_corner_radius_mm": radius}
 
 
 def pads_of(footprint):
-    return {pad.GetNumber(): pad for pad in footprint.Pads() if pad.GetNumber()}
+    pads = [pad for pad in footprint.Pads() if pad.GetNumber()]
+    result = {pad.GetNumber(): pad for pad in pads}
+    check(len(result) == len(pads), f"{footprint.GetReference()} has duplicate pad numbers")
+    return result
 
 
 def drilling(footprint):
-    drilled = []
-    for pad in footprint.Pads():
-        drill = xy(pad.GetDrillSize())
-        if any(drill):
-            drilled.append((pad.GetNumber(), xy(pad.GetPosition()), drill))
-    return sorted(drilled)
+    return sorted((pad.GetNumber(), xy(pad.GetPosition()), xy(pad.GetDrillSize()))
+                  for pad in footprint.Pads() if pad.GetDrillSize().x)
 
 
-def inner_ground_areas(board, switches):
-    centers = [switch.GetPosition() for switch in switches]
-    areas = {}
-    for layer in (k.In1_Cu, k.In2_Cu):
-        name = board.GetLayerName(layer)
-        fills = [zone.GetFilledPolysList(layer) for zone in board.Zones()
-                 if not zone.GetIsRuleArea() and zone.GetNetname() == "GND"
-                 and zone.IsOnLayer(layer) and zone.IsFilled()]
-        check(any(fill.OutlineCount() and all(fill.BBox().Contains(p) for p in centers)
-                  for fill in fills), f"{name} has no filled GND zone spanning the switch array")
-        areas[name] = round(sum(fill.Area() for fill in fills) / k.FromMM(1)**2, 3)
-    return areas
+def mechanical_sites(parts, pin_map):
+    for ref, case_x, case_y, clip_axis in design.key_sites(pin_map):
+        switch = parts[ref]
+        x, y = design.pcb_to_case(case_x, case_y)
+        check(xy(switch.GetPosition()) == mm_point(x, y), f"{ref} switch center differs")
+        angle = math.radians(switch.GetOrientationDegrees())
+        pads = {pad.GetNumber(): pad for pad in switch.Pads() if pad.GetDrillSize().x}
+        check(set(pads) == {"", "1", "2"} and len(drilling(switch)) == 3, f"{ref} drill count differs")
+        for number, dx, dy, diameter in (("", 0, 0, 5.0), ("1", -3.8, -5., 1.2), ("2", -5.9, 0, 1.2)):
+            px = x + dx*math.cos(angle) + dy*math.sin(angle)
+            py = y - dx*math.sin(angle) + dy*math.cos(angle)
+            pad = pads[number]
+            expected_type = k.PAD_ATTRIB_PTH if number else k.PAD_ATTRIB_NPTH
+            check(pad.GetAttribute() == expected_type and xy(pad.GetDrillSize()) == mm_point(diameter, diameter)
+                  and xy(pad.GetPosition()) == mm_point(px, py), f"{ref} drill {number or 'locator'} differs")
+        actual_axis = "X" if pads["2"].GetPosition().x == switch.GetPosition().x else "Y"
+        check(actual_axis == clip_axis, f"{ref} switch drilling does not match the case clips")
+    expected = {mm_point(*design.pcb_to_case(x, y)) for x, y in design.screw_sites()}
+    mounts = [f for ref,f in parts.items() if re.fullmatch(r"H\d+", ref)]
+    check(len(mounts) == len(expected) and {xy(f.GetPosition()) for f in mounts} == expected,
+          "Mounting centers do not align with the case")
+    for mount in mounts:
+        holes = [p for p in mount.Pads() if p.GetDrillSize().x]
+        check(len(holes) == 1 and holes[0].GetAttribute() == k.PAD_ATTRIB_NPTH
+              and xy(holes[0].GetDrillSize()) == mm_point(2., 2.)
+              and xy(holes[0].GetPosition()) == xy(mount.GetPosition()), f"{mount.GetReference()} drill differs")
 
 
-def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_is_checkpoint=False):
-    board = k.LoadBoard(str(board_path))
-    source = k.LoadBoard(str(source_path))
-    check(board.GetCopperLayerCount() == 4, "Expected four copper layers")
-    check(board.GetDesignSettings().GetBoardThickness() == k.FromMM(0.80), "Expected 0.80 mm board")
-    reference_outline = outline(source) if source_is_checkpoint else trimmed_outline(source)
-    old_port = port_outline(130.88,140.12,11.35)
-    new_port = port_outline(130.52, 140.48, 10.40)
-    check(old_port <= reference_outline, "Unexpected reference USB port")
-    reference_outline = reference_outline - old_port + new_port
-    check(outline(board) == reference_outline, "Edge.Cuts differ from the validated mechanical outline")
-    footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    check_port(footprints["J1"], footprints)
-    c2 = footprints["C2"]
-    check(c2.GetFPID().GetLibItemName() == "C_0603_1608Metric"
-          and c2.GetFieldText("MPN") == "GRM188Z71A475KE15D"
-          and c2.GetValue() == "4.7 µF", "Incorrect low-profile capacitor beneath SW21")
-    backside_footprints = sorted(ref for ref, fp in footprints.items() if fp.GetLayer() == k.B_Cu)
-    check(not backside_footprints, f"Backside component placements: {', '.join(backside_footprints)}")
-    source_footprints = {fp.GetReference(): fp for fp in source.GetFootprints()}
-    for ref, original in source_footprints.items():
-        keep = re.fullmatch(r"SW\d+", ref) or any(
-            pad.GetAttribute() == k.PAD_ATTRIB_NPTH and pad.GetDrillSize().x > 0
-            for pad in original.Pads()
-        )
-        if keep:
-            check(ref in footprints, f"{ref} is missing")
-            current = footprints[ref]
-            check(xy(current.GetPosition()) == xy(original.GetPosition()), f"{ref} moved")
-            check(drilling(current) == drilling(original), f"{ref} drill pattern changed")
+def compare_source(board, parts, source_path):
+    previous = k.LoadBoard(str(source_path))
+    for fp in previous.GetFootprints():
+        ref = fp.GetReference()
+        if re.fullmatch(r"(SW|H)\d+", ref):
+            check(ref in parts and xy(parts[ref].GetPosition()) == xy(fp.GetPosition())
+                  and drilling(parts[ref]) == drilling(fp), f"{ref} differs from historical drilling")
+    old, new = outline(previous), outline(board)
+    return {"file": source_path.name, "source_pcb_sha256": digest(source_path),
+            "outline_edges_removed": (old-new).total(), "outline_edges_added": (new-old).total(),
+            "switch_and_mount_drills_match": True}
 
-    switch_refs = {ref for ref in footprints if re.fullmatch(r"SW\d+", ref)}
-    expected_refs = {f"SW{i}" for i in range(1, 69)}
-    check(switch_refs == expected_refs, "Expected exactly SW1 to SW68")
-    check(not any(re.fullmatch(r"D(?:[1-9]|[1-5]\d|6[0-8])", ref) for ref in footprints),
-          "An original switch diode reference is still on the board")
-    controller = footprints.get("U1")
-    check(controller is not None and "STM32F446" in controller.GetValue(), "Unexpected controller")
-    balls = pads_of(controller)
-    by_net = defaultdict(set)
-    for ref, footprint in footprints.items():
-        for pad in footprint.Pads():
-            if pad.GetNetname():
-                by_net[pad.GetNetname()].add((ref, pad.GetNumber()))
 
+def routing_stack(board):
+    count = Counter()
+    filled = 0
+    pairs = {(k.F_Cu,k.B_Cu): "through", (k.F_Cu,k.In1_Cu): "L1-L2", (k.In2_Cu,k.B_Cu): "L3-L4"}
+    for via in board.GetTracks():
+        if not isinstance(via, k.PCB_VIA):
+            continue
+        pair = via.TopLayer(), via.BottomLayer()
+        check(pair in pairs, f"Unsupported via span {pair}")
+        if pair == (k.F_Cu,k.B_Cu):
+            check(via.GetViaType() == k.VIATYPE_THROUGH, "Expected through-drilled via")
+        else:
+            check(via.GetViaType() == k.VIATYPE_MICROVIA and via.GetDrillValue() == k.FromMM(.125)
+                  and via.GetWidth() >= k.FromMM(.325), "Invalid outer-layer laser via")
+        filled += via.GetFillingMode() == k.FILLING_MODE_FILLED
+        count[pairs[pair]] += 1
+    return {"vias_by_span": dict(count), "filled_routing_vias": filled}
+
+
+def check_port(footprint, parts):
+    usb = design.USB
+    check(footprint.GetValue() == usb.mpn, "Wrong edge receptacle")
+    mouth = mm_point(*design.pcb_to_case(usb.x, usb.outer_y))
+    check(xy(footprint.GetPosition()) == mouth and footprint.GetOrientationDegrees() == 0,
+          "Wrong USB mating-face datum")
+    shared = {
+        "A12_B1": (-2.73, "GND"), "A9_B4": (-1.82, "VBUS"), "A6_B6": (0., "PORT_DP"),
+        "A4_B9": (1.82, "VBUS"), "A1_B12": (2.73, "GND"), "SH1": (-4.33, "GND"), "SH2": (4.33, "GND"),
+    }
+    single = {"A7": (-.91, k.F_Cu, "PORT_DN"), "A5": (.91, k.F_Cu, "CC1"),
+              "B5": (-.91, k.B_Cu, "CC2"), "B7": (.91, k.B_Cu, "PORT_DN")}
+    contacts = pads_of(footprint)
+    check(contacts.keys() == shared.keys() | single.keys(), "USB contact count or names differ")
+    for pin, (offset, net) in shared.items():
+        pad = contacts[pin]
+        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x+offset, 11.45)
+              and xy(pad.GetDrillSize()) == mm_point(.20, .20)
+              and pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.B_Cu), f"Shared USB land {pin} differs")
+    for pin, (offset, layer, net) in single.items():
+        pad = contacts[pin]
+        other_side = k.B_Cu if layer == k.F_Cu else k.F_Cu
+        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x+offset, 11.59)
+              and xy(pad.GetDrillSize()) == (0, 0) and pad.IsOnLayer(layer) and not pad.IsOnLayer(other_side),
+              f"Single-sided USB land {pin} differs")
+    for ref, cc in (("R1", "CC1"), ("R2", "CC2")):
+        resistor = parts[ref]
+        value = resistor.GetValue().lower().replace(" ", "").removesuffix("ω")
+        check(value in ("5.1k", "5k1") and {pad.GetNetname() for pad in resistor.Pads()} == {cc, "GND"},
+              f"Missing separate Rd on {cc}")
+    esd = pads_of(parts["U4"])
+    for pin, net in {"6": "PORT_DP", "4": "PORT_DN", "1": "USB_DP", "3": "USB_DN"}.items():
+        check(esd[pin].GetNetname() == net, f"USB ESD data mapping at U4 pin {pin} differs")
+    return {"mpn": footprint.GetValue(), "electrical_lands": 9, "metal_terminals": 14,
+            "rear_shell_mount_sites": 2, "slot_width_mm": usb.slot_width,
+            "nominal_each_side_mm": usb.side_clearance, "nominal_root_gap_mm": usb.root_clearance,
+            "filled_plated_interconnects_in_dual_face_lands": len(shared)}
+
+
+def direct_keys(footprints, by_net, pin_map_path, firmware_path):
+    expected_refs = {ref for ref in footprints if re.fullmatch(r"SW\d+", ref)}
+    balls = pads_of(footprints["U1"])
+    firmware = json.loads(firmware_path.read_text(encoding="utf-8-sig"))
+    direct = firmware["matrix_pins"]["direct"]
+    positions = {(r, c): pin for r, values in enumerate(direct) for c, pin in enumerate(values)
+                 if pin is not None}
     with pin_map_path.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     check(len(rows) == 68 and {row["switch"] for row in rows} == expected_refs, "Incomplete switch map")
     for column in ("gpio", "ball", "net"):
         check(len({row[column] for row in rows}) == 68, f"Duplicate {column} in switch map")
     for row in rows:
+        position = (int(row["matrix_row"]), int(row["matrix_col"]))
+        check(positions.pop(position, None) == row["gpio"].removeprefix("P"),
+              f"{row['switch']} does not match the firmware GPIO at {position}")
         ref, net, ball = row["switch"], row["net"], row["ball"]
         check(balls[ball].GetNetname() == net, f"U1 {ball} does not match {ref}")
         pads = pads_of(footprints[ref])
         check(pads[row["signal_pad"]].GetNetname() == net, f"{ref} signal net differs")
         check(pads[row["ground_pad"]].GetNetname() == "GND", f"{ref} ground net differs")
         check(by_net[net] == {("U1", ball), (ref, row["signal_pad"])}, f"{net} is not point to point")
-    check(balls["C12"].GetNetname() != balls["B12"].GetNetname(), "USB data nets are shorted in the netlist")
-    check(all(balls[ball].GetNetname() for ball in ("C12", "B12", "H7", "G9")), "Missing USB FS or VCAP nets")
-    check(balls["B11"].GetNetname() == "BL_EN", "PC10 must control the backlight supply")
-    check(balls["H3"].GetNetname() == "CAPS_LED", "PC2 must remain the Caps Lock output")
+
+    check(not positions, "QMK contains direct key positions absent from the board map")
+    for ball, net in {"C12": "USB_DN", "B12": "USB_DP", "H7": "VCAP1", "G9": "VCAP2",
+                      "B11": "BL_EN", "H3": "CAPS_LED"}.items():
+        check(balls[ball].GetNetname() == net, f"U1 {ball} must connect to {net}")
+    check(firmware["indicators"]["caps_lock"] == "C2", "QMK Caps Lock indicator must use PC2")
+    return len(rows)
+
+
+def check_lights(footprints, by_net):
     driver = pads_of(footprints["U5"])
     for pin, expected in {"1": "VBUS", "2": "GND", "3": "BL_EN", "5": "LED_5V_SW", "6": "LED_5V_SW"}.items():
         check(driver[pin].GetNetname() == expected, f"U5 pin {pin} must connect to {expected}")
@@ -240,64 +298,172 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
         lateral = (lx - sx) * math.sin(angle) + (ly - sy) * math.cos(angle)
         check(abs(radial - 4.93) <= 1.0 and abs(lateral) <= 1.75,
               f"{led_ref} is outside the expected footprint of SW{index}'s LED recess")
+    indicator = pads_of(footprints["LED1"])
+    resistor = pads_of(footprints["R9"])
+    check(xy(footprints["LED1"].GetPosition()) ==
+          mm_point(*design.pcb_to_case(design.INDICATOR.x, design.INDICATOR.y)),
+          "Caps Lock LED is not aligned to the case light bore")
+    check(indicator["1"].GetNetname() == "GND" and indicator["2"].GetNetname() == "LED_A",
+          "Caps Lock LED polarity or net assignment differs")
+    check({p.GetNetname() for p in resistor.values()} == {"LED_A", "CAPS_LED"}
+          and by_net["LED_A"] == {("R9", "2"), ("LED1", "2")}
+          and by_net["CAPS_LED"] == {("U1", "H3"), ("R9", "1")}, "Caps Lock LED series connection differs")
+    return len(channels)
 
+
+def write_placements(placement_path, footprints):
+    with placement_path.open("w", encoding="utf-8", newline="") as stream:
+        csv_writer = csv.writer(stream)
+        csv_writer.writerow(("reference", "value", "footprint", "side", "kicad_x_mm",
+                             "kicad_y_mm", "kicad_angle_deg"))
+        references = [ref for i in range(101, 169) for ref in (f"LED{i}", f"R{i}")]
+        for ref in references + ["U5", "C101", "C102", "R169"]:
+            part = footprints[ref]
+            x, y = (k.ToMM(axis) for axis in xy(part.GetPosition()))
+            csv_writer.writerow((ref, part.GetValue(), part.GetFPID().GetLibItemName(),
+                                 "F", x, y, part.GetOrientationDegrees()))
+
+
+def inner_ground_areas(board, switches):
+    # Each key has a central drilled hole. Intersect its surrounding 14.2 mm aperture
+    # with actual filled ground polygons, including their voids, on each inner layer.
+    windows = []
+    for switch in switches:
+        x, y = xy(switch.GetPosition())
+        half = k.FromMM(design.SWITCH.opening / 2)
+        window = k.SHAPE_POLY_SET()
+        window.NewOutline()
+        for dx, dy in ((-half, -half), (half, -half), (half, half), (-half, half)):
+            window.Append(x + dx, y + dy)
+        windows.append((switch.GetReference(), window))
+    areas = {}
+    for layer in (k.In1_Cu, k.In2_Cu):
+        name = board.GetLayerName(layer)
+        fills = [zone.GetFilledPolysList(layer) for zone in board.Zones()
+                 if not zone.GetIsRuleArea() and zone.GetNetname() == "GND"
+                 and zone.IsOnLayer(layer) and zone.IsFilled()]
+        for ref, window in windows:
+            for fill in fills:
+                overlap = k.SHAPE_POLY_SET(window)
+                overlap.BooleanIntersection(fill)
+                if overlap.Area() > 0:
+                    break
+            else:
+                raise ValueError(f"{name} contains no filled GND under {ref}")
+        areas[name] = round(sum(fill.Area() for fill in fills) / k.FromMM(1)**2, 3)
+    return areas
+
+
+def audit(board_path, pin_map_path, source_path=None, placement_path=None, *,
+          source_is_checkpoint=False, firmware_path=FIRMWARE):
+    board_hash = digest(board_path)
+    board = k.LoadBoard(str(board_path))
+    settings = board.GetDesignSettings()
+    check(board.GetCopperLayerCount() == len(LAYERS), "Expected four copper layers")
+    check(settings.GetBoardThickness() == k.FromMM(design.BOARD_THICKNESS), "Board thickness differs")
+    parts = {fp.GetReference(): fp for fp in board.GetFootprints()}
+    check(len(parts) == len(list(board.GetFootprints())), "Duplicate footprint references")
+    back = sorted(ref for ref, fp in parts.items() if fp.GetLayer() == k.B_Cu)
+    check(not back, f"Unexpected backside placements: {back}")
+    expected = {f"SW{i}" for i in range(1, 69)}
+    check({r for r in parts if re.fullmatch(r"SW\d+", r)} == expected, "Expected SW1 to SW68")
+    check(not any(re.fullmatch(r"D(?:[1-9]|[1-5]\d|6[0-8])", ref) for ref in parts),
+          "Legacy matrix diodes are incompatible with direct inputs")
+    check("STM32F446" in parts["U1"].GetValue(), "Unexpected controller")
+    c2 = parts["C2"]
+    check(c2.GetFPID().GetLibItemName() == "C_0603_1608Metric"
+          and c2.GetFieldText("MPN") == "GRM188Z71A475KE15D" and c2.GetValue() == "4.7 µF",
+          "Incorrect low-profile capacitor beneath SW21")
+    by_net = defaultdict(set)
+    for ref, footprint in parts.items():
+        for pad in footprint.Pads():
+            if pad.GetNetname():
+                by_net[pad.GetNetname()].add((ref, pad.GetNumber()))
+    result = {"pcb_sha256": board_hash, "board_thickness_mm": k.ToMM(settings.GetBoardThickness()),
+              "copper_layers": board.GetCopperLayerCount(), "routing_items": len(list(board.GetTracks())),
+              "backside_footprints": len(back), "profile": profile(board), "drilling": routing_stack(board),
+              "capacitor_beneath_sw21": {"reference": "C2", "mpn": str(c2.GetFieldText("MPN")),
+                                         "footprint": str(c2.GetFPID().GetLibItemName()), "value": c2.GetValue()}}
+    mechanical_sites(parts, pin_map_path)
+    result["direct_switches"] = direct_keys(parts, by_net, pin_map_path, firmware_path)
+    result["j1"] = check_port(parts["J1"], parts)
+    result["individual_backlight_emitters"] = check_lights(parts, by_net)
+    result["inner_ground_pour_mm2"] = inner_ground_areas(board, (parts[ref] for ref in expected))
+    if source_path:
+        result["historical_comparison"] = compare_source(board, parts, source_path)
+        result["source_pcb_sha256"] = result["historical_comparison"]["source_pcb_sha256"]
+        result["reference_board"] = "checkpoint" if source_is_checkpoint else "source"
+        result["switch_and_case_mount_drills_match_source"] = True
+    check(digest(board_path) == board_hash, "Board changed during the geometry audit")
     if placement_path:
-        with placement_path.open("w", encoding="utf-8", newline="") as stream:
-            csv_writer = csv.writer(stream)
-            csv_writer.writerow(("reference", "value", "footprint", "side", "kicad_x_mm",
-                                 "kicad_y_mm", "kicad_angle_deg"))
-            references = [ref for i in range(101, 169) for ref in (f"LED{i}", f"R{i}")]
-            for ref in references + ["U5", "C101", "C102", "R169"]:
-                part = footprints[ref]
-                x, y = (k.ToMM(axis) for axis in xy(part.GetPosition()))
-                csv_writer.writerow((ref, part.GetValue(), part.GetFPID().GetLibItemName(),
-                                     "F", x, y, part.GetOrientationDegrees()))
+        write_placements(placement_path, parts)
+    return result
 
-    return {
-        "pcb_sha256": hashlib.sha256(board_path.read_bytes()).hexdigest(),
-        "source_pcb_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
-        "reference_board": "trimmed checkpoint" if source_is_checkpoint else "original matrix PCB",
-        "board_thickness_mm": k.ToMM(board.GetDesignSettings().GetBoardThickness()),
-        "copper_layers": board.GetCopperLayerCount(),
-        "inner_ground_pour_mm2": inner_ground_areas(board, (footprints[ref] for ref in switch_refs)),
-        "routing_items": len(list(board.GetTracks())),
-        "direct_switches": len(rows),
-        "individual_backlight_emitters": len(channels),
-        "edge_cuts_match_led166_trim_and_straddle_port": True,
-        "switch_and_case_mount_drills_match_source": True,
-        "j1": {"mpn":"HK-TYCF-J7C-0165B","electrical_lands":9,
-               "metal_terminals":14,"rear_shell_mount_sites":2,
-               "slot_width_mm":9.96,"nominal_each_side_mm":0.50,"nominal_root_gap_mm":0.30,
-               "filled_plated_interconnects_in_dual_face_lands":7},
-        "capacitor_beneath_sw21": {"reference": "C2", "mpn": str(c2.GetFieldText("MPN")),
-                                  "footprint": str(c2.GetFPID().GetLibItemName()),
-                                  "value": str(c2.GetValue())},
-        "right_edge_trim": {"x_mm": 265.8, "y_mm": [85.5, 90.5], "removed_peak_mm": 0.4},
-        "backside_footprints": len(backside_footprints),
-    }
+
+def drc_inputs(board):
+    """The native DRC JSON identifies a board by name only. Bind all local design inputs by content."""
+    return {p.name: digest(p) for p in (board, board.with_suffix(".kicad_pro"), board.with_suffix(".kicad_dru"))
+            if p.is_file()}
+
+
+def drc_evidence(board, report_path, generate=False, cli="kicad-cli"):
+    stamp = report_path.with_name(report_path.name + ".provenance.json")
+    inputs = drc_inputs(board)
+    if generate:
+        check(report_path.suffix.lower() == ".json" and report_path.resolve() != board.resolve(),
+              "A separate JSON output path is required")
+        with TemporaryDirectory(dir=report_path.parent) as temp:
+            path = Path(temp) / "report.json"
+            subprocess.run([cli, "pcb", "drc", "--format", "json", "--severity-all",
+                            "--output", str(path), str(board)], check=True)
+            check(inputs == drc_inputs(board), "DRC inputs changed during the run")
+            provenance = {"input_sha256": inputs, "report_sha256": digest(path)}
+            temporary_stamp = Path(temp) / "provenance.json"
+            temporary_stamp.write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+            path.replace(report_path)
+            temporary_stamp.replace(stamp)
+    check(stamp.is_file(), f"Missing {stamp.name}. Use --generate-drc to create a bound DRC report")
+    provenance = json.loads(stamp.read_text(encoding="utf-8"))
+    report_bytes = report_path.read_bytes()
+    check(provenance["input_sha256"] == inputs
+          and provenance["report_sha256"] == hashlib.sha256(report_bytes).hexdigest(),
+          "DRC provenance does not match the board, project rules or report")
+    report = json.loads(report_bytes)
+    check({"error", "warning"} <= set(report["included_severities"]), "DRC omitted errors or warnings")
+    check(Path(report["source"]).name == board.name, "DRC source filename differs")
+    return {"drc_severities": dict(Counter(item["severity"] for item in report["violations"])),
+            "drc_unconnected": len(report["unconnected_items"]), "drc_source": provenance,
+            "drc_kicad_version": report["kicad_version"]}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board", type=Path, default=HERE / "Atelier65-F446-1k.kicad_pcb")
-    parser.add_argument("--pin-map", type=Path, default=HERE / "key-pin-map.csv")
+    parser.add_argument("--pin-map", type=Path, default=design.PIN_MAP)
+    parser.add_argument("--firmware", type=Path, default=FIRMWARE, help="QMK keyboard definition")
     reference = parser.add_mutually_exclusive_group()
-    reference.add_argument("--source", type=Path)
-    reference.add_argument("--checkpoint", type=Path,
-                           help="Previously trimmed PCB used to check the outline and fixed drills")
-    parser.add_argument("--drc", type=Path)
+    reference.add_argument("--source", type=Path, help="Compare fixed drill patterns and count outline differences")
+    reference.add_argument("--checkpoint", type=Path, help="Historical PCB for the same optional comparison")
+    drc = parser.add_mutually_exclusive_group()
+    drc.add_argument("--drc", type=Path, help="Consume DRC JSON with its adjacent provenance file")
+    drc.add_argument("--generate-drc", type=Path, metavar="JSON", help="Generate KiCad DRC JSON and its provenance")
+    parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--backlight-placement", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    checkpoint = args.checkpoint
-    if not checkpoint and not args.source and not SOURCE.exists():
-        checkpoint = HERE.parent / "progress" / "second.kicad_pcb"
-    result = audit(args.board, args.pin_map, checkpoint or args.source or SOURCE, args.backlight_placement,
-                   source_is_checkpoint=checkpoint is not None)
-    if args.drc:
-        report = json.loads(args.drc.read_text(encoding="utf-8-sig"))
-        result["drc_severities"] = dict(Counter(item["severity"] for item in report["violations"]))
-        result["drc_unconnected"] = len(report["unconnected_items"])
+    drc_file = args.drc or args.generate_drc
+    if args.output and drc_file:
+        check(args.output.resolve() not in (drc_file.resolve(),
+              drc_file.with_name(drc_file.name + ".provenance.json").resolve()),
+              "The board audit and DRC evidence need separate output files")
+    result = audit(args.board, args.pin_map, args.checkpoint or args.source, args.backlight_placement,
+                   source_is_checkpoint=args.checkpoint is not None, firmware_path=args.firmware)
+    if args.drc or args.generate_drc:
+        result.update(drc_evidence(args.board, args.drc or args.generate_drc,
+                                   generate=args.generate_drc is not None, cli=args.kicad_cli))
+        check(result["pcb_sha256"] == digest(args.board), "Board changed during the audit")
+    else:
+        result["drc_status"] = "not supplied"
     report = json.dumps(result, indent=2)
     if args.output:
         args.output.write_text(report + "\n", encoding="utf-8")
@@ -307,4 +473,3 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

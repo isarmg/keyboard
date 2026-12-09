@@ -1,0 +1,9 @@
+ATELIER65 FLUSH USB-C MAIN PCB
+0.80 mm finished FR-4, four copper layers, ENIG. Overall 260.60 x 89.20 mm.
+Outer/inner/inner/outer copper 35 / 15 / 15 / 35 um. Dielectrics 0.10 / 0.48 / 0.10 mm nominal.
+At J1 control finished clamping thickness to 0.80 +/-0.05 mm, including the finished pads.
+Center the USB notch on X=135.50 mm. Route its two sidewalls at X=130.52 and X=140.48 mm: 9.96 +/-0.05 mm wide. The 8.96 mm nominal socket shell clears each wall by 0.50 mm.
+Keep the root setback at 0.30 mm and the two internal corners at R0.50 mm. Nominal copper setback 0.20 mm. Keep both faces flat.
+J1 fits over the edge. The seven 0.20 mm plated bores in J1 are electrical interconnects under the solder lands. Fill and copper-cap their two faces before ENIG.
+Fill and planarize the {fill_count} sites in Atelier65-filled-vias.csv. Use the specified span for each row. Through holes are resin filled and copper capped. Laser blind holes are copper filled or equivalent capped process.
+Use all four Excellon files for the plated through, non-plated, L1-L2 and L3-L4 holes. Electrical-test against the supplied IPC-D-356.

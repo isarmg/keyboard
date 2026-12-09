@@ -2,19 +2,38 @@
 
 ## 当前主板和机壳
 
-- J1 改用虹康 HK-TYCF-J7C-0165B 裸母座，直接夹焊在 0.80 mm 键盘主板边缘。主板开槽宽 9.96 mm，左右各留 0.50 mm，根部留 0.30 mm。底板后缘与相邻板边齐直，距外侧口面 2.10 mm，母座金属壳与底板相距 0.62 mm。14 个电气端子使用 9 个焊盘位置，另有两个位于引脚侧的后伸接地固定耳。上壳后侧壁按裸座轮廓开 9.26 × 3.46 mm 通孔，插拔力由两个原装后耳承担，USB 金属口面与后壁的设计偏差为 0.00 mm，首件验收为 ±0.10 mm。[厂家尺寸、焊盘和装配工序](MECHANICAL/USB/README.md) · [侧壁通孔剖面及两个根部固定耳](MECHANICAL/review/Atelier65-USB-port-section.png)
-- 本轮改动按键、背光和模拟供电走线。DRC、板级净距和参考层投影报告来自提交 `e5adb4b` 的主板，SHA-256 为 `78995993bce6be287e4474ac82ebb493f723d0f1992f1dcd9da2d72274f143b0`。该版为 0 个 DRC 错误、0 个未连接、185 个封装庭院投影警告。本轮未重跑这些检查。[上版 DRC](PCB/drc.json) · [上版板级校验](PCB/verification.json) · [上版孔与布线净距](progress/current-clearance.json) · [上版 USB 地参考](progress/current-usb-reference.json)
-- 上壳 68 个轴孔均为 14.20 mm 方孔、四角 R1.00 mm。卡台厚度 1.20 mm，卡扣避让跟随各自轴向，272 组槽肩统一采用 R0.50 / R0.50 的相切反向圆弧。底壳增加九组与 PCB 同轴的沉头孔和支承台，上壳配 M1.6 × 0.35 盲螺纹。[加工检验图](MECHANICAL/review/Atelier65-case-machining.pdf) · [上版逐轴与螺钉测量](https://github.com/isarmg/keyboard/blob/de18698/MECHANICAL/review/housing-machining.json)
-- 上壳四个外角的内壁从 Z=1.50 到 7.70 采用连续 R1。空格键两处平衡器导向壁填实，原下部 R0.90 和 R0.55 的转角改为 R0.50 或更小。LED1 的 Ø2.60 mm 内沉孔与 Ø2.00 mm 出光孔同心，R9 移入 SW16 下方现有空间。USB‑C 口上方的内壁修平至 Y=95.10。[四角实图](MECHANICAL/review/Atelier65-case-corners.png) · [侧壁与灯孔实图](MECHANICAL/review/Atelier65-machining-details.png) · [平衡器窗口](MECHANICAL/review/Atelier65-stabilizer-window.png) · [两侧长缝截面](MECHANICAL/review/Atelier65-stabilizer-slots.png) · [机壳尺寸](MECHANICAL/CASE.md)
-- 底板按相邻平板轮廓加工。C2 采用 0603 的 4.7 µF X7R，上一版整机 STEP 测得 C2 到 SW21 轴底的间隙为 0.40 mm。[整机装配校验](MECHANICAL/review/assembly-check.json) · [接口检验](MECHANICAL/review/USB-port-check.json)
+上壳、底壳与主板共用轴位和安装基准。壳体源文件从毛坯、口袋、导向面和紧固件孔生成两个独立可加工实体，整机以当前 KiCad 主板确定封装、摆位、钻孔和铜层厚度。PCB 正面与机壳的坐标换算为 X 不变、Y = 100 − Ypcb。[共用参数](hardware_design.py) · [建模入口](MECHANICAL/build.py) · [整机模型](MECHANICAL/review/Atelier65-Assembly.step)
 
-## 本轮布线
+- SW7、SW8、SW21、SW22 之间的主控腔采用 33.20 × 33.20、R5.00 的圆角方形。从 Z=4.20 加工至 6.00，四边对齐四个轴孔的外边，后边接至 USB 内壁 Y=95.10。[主控腔与 PCB 叠图](MECHANICAL/review/Atelier65-controller-pocket.png)
+- 两个空格键平衡器的导向孔使用 6.00 × 12.50 的主体和一个 1.70 × 1.10 的短端键口，八个转角各一段 R0.20。导向厚度 1.20，下入口四角 R0.50，上插入口四角 R0.40。[两处短端的实体截面](MECHANICAL/review/Atelier65-stabilizer-slots.png)
+- 68 个轴孔均为 14.20 × 14.20、四角 R1.00。卡扣每侧退让 0.50，中间直段长 7.50，比原设计缩短 2.08。凯华板扣外跨 6.50，名义每端留 0.50。计入两端 R0.50 过渡后，槽总长约 9.23。[卡扣加工详图](MECHANICAL/review/Atelier65-usb-and-clip-detail.png) · [标称尺寸](MECHANICAL/review/housing-machining.json)
+- HK-TYCF-J7C-0165B 直接夹焊在主板上，机壳按金属口轮廓开孔。USB 口面与后壁齐平，主板槽两侧各留 0.50，根部留 0.30。底板后缘为连续直边。Caps Lock 出光孔 Ø2.00、内沉孔 Ø2.60，限流电阻 R9 位于 SW16 现有装配空间内。[机壳说明](MECHANICAL/CASE.md) · [USB 规格与装配工序](MECHANICAL/USB/README.md)
+
+## 主控区元件布局
+
+三只电容沿用原封装，均在主板正面。坐标为 KiCad 板坐标，单位 mm。
+
+| 位号 | 原中心 X / Y | 本版中心 X / Y | 旋转 | 对应结构与走线 |
+| --- | --- | --- | --- | --- |
+| C1 | 117.45 / 20.75 | 120.80 / 27.60 | 90° | U3 输入电容移入规则主控腔。VBUS 从正面经两颗普通通孔接回内层供电。 |
+| C102 | 117.20 / 27.60 | 113.40 / 28.50 | −90° | 移入 SW20 已有轴孔，与背光电源开关 U5 的中心距从 5.20 降至 3.07。 |
+| C26 | 132.85 / 35.22 | 132.70 / 34.00 | −90° | 重新连接复位支路，主控侧 NRST 走线由 2.20 缩短为 0.63。 |
+
+C1 为配合壳体边界，与 U3 的中心距由 3.75 增至 6.26。电容焊盘至本地 VBUS 过孔的正面走线长 1.68，地端正面走线长 1.26。[局部布局与布线记录](progress/controller-layout.json) · [主板工程](PCB/Atelier65-F446-1k.kicad_pro)
+
+## 首件交付与验证状态
+
+制板包和贴装包从发行的 PCB 导出，机加工包和整机图从参数化模型导出。源文件与交付物的 SHA-256 见对应清单。[制板与贴装包](FAB/README.md) · [主板文件摘要](FAB/verification.json) · [机械文件摘要](MECHANICAL/review/assembly-export.json)
+
+本版未运行 DRC 或整机几何验收。仓库中的 DRC 对应 `e5adb4b`，当时 0 个错误、0 个未连接及 185 个封装庭院投影警告。整机干涉和 USB 斜插运动报告对应 `de18698`。量产仍待本版设计复核和首件实测，包括平衡器行程、卡轴、正反插枚举、接口受力、背光和固件。[历史 DRC](PCB/drc.json) · [历史装配数据](MECHANICAL/review/assembly-check.json) · [首件要求](MECHANICAL/USB/README.md#装配与首件放行)
+
+## 按键和背光布线（提交 `f4692ae`）
 
 相对 `de18698`，38 路按键信号的走线合计缩短 9.26 mm，43 路电阻至 LED 的支路合计缩短 26.10 mm。四层走线由 9,141.81 mm 减到 9,113.44 mm。R9 从主板坐标 (24.80, 40.50) 移至 (26.50, 37.25)，重新连接指示灯和主控的两端走线增加 6.99 mm。布线过孔共 507 个。[逐网络修改量](progress/routing-refinement.json)
 
 背光电源网上有 219.67 mm 走线加宽，最宽 0.70 mm。按每路背光 1 mA、20 °C 铜阻及理想过孔和焊盘连接估算，最大供电铜箔压降由 17.93 mV 降至 16.90 mV。底层模拟 3.3 V 供电有 32.04 mm 加宽，最宽 0.35 mm。[供电线宽与压降模型](progress/routing-refinement.json)
 
-## 上一轮布局和布线（提交 `e5adb4b`）
+## 布局和布线（提交 `e5adb4b`）
 
 相对提交 `2c09360`，23 个背光限流电阻向各自 LED 和本地供电支路重新摆放，C6、C11、C12 和背光开关输入电容 C101 的连接也已调整。68 组 LED 与各自电阻的最小实体或焊盘净距为 5.17 mm。器件及焊盘至轴脚焊环至少留 2.22 mm。[板图对照](progress/placement-comparison.png) · [摆位坐标和逐网络对比](progress/routing-optimization.json) · [装配及钻孔净距](progress/current-clearance.json)
 
@@ -30,12 +49,6 @@
 背光电源线上共加宽 1,299.74 mm，最宽 0.45 mm。VBUS 和 3.3 V 外层供电走线分别加宽 18.76 mm 和 86.10 mm。按 20 °C 铜阻、每个背光支路恒流 1 mA、U5 两个输出脚等电位、焊盘和过孔理想连接计算，68 路中的最大供电铜箔压降从 26.16 mV 降为 17.93 mV。这个数值是供电铜箔的模型结果。[逐支路压降及模型条件](progress/routing-optimization.json)
 
 第 3 层的实际接地覆铜从 15.13 mm² 扩展至 14,909.13 mm²。第 3 键的数据线从 158.85 mm、6 个过孔缩至 100.66 mm、4 个过孔。大写锁定指示线缩短 22.95 mm，增加两个换层过孔。USB 四条数据线和晶振两条走线已按段核对，固件 GPIO 映射和九个测试点坐标已复核。[USB 相邻层回流投影](progress/current-usb-reference.json) · [引脚与板框校验](PCB/verification.json)
-
-## 首件交付
-
-制板包包含 486 个通孔过孔、11 个 L1–L2 盲孔和 10 个 L3–L4 盲孔。31 处需填孔盖铜，其中 24 处为布线过孔，另 7 处属于 J1 的双面焊盘。贴装包包含 176 个正面回流位置，J1 在回流后夹焊，轴体采用插件工序。[首件生产文件](FAB/README.md) · [文件校验](FAB/verification.json)
-
-本轮主板 SHA-256 为 `1dc0f79ac0ed6c4ed826c9bb25d60f67a21df6ca94981617c71d9dd765548866`。首件待测项目包括裸座 D+/D− 连续性、齐平度、接口焊耳承受轴向推拉力、正反插枚举、固件烧录、按键、背光和电流。[首件实测要求](MECHANICAL/USB/README.md#装配与首件放行)
 
 ## 更早的布局和布线
 

@@ -1,0 +1,218 @@
+"""Build the fabrication and assembly orders from the KiCad board and purchasing data."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile
+
+import pcbnew as pcb
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+SOURCES = HERE / "sources"
+LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
+BOM_FIELDS = ("Designators", "Quantity", "Process", "Manufacturer", "MPN", "Purchasing specification")
+FILL_FIELDS = ("Component", "Pad", "Net", "DrillX_mm", "DrillY_mm", "DrillDiam_mm", "Top", "Bottom", "Reason")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_csv(path, fields, rows):
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(fields)
+        writer.writerows(rows)
+
+
+def write_bom(board, pos_path, dest):
+    fitted = {fp.GetReference(): fp for fp in board.GetFootprints()
+              if not fp.IsDNP() and not fp.IsExcludedFromBOM()}
+    with pos_path.open(newline="", encoding="utf-8-sig") as stream:
+        placed = Counter(row["Ref"] for row in csv.DictReader(stream))
+    smt = Counter()
+    covered = set()
+    rows = []
+    with (SOURCES / "purchasing.csv").open(newline="", encoding="utf-8") as stream:
+        for item in csv.DictReader(stream):
+            references = [ref.strip() for ref in item["Designators"].split(",") if ref.strip() in fitted]
+            if not references:
+                continue
+            for ref in references:
+                fp = fitted[ref]
+                if ref in covered:
+                    raise ValueError(f"Duplicate purchasing record for {ref}")
+                if (fp.GetValue() != item["Board value"]
+                        or fp.GetFPIDAsString() not in item["Footprints"].split("|")):
+                    raise ValueError(f"Update purchasing data for {ref}: {fp.GetValue()}, {fp.GetFPIDAsString()}")
+                mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
+                mpn = mpn or fp.GetValue()
+                if item["MPN"] and mpn != item["MPN"]:
+                    raise ValueError(f"Purchasing MPN for {ref} differs from the board: {mpn}")
+                covered.add(ref)
+            if item["Process"] == "SMT":
+                smt.update(references)
+            rows.append((", ".join(references), len(references), *(item[k] for k in BOM_FIELDS[2:])))
+    if fitted.keys() - covered:
+        raise ValueError(f"Missing purchasing records for {sorted(fitted.keys() - covered)}")
+    if placed != smt:
+        raise ValueError(f"Placement/BOM difference: placement only {placed - smt}, BOM only {smt - placed}")
+    write_csv(dest, BOM_FIELDS, rows)
+    return sum(placed.values()), sum(bool(re.fullmatch(r"SW\d+", ref)) for ref in fitted)
+
+
+def exposed_pads(board):
+    """Index solder-mask openings by copper net and external layer."""
+    pads = defaultdict(list)
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            for layer, mask in ((pcb.F_Cu, pcb.F_Mask), (pcb.B_Cu, pcb.B_Mask)):
+                if not pad.IsOnLayer(layer) or not pad.IsOnLayer(mask):
+                    continue
+                outline = pcb.SHAPE_POLY_SET()
+                pad.TransformShapeToPolygon(outline, layer, pad.GetSolderMaskExpansion(mask), 1000, pcb.ERROR_OUTSIDE)
+                pads[(pad.GetNetCode(), layer)].append((fp.GetReference(), pad.GetNumber(), outline))
+    return pads
+
+
+def hole(ref, pad, net, position, diameter, top, bottom, reason):
+    return (ref, pad, net, f"{pcb.ToMM(position.x):.6f}", f"{-pcb.ToMM(position.y):.6f}",
+            f"{pcb.ToMM(diameter):.3f}", top, bottom, reason)
+
+
+def write_fill_list(board, dest):
+    pads = exposed_pads(board)
+    rows = []
+    spans = Counter()
+    for via in board.GetTracks():
+        if not isinstance(via, pcb.PCB_VIA):
+            continue
+        top = board.GetLayerName(via.TopLayer())
+        bottom = board.GetLayerName(via.BottomLayer())
+        spans[f"{top}-{bottom}"] += 1
+        filled = via.GetFillingMode() == pcb.FILLING_MODE_FILLED
+        capped = via.GetCappingMode() == pcb.CAPPING_MODE_CAPPED
+        if filled != capped:
+            raise ValueError(f"Separate filling and capping instructions required at {via.GetPosition()}")
+        if not filled:
+            continue
+        point = via.GetPosition()
+        diameter = via.GetDrillValue()
+        owners = set()
+        for layer in (pcb.F_Cu, pcb.B_Cu):
+            if via.IsOnLayer(layer):
+                for ref, number, outline in pads[(via.GetNetCode(), layer)]:
+                    if outline.Collide(point, diameter // 2):
+                        owners.add((ref, number))
+        # The fill instruction belongs to the via even if it is moved clear of every pad.
+        ref = ", ".join(r for r, _ in sorted(owners))
+        number = ", ".join(n for _, n in sorted(owners))
+        reason = "Solder-mask opening intersects drill" if owners else "Board-specified filled and copper-capped via"
+        rows.append(hole(ref, number, via.GetNetname(), point, diameter, top, bottom, reason))
+    rows.sort()
+    routing_count = len(rows)
+
+    # J1's interconnects are drilled pads, not via objects. Its four single-sided tails have no drill.
+    socket = board.FindFootprintByReference("J1")
+    if not socket or socket.GetFPIDAsString() != "Atelier:USB_C_HK_J7C_0165B_Straddle":
+        raise ValueError("Update USB drill instructions for the selected edge receptacle")
+    usb_holes = []
+    for pad in socket.Pads():
+        drill = pad.GetDrillSize()
+        if drill.x:
+            if drill.x != drill.y or pad.GetAttribute() != pcb.PAD_ATTRIB_PTH:
+                raise ValueError(f"Expected round plated interconnect at J1 {pad.GetNumber()}")
+            usb_holes.append(hole("J1", pad.GetNumber(), pad.GetNetname(), pad.GetPosition(), drill.x,
+                                  "F.Cu", "B.Cu", "Interconnect under double-sided USB solder land"))
+    if len(usb_holes) != 7:
+        raise ValueError(f"Expected seven drilled lands in HK-TYCF-J7C-0165B, found {len(usb_holes)}")
+    rows.extend(sorted(usb_holes, key=lambda entry: float(entry[3])))
+    write_csv(dest, FILL_FIELDS, rows)
+    return spans, {"routing_vias": routing_count, "port_lands": len(usb_holes), "total": len(rows)}
+
+
+def group_archive(folder, destination):
+    with ZipFile(destination, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+        for path in sorted(folder.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(folder).as_posix())
+
+
+def export_orders(args, work):
+    board = pcb.LoadBoard(str(args.board))
+    fab = work / "fabrication"
+    gerber = fab / "Gerber"
+    drill = fab / "Drill"
+    assembly = work / "assembly"
+    for directory in (gerber, drill, assembly):
+        directory.mkdir(parents=True)
+
+    def export(product, *options):
+        subprocess.run([args.kicad_cli, "pcb", "export", product, *options, args.board], check=True)
+
+    export("gerbers", "--check-zones", "--layers", LAYERS, "-o", str(gerber) + "/")
+    export("drill", "--format", "excellon", "--drill-origin", "absolute", "--excellon-units", "mm",
+           "--excellon-separate-th", "--excellon-oval-format", "route", "--generate-report",
+           "--report-path", drill / "Drill-report.txt", "-o", str(drill) + "/")
+    export("ipcd356", "-o", fab / "Atelier65-IPC-D-356.d356")
+    spans, fill = write_fill_list(board, fab / "Atelier65-filled-vias.csv")
+    fab_notes = (SOURCES / "Fabrication-notes.txt").read_text(encoding="utf-8")
+    (fab / "Fabrication-notes.txt").write_text(fab_notes.format(fill_count=fill["total"]), encoding="utf-8")
+
+    export("gerbers", "--layers", "F.Paste", "-o", str(assembly) + "/")
+    # The stencil is ordered separately. Only the fabrication package needs its Gerber job file.
+    for job in assembly.glob("*.gbrjob"):
+        job.unlink()
+    pos = assembly / "Atelier65-front-pos.csv"
+    export("pos", "--side", "front", "--format", "csv", "--units", "mm", "--smd-only", "--exclude-dnp", "-o", pos)
+    front_count, switch_count = write_bom(board, pos, assembly / "Atelier65-BOM.csv")
+    notes = (SOURCES / "Assembly-notes.txt").read_text(encoding="utf-8")
+    (assembly / "Assembly-notes.txt").write_text(notes.format(front_count=front_count, switch_count=switch_count),
+                                                 encoding="utf-8")
+    shutil.copyfile(args.firmware, assembly / args.firmware.name)
+
+    layers = []
+    for plot in sorted(gerber.iterdir()):
+        if plot.suffix != ".gbrjob":
+            file_function = re.search(r"%TF\.FileFunction,([^*]+)\*%", plot.read_text(encoding="utf-8"))
+            if not file_function:
+                raise ValueError(f"Missing X2 layer function in {plot.name}")
+            layers.append(file_function[1])
+    manifest = {"pcb_sha256": digest(args.board), "layers": layers, "plated_vias_by_layer": dict(spans),
+                "selective_filled_and_capped_vias": fill["total"], "leaded_switches": switch_count,
+                "front_placements": front_count, "manual_edge_receptacle": board.FindFootprintByReference("J1").GetValue(),
+                "soldered_contact_tails": 14, "electrical_padstacks": 9, "rear_shell_fork_sites": 2,
+                "fill_breakdown": fill, "firmware_sha256": digest(args.firmware), "archives": {}}
+    for folder in (fab, assembly):
+        archive = work / f"Atelier65-PCB-{folder.name}.zip"
+        group_archive(folder, archive)
+        manifest["archives"][archive.name] = digest(archive)
+
+    index = work / "verification.json"
+    index.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    for name in (*manifest["archives"], index.name):
+        (work / name).replace(args.output / name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--board", type=Path, default=ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
+    parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
+    parser.add_argument("--kicad-cli", default="kicad-cli")
+    parser.add_argument("--output", type=Path, default=ROOT / "build/fab")
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=args.output) as temp:
+        export_orders(args, Path(temp))
+
+
+if __name__ == "__main__":
+    main()
