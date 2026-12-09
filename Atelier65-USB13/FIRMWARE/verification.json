@@ -5,7 +5,7 @@
   "binary_sha256": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
   "elf_sha256": "5b146dca87a5018f3cb199103f7d7d0a9414f172cea7cf9d2b19a0381b0f4408",
   "pin_map_sha256": "bbc809695887f28a32076f833168b19a11e8fc9c5c6c7203d139b70e0812463c",
-  "pcb_sha256": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+  "pcb_sha256": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
   "usb_device": {
     "vid": "0xFEED",
     "pid": "0x677D",

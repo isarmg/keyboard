@@ -80,7 +80,7 @@ def profile(board, parts):
     require(board.GetBoardPolygonOutlines(shape, False) and shape.OutlineCount() == 1
             and shape.HoleCount(0) == 0 and not shape.IsSelfIntersecting(), "Invalid PCB contour")
     box = shape.BBox()
-    require([box.GetWidth(), box.GetHeight()] == [76000000, 59800000], "Board size changed")
+    require([box.GetWidth(), box.GetHeight()] == [70940000, 51200000], "Board size changed")
     require(board.GetCopperLayerCount() == 4 and board.GetDesignSettings().GetBoardThickness() == 800000,
             "Expected a 0.80 mm four-layer board")
     holes = {}
@@ -90,12 +90,27 @@ def profile(board, parts):
         require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and xy_mm(pad.GetDrillSize()) == [2, 2],
                 f"{ref}: expected 2.00 mm non-plated mount")
         holes[ref] = xy_mm(pad.GetPosition())
-    require(holes == dict(H1=[116.5,15.5], H2=[154.5,16.], H3=[116.5,60.], H4=[154.5,60.]),
+    require(holes == dict(H1=[116.5,15.5], H2=[154.5,16.], H3=[111.5,40.5], H4=[162.,40.5]),
             "Mount centers changed")
     front = {tuple(sorted((tuple(xy_mm(e.GetStart())), tuple(xy_mm(e.GetEnd())))))
              for e in board.GetDrawings() if e.GetLayer() == pcbnew.Edge_Cuts
              and e.GetShape() == pcbnew.SHAPE_T_SEGMENT}
-    require(((99.,65.),(172.,65.)) in front, "Expected the full-width straight front edge")
+    require(((101.53,56.4),(169.47,56.4)) in front, "Expected the full-width straight front edge")
+    # The excerpt edge falls close to three original ground drills. Only
+    # their copper is offset; their 1.20 mm drills and switch seats are unchanged.
+    for ref in ('SW5','SW20','SW18'):
+        pad=parts[ref].FindPadByNumber("2")
+        copper=pcbnew.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(copper,pcbnew.F_Cu,0,1000,pcbnew.ERROR_OUTSIDE)
+        limits=copper.BBox()
+        centre=pad.GetPosition().x
+        left=ref!='SW5'
+        edge=limits.GetLeft() if left else limits.GetRight()
+        clearance=edge-box.GetLeft() if left else box.GetRight()-edge
+        annular=abs(centre-edge)-pad.GetDrillSize().x//2
+        require(pad.GetNetname()=="GND" and xy_mm(pad.GetDrillSize())==[1.2,1.2] and
+                clearance>=300000 and annular>=150000,
+                f"{ref}: edge solder land no longer meets copper/drill clearances")
     return holes
 
 
@@ -227,7 +242,7 @@ def main():
         "keys":len(switches), "white_backlights":len(leds), "dedicated_caps_indicator":"LED1 / PC2",
         "caps_indicator_pcb_xy_mm":xy_mm(footprints["LED1"].GetPosition()), "boot1_pull_down":"R7 / 10k",
         "physical_footprints":len(footprints),"copper_layers":board.GetCopperLayerCount(),
-        "finished_thickness_mm":0.8,"outline_mm":[76.0,59.8],"mount_holes_native_xy_mm":holes,
+        "finished_thickness_mm":0.8,"outline_mm":[70.94,51.2],"mount_holes_native_xy_mm":holes,
         "adopted_connector":footprints["J1"].GetValue(),"guide_drill_mm":0.50,"guide_copper_diameter_mm":0.80,
         "nominal_guide_copper_ring_mm":0.15,"guide_to_nearest_signal_land_mm":gaps,
         "usb_and_cc_copper_geometry_sha256":{n:sha256(json.dumps(data,separators=(",",":")).encode()).hexdigest() for n,data in routes.items()},

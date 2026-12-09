@@ -1,7 +1,7 @@
 {
-  "assembly_zip_sha256": "9835a0827f3060b0a277b5d8db549f8aed27117e13144d3cf1713af7e1cf9630",
+  "assembly_zip_sha256": "103c23a9518efebe9b14c96155493c004e27345d40acdb183318970a37f2a045",
   "binary_sha256": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
-  "board_sha256": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+  "board_sha256": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
   "checks": {
     "assembly": {
       "designators_with_purchasing_datasheet_link": 66,
@@ -61,16 +61,16 @@
     "connectivity": {
       "arc_chord_error_mm": 0.0005,
       "copper_components_after_drilling_by_layer": {
-        "1": 331,
-        "2": 134,
-        "3": 159,
-        "4": 160
+        "1": 332,
+        "2": 135,
+        "3": 162,
+        "4": 161
       },
       "exposed_terminal_centers_by_layer": {
         "1": 334,
         "4": 30
       },
-      "ipc_sites_mapped": 570,
+      "ipc_sites_mapped": 572,
       "isolated_no_connect_terminals": 96,
       "isolated_terminal_ids": [
         "J1.A8",
@@ -173,7 +173,7 @@
       "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings.",
       "named_nets": 48,
       "open_nets": {},
-      "plated_barrels": 266,
+      "plated_barrels": 268,
       "shorted_nets": [],
       "unassigned_isolated_plated_alignment_holes": [
         "P1",
@@ -185,7 +185,7 @@
       "hits_by_file_function": {
         "NonPlated,1,4,NPTH": 16,
         "Plated,1,2,Blind": 4,
-        "Plated,1,4,PTH": 257,
+        "Plated,1,4,PTH": 259,
         "Plated,3,4,Blind": 5
       },
       "routed_slots": 4,
@@ -198,13 +198,13 @@
         },
         {
           "bore_mm": 0.15,
-          "hits": 121,
+          "hits": 119,
           "smallest_nominal_ring_mm": 0.1,
           "span": "Plated,1,4,PTH"
         },
         {
           "bore_mm": 0.2,
-          "hits": 103,
+          "hits": 107,
           "smallest_nominal_ring_mm": 0.1,
           "span": "Plated,1,4,PTH"
         },
@@ -233,14 +233,14 @@
           "span": "Plated,3,4,Blind"
         }
       ],
-      "total": 282
+      "total": 284
     },
     "gerbers": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 3993,
-        "Copper,L2,Inr": 13671,
-        "Copper,L3,Inr": 24770,
-        "Copper,L4,Bot": 17979,
+        "Copper,L1,Top": 4121,
+        "Copper,L2,Inr": 13648,
+        "Copper,L3,Inr": 25165,
+        "Copper,L4,Bot": 18102,
         "Legend,Bot": 13,
         "Legend,Top": 1025,
         "Paste,Top": 555,
@@ -258,9 +258,9 @@
         "arc_endpoint_limit_nm": 10,
         "arcs": 12,
         "centerline_bounds_mm": [
-          97.5,
-          -65.0,
-          173.5,
+          100.03,
+          -56.4,
+          170.97,
           -5.2
         ],
         "closed_loops": 1,
@@ -274,11 +274,11 @@
       "coordinate_resolution_mm": 0.00254,
       "declared_no_connects": 96,
       "named_nets": 48,
-      "records": 595,
+      "records": 597,
       "records_by_type": {
         "027": 9,
         "307": 9,
-        "317": 257,
+        "317": 259,
         "327": 304,
         "367": 16
       }
@@ -289,7 +289,7 @@
         "schematic_parity_mismatches": 0,
         "unconnected": 0,
         "warnings_by_rule": {
-          "courtyards_overlap": 79
+          "courtyards_overlap": 82
         }
       },
       "erc": {
@@ -420,10 +420,10 @@
       }
     }
   },
-  "drc_report_sha256": "5b82f499184bd87027e541f4051f8be568cfad6740e184a48b92a8b6e3e97444",
+  "drc_report_sha256": "aa1d5c2a679b21b6fec1436c0e5889fbaff732cf5e087c52f8a18549225327f0",
   "erc_report_sha256": "8f96b85ba4426e85a46a07898a3c02b3215c0a89cbf43114ab4714a268349cfe",
   "explicitly_isolated_electrical_pins": 96,
-  "fabrication_zip_sha256": "88a19a95ea5fb17a9e6609602445e1d029bc3b35f82b4a3b288bb9c3be1ce401",
+  "fabrication_zip_sha256": "0ee5a21ae754f94f3ec04efa0a11f3c8bcb4fc33a5b7cebcc973ca7ddce74789",
   "filled_via_count": 9,
   "front_reflow_positions": 66,
   "kicad": "10.0.8",
@@ -431,7 +431,7 @@
   "notes": "Digital first article only. Plating, actual-lot mating and electrical, stencil, loaded clearance and physical process approval are pending.",
   "order_tools_sha256": {
     "Atelier65-USB13/FAB/connector.py": "5bfd4bd686b42c585332822ab8cb357df647cbfb599ebe99ec37bbb29fac5275",
-    "Atelier65-USB13/FAB/release.py": "a5cb45276f29dcd08ef878fa04211bee1d21ecb2427b0b9fb53cbaebe2e8dbea",
+    "Atelier65-USB13/FAB/release.py": "597a80f1c9d7bf997b9dc752c9b9c8837d31f7e9d4f622b7cce512bb3acabba9",
     "Atelier65-USB13/FAB/sources/Assembly-notes.txt": "d049688efe7835dbbaf718c0ae75860a5216a2ca110f7b94d8d717d9cd37629b",
     "Atelier65-USB13/FAB/sources/Fabrication-notes.txt": "ed6fdf8ea56b0a965f0627fe9b6311ab6da7be3afa03307135ced13ebfce6ea2",
     "FAB/cam_connectivity.py": "25c2d31af7084e553b08238d538ba278a82c101572f9c76184e191a15a94407d",
@@ -447,22 +447,23 @@
     "FAB/YWF-first-article.md": "20d37866765e923699dedeb3794b52e3012f3eb9a493a794c1b0f7aedd687e14",
     "FIRMWARE/Atelier65-USB13.bin": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
     "FIRMWARE/atelier65_usb13/keyboard.json": "bb9abbace467a34ac168f1a77e7cf4b6a6c6765e07e7a26ea20016c6f98c7fe8",
-    "FIRMWARE/verification.json": "5b58207a7450f9e2408b7218f0787b65a83bbf53b689f1a2aa80fbe98a5d685f",
+    "FIRMWARE/verification.json": "23103f99ab641ea00eed2cc3f28e60f359dcf85f559c1e7372412a16d39d4db0",
     "PCB/Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "PCB/Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
     "PCB/Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
     "PCB/Atelier.pretty/MountingHole_2.00mm_4mm_Seat.kicad_mod": "d5602ce2c3cfd2ae22a40506e4e1cd4576a5e70ec56c717ac8a43eace5ec5e6e",
     "PCB/Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered.kicad_mod": "9746c381b8619caecd6404d81ba49078e7da99c2229acedf92f0a2ec72ff1536",
+    "PCB/Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered_Edge.kicad_mod": "ccb0a4ab377faef68c5e00c1261192d6c8c1659d8d57c9fe9a71221c097ca6ef",
     "PCB/Atelier.pretty/USB_C_YWF_PTCFW_H22A_132.kicad_mod": "876b6bf274f93c66d3f1abdedc0f0ddd74a0c1429b5f042d021dfa43cdd60f3e",
     "PCB/Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
-    "PCB/Atelier65-USB13.kicad_pcb": "c07fd9945bca4c46b0d728334f8e4613a4e5681790b0363f4f2d253f8bb60afa",
+    "PCB/Atelier65-USB13.kicad_pcb": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
     "PCB/Atelier65-USB13.kicad_pro": "d4834e9e8553a59d9dfad352eaddd1371c2f943b7e41ed760642c8fac32e5fd1",
     "PCB/Atelier65-USB13.kicad_sch": "4acf0d6d8f0ba648608a3a1d185ff3e327438da9feff865ef4d13b5c88cb89e9",
     "PCB/YWF-PTCFW-H22A-132-pinout.csv": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",
     "PCB/controller.kicad_sch": "5683b11c0cd2532d910866cbdb6b16da7b5eca9d31f57fc07e29b68b9c8a57b9",
     "PCB/fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
     "PCB/key-pin-map.csv": "bbc809695887f28a32076f833168b19a11e8fc9c5c6c7203d139b70e0812463c",
-    "PCB/keys.kicad_sch": "a21b92c5eab5668c5678fa36d43b47a42df981a12ebba04ef44e0e9b5e5ca3c7",
+    "PCB/keys.kicad_sch": "d4aa898244eb1f2a482c16b2b00296035177752b993f34724c0e972947e58cff",
     "PCB/sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
   }
 }

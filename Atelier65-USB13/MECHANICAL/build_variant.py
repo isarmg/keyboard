@@ -12,7 +12,7 @@ import pcbnew
 
 from export_assembly import bounds, export_assembly
 from export_flat import export_flat
-from case_parts import CASE_BOTTOM, SWITCH_SEAT_Z
+from case_parts import SEATS, SWITCH_SEAT_Z, screw_model
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -100,8 +100,8 @@ def build(board_file, pin_map, mechanical, output):
     for ref, fp in sorted(footprints.items()):
         if ref.startswith("H") and ref[1:].isdigit():
             x, y = main.case_position(fp)
-            screws.append((f"Case screw {ref}", components.screw().translate((x, y, CASE_BOTTOM)), main.SHIELD))
-    if len(screws) != 4:
+            screws.append((f"Case screw {ref}", screw_model().translate((x, y, 0)), main.SHIELD))
+    if len(screws) != len(SEATS):
         raise ValueError("Expected four USB13 case fasteners")
     housing = [("Upper", upper, (.56, .58, .60)), ("Base", shell_base, (.41, .43, .45))]
     interference = check_housing(pcb_parts + keys, upper, shell_base)

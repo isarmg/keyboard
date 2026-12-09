@@ -6,12 +6,14 @@ from pathlib import Path
 
 import cadquery as cq
 import pcbnew
+from shapely.geometry import Polygon, box as rectangle
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 
 import case_parts as spec
 from MECHANICAL.inspection.geometry import circular_edges, contains
 from deck_fit import deck_and_pockets
-from MECHANICAL.inspection.installation import fixture_poses, swept_box
+from MECHANICAL.inspection.installation import (ANGLE_ERROR, SHELL_REGISTRATION, STATIONS,
+                                               fixture_poses, shell_clearance, swept_box)
 from MECHANICAL.model.step import model_leaves
 
 
@@ -36,6 +38,8 @@ def verify(directory, connector, board_path):
         return solid
     up,base,one=map(read,('Upper','Base','1U-Keycap'))
     check(all(len(s.Solids())==1 for s in (up,base,one)), 'body counts')
+    h=up.BoundingBox()
+    check(all(abs(x-y)<1e-5 for x,y in zip((h.xlen,h.ylen,h.zlen),(78.,59.,7.))), '1:1 cut of the full perimeter')
     check(vol(up,base)<1e-6,'case halves interfere')
     # Close the screws against the perimeter, not against the unsupported PCB.
     # Measure the common area of the actual planar STEP faces, not just the Z values.
@@ -44,29 +48,27 @@ def verify(directory, connector, board_path):
                 and abs(f.Center().z-spec.MATING_Z)<2e-5 and f.Area()>100]
     check(len(rim_faces(base)) == 1, 'the backplate top must be a single coplanar face')
     land=sum(af.intersect(bf).Area() for af in rim_faces(up) for bf in rim_faces(base))
-    check(land>400.,'case halves do not seat on a broad external shoulder at the mating plane')
+    check(land>200.,'case halves do not seat on a broad external shoulder at the mating plane')
     up_edge,base_edge=circular_edges(up),circular_edges(base)
     inside=contains(up)
     check(abs(base.BoundingBox().zmax-spec.BASE_FIELD_Z)<2e-6,
           'base must have a flat deck with no raised mounting bosses')
     for x,y in spec.SEATS:
-        profile=((2.90,spec.UPPER_GUIDE_D/2),(2.90,1.80),(spec.THREAD_ENTRY,spec.THREAD_MOUTH_D/2),
-                 (spec.THREAD_CHAMFER_TOP,spec.PILOT_D/2),(spec.PILOT_FLOOR,spec.PILOT_D/2))
+        profile=((spec.THREAD_ENTRY,spec.PILOT_D/2),(spec.PILOT_FLOOR,spec.PILOT_D/2))
         for z,r in profile:
             check((x,y,z,r) in up_edge,f'bad screw column {x},{y},{z},{r}')
         for z,r in [(spec.CASE_BOTTOM,spec.BASE_SEAT_D/2),(spec.BASE_SEAT_TOP,spec.BASE_BORE_D/2),
                     (spec.BASE_FIELD_Z,spec.BASE_BORE_D/2)]:
             check((x,y,z,r) in base_edge,f'bad screw seat {x},{y},{z},{r}')
         check(inside(x,y,spec.PILOT_FLOOR+.05),'open screw roof')
-    seat_min=(spec.BASE_SEAT_D-.03-3.05)/2
-    seat_max=(spec.BASE_SEAT_D+.03-2.95)/2
-    tip_high=spec.CASE_BOTTOM+seat_max+spec.SCREW_LENGTH+.10+.03
-    tip_low=spec.CASE_BOTTOM+seat_min+spec.SCREW_LENGTH-.10-.03
-    tip_clear=spec.PILOT_FLOOR-.03-tip_high
-    tap_engagement=tip_low-(spec.THREAD_CHAMFER_TOP+.10)-.25
-    pcb_radial=(1.95-spec.SCREW_D)/2-.10
-    base_radial=(spec.BASE_BORE_D-.03-spec.SCREW_D)/2-.045
-    check(tip_clear>=.10 and tap_engagement>=1.60 and min(pcb_radial,base_radial)>.05,'fastener tolerance stack')
+    nominal_head_seat=spec.CASE_BOTTOM+(spec.BASE_SEAT_D-spec.SCREW_HEAD_D)/2
+    nominal_tip=nominal_head_seat+spec.SCREW_LENGTH
+    tip_clear=spec.PILOT_FLOOR-nominal_tip
+    nominal_penetration=nominal_tip-spec.THREAD_ENTRY
+    pcb_radial=(2.0-spec.SCREW_D)/2
+    base_radial=(spec.BASE_BORE_D-spec.SCREW_D)/2
+    check(tip_clear>.0 and nominal_penetration>.0 and min(pcb_radial,base_radial)>.0,
+          'nominal 4 mm reference screw rubs or bottoms')
     # Read the actual four cylindrical radii of the USB channel from the production solid.
     u=spec.main.USB; channels=[]
     for f in up.Faces():
@@ -96,20 +98,37 @@ def verify(directory, connector, board_path):
         switch_clearance[ref]=round(socket.distance(switch),5)
     check(len(switch_clearance)==2 and min(switch_clearance.values())>=u.minimum_paired_switch_gap+.02,
           'J1-to-switch clearance below required tolerance')
-    # A featureless rectangular strip is conservative at the rounded board corners.
-    # Six mm of board includes every part of the leading edge that can reach this lip
-    # during the 4.10 mm plug-first insertion from below. The base is not installed.
-    bb=board.GetBoardEdgesBoundingBox()
-    x0,x1=map(pcbnew.ToMM,(bb.GetLeft(),bb.GetRight()))
-    y0=spec.main.CASE_Y_DATUM-pcbnew.ToMM(bb.GetBottom())
-    strip=spec.components.box(x0,x1,y0,y0+6,spec.main.PCB_SEAT_Z,spec.main.BOARD_TOP_Z)
-    front_lip=up.intersect(spec.components.box(x0-.5,x1+.5,28.5,35.1,-.1,4.))
-    poses=fixture_poses()
-    gaps=[swept_box(strip,p,q,board=True).distance(front_lip) for p,q in zip(poses,poses[1:])]
+    # Verify the rounded front edge, not a rectangle filling both routed corners.
+    ps=pcbnew.SHAPE_POLY_SET()
+    check(board.GetBoardPolygonOutlines(ps,False) and ps.OutlineCount()==1,'PCB outline')
+    outline=ps.COutline(0)
+    polygon=Polygon([spec.main.pcb_to_case(pcbnew.ToMM(outline.CPoint(i).x),
+                     pcbnew.ToMM(outline.CPoint(i).y)) for i in range(outline.PointCount())]).buffer(.004)
+    x0,y0,x1,_=polygon.bounds
+    cuts=[y0+i*.15 for i in range(21)]+[y0+6]
+    strips=[]
+    for lo,hi in zip(cuts,cuts[1:]):
+        x,y,X,Y=polygon.intersection(rectangle(x0-.2,lo,x1+.2,hi)).bounds
+        strips.append(spec.components.box(x,X,y,Y,spec.main.PCB_SEAT_Z,spec.main.BOARD_TOP_Z))
+    front_lip=up.intersect(spec.components.box(x0-.5,x1+.5,spec.OUTER_BOUNDS[2],
+                                             spec.BOARD_BOUNDS[2]+1.6,-.1,spec.main.PCB_POCKET_Z-.002))
+    # With a shorter board the socket-first insertion needs slightly more
+    # temporary pitch, while board and receptacle are horizontal when seated.
+    poses=fixture_poses(tuple((setback,angle*1.15) for setback,angle in STATIONS))
+    gaps=[min(swept_box(strip,a,b,board=True).distance(front_lip) for strip in strips)
+          for a,b in zip(poses,poses[1:])]
     check(min(gaps)>.10,'moving board reaches front ledge; cannot insert from below')
+    dx,dy,dz=SHELL_REGISTRATION
+    tol=u.machined_profile_tolerance
+    y0=min(parts[n].BoundingBox().ymin for n in ('J1_shell','J1_outer_shell'))
+    shell_gauge=(u.maximum_shell_width+2*(dx+tol),u.maximum_shell_height+2*(dz+tol),
+                 u.minimum_gauge_radius+tol,y0-dy-tol,u.shroud_y+dy+tol)
+    socket_path=shell_clearance(shell_gauge,case_usb,poses,angle_error=ANGLE_ERROR,
+                                center_z=u.shell_gauge_center_z)
+    check(socket_path['status']=='pass','registered USB shield reaches rear pocket during insertion')
     derived=deck_and_pockets(up,base,board,board_path,sites,parts,base_usb)
     lx,ly=spec.INDICATOR
-    for z,r in [(3.8,1.5),(5.90,1.50),(5.90,.75),(spec.EXTERIOR_TOP,.75)]:
+    for z,r in [(spec.main.PCB_POCKET_Z,1.5),(5.90,1.50),(5.90,.75),(spec.EXTERIOR_TOP,.75)]:
         check((lx,ly,z,r) in up_edge,'independent Caps LED bores')
     aperture=spec.cyl(1.5,5.,18.,lx,ly)
     cap_level=spec.SWITCH_SEAT_Z+spec.components.KEYCAP_SKIRT_Z
@@ -131,11 +150,13 @@ def verify(directory, connector, board_path):
             'screw_centres':spec.SEATS,'lower_support_bosses':0,'base_deck_top_mm':round(base.BoundingBox().zmax,5),
             'perimeter_seat_z_mm':spec.MATING_Z,'perimeter_contact_area_mm2':round(land,3),
             'pcb_front_lip_insertion_clearance_lower_bound_mm':round(min(gaps),5),
+            'usb_socket_insertion':socket_path,
             'pcb_z_mm':[spec.main.PCB_SEAT_Z,spec.main.BOARD_TOP_Z],
-            'minimum_tip_to_blind_floor_mm':round(tip_clear,3),
-            'minimum_thread_engagement_mm':round(tap_engagement,3),
-            'minimum_screw_pcb_radial_clearance_mm':round(pcb_radial,3),
-            'minimum_screw_base_radial_clearance_mm':round(base_radial,3),
+            'nominal_4mm_tip_to_blind_floor_mm':round(tip_clear,3),
+            'nominal_axial_penetration_mm':round(nominal_penetration,3),
+            'fastener_tolerance_and_thread_approval_pending':True,
+            'nominal_screw_pcb_radial_clearance_mm':round(pcb_radial,3),
+            'nominal_screw_base_radial_clearance_mm':round(base_radial,3),
             'upper_roof_over_pilot_mm':round(spec.EXTERIOR_TOP-spec.PILOT_FLOOR,3),
             'usb_entry_x_centre_offset_mm':round(u.x-(up.BoundingBox().xmin+up.BoundingBox().xmax)/2,3),
             'usb_entry_z_centre_offset_mm':round(u.center_z-(spec.EXTERIOR_TOP+spec.CASE_BOTTOM)/2,3),

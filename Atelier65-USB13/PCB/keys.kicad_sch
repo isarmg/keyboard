@@ -797,7 +797,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered_Edge"
 			(at 213.36 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2589,7 +2589,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered_Edge"
 			(at 213.36 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -3485,7 +3485,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered_Edge"
 			(at 213.36 176.53 0)
 			(hide yes)
 			(show_name no)

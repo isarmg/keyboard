@@ -36,7 +36,7 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
     require(board.GetBoardPolygonOutlines(shape,False) and shape.OutlineCount()==1,'PCB outline')
     bb=shape.BBox()
     pcb_xy=[pcbnew.ToMM(n) for n in (bb.GetWidth(),bb.GetHeight())]
-    require(pcb_xy==[76.,59.8] and max(pcb_xy)<=100,'PCB size')
+    require(all(abs(a-b)<.001 for a,b in zip(pcb_xy,(70.94,51.2))) and max(pcb_xy)<=100,'PCB size')
     require(not [fp for fp in board.GetFootprints() if not fp.IsDNP() and fp.GetLayer()==pcbnew.B_Cu],
             'A fitted part is present on the back of the PCB')
     # Measure the actual outlines just below and above the switch seat, not the tooling specs.
@@ -50,9 +50,9 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
     skirt_gap=s.components.KEYCAP_SKIRT_Z-3.05
     require(abs(skirt_gap-1.85)<1e-6,'skirt clearance')
     area=rounded(*s.FIELD_BOUNDS,.9)
-    sq={}; margins=[]; groups=list(s.switch_groups(board,sites))
+    sq={}; margins=[]; groups=list(s.switch_groups(board,sites)); centres=s.full_pocket_sites(sites)
     for name,g in groups:
-        x,y=s.square_center(g)
+        x,y=centres[name]
         q=rounded(x-7.10,x+7.10,y-7.10,y+7.10,1.)
         require(area.covers(q),f'{name}: square opens into perimeter')
         for px,py,r in g:

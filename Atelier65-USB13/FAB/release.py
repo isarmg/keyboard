@@ -69,7 +69,12 @@ def parts_file(board, source, output):
             if "R10" in refs and "R169" in fitted:
                 dest.append("R169")
             if dest:
-                writer.writerow({**row, "Designators": ", ".join(dest)})
+                footprints = row["Footprints"]
+                # Offset copper at an excerpt boundary does not change the orderable switch.
+                kailh = "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+                if footprints == kailh and {"SW5", "SW20", "SW18"}.intersection(dest):
+                    footprints += "|" + kailh + "_Edge"
+                writer.writerow({**row, "Designators": ", ".join(dest), "Footprints": footprints})
 
 
 def family(board, mapping):
@@ -80,7 +85,7 @@ def family(board, mapping):
     need(led_refs == {"LED" + str(100 + int(k[2:])) for k in refs}, "Expected a dedicated white LED at each switch")
     need(len(refs) == 12 and all(float(row["width_u"]) == 1 for row in keys)
          and any(row["switch"] == "SW18" and row["base"] == "Space" for row in keys),
-         "Expected twelve 1U keys with SW33 as Space")
+         "Expected twelve 1U keys with SW18 as Space")
     socket = board.FindFootprintByReference("J1")
     need(socket and socket.GetValue() == "PTCFW-H22A-132" and
          socket.GetFPIDAsString() == "Atelier:USB_C_YWF_PTCFW_H22A_132", "Not a YWF USB13 board")
@@ -212,7 +217,7 @@ def validate_cam(cli, native, board, work, isolated, purchase):
         need(set(spans) == {"Plated,1,2,Blind", "Plated,3,4,Blind", "Plated,1,4,PTH", "NonPlated,1,4,NPTH"},
              "Missing or unexpected drill span")
         x0, y0, x1, y1 = checks["gerbers"]["edge_cuts"]["centerline_bounds_mm"]
-        need(abs(x1-x0-76) < .001 and abs(y1-y0-59.80) < .001, "Native profile differs from the named USB13 order size")
+        need(abs(x1-x0-70.94) < .001 and abs(y1-y0-51.20) < .001, "Native profile differs from the named USB13 order size")
         return checks
 
 

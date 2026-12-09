@@ -43,6 +43,20 @@ class OrderTests(unittest.TestCase):
         self.assertEqual(parts["LED1"][0], "LTST-C190KFKT")
         self.assertEqual(parts["R9"][0], "RC0603FR-071KL")
 
+    def test_excerpt_ground_land_uses_the_original_switch_purchase(self):
+        parts = [SimpleNamespace(GetReference=lambda r=r: r, IsDNP=lambda: False, IsExcludedFromBOM=lambda: False)
+                 for r in ("SW5", "SW6")]
+        with TemporaryDirectory() as temp:
+            output = Path(temp) / "buy.csv"
+            release.parts_file(SimpleNamespace(GetFootprints=lambda: parts),
+                               release.SHARED / "sources/purchasing.csv", output)
+            with output.open() as stream:
+                row, = csv.DictReader(stream)
+        family = "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+        self.assertEqual(row["Designators"], "SW5, SW6")
+        self.assertEqual(row["MPN"], "CPG1353S01D01-07")
+        self.assertEqual(row["Footprints"], f"{family}|{family}_Edge")
+
     def test_missing_caps_circuit_is_not_release_ready(self):
         with self.assertRaisesRegex(ValueError, "absent U1"):
             release.final_topology(SimpleNamespace(FindFootprintByReference=lambda ref: None))
