@@ -1,5 +1,5 @@
 {
-  "board_sha256": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
+  "board_sha256": "9ea70a26f4e802658832897a6d7e9fe7b79257a303682e299c3d7826bbd1a17e",
   "positive_volume_interference_mm3": {},
   "physical_checks_pending": [
     "assembly and USB insertion",
@@ -52,7 +52,7 @@
     "free_products": 1,
     "component_occurrences": 0,
     "solids": 188,
-    "coloured_faces": 5473,
+    "coloured_faces": 5550,
     "colours": 8,
     "bounds_mm": [
       96.5,
@@ -62,7 +62,16 @@
       98.5,
       15.6
     ],
-    "step_sha256": "4ce712e36646e71bdec559463c3d6fa1e5c36b06529fcdddfdb1d4b2ffac0221"
+    "step_sha256": "1d7c3f5335e20e004cc4329725b0ea385b8bf551b348d30d69a3f2a1a94f7503"
+  },
+  "sha256": {
+    "Atelier65-USB13-1U-Keycap.stp": "e5eee5d085f0a8a7ecfc9416d93ea31e6137d81fa8ab3ad9b6b9d4c7ad22fa22",
+    "Atelier65-USB13-Assembly-flat.stp": "1d7c3f5335e20e004cc4329725b0ea385b8bf551b348d30d69a3f2a1a94f7503",
+    "Atelier65-USB13-Assembly.stp": "acf9115c578afcdb18343fd2b46eb764036266bead32c68f2772129318bb7261",
+    "Atelier65-USB13-Bare-PCB.stp": "5705e969d0d21a52ece122e6eac878991ed147732098ddc09fa3107f5ffd58c1",
+    "Atelier65-USB13-Base.stp": "b20324802c75e9d68ecd0a3d00e9b37adbb11a020acc60278b624852ad1a2118",
+    "Atelier65-USB13-PCBA.stp": "ca56f9286ba3ed6c4e1d29f07bee4af4888c5246ea151696db9c389db6491bc9",
+    "Atelier65-USB13-Upper.stp": "8b15b999c998a331d80c403e1ccbf404ed1c0a8cbc009a3564919ce59d31b842"
   },
   "independent_import_freecad": {
     "freecad": [
@@ -78,17 +87,8 @@
       59.000000080599996,
       15.3
     ],
-    "tessellated_vertices": 147345,
-    "triangles": 300566,
-    "assembly_sha256": "0d30dde4aad24c5a8d0ed79aa3e9d3cb851c956157cb8b5621674917900c22d6"
-  },
-  "sha256": {
-    "Atelier65-USB13-1U-Keycap.stp": "e5eee5d085f0a8a7ecfc9416d93ea31e6137d81fa8ab3ad9b6b9d4c7ad22fa22",
-    "Atelier65-USB13-Assembly-flat.stp": "4ce712e36646e71bdec559463c3d6fa1e5c36b06529fcdddfdb1d4b2ffac0221",
-    "Atelier65-USB13-Assembly.stp": "0d30dde4aad24c5a8d0ed79aa3e9d3cb851c956157cb8b5621674917900c22d6",
-    "Atelier65-USB13-Bare-PCB.stp": "ebb38453c90091a4a17e81a0b3d5d9e7f3c48dbc57fa025aa570df70d27dab20",
-    "Atelier65-USB13-Base.stp": "8cc24d93a5717421d7cdb5866deb61018791062fa69d8890e68e4ae1a7259313",
-    "Atelier65-USB13-PCBA.stp": "2a5b4138745df336bb2aeb10a4694ea8f82c43cf846245d8172f8c489442042a",
-    "Atelier65-USB13-Upper.stp": "597560b7c43c7272a3ee6ae7010b385c4d2f77d5405268782d74da17c30ef6cc"
+    "tessellated_vertices": 149012,
+    "triangles": 303928,
+    "assembly_sha256": "acf9115c578afcdb18343fd2b46eb764036266bead32c68f2772129318bb7261"
   }
 }

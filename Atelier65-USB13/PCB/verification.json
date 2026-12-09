@@ -2,16 +2,16 @@
   "design_input_sha256": {
     "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
-    "Atelier65-USB13.kicad_pcb": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
+    "Atelier65-USB13.kicad_pcb": "9ea70a26f4e802658832897a6d7e9fe7b79257a303682e299c3d7826bbd1a17e",
     "Atelier65-USB13.kicad_pro": "d4834e9e8553a59d9dfad352eaddd1371c2f943b7e41ed760642c8fac32e5fd1",
     "Atelier65-USB13.kicad_sch": "4acf0d6d8f0ba648608a3a1d185ff3e327438da9feff865ef4d13b5c88cb89e9",
     "controller.kicad_sch": "5683b11c0cd2532d910866cbdb6b16da7b5eca9d31f57fc07e29b68b9c8a57b9",
     "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
-    "keys.kicad_sch": "d4aa898244eb1f2a482c16b2b00296035177752b993f34724c0e972947e58cff",
+    "keys.kicad_sch": "7cbb4e2be19d538a086d4d1a62c4ba50e24efe736074952c4b6b72c840b3b5af",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
   },
-  "board_sha256": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
-  "drc_json_sha256": "4ad379323634dcdff94fda2f66e54eea05c21b847aad4b141ff24de06943ae7a",
+  "board_sha256": "9ea70a26f4e802658832897a6d7e9fe7b79257a303682e299c3d7826bbd1a17e",
+  "drc_json_sha256": "b6d370657738f89cfa1d4bbfa03ec1644259c041c1aa61e3bb6239e3953a4823",
   "keys": 12,
   "white_backlights": 12,
   "dedicated_caps_indicator": "LED1 / PC2",
@@ -44,6 +44,12 @@
       162.0,
       40.5
     ]
+  },
+  "corner_switch_copper_to_edge_mm": {
+    "SW5/1": 9.625,
+    "SW5/2": 5.995,
+    "SW18/1": 9.225,
+    "SW18/2": 5.995
   },
   "adopted_connector": "PTCFW-H22A-132",
   "guide_drill_mm": 0.5,
@@ -96,7 +102,7 @@
     "USB_DN": 5
   },
   "via_counts": {
-    "F.Cu to B.Cu": 229,
+    "F.Cu to B.Cu": 236,
     "F.Cu to In1.Cu": 4,
     "In2.Cu to B.Cu": 5
   },

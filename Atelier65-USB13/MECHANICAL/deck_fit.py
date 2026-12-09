@@ -43,6 +43,12 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
     openings=openings_by_center(section_at(up,s.SWITCH_SEAT_Z-.03).Faces())
     for label,x,y,_ in sites:
         rounded_rectangle(openings[(x,y)],14.2,14.2,1.,label)
+    clips = openings_by_center(section_at(up, s.main.CLIP_SEAT_Z-.03).Faces())
+    for label,x,y,axis in sites:
+        extent = clips[(x,y)].BoundingBox()
+        dims = (extent.xlen, extent.ylen)
+        expected = (15.2,14.2) if axis=='X' else (14.2,15.2)
+        require(all(abs(a-b)<1e-4 for a,b in zip(dims,expected)), f'{label}: wrong snap recess axis')
     deck=[f for f in up.Faces() if f.Area()>1000 and abs(f.Center().z-s.EXTERIOR_TOP)<1e-5]
     require(len(deck)==1 and len(deck[0].innerWires())==13,'12 switch openings and one indicator')
     ub,bb=exact_bounds(up),exact_bounds(base)

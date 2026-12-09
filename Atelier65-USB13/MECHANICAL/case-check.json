@@ -1,9 +1,9 @@
 {
   "method": "Reopened STEP solids in case coordinates; nominal rigid parts, mm",
   "step_sha256": {
-    "Atelier65-USB13-1U-Keycap.stp": "e5eee5d085f0a8a7ecfc9416d93ea31e6137d81fa8ab3ad9b6b9d4c7ad22fa22",
-    "Atelier65-USB13-Base.stp": "8cc24d93a5717421d7cdb5866deb61018791062fa69d8890e68e4ae1a7259313",
-    "Atelier65-USB13-Upper.stp": "597560b7c43c7272a3ee6ae7010b385c4d2f77d5405268782d74da17c30ef6cc"
+    "Atelier65-USB13-1U-Keycap.stp": "2b21365c8a1ceb0a35fb2bd45a1e0f7f665f0669f2e388d588ad27b46e9d459d",
+    "Atelier65-USB13-Base.stp": "b20324802c75e9d68ecd0a3d00e9b37adbb11a020acc60278b624852ad1a2118",
+    "Atelier65-USB13-Upper.stp": "8b15b999c998a331d80c403e1ccbf404ed1c0a8cbc009a3564919ce59d31b842"
   },
   "native_pcb_outline_mm": [
     70.94,
@@ -44,8 +44,8 @@
         87.65
       ],
       "SW5": [
-        164.55,
-        87.65
+        163.65,
+        87.45
       ],
       "SW20": [
         106.45,
@@ -64,8 +64,8 @@
         69.0
       ],
       "SW18": [
-        106.45,
-        50.0
+        107.0,
+        50.55
       ],
       "SW35": [
         125.45,
@@ -132,7 +132,7 @@
   "lower_support_bosses": 0,
   "base_deck_top_mm": 1.8,
   "perimeter_seat_z_mm": 1.8,
-  "perimeter_contact_area_mm2": 257.021,
+  "perimeter_contact_area_mm2": 272.08,
   "pcb_front_lip_insertion_clearance_lower_bound_mm": 0.13774,
   "usb_socket_insertion": {
     "status": "pass",

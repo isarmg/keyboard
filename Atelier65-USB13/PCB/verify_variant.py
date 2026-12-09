@@ -96,22 +96,44 @@ def profile(board, parts):
              for e in board.GetDrawings() if e.GetLayer() == pcbnew.Edge_Cuts
              and e.GetShape() == pcbnew.SHAPE_T_SEGMENT}
     require(((101.53,56.4),(169.47,56.4)) in front, "Expected the full-width straight front edge")
-    # The excerpt edge falls close to three original ground drills. Only
-    # their copper is offset; their 1.20 mm drills and switch seats are unchanged.
-    for ref in ('SW5','SW20','SW18'):
-        pad=parts[ref].FindPadByNumber("2")
-        copper=pcbnew.SHAPE_POLY_SET()
-        pad.TransformShapeToPolygon(copper,pcbnew.F_Cu,0,1000,pcbnew.ERROR_OUTSIDE)
-        limits=copper.BBox()
-        centre=pad.GetPosition().x
-        left=ref!='SW5'
-        edge=limits.GetLeft() if left else limits.GetRight()
-        clearance=edge-box.GetLeft() if left else box.GetRight()-edge
-        annular=abs(centre-edge)-pad.GetDrillSize().x//2
-        require(pad.GetNetname()=="GND" and xy_mm(pad.GetDrillSize())==[1.2,1.2] and
-                clearance>=300000 and annular>=150000,
-                f"{ref}: edge solder land no longer meets copper/drill clearances")
+    # The SW20 ground drill stays in place. Its copper is offset inward.
+    ref = 'SW20'
+    pad=parts[ref].FindPadByNumber("2")
+    copper=pcbnew.SHAPE_POLY_SET()
+    pad.TransformShapeToPolygon(copper,pcbnew.F_Cu,0,1000,pcbnew.ERROR_OUTSIDE)
+    limits=copper.BBox()
+    centre=pad.GetPosition().x
+    edge=limits.GetLeft()
+    clearance=edge-box.GetLeft()
+    annular=abs(centre-edge)-pad.GetDrillSize().x//2
+    require(pad.GetNetname()=="GND" and xy_mm(pad.GetDrillSize())==[1.2,1.2] and
+            clearance>=300000 and annular>=150000,
+            f"{ref}: edge solder land no longer meets copper/drill clearances")
     return holes
+
+
+def corner_land_clearance(board, parts, rows):
+    outline = pcbnew.SHAPE_POLY_SET()
+    require(board.GetBoardPolygonOutlines(outline, False), "Missing board contour")
+    box = outline.BBox()
+    refs = {row["switch"]: row for row in rows}
+    gaps = {}
+    for ref,angle,center in [("SW5",90,[164,12]),("SW18",-90,[107,50])]:
+        part = parts[ref]
+        require(refs[ref]["clip_axis"] == "X" and xy_mm(part.GetPosition()) == center
+                and part.GetOrientationDegrees() == angle, f"{ref}: wrong corner switch orientation")
+        for number in ("1","2"):
+            pad = part.FindPadByNumber(number)
+            copper = pcbnew.SHAPE_POLY_SET()
+            pad.TransformShapeToPolygon(copper, pcbnew.F_Cu, 0, 1000, pcbnew.ERROR_OUTSIDE)
+            limits = copper.BBox()
+            gap = min(limits.GetLeft()-box.GetLeft(), box.GetRight()-limits.GetRight(),
+                      limits.GetTop()-box.GetTop(), box.GetBottom()-limits.GetBottom())/1e6
+            require(pad.GetOffset() == pcbnew.VECTOR2I(0,0) and gap >= 5.9,
+                    f"{ref}/{number}: solder land must stay away from PCB edge")
+            gaps[f"{ref}/{number}"] = round(gap,3)
+    return gaps
+
 
 
 def connector(part):
@@ -196,6 +218,7 @@ def main():
     require(net("U1", "J5") == net("R7", "1") == "BOOT1" and net("R7", "2") == "GND"
             and footprints["R7"].GetValue() == "10k", "Missing BOOT1 pull-down")
     holes = profile(board, footprints)
+    corner_gaps = corner_land_clearance(board, footprints, rows)
     gaps = connector(footprints["J1"])
     nets = ("CC1", "CC2", "PORT_DP", "PORT_DN", "USB_DP", "USB_DN")
     routes = {n:route_geometry(board,n) for n in nets}
@@ -243,6 +266,7 @@ def main():
         "caps_indicator_pcb_xy_mm":xy_mm(footprints["LED1"].GetPosition()), "boot1_pull_down":"R7 / 10k",
         "physical_footprints":len(footprints),"copper_layers":board.GetCopperLayerCount(),
         "finished_thickness_mm":0.8,"outline_mm":[70.94,51.2],"mount_holes_native_xy_mm":holes,
+        "corner_switch_copper_to_edge_mm":corner_gaps,
         "adopted_connector":footprints["J1"].GetValue(),"guide_drill_mm":0.50,"guide_copper_diameter_mm":0.80,
         "nominal_guide_copper_ring_mm":0.15,"guide_to_nearest_signal_land_mm":gaps,
         "usb_and_cc_copper_geometry_sha256":{n:sha256(json.dumps(data,separators=(",",":")).encode()).hexdigest() for n,data in routes.items()},

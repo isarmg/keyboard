@@ -45,7 +45,7 @@ class OrderTests(unittest.TestCase):
 
     def test_excerpt_ground_land_uses_the_original_switch_purchase(self):
         parts = [SimpleNamespace(GetReference=lambda r=r: r, IsDNP=lambda: False, IsExcludedFromBOM=lambda: False)
-                 for r in ("SW5", "SW6")]
+                 for r in ("SW20", "SW6")]
         with TemporaryDirectory() as temp:
             output = Path(temp) / "buy.csv"
             release.parts_file(SimpleNamespace(GetFootprints=lambda: parts),
@@ -53,7 +53,7 @@ class OrderTests(unittest.TestCase):
             with output.open() as stream:
                 row, = csv.DictReader(stream)
         family = "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
-        self.assertEqual(row["Designators"], "SW5, SW6")
+        self.assertEqual(row["Designators"], "SW6, SW20")
         self.assertEqual(row["MPN"], "CPG1353S01D01-07")
         self.assertEqual(row["Footprints"], f"{family}|{family}_Edge")
 

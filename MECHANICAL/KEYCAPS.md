@@ -16,7 +16,7 @@
 
 原始 SVG 的画布为 268 × 97 mm，一个视图单位等于 1 mm。`keycap-outlines` 组含 70 条带键名的闭合路径。各键的 iOS G4 型外缘以直线、三次 Bézier 曲线及圆弧连接。冠顶外沿和下裙外沿使用同一条原稿路径，沿 Z 向直拉出外侧壁。外侧壁与顶面、下裙基准面均成 90°，外侧拔模角为 0°。以 19.00 mm 的轴距装入整机后，相邻帽裙的平直边标称相隔 2.00 mm。底排的 Space、PgUp、PgDn、Home、End 依次对应 SW69、SW61、SW70、SW67、SW68。原稿中的字样位于独立的 `print-marks` 组。[1∶1 原始俯视图](../LAYOUT/Atelier65-Grid190-70-Front.svg) · [开关位号与中心](../PCB/key-pin-map.csv)
 
-SVG 给出 XY 投影。帽高、内腔和十字母座为本版装配设计。首件样帽选用一体 POM-C（共聚甲醛）。竖直外裙从 2.90 mm 加长到 3.40 mm。定位板顶面为整机 Z=7.30 mm。按同一基准安装开关，静止帽顶比定位板高 8.30 mm，距铝底外表面 15.60 mm。五轴或多面数控加工可用于制作样帽，盲孔与弹指背槽的刀具可达性见下文。改用注塑时，由模具厂评估零拔模外壁的脱模、表面擦伤和横向收缩。打样方应记录实际 POM-C 牌号与批次。[Ensinger TECAFORM AH natural 材料资料](https://www.ensingerplastics.com/en/shapes/acetal-tecaform-ah-natural)
+SVG 给出 XY 投影。帽高、内腔和十字母座为本版装配设计。首件样帽选用一体 POM-C（共聚甲醛）。竖直外裙从 2.90 mm 加长到 3.40 mm。定位板顶面为整机 Z=7.30 mm。按同一基准安装开关，静止帽顶比定位板高 8.30 mm，帽顶标高 Z15.60，距 Z0.30 铝底外表面 15.30 mm。五轴或多面数控加工可用于制作样帽，盲孔与弹指背槽的刀具可达性见下文。改用注塑时，由模具厂评估零拔模外壁的脱模、表面擦伤和横向收缩。打样方应记录实际 POM-C 牌号与批次。[Ensinger TECAFORM AH natural 材料资料](https://www.ensingerplastics.com/en/shapes/acetal-tecaform-ah-natural)
 
 内腔在裙底至上段之间以高 1.05 mm 的斜面渐收，给触底时的固定轴壳留出空间。以下高度从定位板顶面起算。
 

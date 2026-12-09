@@ -1,21 +1,21 @@
 {
-  "pcb_sha256": "bb71cd67f044deebc92defbb676fbd659ce874e74baf2688edd4a70daa50b917",
+  "pcb_sha256": "9ea70a26f4e802658832897a6d7e9fe7b79257a303682e299c3d7826bbd1a17e",
   "reports": {
-    "FAB/verification.json": "c892b2ec7367a7a227875ec1a5f43c0a2133d13cb0f3edc5ca7d610f97346d9a",
-    "FIRMWARE/verification.json": "23103f99ab641ea00eed2cc3f28e60f359dcf85f559c1e7372412a16d39d4db0",
-    "MECHANICAL/case-check.json": "9b30929c41868265c5c0b2211fa2ff0f1c5bf7f73e48e69cfa3eb03029152010",
-    "MECHANICAL/revision-check.json": "8139c6c99c3c53d1ea5184bfa66f3ebbb509ef817441757ee99606b766bb770b",
-    "PCB/verification.json": "bde07a4157bc2f70db35190c4e0372335e405e6b7c5df24c38a09bdc4243cd95",
+    "FAB/verification.json": "e33257be2d7c725e678ee39a2ea3b364a1f47e091c1001cccafc0d582545116f",
+    "FIRMWARE/verification.json": "e150c91307186fa1416665540ee05da7069f4c7e1455b3a5d8a97ebc4fd17ae2",
+    "MECHANICAL/case-check.json": "9fdc115664c883db43779779786eafd3fbb416601c47744007bedea493bf9fd5",
+    "MECHANICAL/revision-check.json": "f04e27e12554bd1370241ac6d565eef781c4c0a09942d7236ca0e77ca8916fc6",
+    "PCB/verification.json": "27b2d48b946128a6cb471244584ef0c17602823e663128a02321d1ad13e608ab",
     "Windows/ui-check.json": "6e6486f6dc1ada4c39f73ad57bb36bd66a86d8eb7d99adb7aef2f80b63102fcd",
     "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78"
   },
   "representations": {
-    "assembly": "188 visible solids independently displayed, no nominal collisions; exact full-size local geometry, 4×3",
+    "assembly": "188 visible solids, no nominal collisions; SW5 and SW18 rotated 90 degrees with matching clip reliefs and backplate pockets",
     "electrical": "0 DRC errors, 0 ERC errors, 0 unrouted, 0 parity; 82 courtyard warnings",
     "native_cam": "verified on KiCad 10; manufacturing first article pending",
     "usb": "horizontal; X 0.000 mm, Z -0.550 mm relative to shell centre, copied from full-size enclosure cross-section",
     "windows": "cross-built and tested in Chrome/ARM emulation, native USB pending"
   },
-  "source_base": "1661f90065fab503c1ccc0b98425abcabbc64d91",
+  "source_base": "00582b3ad08ff8c192b4f503b4c23ec8d8821193",
   "variant": "12 standard 1U keys, 3×4 1:1 crop; shell 78×59×7 mm"
 }

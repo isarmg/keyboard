@@ -72,7 +72,7 @@ def parts_file(board, source, output):
                 footprints = row["Footprints"]
                 # Offset copper at an excerpt boundary does not change the orderable switch.
                 kailh = "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
-                if footprints == kailh and {"SW5", "SW20", "SW18"}.intersection(dest):
+                if footprints == kailh and "SW20" in dest:
                     footprints += "|" + kailh + "_Edge"
                 writer.writerow({**row, "Designators": ", ".join(dest), "Footprints": footprints})
 

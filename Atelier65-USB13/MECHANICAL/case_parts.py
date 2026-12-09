@@ -90,7 +90,13 @@ def upper_case(sites):
     lamp=main.INDICATOR
     light=(cyl(lamp.counterbore_diameter,main.PCB_POCKET_Z,lamp.ceiling_z,*INDICATOR),
            cyl(lamp.bore_diameter,lamp.ceiling_z,EXTERIOR_TOP+.05,*INDICATOR))
-    return case.cut(recess,board,controller,*pilots,port,*case7.usb_relief_tools(),*light,*apertures(sites)).clean()
+    stock = case.cut(recess,board,controller,*pilots,port,*case7.usb_relief_tools(),*light).clean()
+    # The side clip of each rotated corner transitions through a wall exactly
+    # coplanar with the board cavity. Cut the keyed apertures individually to
+    # keep the tangent edges valid, without merging the resulting faces.
+    for tool in apertures(sites):
+        stock = stock.cut(tool, tol=1e-7)
+    return stock
 
 
 def full_pocket_sites(sites):
@@ -100,7 +106,14 @@ def full_pocket_sites(sites):
     model = ROOT / 'MECHANICAL/model/base-pockets-7mm.csv'
     with model.open(encoding='utf-8-sig',newline='') as f:
         centers = {r['switch']: (float(r['x_mm']),float(r['y_mm'])) for r in csv.DictReader(f)}
-    return {ref:centers[at_xy[x,y]] for ref,x,y,_ in sites}
+    result = {ref:centers[at_xy[x,y]] for ref,x,y,_ in sites}
+    # Two sample corner switches rotate -90° in the case plane. Carry their
+    # original pocket offsets with the switch; the standard cutter is unchanged.
+    for ref,x,y,_ in sites:
+        if ref in ('SW5','SW18'):
+            px,py = result[ref]
+            result[ref] = (x+(py-y), y-(px-x))
+    return result
 
 
 def screw_model():
@@ -146,7 +159,7 @@ def base_case(board_path, sites):
 
 def parts(board_path):
     sites = list(main.key_sites(SCHEDULE))
-    if len(sites) != 12 or ('SW18', *SPACE, 'Y') not in sites:
+    if len(sites) != 12 or ('SW18', *SPACE, 'X') not in sites:
         raise ValueError('Expected the twelve 1U positions including SW18')
     yield 'Upper', upper_case(sites)
     yield 'Base', base_case(board_path, sites)
