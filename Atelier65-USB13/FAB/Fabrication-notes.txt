@@ -1,0 +1,18 @@
+ATELIER65 USB13 PROTOTYPE, REV A, SOURCE efd0c7b
+
+95.00 x 59.80 mm routed profile, 0.80 mm finished thickness, four copper
+layers, FR-4, ENIG. Use Edge.Cuts for the full outline including J1 and both
+open-ended stabilizer slots. Each stabilizer slot is 7.50 mm wide with R0.90
+root corners. J1 slot is 9.96 +/- 0.05 mm wide with R0.50 root corners.
+Keep panel tabs out of these three slots.
+
+Stack in mm: F Cu 0.035 / prepreg 0.100 / L2 Cu 0.015 / core 0.480 /
+L3 Cu 0.015 / prepreg 0.100 / B Cu 0.035, plus solder mask.
+Preserve the released USB geometry and reference copper. Confirm stackup
+substitutions affecting the USB geometry before fabrication.
+
+Use the separate PTH, NPTH, L1-L2 blind and L3-L4 blind drill files.
+Four case mounting holes are 2.00 mm NPTH. The switch locators are NPTH
+and the switch leads are plated. Fill, planarize and copper-cap only
+the listed holes per IPC-4761 Type VII, including seven J1 plated lands.
+The IPC-D-356 file is supplied for electrical test.

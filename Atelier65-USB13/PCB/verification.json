@@ -1,0 +1,98 @@
+{
+  "board_sha256": "054c3ea50218ce1f4cb3c8a22fdfb79c56584a304b448eba0c764426e67b6ea7",
+  "keys": 13,
+  "white_backlights": 13,
+  "copper_layers": 4,
+  "finished_thickness_mm": 0.8,
+  "outline_mm": [
+    95.0,
+    59.8
+  ],
+  "top_reflow_positions": 64,
+  "board_mounts_native_xy": [
+    [
+      62.1,
+      21.5
+    ],
+    [
+      151.9,
+      21.5
+    ],
+    [
+      62.1,
+      61.9
+    ],
+    [
+      151.9,
+      61.9
+    ]
+  ],
+  "preserved_tracks": {
+    "USB_DP": 5,
+    "USB_DN": 5,
+    "PORT_DP": 3,
+    "PORT_DN": 13,
+    "HSE_IN": 9,
+    "HSE_OUT": 5
+  },
+  "adopted_connector": "HK-TYCF-J7C-0165B",
+  "via_counts": {
+    "F.Cu to In1.Cu": 4,
+    "F.Cu to B.Cu": 234,
+    "In2.Cu to B.Cu": 5
+  },
+  "selectively_filled_holes": 19,
+  "stabilizer_copper_keepout_mm": 1.0,
+  "placed_component_deviations": {
+    "R108": {
+      "from_native_xy": [
+        148.3,
+        6.75
+      ],
+      "to_native_xy": [
+        146.0875,
+        19.96
+      ],
+      "angle": 0.0
+    }
+  },
+  "routing_clearances": {
+    "axis_locator": {
+      "count": 13,
+      "minimum_mm": 1.815,
+      "nearest": [
+        "SW20",
+        "",
+        "KEY_LED_A_20"
+      ]
+    },
+    "axis_solder_drill_foreign_net": {
+      "count": 26,
+      "minimum_mm": 2.23414,
+      "nearest": [
+        "SW21",
+        "2",
+        "KEY_21"
+      ]
+    },
+    "case_mount": {
+      "count": 4,
+      "minimum_mm": 2.64186,
+      "nearest": [
+        "H2",
+        "",
+        "LED_5V_SW"
+      ]
+    }
+  },
+  "backside_placements": 0,
+  "verified_against_source_commit": "39f71fa3a74ecf572af6573d93b5a9e25d652100",
+  "minimum_smt_land_to_switch_or_mount_hole": {
+    "lower_bound_mm": 1.68816,
+    "nearest": {
+      "hole": "SW8 locator",
+      "land": "LED108.2"
+    },
+    "method": "Conservative distance from the native pad bounding rectangle to the nominal cylindrical bore edge"
+  }
+}

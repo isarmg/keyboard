@@ -1,0 +1,27 @@
+{
+  "board_sha256": "054c3ea50218ce1f4cb3c8a22fdfb79c56584a304b448eba0c764426e67b6ea7",
+  "drc_report_sha256": "72aa230e0726533847343e0c15c6f32544b599adf8b7ae9b857bce6a3ec3f597",
+  "fabrication_zip_sha256": "42485e8d11b3b7680ebafc93abf2cd7dcd20c0ed6806dcd9b901bd049f241ad2",
+  "assembly_zip_sha256": "0cb8ab19748740eccc3497fb933758505b7cd6bbab1d080ec912ab103e8081a0",
+  "binary_sha256": "2ef9522cefd7d3b0b1a90d51575ed0e242092b195ce2958dc15a157deaac00df",
+  "layers_sorted": [
+    ".g1",
+    ".g2",
+    ".gbl",
+    ".gbo",
+    ".gbrjob",
+    ".gbs",
+    ".gm1",
+    ".gtl",
+    ".gto",
+    ".gts"
+  ],
+  "drill_hits": {
+    "Atelier65-USB13-PTH.drl": 267,
+    "Atelier65-USB13-NPTH.drl": 17,
+    "Atelier65-USB13-in2-back.drl": 5,
+    "Atelier65-USB13-front-in1.drl": 4
+  },
+  "front_reflow_positions": 64,
+  "populated_through_hole_switches": 13
+}

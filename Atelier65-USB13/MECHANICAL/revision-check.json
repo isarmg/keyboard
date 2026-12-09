@@ -1,0 +1,60 @@
+{
+  "root_product": "Atelier65-USB13-Assembly",
+  "free_roots": 1,
+  "component_occurrences": 187,
+  "solids": 187,
+  "overall_mm": [
+    101.0,
+    70.0,
+    15.1
+  ],
+  "bounds_mm": [
+    56.5,
+    28.5,
+    0.0,
+    157.5,
+    98.5,
+    15.1
+  ],
+  "max_per_solid_bound_error_mm": 8.01492205937393e-12,
+  "max_scaled_volume_error": 1.1576901162884427e-13,
+  "source_prototype_commit": "4ad99c7029492c67853acd92792b6410f8be4b9e",
+  "main_design_reference": "84ef4d74f901cf6b7962220d7971326681b4c80b",
+  "changes": {
+    "updated_caps": {
+      "1U": 12,
+      "3U": 1
+    },
+    "crown_added_mm": 0.2,
+    "original_skirt_and_socket_geometry_retained": true
+  },
+  "sha256": {
+    "Atelier65-USB13-Assembly.stp": "80108ce16dfac56c89dc1270887e15c8e327ddf2214a92629b4331b210372fc8",
+    "Atelier65-USB13-Assembly-flat.stp": "d22dd080d3f841f2cd3278dc7283afda65179e38b2fdfaed0e382e070d3de4bc",
+    "Atelier65-USB13-1U-Keycap.stp": "61abf62b56d81caf8c7621c2a877b6cbf42c724c5ee7b069c98b55d465dcc5b2",
+    "Atelier65-USB13-3U-Spacebar.stp": "877968afb0d592c47e177b8664ae77c3c2a779e530f54ff43d7b22c8d06a98b9",
+    "Atelier65-USB13-Upper.stp": "43cc1d0669f5301510ad01681a0e225fd5bbdadc8e9d4f68cebcc2824b0e09ee",
+    "Atelier65-USB13-Base.stp": "0069057a2c7774250c8b997d600650a28545843ca6574937cf4e670e8476b2bc",
+    "Atelier65-USB13-Bare-PCB.stp": "385539ed0771ceaabef043e51991f06fe9e1633b8fb81926c4bdcad26b1f0b8f",
+    "Atelier65-USB13-PCBA.stp": "ded3a4c0b1029102f4a19f275aae586f034d74772ad70c78ff09566ae79e755b",
+    "Atelier65-USB13-Stabilizer-Fit-Reference.stp": "04dc88d647aad4aee4213020f78f8844e5c586f42697c48a8c5b0bc3fe218949"
+  },
+  "independent_import_freecad": {
+    "freecad": [
+      "1",
+      "0",
+      "0"
+    ],
+    "kernel": "7.8.1",
+    "root": "Atelier65-USB13-Assembly",
+    "visible_direct_parts": 187,
+    "solids": 187,
+    "bbox_mm": [
+      101.0,
+      70.0,
+      15.100000000000003
+    ],
+    "tessellated_vertices": 104534,
+    "triangles": 212132
+  }
+}

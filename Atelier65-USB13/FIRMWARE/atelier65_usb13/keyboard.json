@@ -1,0 +1,188 @@
+{
+    "keyboard_name": "Atelier65 USB13 Prototype",
+    "manufacturer": "Private Prototype",
+    "maintainer": "atelier65",
+    "processor": "STM32F446",
+    "bootloader": "stm32-dfu",
+    "board": "GENERIC_STM32_F446XE",
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0x677D",
+        "device_version": "0.1.0",
+        "max_power": 250,
+        "polling_interval": 1
+    },
+    "features": {
+        "bootmagic": true,
+        "nkro": true
+    },
+    "host": {
+        "default": {
+            "nkro": true
+        }
+    },
+    "matrix_pins": {
+        "direct": [
+            [
+                "A8",
+                "C8",
+                "C7",
+                "C6",
+                "G8"
+            ],
+            [
+                "D7",
+                "G12",
+                "D6",
+                "C13",
+                "A0"
+            ],
+            [
+                null,
+                "B9",
+                null,
+                "F4",
+                "C0"
+            ]
+        ]
+    },
+    "build": {
+        "debounce_type": "sym_defer_pk"
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {
+                    "label": "Tab",
+                    "matrix": [
+                        0,
+                        0
+                    ],
+                    "x": 0,
+                    "y": 0,
+                    "w": 1
+                },
+                {
+                    "label": "Win",
+                    "matrix": [
+                        0,
+                        1
+                    ],
+                    "x": 1,
+                    "y": 0,
+                    "w": 1
+                },
+                {
+                    "label": "Shift",
+                    "matrix": [
+                        0,
+                        2
+                    ],
+                    "x": 2,
+                    "y": 0,
+                    "w": 1
+                },
+                {
+                    "label": "Fn",
+                    "matrix": [
+                        0,
+                        3
+                    ],
+                    "x": 3,
+                    "y": 0,
+                    "w": 1
+                },
+                {
+                    "label": "Caps",
+                    "matrix": [
+                        0,
+                        4
+                    ],
+                    "x": 4,
+                    "y": 0,
+                    "w": 1
+                },
+                {
+                    "label": "V",
+                    "matrix": [
+                        1,
+                        0
+                    ],
+                    "x": 0,
+                    "y": 1,
+                    "w": 1
+                },
+                {
+                    "label": "Esc",
+                    "matrix": [
+                        1,
+                        1
+                    ],
+                    "x": 1,
+                    "y": 1,
+                    "w": 1
+                },
+                {
+                    "label": "Enter",
+                    "matrix": [
+                        1,
+                        2
+                    ],
+                    "x": 2,
+                    "y": 1,
+                    "w": 1
+                },
+                {
+                    "label": "1",
+                    "matrix": [
+                        1,
+                        3
+                    ],
+                    "x": 3,
+                    "y": 1,
+                    "w": 1
+                },
+                {
+                    "label": "C",
+                    "matrix": [
+                        1,
+                        4
+                    ],
+                    "x": 4,
+                    "y": 1,
+                    "w": 1
+                },
+                {
+                    "label": "Space",
+                    "matrix": [
+                        2,
+                        1
+                    ],
+                    "x": 0,
+                    "y": 2,
+                    "w": 3
+                },
+                {
+                    "label": "Del",
+                    "matrix": [
+                        2,
+                        3
+                    ],
+                    "x": 3,
+                    "y": 2,
+                    "w": 1
+                },
+                {
+                    "label": "Backspace",
+                    "matrix": [
+                        2,
+                        4
+                    ],
+                    "x": 4,
+                    "y": 2,
+                    "w": 1
+                }
+            ]
+        }
+    }
+}

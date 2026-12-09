@@ -1,0 +1,22 @@
+Designators,Quantity,Process,Manufacturer,MPN,Purchasing specification,Datasheet
+U1,1,SMT,STMicroelectronics,STM32F446ZEJ6,"UFBGA-144, 10 x 10 mm, 0.8 mm pitch",
+U3,1,SMT,Texas Instruments,TLV75533PDBVR,"3.3 V LDO, SOT-23-5",
+U4,1,SMT,STMicroelectronics,USBLC6-2P6,"USB ESD protector, SOT-666",
+U5,1,SMT,Texas Instruments,TPS22919DCKR,"Load switch, SC70-6",
+J1,1,Post-reflow edge solder,Hongkang (Dongguan),HK-TYCF-J7C-0165B,Bare USB 2.0 straddle receptacle. Seven tails per face and two root forks. No breakout PCB,
+FB1,1,SMT,Murata,BLM15AG601SN1D,"600 ohm at 100 MHz, 0402 ferrite",
+Y1,1,SMT,Abracon,ABM8-272-T3,"12 MHz, four-pad 3225 crystal",
+"LED104, LED105, LED106, LED107, LED108, LED118, LED119, LED120, LED121, LED122, LED133, LED135, LED136",13,SMT,Lite-On,LTW-C191DS5,"White 0603, pins 1 K and 2 A",
+C1,1,SMT,Murata,GRM188R71A225KE15D,"2.2 uF, X7R, >=10 V, ±20%, 0603",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R71A225KE15-04A-EN_PDF_CERAMICCAPACITORSMD
+C2,1,SMT,Murata,GRM188Z71A475KE15D,"4.7 uF, X7R, 10 V, ±10%, 0603, 0.95 mm maximum body thickness",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188Z71A475KE15-01A-EN_PDF_CERAMICCAPACITORSMD
+"C4, C5",2,SMT,Murata,GRM188R71A225KE15D,"2.2 uF, low ESR ceramic X7R, >=6.3 V, ±20%, 0603",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R71A225KE15-04A-EN_PDF_CERAMICCAPACITORSMD
+C10,1,SMT,Murata,GRM188Z71A475KE15D,"4.7 uF, X7R, >=6.3 V, ±20%, 0603",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188Z71A475KE15-01A-EN_PDF_CERAMICCAPACITORSMD
+"C7, C9, C101",3,SMT,Murata,GRM155Z71A105KE01D,"1 uF, X7R, >=10 V, ±20%, 0402",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155Z71A105KE01-01A-EN_PDF_CERAMICCAPACITORSMD
+"C6, C8, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C26, C102",16,SMT,Murata,GRM155R71C104KA88D,"100 nF, X7R, >=10 V, ±20%, 0402",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104KA88-01A-EN_PDF_CERAMICCAPACITORSMD
+"C27, C28",2,SMT,Murata,GRM1555C1H150JA01D,"15 pF, C0G/NP0, >=16 V, ±5%, 0402",https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H150JA01-01A-EN_PDF_CERAMICCAPACITORSMD
+"R1, R2",2,SMT,YAGEO,RC0402FR-075K1L,"5.1 kilohm, ±1%, 0402",https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-075K1L
+"R4, R6",2,SMT,YAGEO,RC0402FR-0710KL,"10 kilohm, ±1%, 0402",https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL
+R5,1,SMT,YAGEO,RC0402FR-074K7L,"4.7 kilohm, ±1%, 0402",https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-074K7L
+"R104, R105, R106, R107, R108, R118, R119, R120, R121, R122, R133, R135, R136",13,SMT,YAGEO,RC0402FR-072K7L,"2.7 kilohm, ±1%, 0402",https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-072K7L
+R169,1,SMT,YAGEO,RC0402FR-072K2L,"2.2 kilohm, ±1%, 0402",https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-072K2L
+"SW4, SW5, SW6, SW7, SW8, SW18, SW19, SW20, SW21, SW22, SW33, SW35, SW36",13,Through-hole,Kailh,CPG1353S01D01-07,"PG1353 Deep Sea Silent Mini Islet, direct solder",

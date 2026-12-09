@@ -1,0 +1,50 @@
+{
+  "qmk_commit": "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f",
+  "flash_address": "0x08000000",
+  "usb_device": {
+    "vid": "0xFEED",
+    "pid": "0x677D",
+    "device_version": "0.1.0",
+    "max_power": 250,
+    "polling_interval": 1
+  },
+  "direct_gpio": [
+    [
+      "A8",
+      "C8",
+      "C7",
+      "C6",
+      "G8"
+    ],
+    [
+      "D7",
+      "G12",
+      "D6",
+      "C13",
+      "A0"
+    ],
+    [
+      null,
+      "B9",
+      null,
+      "F4",
+      "C0"
+    ]
+  ],
+  "backlight_enable_pin": "PC10",
+  "chord": [
+    "Fn",
+    "V"
+  ],
+  "verified_interrupt_in_intervals_ms": [
+    1,
+    1
+  ],
+  "binary_bytes": 55948,
+  "binary_sha256": "2ef9522cefd7d3b0b1a90d51575ed0e242092b195ce2958dc15a157deaac00df",
+  "elf_sha256": "d9d495eb8784c64342a128f0a375640e649ce36da27124a77c21b1dd1cf7b6e6",
+  "pin_map_sha256": "3a7e389205b4f44288a8f93da8976924eb90752012d02dc632c431f322f28216",
+  "hardware_tested": false,
+  "verified_against_source_commit": "39f71fa3a74ecf572af6573d93b5a9e25d652100",
+  "verified_elf_flash_image_matches_bin": true
+}

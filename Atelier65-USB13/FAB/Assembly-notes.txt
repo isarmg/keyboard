@@ -1,0 +1,21 @@
+ATELIER65 USB13 PROTOTYPE, REV A, SOURCE efd0c7b
+
+Use the front paste Gerber and placement CSV for the 64 top-side SMT
+placements. C1, C102 and C26 use the latest released placement; R108 uses
+the prototype position recorded in the CSV.
+
+After reflow, centre and solder bare HK-TYCF-J7C-0165B (J1) at the routed slot.
+Seat the shell seam toward the PCB front. Solder the 14 tails and both rear
+shell forks. Check the two CC pulldowns and USB contact continuity.
+
+With the bottom removed, seat the PCB/receptacle into the CNC upper at
+3.20 degrees of initial pitch and 4.10 mm axial setback. After advancing
+the receptacle through the opening, swing the PCB to level.
+
+Install 13 Kailh CPG1353S01D01-07 through-hole switches. The 3U spacebar
+uses one electrical switch at SW33 and a passive 38.10 mm centre-distance
+stabilizer pair plus steel wire. Install the stabilizers in the upper
+case windows and seat the wire in its lower groove before closing the base.
+Test full 3U travel from both ends.
+
+Write Atelier65-USB13.bin to 0x08000000. Fn + V toggles all 13 key LEDs.

@@ -1,0 +1,20 @@
+Component,Pad,Net,DrillX_mm,DrillY_mm,DrillDiam_mm,Top,Bottom,Reason
+C20,1,3V3,139.480000,-31.500000,0.150,F.Cu,B.Cu,Solder-mask opening intersects drill
+LED121,1,GND,126.467000,-25.857600,0.125,F.Cu,In1.Cu,Solder-mask opening intersects drill
+LED122,1,GND,145.398900,-25.650000,0.125,F.Cu,In1.Cu,Solder-mask opening intersects drill
+R5,2,USB_VBUS_SENSE,137.600000,-14.240000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+R6,1,USB_VBUS_SENSE,137.760000,-16.160000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+TP4,1,SWCLK,97.520000,-43.760000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+TP5,1,NRST,94.240000,-43.840000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+U1,A1,KEY_21,130.300000,-27.500000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+U1,A9,KEY_18,130.400000,-21.270000,0.150,F.Cu,B.Cu,Solder-mask opening intersects drill
+U1,B5,KEY_33,131.200000,-24.470000,0.150,F.Cu,B.Cu,Solder-mask opening intersects drill
+U1,E12,KEY_04,133.600000,-18.800000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+U1,F11,KEY_05,134.400000,-19.750000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
+J1,SH1,GND,131.170000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,A12_B1,GND,132.770000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,A9_B4,VBUS,133.680000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,A6_B6,PORT_DP,135.500000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,A4_B9,VBUS,137.320000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,A1_B12,GND,138.230000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
+J1,SH2,GND,139.830000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
