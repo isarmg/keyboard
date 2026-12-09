@@ -6234,7 +6234,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 318.135 0)
 			(hide yes)
 			(show_name no)
@@ -6245,7 +6245,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 321.31 0)
 			(hide yes)
 			(show_name no)
@@ -7001,7 +7001,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 358.775 0)
 			(hide yes)
 			(show_name no)
@@ -7012,7 +7012,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 361.95 0)
 			(hide yes)
 			(show_name no)
@@ -7605,7 +7605,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 318.135 0)
 			(hide yes)
 			(show_name no)
@@ -7616,7 +7616,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 321.31 0)
 			(hide yes)
 			(show_name no)
@@ -7846,7 +7846,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 358.775 0)
 			(hide yes)
 			(show_name no)
@@ -7857,7 +7857,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 361.95 0)
 			(hide yes)
 			(show_name no)
@@ -8394,7 +8394,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 318.135 0)
 			(hide yes)
 			(show_name no)
@@ -8405,7 +8405,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 321.31 0)
 			(hide yes)
 			(show_name no)
@@ -10039,7 +10039,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 338.455 0)
 			(hide yes)
 			(show_name no)
@@ -10050,7 +10050,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 260.35 341.63 0)
 			(hide yes)
 			(show_name no)
@@ -10188,7 +10188,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 358.775 0)
 			(hide yes)
 			(show_name no)
@@ -10199,7 +10199,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 361.95 0)
 			(hide yes)
 			(show_name no)
@@ -10261,7 +10261,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 338.455 0)
 			(hide yes)
 			(show_name no)
@@ -10272,7 +10272,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 290.83 341.63 0)
 			(hide yes)
 			(show_name no)
@@ -10644,7 +10644,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 338.455 0)
 			(hide yes)
 			(show_name no)
@@ -10655,7 +10655,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:MountingHole_2.00mm_4mm_Seat"
+		(property "Footprint" "Atelier:MountingHole_2.20mm_4mm_Seat"
 			(at 321.31 341.63 0)
 			(hide yes)
 			(show_name no)

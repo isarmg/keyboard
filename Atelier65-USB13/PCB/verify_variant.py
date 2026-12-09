@@ -87,8 +87,8 @@ def profile(board, parts):
     for ref in ("H1", "H2", "H3", "H4"):
         part = parts[ref]
         pad, = part.Pads()
-        require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and xy_mm(pad.GetDrillSize()) == [2, 2],
-                f"{ref}: expected 2.00 mm non-plated mount")
+        require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and xy_mm(pad.GetDrillSize()) == [2.2, 2.2],
+                f"{ref}: expected 2.20 mm non-plated mount")
         holes[ref] = xy_mm(pad.GetPosition())
     require(holes == dict(H1=[116.5,15.5], H2=[154.5,16.], H3=[111.5,40.5], H4=[162.,40.5]),
             "Mount centers changed")

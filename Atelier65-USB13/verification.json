@@ -1,11 +1,11 @@
 {
-  "pcb_sha256": "9ea70a26f4e802658832897a6d7e9fe7b79257a303682e299c3d7826bbd1a17e",
+  "pcb_sha256": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
   "reports": {
-    "FAB/verification.json": "e33257be2d7c725e678ee39a2ea3b364a1f47e091c1001cccafc0d582545116f",
-    "FIRMWARE/verification.json": "e150c91307186fa1416665540ee05da7069f4c7e1455b3a5d8a97ebc4fd17ae2",
-    "MECHANICAL/case-check.json": "9fdc115664c883db43779779786eafd3fbb416601c47744007bedea493bf9fd5",
-    "MECHANICAL/revision-check.json": "f04e27e12554bd1370241ac6d565eef781c4c0a09942d7236ca0e77ca8916fc6",
-    "PCB/verification.json": "27b2d48b946128a6cb471244584ef0c17602823e663128a02321d1ad13e608ab",
+    "FAB/verification.json": "16b3d68764eae4634cc47934cdd29c790a3b307e495cd67d74749d42158659cd",
+    "FIRMWARE/verification.json": "27a657df0e3fa9f05e8f9c422966dbe006af9d760417609865e90722ab51f646",
+    "MECHANICAL/case-check.json": "91f86ee867584fd79c97633ea59f4277540c0a1f94151c513f44e5c116646748",
+    "MECHANICAL/revision-check.json": "06237265f44b6612befb835b317703b3518da382b26462133944d28dfafd740e",
+    "PCB/verification.json": "a171e73890285efacd4b79bd2c0704bf251791fb7121061e83e1ce949708587c",
     "Windows/ui-check.json": "6e6486f6dc1ada4c39f73ad57bb36bd66a86d8eb7d99adb7aef2f80b63102fcd",
     "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78"
   },
@@ -14,8 +14,9 @@
     "electrical": "0 DRC errors, 0 ERC errors, 0 unrouted, 0 parity; 82 courtyard warnings",
     "native_cam": "verified on KiCad 10; manufacturing first article pending",
     "usb": "horizontal; X 0.000 mm, Z -0.550 mm relative to shell centre, copied from full-size enclosure cross-section",
-    "windows": "cross-built and tested in Chrome/ARM emulation, native USB pending"
+    "windows": "cross-built and tested in Chrome/ARM emulation, native USB pending",
+    "mounting": "Four Ø2.20 mm mechanical PCB through bores; existing centers and machined cases unchanged; M2 nominal radial PCB clearance 0.10 mm"
   },
-  "source_base": "00582b3ad08ff8c192b4f503b4c23ec8d8821193",
+  "source_base": "d30b14480d029cb15e5cc615bfc81b128fd23b8e",
   "variant": "12 standard 1U keys, 3×4 1:1 crop; shell 78×59×7 mm"
 }

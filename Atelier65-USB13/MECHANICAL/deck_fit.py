@@ -92,10 +92,12 @@ def deck_and_pockets(up,base,board,board_path,sites,j1,back):
             return translate(image(gerber.read_bytes()),yoff=s.main.CASE_Y_DATUM)
         mask,copper=bottom_layer('gbs'),bottom_layer('gbl')
     # NPTH apertures expose laminate, not copper; do not mistake them for solder lands.
-    mounts=union_all([Point(x,y).buffer(1.002,quad_segs=128) for x,y in s.SEATS])
+    mounts=union_all([Point(x,y).buffer(s.BASE_BORE_D/2+.002,quad_segs=128) for x,y in s.SEATS])
     mask_space=actual.distance(mask.difference(mounts))
     mount_to_copper=mask.intersection(mounts).distance(copper)
-    require(mask_space>.001 and mount_to_copper>2.49 and actual.intersection(mask).intersection(copper).area<1e-8,
+    # Hold the same minimum distance from the screw axis when the bore grows.
+    require(mask_space>.001 and mount_to_copper+s.BASE_BORE_D/2>3.49
+            and actual.intersection(mask).intersection(copper).area<1e-8,
             'bottom exposed copper overlaps deck or mechanical hole')
     solder={key:round(env.distance(back),5) for key,env in _solder_envelopes(board_path).items()}
     u=s.main.USB; loss=.20+.04+.03+.03

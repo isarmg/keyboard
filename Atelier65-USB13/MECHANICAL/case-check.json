@@ -1,7 +1,7 @@
 {
   "method": "Reopened STEP solids in case coordinates; nominal rigid parts, mm",
   "step_sha256": {
-    "Atelier65-USB13-1U-Keycap.stp": "2b21365c8a1ceb0a35fb2bd45a1e0f7f665f0669f2e388d588ad27b46e9d459d",
+    "Atelier65-USB13-1U-Keycap.stp": "e5eee5d085f0a8a7ecfc9416d93ea31e6137d81fa8ab3ad9b6b9d4c7ad22fa22",
     "Atelier65-USB13-Base.stp": "b20324802c75e9d68ecd0a3d00e9b37adbb11a020acc60278b624852ad1a2118",
     "Atelier65-USB13-Upper.stp": "8b15b999c998a331d80c403e1ccbf404ed1c0a8cbc009a3564919ce59d31b842"
   },
@@ -89,7 +89,7 @@
   },
   "bare_back_to_ordinary_field_nominal_mm": 0.3,
   "bottom_nonmount_mask_openings_to_field_xy_min_mm": 0.75,
-  "mount_to_bottom_copper_xy_min_mm": 2.5005,
+  "mount_to_bottom_copper_xy_min_mm": 2.4005,
   "J1_maximum_registered_and_loaded_barrel_to_base_mm": 0.24,
   "J1_loaded_solder_envelopes_to_base_mm": {
     "locator_left": 0.26,
@@ -176,7 +176,8 @@
   "nominal_4mm_tip_to_blind_floor_mm": 0.1,
   "nominal_axial_penetration_mm": 1.9,
   "fastener_tolerance_and_thread_approval_pending": true,
-  "nominal_screw_pcb_radial_clearance_mm": 0.2,
+  "nominal_M2_pcb_radial_clearance_mm": 0.1,
+  "nominal_screw_pcb_radial_clearance_mm": 0.3,
   "nominal_screw_base_radial_clearance_mm": 0.3,
   "upper_roof_over_pilot_mm": 2.4,
   "usb_entry_x_centre_offset_mm": 0.0,

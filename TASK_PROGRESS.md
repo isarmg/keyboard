@@ -4,7 +4,7 @@
 
 当前机壳为 268.00 × 97.00 × 7.00 mm，背板为共面止口加 70 个平底方槽。PCB 为 260.60 × 89.20 × 0.80 mm 四层板。绝缘膜由装配方自制，不建模。
 
-- [壳体与螺钉核对](MECHANICAL/review/BASELINE-REVIEW.md)：9 组固定孔同轴。机械首件仍待确认 M2 通孔余量、有效牙深和装配。
+- [壳体与螺钉核对](MECHANICAL/review/BASELINE-REVIEW.md)：9 组固定孔同轴。PCB 固定通孔已改 Ø2.20 mm；机械首件仍待确认 M2 有效牙深和装配。
 - [CAM 核对](FAB/release-check.json)：制板、贴装和固件以报告中的 SHA-256 确认对应版本。
 - [USB13 样板](Atelier65-USB13/README.md)独立交付：4×3、全 1U；左下与右上两颗轴转 90°。
 

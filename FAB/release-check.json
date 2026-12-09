@@ -1,8 +1,8 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "7c22ff05b37d338811b8c1e41cfce8f7d6939fc8ff35d760cbc1c71309911879",
-    "Atelier65-PCB-fabrication.zip": "973e507a448e2298c1adc52e9eab4497fe90d21b3bd81d8182154be8298ff361",
-    "Atelier65-PCB-assembly.zip": "a2f2cc8f8235a7aa566b712facc01d530c7d4aef1d6c5432846baa473c1e912a",
+    "Atelier65-F446-1k.kicad_pcb": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
+    "Atelier65-PCB-fabrication.zip": "feefc88521d56684c5bf95d4b0012657a20b1a1076056f22d1659b1c01a2f4f3",
+    "Atelier65-PCB-assembly.zip": "c4380250e2fe430f8f311e6720e70551b6be0b909d945ae76e49bb9981ab3e60",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
     "purchasing.csv": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
@@ -277,7 +277,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.21945,
             "clearance_to_other_mask_opening_mm": 4.21945,
             "clearance_to_silkscreen_mm": 4.50573,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -285,7 +285,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H2": {
@@ -301,7 +301,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.47203,
             "clearance_to_other_mask_opening_mm": 4.47203,
             "clearance_to_silkscreen_mm": 7.63228,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -309,7 +309,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H3": {
@@ -325,7 +325,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.47203,
             "clearance_to_other_mask_opening_mm": 4.47203,
             "clearance_to_silkscreen_mm": 7.00974,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -333,7 +333,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H4": {
@@ -349,7 +349,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.47203,
             "clearance_to_other_mask_opening_mm": 4.47203,
             "clearance_to_silkscreen_mm": 7.63228,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -357,7 +357,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H5": {
@@ -373,7 +373,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.47203,
             "clearance_to_other_mask_opening_mm": 4.47203,
             "clearance_to_silkscreen_mm": 5.25479,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -381,7 +381,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H6": {
@@ -397,7 +397,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.47203,
             "clearance_to_other_mask_opening_mm": 4.47203,
             "clearance_to_silkscreen_mm": 7.00974,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -405,7 +405,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H7": {
@@ -421,7 +421,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.1682,
             "clearance_to_other_mask_opening_mm": 4.1682,
             "clearance_to_silkscreen_mm": 4.61893,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -429,7 +429,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H8": {
@@ -445,7 +445,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.1682,
             "clearance_to_other_mask_opening_mm": 4.1682,
             "clearance_to_silkscreen_mm": 4.61893,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -453,7 +453,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         },
         "H9": {
@@ -469,7 +469,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.27458,
             "clearance_to_other_mask_opening_mm": 4.27458,
             "clearance_to_silkscreen_mm": 4.51086,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           },
           "B": {
             "max_clamp_od_mm": 3.73,
@@ -477,7 +477,7 @@
             "radial_clearance_to_exposed_copper_mm": 4.42203,
             "clearance_to_other_mask_opening_mm": 4.42203,
             "clearance_to_silkscreen_mm": null,
-            "own_mask_opening_max_radius_mm": 1.0005
+            "own_mask_opening_max_radius_mm": 1.1005
           }
         }
       },

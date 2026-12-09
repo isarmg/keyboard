@@ -220,7 +220,7 @@ def mounting_seats(board, plots):
         need(xy(fp.GetPosition()) == (x, y), f"Mounting seat is off center at {ref}")
         hole, = fp.Pads()
         need(hole.GetAttribute() == pcb.PAD_ATTRIB_NPTH and xy(hole.GetPosition()) == (x, y)
-             and hole.GetDrillSize().x == hole.GetDrillSize().y == 2000000, f"Incorrect Ø2.00 mm unplated bore at {ref}")
+             and hole.GetDrillSize().x == hole.GetDrillSize().y == 2200000, f"Incorrect Ø2.20 mm unplated bore at {ref}")
         center = Point(x / 1e6, y / 1e6)
         radius = seat.GetRadius() / 1e6
         need(radius >= 2.0, f"Isolated mounting seat is smaller than Ø4.00 mm at {ref}")

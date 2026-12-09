@@ -267,7 +267,8 @@
   (condition "A.Type == 'Pad' && A.NetName == 'GND' && ((A.Reference == 'J1' && A.Pad_Number == 'SH') || (A.Reference == 'SW52' && A.Pad_Number == '2'))")
   (constraint zone_connection solid))
 
-(rule "M2 finished bore to all copper" (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')") (constraint hole_clearance (min 2.50mm)))
+# Keep copper at least 3.50 mm from the screw axis: 1.10 mm bore radius + 2.40 mm.
+(rule "M2 finished bore to all copper" (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')") (constraint hole_clearance (min 2.40mm)))
 (rule "Kailh locator to routing and zones" (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')") (constraint hole_clearance (min 1.75mm)))
 (rule "Kailh plated land to foreign copper" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName") (constraint clearance (min 1.80mm)))
 (rule "Kailh solder drill to foreign routing" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via') && A.NetName != B.NetName") (constraint hole_clearance (min 2.10mm)))

@@ -175,7 +175,7 @@ def mechanical_sites(parts, pin_map):
     for mount in mounts:
         holes = [p for p in mount.Pads() if p.GetDrillSize().x]
         check(len(holes) == 1 and holes[0].GetAttribute() == k.PAD_ATTRIB_NPTH
-              and xy(holes[0].GetDrillSize()) == mm_point(2., 2.)
+              and xy(holes[0].GetDrillSize()) == mm_point(2.2, 2.2)
               and xy(holes[0].GetPosition()) == xy(mount.GetPosition()), f"{mount.GetReference()} drill differs")
 
 

@@ -31,6 +31,7 @@ def row_gaps(moving, fixed):
 
 
 def verify(directory, connector, board_path):
+    board = pcbnew.LoadBoard(str(board_path))
     def read(name):
         p=directory/f'{spec.PREFIX}{name}.stp'
         solid=cq.importers.importStep(str(p)).val()
@@ -65,7 +66,10 @@ def verify(directory, connector, board_path):
     nominal_tip=nominal_head_seat+spec.SCREW_LENGTH
     tip_clear=spec.PILOT_FLOOR-nominal_tip
     nominal_penetration=nominal_tip-spec.THREAD_ENTRY
-    pcb_radial=(2.0-spec.SCREW_D)/2
+    pcb_bores = [pcbnew.ToMM(next(iter(board.FindFootprintByReference(f'H{i}').Pads())).GetDrillSize().x)
+                 for i in range(1,len(spec.SEATS)+1)]
+    check(all(d == 2.2 for d in pcb_bores), 'M2 PCB clearance bores')
+    pcb_radial=(min(pcb_bores)-spec.SCREW_D)/2
     base_radial=(spec.BASE_BORE_D-spec.SCREW_D)/2
     check(tip_clear>.0 and nominal_penetration>.0 and min(pcb_radial,base_radial)>.0,
           'nominal 4 mm reference screw rubs or bottoms')
@@ -86,7 +90,7 @@ def verify(directory, connector, board_path):
     check(max(contact)<1e-6,f'USB connector overlaps housing: {contact}')
     usb_min=row_gaps(socket,[('upper',case_usb),('base',base_usb)])
     check(min(usb_min.values())>1e-4,'zero nominal USB clearance')
-    board=pcbnew.LoadBoard(str(board_path)); sites=list(spec.main.key_sites(spec.SCHEDULE))
+    sites=list(spec.main.key_sites(spec.SCHEDULE))
     switch_clearance={}
     for ref,x,y,_ in sites:
         if ref not in ('SW7','SW8'):
@@ -155,6 +159,7 @@ def verify(directory, connector, board_path):
             'nominal_4mm_tip_to_blind_floor_mm':round(tip_clear,3),
             'nominal_axial_penetration_mm':round(nominal_penetration,3),
             'fastener_tolerance_and_thread_approval_pending':True,
+            'nominal_M2_pcb_radial_clearance_mm':round((min(pcb_bores)-2.0)/2,3),
             'nominal_screw_pcb_radial_clearance_mm':round(pcb_radial,3),
             'nominal_screw_base_radial_clearance_mm':round(base_radial,3),
             'upper_roof_over_pilot_mm':round(spec.EXTERIOR_TOP-spec.PILOT_FLOOR,3),

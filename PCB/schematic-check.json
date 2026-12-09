@@ -440,7 +440,7 @@
         "D-": "C12"
       }
     },
-    "component_and_pin_sha256": "29af85067e0e268a9054da449d9cd944a4785688aebfc03284c4590900a74c8d"
+    "component_and_pin_sha256": "d585be2506905145f1e2b5119225742c01c63517944bf0cbbe001014c2055e13"
   },
   "pdf_pages": 4,
   "page_image_sha256_at_72dpi": [
@@ -449,12 +449,12 @@
     "5c3b5d7b195fdcf8148953f83d10d29adb3106e5a65d2ed7ec8d1f2bd41f66b8",
     "87e0a3c98c6499d95f72c893c60031ae847436dc6b1de4f952d923f7776bb1bd"
   ],
-  "pdf_sha256": "07b9c324821a97562ae638b009085291324070dd4e0443711dbb054ca3c4a5c1",
+  "pdf_sha256": "84b4afbde652cbf55c04520397e23dad27493d4153be657144ea1591de017fc3",
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+    "Atelier65-F446-1k.kicad_pcb": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
     "YWF-PTCFW-H22A-132-pinout.csv": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",
     "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
-    "Atelier65-F446-1k.kicad_sch": "731b17af5b1724c32831def6aeed9a07cf891a46be2496a9df50a9563419c889",
+    "Atelier65-F446-1k.kicad_sch": "32571f19ef5ce6ab2347c282b5b2592578b1d6c6b820614c535d9e77d19aa4e2",
     "controller.kicad_sch": "d6401631a04eb5af673786849aa6a9aed0085db6c0d4242215173d6fd612d9e6",
     "keys-01-34.kicad_sch": "746c93b7d88ea4f93523418b7b022096131a3c7814e24449b7572f377b7e2d05",
     "keys-35-70.kicad_sch": "11265e4aede92f14cee6a0c3000a7143fc116d7a274d8d17c82de1fd95328e56",
@@ -463,7 +463,7 @@
     "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
     "Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
     "Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
-    "Atelier.pretty/MountingHole_2.00mm_4mm_Seat.kicad_mod": "d5602ce2c3cfd2ae22a40506e4e1cd4576a5e70ec56c717ac8a43eace5ec5e6e",
+    "Atelier.pretty/MountingHole_2.20mm_4mm_Seat.kicad_mod": "dc44e1259bb9358212ba0815b42ce21352b16b83d32e8152061fe6fe52007ece",
     "Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered.kicad_mod": "9746c381b8619caecd6404d81ba49078e7da99c2229acedf92f0a2ec72ff1536",
     "Atelier.pretty/USB_C_YWF_PTCFW_H22A_132.kicad_mod": "544b838cd981603080f54d10c773849b0e0bfb0f1da2e7d2ee7ed00bc1df990d"
   }

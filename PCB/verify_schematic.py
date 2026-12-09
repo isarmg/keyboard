@@ -22,7 +22,7 @@ NAME = "Atelier65-F446-1k"
 BOARD = NAME + ".kicad_pcb"
 SHEETS = (NAME + ".kicad_sch", "controller.kicad_sch", "keys-01-34.kicad_sch", "keys-35-70.kicad_sch")
 LOCAL_FOOTPRINTS = tuple("Atelier.pretty/" + name + ".kicad_mod" for name in (
-    "C_0402_1005Metric_CompactSilk", "Crystal_SMD_3225-4Pin_CompactSilk", "MountingHole_2.00mm_4mm_Seat",
+    "C_0402_1005Metric_CompactSilk", "Crystal_SMD_3225-4Pin_CompactSilk", "MountingHole_2.20mm_4mm_Seat",
     "SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered", "USB_C_YWF_PTCFW_H22A_132"))
 CUSTOMER_PINOUT = "YWF-PTCFW-H22A-132-pinout.csv"
 SOURCES = (BOARD, CUSTOMER_PINOUT, NAME + ".kicad_pro", *SHEETS, "Atelier.kicad_sym", "sym-lib-table", "fp-lib-table", *LOCAL_FOOTPRINTS)

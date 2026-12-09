@@ -5123,11 +5123,11 @@
 			)
 		)
 	)
-	(footprint "Atelier:MountingHole_2.00mm_4mm_Seat"
+	(footprint "Atelier:MountingHole_2.20mm_4mm_Seat"
 		(layer "F.Cu")
 		(uuid "53bf6bb7-3a09-4a71-b059-a0ab09dec125")
 		(at 162 40.5)
-		(descr "2.00 mm unplated drill, 4.00 mm isolated mechanical seat")
+		(descr "2.20 mm unplated drill, 4.00 mm isolated mechanical seat")
 		(property "Reference" "H4"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -5140,7 +5140,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 0 1.2 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5203,8 +5203,8 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 2 2)
-			(drill 2)
+			(size 2.2 2.2)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(uuid "160af53b-14e7-437b-9ae7-ae1e0193c087")
 		)
@@ -7571,11 +7571,11 @@
 			)
 		)
 	)
-	(footprint "Atelier:MountingHole_2.00mm_4mm_Seat"
+	(footprint "Atelier:MountingHole_2.20mm_4mm_Seat"
 		(layer "F.Cu")
 		(uuid "7388a86f-b64e-4a34-94ff-0e2cadd1de0d")
 		(at 154.5 16)
-		(descr "2.00 mm unplated drill, 4.00 mm isolated mechanical seat")
+		(descr "2.20 mm unplated drill, 4.00 mm isolated mechanical seat")
 		(property "Reference" "H2"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -7588,7 +7588,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 0 1.2 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7651,8 +7651,8 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 2 2)
-			(drill 2)
+			(size 2.2 2.2)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(uuid "aba23552-a4d5-42d0-a6ae-ea9f9944faa5")
 		)
@@ -12245,11 +12245,11 @@
 			)
 		)
 	)
-	(footprint "Atelier:MountingHole_2.00mm_4mm_Seat"
+	(footprint "Atelier:MountingHole_2.20mm_4mm_Seat"
 		(layer "F.Cu")
 		(uuid "b1c3d0f5-a89e-4a28-a38b-09f931c403f6")
 		(at 111.5 40.5)
-		(descr "2.00 mm unplated drill, 4.00 mm isolated mechanical seat")
+		(descr "2.20 mm unplated drill, 4.00 mm isolated mechanical seat")
 		(property "Reference" "H3"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -12262,7 +12262,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 0 1.2 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12325,18 +12325,18 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 2 2)
-			(drill 2)
+			(size 2.2 2.2)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(uuid "50517b98-39e6-43ea-b103-b8f09bbe78d8")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Atelier:MountingHole_2.00mm_4mm_Seat"
+	(footprint "Atelier:MountingHole_2.20mm_4mm_Seat"
 		(layer "F.Cu")
 		(uuid "b353745e-09fe-48d6-b4a7-5733d91927bb")
 		(at 116.5 15.5)
-		(descr "2.00 mm unplated drill, 4.00 mm isolated mechanical seat")
+		(descr "2.20 mm unplated drill, 4.00 mm isolated mechanical seat")
 		(property "Reference" "H1"
 			(at 0 0 0)
 			(layer "F.SilkS")
@@ -12349,7 +12349,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_2.00mm_4mm_Seat"
+		(property "Value" "MountingHole_2.20mm_4mm_Seat"
 			(at 0 1.2 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12412,8 +12412,8 @@
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
-			(size 2 2)
-			(drill 2)
+			(size 2.2 2.2)
+			(drill 2.2)
 			(layers "*.Cu" "*.Mask")
 			(uuid "aab951ad-5bd2-4997-b32a-564803d48c3c")
 		)
