@@ -14,7 +14,7 @@ def component_dimensions(reference, footprint):
     if "0402" in footprint:
         return 1.10, 0.60, 0.55
     if "0603" in footprint:
-        return 1.70, 0.95, 0.95 if reference.startswith("LED") else 0.90
+        return 1.70, 0.95, 0.95 if reference.startswith("LED") or reference == "C2" else 0.90
     if "0805" in footprint:
         return 2.10, 1.40, 1.45
     if "UFBGA" in footprint:

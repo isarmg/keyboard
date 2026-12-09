@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "7775701b51c362e3ee616f2771dc8295a1cd45ae7b083c5daca5c2e0618994c8",
+  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
   "units": "mm",
   "surface_geometry": "Union of top mask opening, land and worst-case package envelope; USB receptacle measured at its actual exposed lands. Fixed receptacle shell is checked in mechanical CAD.",
   "reference": "Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.",
@@ -973,14 +973,6 @@
       "leg"
     ],
     [
-      5.29917,
-      5.67421,
-      "C2",
-      "SW7",
-      "2",
-      "leg"
-    ],
-    [
       5.41855,
       5.79446,
       "C26",
@@ -1026,6 +1018,14 @@
       "C5",
       "SW8",
       "1",
+      "leg"
+    ],
+    [
+      5.54259,
+      5.91766,
+      "C2",
+      "SW7",
+      "2",
       "leg"
     ],
     [

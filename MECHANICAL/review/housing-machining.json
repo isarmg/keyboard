@@ -1,0 +1,1117 @@
+{
+  "units": "mm",
+  "source_sha256": {
+    "ATELIER65_UPPER.stp": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+    "ATELIER65_BASE.stp": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a",
+    "Atelier65-Bare-PCB.step": "d1799d16e467e778a4b05b7c3918da7069e8cc8dfc27855be38583908e36fd20"
+  },
+  "top_plane_z": 7.7,
+  "switch_clip_ledge_z": 6.5,
+  "plate_at_switch_clips": 1.2,
+  "switch_apertures": [
+    {
+      "switch": "SW1",
+      "center_xy_mm": [
+        12.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW2",
+      "center_xy_mm": [
+        31.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW3",
+      "center_xy_mm": [
+        50.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW4",
+      "center_xy_mm": [
+        69.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW5",
+      "center_xy_mm": [
+        88.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW6",
+      "center_xy_mm": [
+        107.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW7",
+      "center_xy_mm": [
+        126.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "X"
+    },
+    {
+      "switch": "SW8",
+      "center_xy_mm": [
+        145.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW9",
+      "center_xy_mm": [
+        164.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW10",
+      "center_xy_mm": [
+        183.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW11",
+      "center_xy_mm": [
+        202.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW12",
+      "center_xy_mm": [
+        221.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW13",
+      "center_xy_mm": [
+        240.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW14",
+      "center_xy_mm": [
+        259.0,
+        88.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "X"
+    },
+    {
+      "switch": "SW15",
+      "center_xy_mm": [
+        12.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW16",
+      "center_xy_mm": [
+        31.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW17",
+      "center_xy_mm": [
+        50.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW18",
+      "center_xy_mm": [
+        69.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW19",
+      "center_xy_mm": [
+        88.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW20",
+      "center_xy_mm": [
+        107.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW21",
+      "center_xy_mm": [
+        126.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "X"
+    },
+    {
+      "switch": "SW22",
+      "center_xy_mm": [
+        145.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "X"
+    },
+    {
+      "switch": "SW23",
+      "center_xy_mm": [
+        164.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW24",
+      "center_xy_mm": [
+        183.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW25",
+      "center_xy_mm": [
+        202.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW26",
+      "center_xy_mm": [
+        221.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW27",
+      "center_xy_mm": [
+        240.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW28",
+      "center_xy_mm": [
+        259.0,
+        69.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW29",
+      "center_xy_mm": [
+        12.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW30",
+      "center_xy_mm": [
+        31.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW31",
+      "center_xy_mm": [
+        50.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW32",
+      "center_xy_mm": [
+        69.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW33",
+      "center_xy_mm": [
+        88.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW34",
+      "center_xy_mm": [
+        107.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW35",
+      "center_xy_mm": [
+        126.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW36",
+      "center_xy_mm": [
+        145.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW37",
+      "center_xy_mm": [
+        164.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW38",
+      "center_xy_mm": [
+        183.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW39",
+      "center_xy_mm": [
+        202.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW40",
+      "center_xy_mm": [
+        221.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW41",
+      "center_xy_mm": [
+        240.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW42",
+      "center_xy_mm": [
+        259.0,
+        50.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW43",
+      "center_xy_mm": [
+        12.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW44",
+      "center_xy_mm": [
+        31.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW45",
+      "center_xy_mm": [
+        50.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW46",
+      "center_xy_mm": [
+        69.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW47",
+      "center_xy_mm": [
+        88.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW48",
+      "center_xy_mm": [
+        107.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW49",
+      "center_xy_mm": [
+        126.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW50",
+      "center_xy_mm": [
+        145.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW51",
+      "center_xy_mm": [
+        164.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW52",
+      "center_xy_mm": [
+        183.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW53",
+      "center_xy_mm": [
+        202.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW54",
+      "center_xy_mm": [
+        221.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW55",
+      "center_xy_mm": [
+        240.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW56",
+      "center_xy_mm": [
+        259.0,
+        31.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW57",
+      "center_xy_mm": [
+        12.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "X"
+    },
+    {
+      "switch": "SW58",
+      "center_xy_mm": [
+        31.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW59",
+      "center_xy_mm": [
+        50.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW60",
+      "center_xy_mm": [
+        69.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW61",
+      "center_xy_mm": [
+        107.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW62",
+      "center_xy_mm": [
+        183.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW63",
+      "center_xy_mm": [
+        202.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW64",
+      "center_xy_mm": [
+        221.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW65",
+      "center_xy_mm": [
+        240.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW66",
+      "center_xy_mm": [
+        259.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW67",
+      "center_xy_mm": [
+        145.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    },
+    {
+      "switch": "SW68",
+      "center_xy_mm": [
+        164.0,
+        12.0
+      ],
+      "flat_to_flat_mm": 14.2,
+      "four_corner_radii_mm": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "clip_axis": "Y"
+    }
+  ],
+  "quarter_arcs_measured": 272,
+  "screw_positions_aligned_to_pcb": [
+    [
+      21.5,
+      78.5
+    ],
+    [
+      78.5,
+      78.5
+    ],
+    [
+      192.5,
+      78.5
+    ],
+    [
+      249.5,
+      78.5
+    ],
+    [
+      21.5,
+      21.5
+    ],
+    [
+      78.5,
+      21.5
+    ],
+    [
+      135.5,
+      21.5
+    ],
+    [
+      192.5,
+      21.5
+    ],
+    [
+      249.5,
+      21.5
+    ]
+  ],
+  "base_boss_od": 3.7,
+  "base_boss_seat_z": 3.3,
+  "base_through_bore": 1.9,
+  "base_countersink_major_diameter": 3.15,
+  "base_countersink_angle_deg": 90,
+  "upper_tap": "M1.6 x 0.35",
+  "upper_pilot_diameter": 1.25,
+  "upper_pilot_floor_z": 6.85,
+  "spacebar_wire_channels": 1,
+  "spacebar_wire_channel_floor_z": 0.8,
+  "stabilizer_apertures": 2,
+  "indicator_aperture_diameter": 2.0,
+  "indicator_pocket_ceiling_z": 5.45,
+  "usb_main_board_clearances": {
+    "slot_wall_x_mm": [
+      130.52,
+      140.48
+    ],
+    "slot_width_mm": 9.96,
+    "nominal_metal_shell_width_mm": 8.96,
+    "left_and_right_gaps_mm": [
+      0.5,
+      0.5
+    ],
+    "root_gap_mm": 0.3
+  },
+  "usb_sidewall_through_profile": {
+    "width_mm": 9.26,
+    "height_mm": 3.46,
+    "corner_r_mm": [
+      1.61,
+      1.61,
+      1.61,
+      1.61
+    ],
+    "mouth_center_xyz_mm": [
+      135.5,
+      98.5,
+      3.7
+    ],
+    "nominal_normal_clearance_to_shield_mm": 0.15,
+    "base_rear_edge_y_mm": 96.4,
+    "base_setback_from_outer_face_mm": 2.1,
+    "flat_deck_top_z_mm": 1.5
+  }
+}

@@ -136,12 +136,16 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
     check(board.GetDesignSettings().GetBoardThickness() == k.FromMM(0.80), "Expected 0.80 mm board")
     reference_outline = outline(source) if source_is_checkpoint else trimmed_outline(source)
     old_port = port_outline(130.88,140.12,11.35)
-    new_port = port_outline(129.40,141.60,10.40)
+    new_port = port_outline(130.52, 140.48, 10.40)
     check(old_port <= reference_outline, "Unexpected reference USB port")
     reference_outline = reference_outline - old_port + new_port
     check(outline(board) == reference_outline, "Edge.Cuts differ from the validated mechanical outline")
     footprints = {fp.GetReference(): fp for fp in board.GetFootprints()}
     check_port(footprints["J1"], footprints)
+    c2 = footprints["C2"]
+    check(c2.GetFPID().GetLibItemName() == "C_0603_1608Metric"
+          and c2.GetFieldText("MPN") == "GRM188Z71A475KE15D"
+          and c2.GetValue() == "4.7 µF", "Incorrect low-profile capacitor beneath SW21")
     backside_footprints = sorted(ref for ref, fp in footprints.items() if fp.GetLayer() == k.B_Cu)
     check(not backside_footprints, f"Backside component placements: {', '.join(backside_footprints)}")
     source_footprints = {fp.GetReference(): fp for fp in source.GetFootprints()}
@@ -248,7 +252,11 @@ def audit(board_path, pin_map_path, source_path, placement_path=None, *, source_
         "switch_and_case_mount_drills_match_source": True,
         "j1": {"mpn":"HK-TYCF-J7C-0165B","electrical_lands":9,
                "metal_terminals":14,"rear_shell_mount_sites":2,
+               "slot_width_mm":9.96,"nominal_each_side_mm":0.50,"nominal_root_gap_mm":0.30,
                "filled_plated_interconnects_in_dual_face_lands":7},
+        "capacitor_beneath_sw21": {"reference": "C2", "mpn": str(c2.GetFieldText("MPN")),
+                                  "footprint": str(c2.GetFPID().GetLibItemName()),
+                                  "value": str(c2.GetValue())},
         "right_edge_trim": {"x_mm": 265.8, "y_mm": [85.5, 90.5], "removed_peak_mm": 0.4},
         "backside_footprints": len(backside_footprints),
     }

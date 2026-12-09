@@ -1,21 +1,59 @@
 {
   "units": "mm",
+  "pcb_sha256": "5b3b33be3a5fac5625732b16ea1612844ee8d3417c6193fb0ba579cb4c5e9710",
+  "housing_sha256": {
+    "ATELIER65_UPPER.stp": "ad7d688bc0b719bb6b7572aff012a8a61eb7cfe1c0d5b423f93587e39a1b6251",
+    "ATELIER65_BASE.stp": "1857b08a5b5a1c47435f854a3f24ed5f1aa0316d7cdcb29f66c832949633238a"
+  },
+  "socket_mpn": "HK-TYCF-J7C-0165B",
   "mouth_center_case_xyz": [
     135.5,
     98.5,
     3.7
   ],
   "rear_wall_y": 98.5,
-  "mouth_to_exterior": 0.0,
-  "flush_acceptance_after_cure_mm": [
+  "metal_mouth_to_wall_nominal": 0.0,
+  "assembled_flush_acceptance": [
     -0.1,
     0.1
   ],
-  "body_to_pcb_root_assembly_gap": 0.3,
-  "case_bore_nominal_radial_clearance": 0.07,
-  "carrier_flange_axial_clearance_per_side": 0.05,
-  "shell_to_bond_bore_horizontal_per_side": 0.13,
-  "shell_to_bond_bore_vertical_per_side": 0.13,
+  "rear_sidewall_through_opening_width_height": [
+    9.26,
+    3.46
+  ],
+  "profile_corner_radius": 1.61,
+  "nominal_normal_clearance_to_shield": 0.15,
+  "relative_to_ordinary_sidewall_stock": {
+    "volume_cut_by_the_profile_mm3": 105.259792,
+    "added_material_mm3": 0,
+    "other_removed_material_mm3": 0,
+    "checked_local_xyz_min": [
+      128.5,
+      86.9,
+      -0.02
+    ],
+    "checked_local_xyz_max": [
+      142.5,
+      98.55,
+      7.72
+    ]
+  },
+  "retention": "the original sidewall opening limits transverse movement; the two original grounded rear shell forks soldered to the main PCB carry axial plug loads",
+  "flat_base_rear_edge_y": 96.4,
+  "flat_base_setback_from_exterior": 2.1,
+  "socket_shell_to_flat_base_minimum": 0.62,
+  "max_socket_envelope_to_nominal_flat_base_minimum": 0.595,
+  "max_socket_envelope_w_h_l": [
+    9.01,
+    3.21,
+    8.65
+  ],
+  "check_plug_shell_w_h_insertion": [
+    8.28,
+    2.43,
+    6.4
+  ],
+  "minimum_modeled_overmold_gap": 0.11,
   "fork_positions_board_xy": [
     [
       131.17,
@@ -26,42 +64,33 @@
       11.59
     ]
   ],
-  "shell_w_mm": 8.96,
-  "shell_h_mm": 3.16,
-  "shell_width_height_tolerance_mm": 0.05,
-  "body_root_from_mouth_mm": 8.6,
-  "contact_tail_projection_from_root_mm": 2.0,
-  "gauge_shell_max_w_h": [
-    8.28,
-    2.43
-  ],
-  "gauge_insert_depth": 6.4,
-  "minimum_right_angle_overmold_clearance_nominal": 0.11,
-  "clashes_mm3": {
-    "case_upper_to_base": 0,
-    "metal_to_sleeve": 0,
-    "socket_to_upper": 0,
-    "carrier_to_upper": 0,
-    "socket_to_base": 0,
-    "carrier_to_base": 0,
-    "plug_gauge_0_to_upper": 0,
-    "plug_gauge_0_to_base": 0,
-    "plug_gauge_0_to_sleeve": 0,
-    "plug_gauge_0_to_socket_shell": 0,
-    "overmold_0_to_upper": 0,
-    "overmold_0_to_base": 0,
-    "overmold_0_to_sleeve": 0,
-    "plug_gauge_180_to_upper": 0,
-    "plug_gauge_180_to_base": 0,
-    "plug_gauge_180_to_sleeve": 0,
-    "plug_gauge_180_to_socket_shell": 0,
-    "overmold_180_to_upper": 0,
-    "overmold_180_to_base": 0,
-    "overmold_180_to_sleeve": 0
+  "pcb_to_body_root_gap": 0.3,
+  "pcb_slot_width": 9.96,
+  "metal_shell_width": 8.96,
+  "nominal_pcb_side_clearance_each": 0.5,
+  "interference_mm3": {
+    "closed_case": 0,
+    "receptacle_upper": 0,
+    "maximum_shell_envelope_upper": 0,
+    "receptacle_base": 0,
+    "maximum_shell_envelope_base": 0,
+    "plug_0_upper": 0,
+    "plug_0_base": 0,
+    "plug_0_shield": 0,
+    "overmold_0_upper": 0,
+    "overmold_0_base": 0,
+    "plug_180_upper": 0,
+    "plug_180_base": 0,
+    "plug_180_shield": 0,
+    "overmold_180_upper": 0,
+    "overmold_180_base": 0
   },
-  "capture_challenge_shift_mm_to_interference_mm3": {
-    "-0.25": 2.10378,
-    "0.25": 2.10378
-  },
-  "scope": "Nominal public-drawing envelope. The gauge verifies housing access. Pin continuity, actual plug mating, torque and cured bond strength require first articles."
+  "physical_first_article": "pending actual connector contour and contact continuity, engagement, axial push/pull on assembled hardware and flush measurement",
+  "drawing": {
+    "filename": "Atelier65-USB-port-section.png",
+    "sha256": "b39e46a5ada42c9357c475ae15b73b8696b18d7e3ee6175a30e6873468299650",
+    "source_bare_board_sha256": "d1799d16e467e778a4b05b7c3918da7069e8cc8dfc27855be38583908e36fd20",
+    "longitudinal_section_x_mm": 135.5,
+    "transverse_section_y_mm": 97.0
+  }
 }
