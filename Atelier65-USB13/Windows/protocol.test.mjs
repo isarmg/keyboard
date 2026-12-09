@@ -1,0 +1,89 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { Keyboard, RawHID, deviceFilter, mapIndex } from "./web/protocol.mjs";
+import { clearPrefix, saveBinding } from "./web/layers.mjs";
+
+const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+const keys = JSON.parse(read("./web/layout.json"));
+const byName = (name) => keys.find((key) => key.legend === name);
+const firmwareUID = [0x6e,0x7d,0x5c,0x23,0xa1,0x13,0x9b,0x40];
+
+function defaults() {
+  const map = new Uint16Array(60);
+  for (const k of keys) {
+    map[mapIndex(0, k)] = k.base;
+    for (let l=1; l<4; l++) map[mapIndex(l,k)] = l===1 && k.legend==="V" ? 0x7e00 : 1;
+  }
+  return map;
+}
+class Device {
+  map = defaults();
+  calls = [];
+  uid = firmwareUID;
+  async exchange(req) {
+    assert.equal(req.length,32);
+    this.calls.push([...req]);
+    const res=req.slice(), data=new DataView(res.buffer);
+    const [cmd,layer,row,col]=req;
+    if (cmd===0xfe && layer===0) res.set([6,0,0,0,...this.uid]);
+    else if (cmd===0x11) res[1]=4;
+    else if (cmd===0x12) {
+      const offset=data.getUint16(1);
+      assert.ok(col<=28 && offset+col<=120);
+      for (let j=0;j<col;j+=2) data.setUint16(4+j,this.map[(offset+j)/2]);
+    } else if (cmd===4 || cmd===5) {
+      const index=mapIndex(layer,{row,col});
+      if (cmd===4) data.setUint16(4,this.map[index]); else this.map[index]=data.getUint16(4);
+    } else if (cmd===6) this.map=defaults();
+    else assert.fail('Unexpected request');
+    return res;
+  }
+}
+
+test("13 editable positions match the PCB file, centre-only 3U on the front row", () => {
+  const csv=read("../PCB/key-pin-map.csv").trim().split(/\r?\n/);
+  assert.deepEqual(keys.map(({ref,legend,row,col,width})=>[ref,legend,row,col,width]),
+    csv.slice(1).map((l)=>{const r=l.split(","); return [r[0],r[1],+r[2],+r[3],+r[12]];}));
+  assert.equal(keys.length,13);
+  assert.deepEqual(keys.slice(10).map(({legend,col,width})=>[legend,col,width]), [["Space",1,3],["Del",3,1],["Backspace",4,1]]);
+});
+test("only USB13 is selected; Vial UID is checked before any map writes", async () => {
+  assert.deepEqual(deviceFilter,{vendorId:0xfeed,productId:0x677d,usagePage:0xff60,usage:0x61});
+  const dev=new Device(); dev.uid=[0x6a,0x7c,0x4b,0x8c,0x98,0xfd,0xa1,0xfd];
+  const kb=new Keyboard(dev);
+  await assert.rejects(kb.connect(),/USB13/);
+  await assert.rejects(kb.setKey(0,0,0,4));
+  assert.equal(dev.calls.length,1);
+});
+test("reads 4×3×5 matrix without writing either stabilizer position", async () => {
+  const dev=new Device(), kb=new Keyboard(dev);
+  assert.deepEqual((await kb.connect()).map,[...defaults()]);
+  assert.deepEqual(dev.calls.filter(([c])=>c===0x12).map((p)=>[p[2],p[3]]),[[0,28],[28,28],[56,28],[84,28],[112,8]]);
+  for (let layer=0;layer<4;layer++) for (const col of [0,2]) await assert.rejects(kb.setKey(layer,2,col,4));
+  assert.equal(dev.calls.filter(([c])=>c===5).length,0);
+  await kb.setKey(1,1,3,58);
+  assert.equal((await kb.read()).map[mapIndex(1,byName("1"))],58);
+  assert.deepEqual((await kb.reset()).map,[...defaults()]);
+});
+test("tap Space, hold Space+C; clearing restores both without touching Fn+V", async () => {
+  const dev=new Device(), kb=new Keyboard(dev); await kb.connect();
+  const space=byName("Space"), c=byName("C");
+  const saved=await saveBinding(kb,keys,space,c,80);
+  assert.equal(saved.map[mapIndex(0,space)],0x422c);
+  assert.equal(saved.map[mapIndex(2,c)],80);
+  assert.equal(saved.map[mapIndex(1,byName("V"))],0x7e00);
+  assert.deepEqual((await clearPrefix(kb,keys,space)).map,[...defaults()]);
+});
+test("checks write echo/readback and retires a disconnected WebHID transport", async () => {
+  const dev=new Device(), kb=new Keyboard(dev); await kb.connect();
+  const original=dev.exchange.bind(dev);
+  dev.exchange=async(req)=>{const r=await original(req); if(req[0]===4) r[5]^=1; return r;};
+  await assert.rejects(kb.setKey(0,0,0,41),/读回/);
+  const ev=new EventTarget(); Object.assign(ev,{opened:true,close:async()=>{ev.opened=false;},async sendReport(id,packet){
+    assert.equal(id,0); const data=new Uint8Array(37); data.set(packet,3);
+    ev.dispatchEvent(Object.assign(new Event("inputreport"),{reportId:0,data:new DataView(data.buffer,3,32)}));
+  }});
+  const raw=new RawHID(ev); assert.equal((await raw.exchange(new Uint8Array(32).fill(42)))[0],42);
+  await raw.close(); await assert.rejects(raw.exchange(new Uint8Array(32)),/断开/);
+});

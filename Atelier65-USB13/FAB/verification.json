@@ -1,27 +1,467 @@
 {
-  "board_sha256": "054c3ea50218ce1f4cb3c8a22fdfb79c56584a304b448eba0c764426e67b6ea7",
-  "drc_report_sha256": "72aa230e0726533847343e0c15c6f32544b599adf8b7ae9b857bce6a3ec3f597",
-  "fabrication_zip_sha256": "42485e8d11b3b7680ebafc93abf2cd7dcd20c0ed6806dcd9b901bd049f241ad2",
-  "assembly_zip_sha256": "0cb8ab19748740eccc3497fb933758505b7cd6bbab1d080ec912ab103e8081a0",
-  "binary_sha256": "2ef9522cefd7d3b0b1a90d51575ed0e242092b195ce2958dc15a157deaac00df",
-  "layers_sorted": [
-    ".g1",
-    ".g2",
-    ".gbl",
-    ".gbo",
-    ".gbrjob",
-    ".gbs",
-    ".gm1",
-    ".gtl",
-    ".gto",
-    ".gts"
-  ],
-  "drill_hits": {
-    "Atelier65-USB13-PTH.drl": 267,
-    "Atelier65-USB13-NPTH.drl": 17,
-    "Atelier65-USB13-in2-back.drl": 5,
-    "Atelier65-USB13-front-in1.drl": 4
+  "assembly_zip_sha256": "cd96b988f4678a898c719530ffdcbd973b2d319dd2f7629a5fe7ddf08ce1d485",
+  "binary_sha256": "88753715037779f762c7efe22594aa21aa08666f2169cdbf2caf5d9987bffadc",
+  "board_sha256": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
+  "checks": {
+    "assembly": {
+      "designators_with_purchasing_datasheet_link": 68,
+      "designators_without_fixed_mpn_or_manufacturer": 0,
+      "excluded_from_population": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "TP7",
+        "TP8",
+        "TP9"
+      ],
+      "fitted_designators": 81,
+      "front_placements": 68,
+      "probe_label_net_mismatches": [],
+      "probe_points": {
+        "TP3": {
+          "label": "SWDIO",
+          "net": "SWDIO"
+        },
+        "TP4": {
+          "label": "SWCLK",
+          "net": "SWCLK"
+        },
+        "TP5": {
+          "label": "NRST",
+          "net": "NRST"
+        },
+        "TP6": {
+          "label": "BOOT0",
+          "net": "BOOT0"
+        },
+        "TP7": {
+          "label": "VBUS",
+          "net": "VBUS"
+        },
+        "TP8": {
+          "label": "3V3",
+          "net": "3V3"
+        },
+        "TP9": {
+          "label": "GND",
+          "net": "GND"
+        }
+      },
+      "process_counts": {
+        "SMT": 68,
+        "Through-hole": 13
+      },
+      "purchasing_groups_without_fixed_mpn_or_manufacturer": []
+    },
+    "connectivity": {
+      "arc_chord_error_mm": 0.0005,
+      "copper_components_after_drilling_by_layer": {
+        "1": 346,
+        "2": 152,
+        "3": 170,
+        "4": 172
+      },
+      "exposed_terminal_centers_by_layer": {
+        "1": 340,
+        "4": 32
+      },
+      "ipc_sites_mapped": 594,
+      "isolated_no_connect_terminals": 95,
+      "isolated_terminal_ids": [
+        "J1.A8",
+        "J1.B8",
+        "U1.A10",
+        "U1.A2",
+        "U1.A3",
+        "U1.A4",
+        "U1.A5",
+        "U1.A6",
+        "U1.A7",
+        "U1.B1",
+        "U1.B10",
+        "U1.B2",
+        "U1.B3",
+        "U1.B4",
+        "U1.B6",
+        "U1.B7",
+        "U1.B9",
+        "U1.C1",
+        "U1.C10",
+        "U1.C3",
+        "U1.C4",
+        "U1.C5",
+        "U1.C6",
+        "U1.C7",
+        "U1.C8",
+        "U1.C9",
+        "U1.D10",
+        "U1.D11",
+        "U1.D4",
+        "U1.D6",
+        "U1.D7",
+        "U1.D8",
+        "U1.D9",
+        "U1.E10",
+        "U1.E11",
+        "U1.E2",
+        "U1.E4",
+        "U1.E8",
+        "U1.E9",
+        "U1.F2",
+        "U1.F3",
+        "U1.G1",
+        "U1.G2",
+        "U1.G3",
+        "U1.H10",
+        "U1.H11",
+        "U1.H12",
+        "U1.H2",
+        "U1.H4",
+        "U1.H8",
+        "U1.H9",
+        "U1.J10",
+        "U1.J11",
+        "U1.J12",
+        "U1.J3",
+        "U1.J4",
+        "U1.J6",
+        "U1.J7",
+        "U1.J8",
+        "U1.J9",
+        "U1.K10",
+        "U1.K11",
+        "U1.K12",
+        "U1.K2",
+        "U1.K3",
+        "U1.K4",
+        "U1.K5",
+        "U1.K6",
+        "U1.K7",
+        "U1.K8",
+        "U1.K9",
+        "U1.L10",
+        "U1.L11",
+        "U1.L12",
+        "U1.L2",
+        "U1.L3",
+        "U1.L4",
+        "U1.L5",
+        "U1.L6",
+        "U1.L7",
+        "U1.L8",
+        "U1.L9",
+        "U1.M10",
+        "U1.M11",
+        "U1.M12",
+        "U1.M2",
+        "U1.M3",
+        "U1.M4",
+        "U1.M5",
+        "U1.M6",
+        "U1.M7",
+        "U1.M8",
+        "U1.M9",
+        "U3.4",
+        "U5.4"
+      ],
+      "method": "Union Gerber artwork in draw order; subtract actual bores; connect islands only at plated hole walls within their Excellon spans; compare IPC terminals and solder-mask openings.",
+      "named_nets": 50,
+      "open_nets": {},
+      "plated_barrels": 286,
+      "shorted_nets": [],
+      "unassigned_isolated_plated_alignment_holes": [
+        "P1",
+        "P2"
+      ]
+    },
+    "drills": {
+      "coordinate_resolution_mm": 0.001,
+      "hits_by_file_function": {
+        "NonPlated,1,4,NPTH": 17,
+        "Plated,1,2,Blind": 4,
+        "Plated,1,4,PTH": 277,
+        "Plated,3,4,Blind": 5
+      },
+      "routed_slots": 4,
+      "routing_via_tools": [
+        {
+          "bore_mm": 0.125,
+          "hits": 4,
+          "smallest_nominal_ring_mm": 0.1,
+          "span": "Plated,1,2,Blind"
+        },
+        {
+          "bore_mm": 0.15,
+          "hits": 124,
+          "smallest_nominal_ring_mm": 0.1,
+          "span": "Plated,1,4,PTH"
+        },
+        {
+          "bore_mm": 0.2,
+          "hits": 118,
+          "smallest_nominal_ring_mm": 0.1,
+          "span": "Plated,1,4,PTH"
+        },
+        {
+          "bore_mm": 0.22,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.13,
+          "span": "Plated,1,4,PTH"
+        },
+        {
+          "bore_mm": 0.25,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.15,
+          "span": "Plated,1,4,PTH"
+        },
+        {
+          "bore_mm": 0.3,
+          "hits": 1,
+          "smallest_nominal_ring_mm": 0.15,
+          "span": "Plated,1,4,PTH"
+        },
+        {
+          "bore_mm": 0.125,
+          "hits": 5,
+          "smallest_nominal_ring_mm": 0.1,
+          "span": "Plated,3,4,Blind"
+        }
+      ],
+      "total": 303
+    },
+    "gerbers": {
+      "compared_gerber_lines": {
+        "Copper,L1,Top": 3699,
+        "Copper,L2,Inr": 12435,
+        "Copper,L3,Inr": 24319,
+        "Copper,L4,Bot": 19117,
+        "Legend,Bot": 13,
+        "Legend,Top": 1304,
+        "Paste,Top": 565,
+        "Profile,NP": 136,
+        "Soldermask,Bot": 136,
+        "Soldermask,Top": 718
+      },
+      "copper_um_top_to_bottom": [
+        35,
+        15,
+        15,
+        35
+      ],
+      "edge_cuts": {
+        "arc_endpoint_limit_nm": 10,
+        "arcs": 16,
+        "centerline_bounds_mm": [
+          59.5,
+          -65.0,
+          154.5,
+          -5.2
+        ],
+        "closed_loops": 1,
+        "lines": 20,
+        "maximum_arc_endpoint_displacement_nm": 0.0
+      },
+      "finish": "ENIG",
+      "finished_thickness_mm": 0.8
+    },
+    "ipc": {
+      "coordinate_resolution_mm": 0.00254,
+      "declared_no_connects": 95,
+      "named_nets": 50,
+      "records": 620,
+      "records_by_type": {
+        "027": 9,
+        "307": 9,
+        "317": 277,
+        "327": 308,
+        "367": 17
+      }
+    },
+    "native": {
+      "drc": {
+        "errors": 0,
+        "schematic_parity_mismatches": 0,
+        "unconnected": 0,
+        "warnings_by_rule": {
+          "courtyards_overlap": 79
+        }
+      },
+      "erc": {
+        "errors": 0,
+        "warnings_by_rule": {}
+      }
+    },
+    "selective_fill": {
+      "component_insertion_holes_filled": 0,
+      "listed_sites": 12,
+      "unlisted_via_drills_intersecting_external_pad_openings": []
+    },
+    "stencil": {
+      "apertures_within_exposed_top_copper": 301,
+      "bottom_apertures": 0,
+      "curve_chord_error_mm": 0.0005,
+      "foil_nominal_mm": 0.1,
+      "foil_tolerance_mm": 0.005,
+      "front_apertures": 301,
+      "front_components": 68,
+      "limiting_area_ratio_land": "U1.A1",
+      "limiting_web_lands": [
+        "J1.A4_B9",
+        "J1.A5"
+      ],
+      "minimum_aperture_area_ratio_at_maximum_foil": 0.95035,
+      "minimum_web_mm": 0.195
+    },
+    "topology": {
+      "boot1_bias": "R7 10k to GND",
+      "boot1_gpio": "PB2",
+      "caps_gpio": "PC2"
+    },
+    "usb": {
+      "physical_first_article": "pending",
+      "socket": "PTCFW-H22A-132",
+      "solder_tails": 16,
+      "top_lands": 12,
+      "two_isolated_guides_and_four_plated_anchors": {
+        "P1": {
+          "coordinate_mm": [
+            131.4,
+            10.3
+          ],
+          "finished_nominal_mm": [
+            0.5,
+            0.5
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.14852,
+            "F.Cu": 0.14852
+          },
+          "nominal_copper_diameter_mm": 0.8,
+          "nominal_radius_difference_mm": 0.15
+        },
+        "P2": {
+          "coordinate_mm": [
+            139.6,
+            10.3
+          ],
+          "finished_nominal_mm": [
+            0.5,
+            0.5
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.14852,
+            "F.Cu": 0.14852
+          },
+          "nominal_copper_diameter_mm": 0.8,
+          "nominal_radius_difference_mm": 0.15
+        },
+        "SH1": {
+          "coordinate_mm": [
+            129.85,
+            10
+          ],
+          "finished_nominal_mm": [
+            0.55,
+            1.9
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.17352,
+            "F.Cu": 0.17352
+          }
+        },
+        "SH2": {
+          "coordinate_mm": [
+            141.15,
+            10
+          ],
+          "finished_nominal_mm": [
+            0.55,
+            1.9
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.17352,
+            "F.Cu": 0.17352
+          }
+        },
+        "SH3": {
+          "coordinate_mm": [
+            130.15,
+            8.075
+          ],
+          "finished_nominal_mm": [
+            0.5,
+            1.55
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.17875,
+            "F.Cu": 0.17875
+          }
+        },
+        "SH4": {
+          "coordinate_mm": [
+            140.85,
+            8.075
+          ],
+          "finished_nominal_mm": [
+            0.5,
+            1.55
+          ],
+          "geometry_lower_bound_for_nominal_ring_mm": {
+            "B.Cu": 0.17875,
+            "F.Cu": 0.17875
+          }
+        }
+      }
+    }
   },
-  "front_reflow_positions": 64,
-  "populated_through_hole_switches": 13
+  "drc_report_sha256": "f46b6694a4a89d3567a95a883cc43dc122d09cf93184bd7f57a0ec9624d9daf7",
+  "erc_report_sha256": "8f96b85ba4426e85a46a07898a3c02b3215c0a89cbf43114ab4714a268349cfe",
+  "explicitly_isolated_electrical_pins": 95,
+  "fabrication_zip_sha256": "6aa1deedf7c318aad00d3106049f6c592bc866855bb85b3bff537d12009faf4d",
+  "filled_via_count": 12,
+  "front_reflow_positions": 68,
+  "kicad": "10.0.8",
+  "native_drc_erc_and_schematic_pcb_parity_passed": true,
+  "notes": "Digital first article only. Plating, actual-lot mating and electrical, stencil, loaded clearance and physical process approval are pending.",
+  "order_tools_sha256": {
+    "Atelier65-USB13/FAB/connector.py": "5bfd4bd686b42c585332822ab8cb357df647cbfb599ebe99ec37bbb29fac5275",
+    "Atelier65-USB13/FAB/release.py": "a42667dff816f99a9c6fb712c22390293544a7879695113f78a4972e0bc2d515",
+    "Atelier65-USB13/FAB/sources/Assembly-notes.txt": "3dd5f9536131a74125d4f132e7c9e3c89dcd842e83fd679783563c8c222ea82c",
+    "Atelier65-USB13/FAB/sources/Fabrication-notes.txt": "924c3e98d4f0a1017a74e2a03fcec3cd7f49d93ec73d3149b1ea1919b15f7244",
+    "FAB/cam_connectivity.py": "25c2d31af7084e553b08238d538ba278a82c101572f9c76184e191a15a94407d",
+    "FAB/check_release.py": "11b786c920208754b7e3eba16936cd48591420cca2bd925c84e25e2b3845a757",
+    "FAB/design_population.py": "9748fcaf89a92d11c869ff1503bf9fe30f1dda6b5afaf19e4540d9468d7065ea",
+    "FAB/export.py": "68980a305f22336a554d3127829de42e7a5b65ee61c3422b53e8ef456fae690a",
+    "FAB/inspect_cam.py": "bc87d71933a12ad2bd4193919412fc95f1d4d048516938d321b84e229387f7c5",
+    "FAB/stencil.py": "c8c3d1964826eba726bff8b0ac5aeddad426d623c7ce9dab1d84453479a95d4b"
+  },
+  "populated_through_hole_switches": 13,
+  "purchasing_catalogue_sha256": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff",
+  "source_sha256": {
+    "FAB/YWF-first-article.md": "4ccb0d5f0349db63e1cd5541d38832ea04a7555183ab004b32462d2112ef314c",
+    "FIRMWARE/Atelier65-USB13.bin": "88753715037779f762c7efe22594aa21aa08666f2169cdbf2caf5d9987bffadc",
+    "FIRMWARE/atelier65_usb13/keyboard.json": "08ddb7f7d01aba7753954e8e151bfbf28aca4373e8bd5ce9464c982457498e73",
+    "FIRMWARE/verification.json": "d8ec1555df1b4b4b78088c659877943d57392be1ea7bbee2efe65608d375338b",
+    "PCB/Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
+    "PCB/Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
+    "PCB/Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
+    "PCB/Atelier.pretty/MountingHole_2.00mm_4mm_Seat.kicad_mod": "d5602ce2c3cfd2ae22a40506e4e1cd4576a5e70ec56c717ac8a43eace5ec5e6e",
+    "PCB/Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered.kicad_mod": "9746c381b8619caecd6404d81ba49078e7da99c2229acedf92f0a2ec72ff1536",
+    "PCB/Atelier.pretty/USB_C_YWF_PTCFW_H22A_132.kicad_mod": "876b6bf274f93c66d3f1abdedc0f0ddd74a0c1429b5f042d021dfa43cdd60f3e",
+    "PCB/Atelier65-USB13.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
+    "PCB/Atelier65-USB13.kicad_pcb": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
+    "PCB/Atelier65-USB13.kicad_pro": "e07010f0ec921145dea44d8e8bfe62059f4f21cbe1b7ec135cb5ed54964eac3e",
+    "PCB/Atelier65-USB13.kicad_sch": "e6096c4ddd781a17918cc0ded2502b9523a8e3ab9c4a1af61a44a14fd1eb8a70",
+    "PCB/YWF-PTCFW-H22A-132-pinout.csv": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",
+    "PCB/controller.kicad_sch": "4ba289c64ae2b187bfee39e85f37155b1fbb758aa8a1a82fa35302e5fcbc404e",
+    "PCB/fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840",
+    "PCB/key-pin-map.csv": "3a7e389205b4f44288a8f93da8976924eb90752012d02dc632c431f322f28216",
+    "PCB/keys.kicad_sch": "e30d2f753a18608fc4c54354707b5382a38d670d5bd6da4cd95d471fde51d5fd",
+    "PCB/sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
+  }
 }

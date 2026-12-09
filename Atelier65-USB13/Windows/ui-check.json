@@ -1,0 +1,21 @@
+{
+  "browser": "158.0.8127.0",
+  "hardware": "emulated WebHID + ARM firmware + flash",
+  "firmware_sha256": "88753715037779f762c7efe22594aa21aa08666f2169cdbf2caf5d9987bffadc",
+  "elf_sha256": "2a7f834b6075faa63dfc5576647b0cea75030ac2afc689fda5f7719a0b416496",
+  "cold_boot_persisted": true,
+  "physical_windows_keyboard_tested": false,
+  "keys": 13,
+  "raw_hid_transactions": 60,
+  "visible_3u_spacebar": true,
+  "fn_mapping_and_tap_hold_and_reset_passed": true,
+  "web_sha256": {
+    "app.js": "fb85b40780ffc07f432dc386784141a0d1188755c702d24a7d082dc88bb6b09a",
+    "index.html": "70f96bcf199a0eed8937b95a9bb7f09f084197951815a80ca0cf51c12627f2e3",
+    "keycodes.mjs": "981e00bb457a482637de3e44f247c0eed9e2e86c9d4c31e977ce14916e9a1570",
+    "layers.mjs": "01ecced58c3354f5de95381ca5108081e1913d2e5ae85dbf90c6adf2c1253b33",
+    "layout.json": "4a65f020702ead723105b909851090034da8459ccaa6e1487666581e1fdad77d",
+    "protocol.mjs": "2f2b68aa8abe9106453c793c7fde2364487778680791ff8cc5c2dc5077849824",
+    "style.css": "71558c2062c6147958c74dcbf57e6b87ab0c3700f02f334b51aa2b233e5e3cf2"
+  }
+}

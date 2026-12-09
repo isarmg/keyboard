@@ -1,9 +1,7 @@
 (version 1)
 
-# Direct edge-solder lands of the HK straddle receptacle, on both faces.
-(rule "USB straddle solder land routed-edge setback"
-  (condition "(A.memberOfFootprint('J1') && A.Type == 'Pad') || (B.memberOfFootprint('J1') && B.Type == 'Pad')")
-  (constraint edge_clearance (min 0.20mm)))
+# Finished outline to J1 lands and shield anchors, including guide annuli.
+(rule "YWF USB-C footprint copper to board opening" (condition "A.Layer == 'Edge.Cuts' && B.memberOfFootprint('J1') && B.Type == 'Pad'") (constraint edge_clearance (min 0.20mm)))
 
 # Switch bodies are above the surface-mount parts in the verified mechanical
 # stack. Limit the 2D courtyard exceptions to the actual projected pairs.
@@ -218,7 +216,7 @@
 
 (rule "Verified driver placement and switch projection"
   (layer F.Cu)
-  (condition "(A.Reference == 'SW6' && (B.Reference == 'U5' || B.Reference == 'C101')) || (B.Reference == 'SW6' && (A.Reference == 'U5' || A.Reference == 'C101')) || (A.Reference == 'C102' && B.Reference == 'SW7') || (B.Reference == 'C102' && A.Reference == 'SW7') || (A.Reference == 'R169' && B.Reference == 'C101') || (B.Reference == 'R169' && A.Reference == 'C101')")
+  (condition "(A.Reference == 'SW6' && (B.Reference == 'U5' || B.Reference == 'C101')) || (B.Reference == 'SW6' && (A.Reference == 'U5' || A.Reference == 'C101')) || (A.Reference == 'C102' && B.Reference == 'SW7') || (B.Reference == 'C102' && A.Reference == 'SW7') || (A.Reference == 'R10' && B.Reference == 'C101') || (B.Reference == 'R10' && A.Reference == 'C101')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 

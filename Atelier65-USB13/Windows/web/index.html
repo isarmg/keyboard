@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Atelier65 USB13 · 键盘配置</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><strong>Atelier65 USB13</strong><span>键盘配置</span></div>
+      <button id="exit" class="quiet">退出</button>
+    </header>
+    <main>
+      <section class="top">
+        <div>
+          <h1>键盘配置</h1>
+          <p id="state" role="status">未连接 · 13 键布局预览</p>
+        </div>
+        <div class="actions">
+          <button id="refresh" disabled>重新读取</button
+          ><button class="primary" id="connect">连接键盘</button>
+        </div>
+      </section>
+      <div class="controls">
+        <nav aria-label="编辑模式">
+          <button class="tab" id="mapping" aria-pressed="false">单键</button
+          ><button class="tab selected" id="chords" aria-pressed="true">Fn 组合</button>
+        </nav>
+        <label id="prefix-row"
+          >按住
+          <select id="prefix" aria-label="按住的键"></select
+        ></label>
+      </div>
+      <div class="keyboard-scroll">
+        <div id="keyboard" class="keyboard" aria-label="USB13 十三键键盘"></div>
+      </div>
+      <section class="editor" aria-label="编辑键位">
+        <div>
+          <h2 id="selection">Fn + V</h2>
+          <p id="hint"></p>
+        </div>
+        <div class="form">
+          <label for="code">输出</label
+          ><select id="code"></select>
+          <div class="actions">
+            <button id="inherit" type="button">沿用单键</button
+            ><button id="save" class="primary" disabled>写入键盘</button>
+          </div>
+        </div>
+      </section>
+      <div class="foot">
+        <span id="message" role="status" aria-live="polite"></span>
+        <div class="actions">
+          <button id="clear-prefix" class="quiet" hidden>清除此自定义前缀</button
+          ><button id="reset" class="quiet" disabled>恢复出厂键位</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

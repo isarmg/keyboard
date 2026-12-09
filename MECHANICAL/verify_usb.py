@@ -13,7 +13,6 @@ from .inspection.usb_plug import check_plug
 from .inspection.usb_mount import mating_lip, shield_stakes, rear_wall_sections
 from .inspection.usb_tails import solder_lands
 from .inspection.usb_low_board import low_board_fit
-from .inspection.film_motion import assess as film_motion
 from .model.components import box
 from .verify_assembly import INTERFERENCE_LIMIT, compound, digest, intersection_volume, step_parts
 
@@ -212,7 +211,6 @@ def measure(files=AssemblyFiles()):
             'socket_closest_nominal_to_upper_mm':round(socket.distance(case),6),
             'socket_closest_nominal_to_base_mm':round(socket.distance(rear_base),6),
             'installation_motion':{'registered_shield_sweep':arc,
-             'insulation_film_travel':film_motion(upper,pcb,parts,poses),
              'setpoints_pitch_deg_y_z_mm':[[round(p.angle,5),round(p.y,6),round(p.z,6)] for p in poses],
              'pivot_case_xyz_mm':list(PIVOT),'terminal_force_limited_rise_mm':LEVEL_APPROACH,
              'minimum_actual_pitch_deg':0.,'pitch_error_deg':ANGLE_ERROR,

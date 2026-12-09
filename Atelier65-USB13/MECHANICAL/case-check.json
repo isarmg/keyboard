@@ -1,0 +1,92 @@
+{
+  "method": "Reopened STEP solids in case coordinates; nominal rigid parts, mm",
+  "step_sha256": {
+    "Atelier65-USB13-1U-Keycap.stp": "bf58e7d82eea7850e6864e9cc772df06a5c864dc1caf44e26b0ae238b1ac6870",
+    "Atelier65-USB13-3U-Spacebar.stp": "eb27f3849bd6258ef8e16c33cf3e3924faae784df173fc3791cb7a9777f8f157",
+    "Atelier65-USB13-Base.stp": "da6c2c3be0890c8051b2d0be3f01b47ab3cc2938eb548c7fa21f247431f6029d",
+    "Atelier65-USB13-Stabilizer-Fit-Reference.stp": "a4b08057bc69efb04b5cb6b1807893ace659f332d8ec827815114df19f91e09e",
+    "Atelier65-USB13-Upper.stp": "47d4e12496a35e4a95616c8690da6b701a8cb8594a142648ffb1cae4baa2bf87"
+  },
+  "switch_reliefs": {
+    "flat_floor_z_mm": 1.0,
+    "depth_mm": 0.5,
+    "floor_radius_mm": 0,
+    "centre": 13,
+    "solder": 26
+  },
+  "caps_indicator_xy_mm": [
+    116.5,
+    59.5
+  ],
+  "caps_to_indicator_aperture_xy_clearance_mm": 2.49708,
+  "screw_centres": [
+    [
+      62.1,
+      78.5
+    ],
+    [
+      151.9,
+      78.5
+    ],
+    [
+      62.1,
+      38.1
+    ],
+    [
+      151.9,
+      38.1
+    ]
+  ],
+  "lower_support_bosses": 0,
+  "base_deck_top_mm": 1.5,
+  "perimeter_seat_z_mm": 1.0,
+  "perimeter_contact_area_mm2": 526.185,
+  "pcb_front_lip_insertion_clearance_lower_bound_mm": 0.23921,
+  "pcb_z_mm": [
+    2.1,
+    2.9
+  ],
+  "screw_tip_to_blind_floor_mm": 0.575,
+  "upper_roof_over_pilot_mm": 0.65,
+  "usb_tongue_setback_mm": 1.65,
+  "usb_to_case_clearance_mm": {
+    "upper": 0.84,
+    "base": 0.8
+  },
+  "spacebar_centres_x_mm": [
+    68.95,
+    88.0,
+    107.05
+  ],
+  "travel_and_wire_to_base_mm": [
+    [
+      0.0,
+      0.25
+    ],
+    [
+      0.5,
+      0.25
+    ],
+    [
+      1.0,
+      0.25
+    ],
+    [
+      1.5,
+      0.25
+    ],
+    [
+      2.0,
+      0.25
+    ],
+    [
+      2.5,
+      0.25
+    ],
+    [
+      3.05,
+      0.25
+    ]
+  ],
+  "pending": "Verify soldered-switch board location and flex under load, screw threads and torque, 3U supplier fit and off-centre return, plug insertion/load and acoustics on the first article."
+}

@@ -1,5 +1,8 @@
 """Cross-check the 13-key routed board against its own QMK configuration."""
+import argparse
+from collections import Counter
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -13,15 +16,111 @@ def require(condition, message):
         raise SystemExit(message)
 
 
+def xy_mm(vector):
+    return [round(pcbnew.ToMM(vector.x), 6), round(pcbnew.ToMM(vector.y), 6)]
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def route_geometry(board, net):
+    result = []
+    for t in board.GetTracks():
+        if t.GetNetname() != net:
+            continue
+        ends = sorted([xy_mm(t.GetStart()), xy_mm(t.GetEnd())])
+        if isinstance(t, pcbnew.PCB_VIA):
+            layers = (t.TopLayer(), t.BottomLayer())
+            result.append(("via", ends, layers, t.GetWidth(t.TopLayer()), t.GetDrillValue()))
+        else:
+            require(isinstance(t, pcbnew.PCB_TRACK) and not isinstance(t, pcbnew.PCB_ARC),
+                    f"{net}: unexpected routing primitive")
+            result.append(("segment", ends, (t.GetLayer(),), t.GetWidth(), 0))
+    return sorted(result)
+
+
+def profile(board, parts):
+    shape = pcbnew.SHAPE_POLY_SET()
+    require(board.GetBoardPolygonOutlines(shape, False) and shape.OutlineCount() == 1
+            and shape.HoleCount(0) == 0 and not shape.IsSelfIntersecting(), "Invalid PCB contour")
+    box = shape.BBox()
+    require([box.GetWidth(), box.GetHeight()] == [95000000, 59800000], "Board size changed")
+    require(board.GetCopperLayerCount() == 4 and board.GetDesignSettings().GetBoardThickness() == 800000,
+            "Expected a 0.80 mm four-layer board")
+    holes = {}
+    for ref in ("H1", "H2", "H3", "H4"):
+        part = parts[ref]
+        pad, = part.Pads()
+        require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and xy_mm(pad.GetDrillSize()) == [2, 2],
+                f"{ref}: expected 2.00 mm non-plated mount")
+        holes[ref] = xy_mm(pad.GetPosition())
+    require(holes == dict(H1=[62.1,21.5], H2=[151.9,21.5], H3=[62.1,61.9], H4=[151.9,61.9]),
+            "Mount centers changed")
+    # The slots open into the outside edge. Check the actual milled walls/ends,
+    # not just the names or width of their copper keep-outs.
+    def segment(a, b):
+        return tuple(sorted((tuple(round(v, 4) for v in a), tuple(round(v, 4) for v in b))))
+    edges = {(e.GetShape(), segment(xy_mm(e.GetStart()), xy_mm(e.GetEnd()))) for e in board.GetDrawings()
+             if e.GetLayer() == pcbnew.Edge_Cuts}
+    for left in (65.2, 103.3):
+        right = left + 7.5
+        walls = [([left,65.0],[left,43.1]),([left+0.9,42.2],[right-0.9,42.2]),([right,43.1],[right,65.0])]
+        fillets = [([left,43.1],[left+0.9,42.2]),([right-0.9,42.2],[right,43.1])]
+        require(all((pcbnew.SHAPE_T_SEGMENT,segment(a,b)) in edges for a,b in walls)
+                and all((pcbnew.SHAPE_T_ARC,segment(a,b)) in edges for a,b in fillets),
+                "Incorrect 7.50 mm saddle slot in finished board outline")
+    layers = {pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu}
+    slots = []
+    for zone in board.Zones():
+        if "3U stabilizer" not in zone.GetZoneName():
+            continue
+        require(zone.GetIsRuleArea() and set(zone.GetLayerSet().Seq()) == layers
+                and zone.GetDoNotAllowPads() and zone.GetDoNotAllowVias()
+                and zone.GetDoNotAllowTracks() and zone.GetDoNotAllowZoneFills(), "Stabilizer keep-out incomplete")
+        zbox = zone.GetBoundingBox()
+        slots.append([round(pcbnew.ToMM(n),6) for n in (zbox.GetLeft(), zbox.GetTop(), zbox.GetRight(), zbox.GetBottom())])
+    require(sorted(slots) == [[64.2,41.2,73.7,66.0],[102.3,41.2,111.8,66.0]],
+            "Left-3U stabilizer keep-outs changed")
+    return holes
+
+
+def connector(part):
+    require(part.GetValue() == "PTCFW-H22A-132" and xy_mm(part.GetPosition()) == [135.5,1.4],
+            "Wrong connector or connector position")
+    pads = list(part.Pads())
+    guides = sorted((p for p in pads if not p.GetNumber()), key=lambda p:p.GetPosition().x)
+    lands = [p for p in pads if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+    require(len(guides) == 2 and len(lands) == 12 and all(p.IsOnLayer(pcbnew.F_Cu) for p in lands),
+            "Expected two guide holes and 12 top solder lands")
+    gaps = []
+    for g,x in zip(guides, [131.4,139.6]):
+        require(g.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and g.GetNetCode() == 0
+                and xy_mm(g.GetPosition()) == [x,10.3] and xy_mm(g.GetDrillSize()) == [.5,.5]
+                and xy_mm(g.GetSize()) == [.8,.8], "Wrong plated guide geometry")
+        clearance = min(p.GetEffectiveShape(pcbnew.F_Cu).Distance(g.GetPosition()) for p in lands) - g.GetSize().x / 2
+        require(clearance >= 105000, "Guide to SMT land clearance below 0.105 mm")
+        gaps.append(round(clearance / 1e6, 6))
+    for ref,drill in {"SH1":[.55,1.90],"SH2":[.55,1.90],"SH3":[.50,1.55],"SH4":[.50,1.55]}.items():
+        p = part.FindPadByNumber(ref)
+        require(p.GetNetname() == "GND" and xy_mm(p.GetDrillSize()) == drill, f"{ref}: wrong shield slot")
+    return gaps
+
+
 def main():
-    board = pcbnew.LoadBoard(str(ROOT / "PCB/Atelier65-USB13.kicad_pcb"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--donor", type=Path, help="Independently compare USB/CC copper to the full main keyboard")
+    parser.add_argument("--write", action="store_true", help="Refresh verification.json after all checks")
+    args = parser.parse_args()
+    board_path = ROOT / "PCB/Atelier65-USB13.kicad_pcb"
+    board = pcbnew.LoadBoard(str(board_path))
     footprints = {part.GetReference(): part for part in board.GetFootprints()}
     qmk = json.loads((ROOT / "FIRMWARE/atelier65_usb13/keyboard.json").read_text())
     with (ROOT / "PCB/key-pin-map.csv").open(newline="") as src:
         rows = list(csv.DictReader(src))
     keys = {key["label"]: key for key in qmk["layouts"]["LAYOUT"]["layout"]}
     switches = {ref for ref in footprints if ref.startswith("SW")}
-    leds = {ref for ref in footprints if ref.startswith("LED")}
+    leds = {ref for ref in footprints if ref.startswith("LED") and ref != "LED1"}
     require(len(rows) == len(keys) == len(switches) == len(leds) == 13,
             "Expected 13 switch, LED, pin-map and QMK entries")
     require({r["switch"] for r in rows} == switches, "Pin-map / board switch mismatch")
@@ -60,8 +159,49 @@ def main():
         require(net(ref, "1") == signal and net(ref, "2") == "GND",
                 f"{signal}: incorrect pull-down nets")
     require(net("U1", "B11") == net("U5", "3") == "BL_EN", "Backlight control mismatch")
-    print(f"13 GPIOs, 13 LEDs, left 3U, SWD pads, CC nets and BL_EN: OK. "
-          f"J1: {footprints['J1'].GetValue()}; BOOT1 net: {net('U1', 'J5') or '(none)'}.")
+    require(net("U1", "H3") == net("R9", "1") == "CAPS_LED"
+            and net("R9", "2") == net("LED1", "2") == "LED_A" and net("LED1", "1") == "GND",
+            "The dedicated Caps indicator must be independent of the key backlights")
+    require(xy_mm(footprints["LED1"].GetPosition()) == [116.5,40.5], "Light bore / Caps indicator alignment")
+    require(net("U1", "J5") == net("R7", "1") == "BOOT1" and net("R7", "2") == "GND"
+            and footprints["R7"].GetValue() == "10k", "Missing BOOT1 pull-down")
+    holes = profile(board, footprints)
+    gaps = connector(footprints["J1"])
+    nets = ("CC1", "CC2", "PORT_DP", "PORT_DN", "USB_DP", "USB_DN")
+    routes = {n:route_geometry(board,n) for n in nets}
+    require(all(routes.values()), "Missing USB route")
+    if args.donor:
+        donor = pcbnew.LoadBoard(str(args.donor))
+        require(routes == {n:route_geometry(donor,n) for n in nets}, "USB/CC routes differ from donor")
+    drc_file = ROOT / "PCB/drc.json"
+    drc = json.loads(drc_file.read_bytes())
+    require(not drc["unconnected_items"] and not drc["schematic_parity"], "Unconnected or schematic parity violation")
+    require(all(v["severity"] == "warning" and v["type"] == "courtyards_overlap" for v in drc["violations"]),
+            "Unexpected DRC violation")
+    shapes = Counter(f"{board.GetLayerName(t.TopLayer())} to {board.GetLayerName(t.BottomLayer())}"
+                     for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA))
+    report = {
+        "board_sha256":digest(board_path), "drc_json_sha256":digest(drc_file),
+        "keys":len(switches), "white_backlights":len(leds), "dedicated_caps_indicator":"LED1 / PC2",
+        "caps_indicator_pcb_xy_mm":xy_mm(footprints["LED1"].GetPosition()), "boot1_pull_down":"R7 / 10k",
+        "physical_footprints":len(footprints),"copper_layers":board.GetCopperLayerCount(),
+        "finished_thickness_mm":0.8,"outline_mm":[95.0,59.8],"mount_holes_native_xy_mm":holes,
+        "stabilizer_slots":2,"stabilizer_slot_width_mm":7.5,"stabilizer_keepout_mm":1,
+        "adopted_connector":footprints["J1"].GetValue(),"guide_drill_mm":0.50,"guide_copper_diameter_mm":0.80,
+        "nominal_guide_copper_ring_mm":0.15,"guide_to_nearest_signal_land_mm":gaps,
+        "usb_and_cc_copper_geometry_sha256":{n:sha256(json.dumps(data,separators=(",",":")).encode()).hexdigest() for n,data in routes.items()},
+        "usb_and_cc_routed_items":{n:len(data) for n,data in routes.items()},"via_counts":dict(sorted(shapes.items())),
+        "drc":{"errors":0,"unconnected":0,"schematic_parity_violations":0,"courtyard_warnings":len(drc["violations"])},
+        "physical_first_article":"pending"
+    }
+    dest = ROOT/"PCB/verification.json"
+    if args.write:
+        dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+    else:
+        require(report == json.loads(dest.read_bytes()), "Stored verification differs; investigate before using --write")
+    print(f"13 switches, 13 backlights, dedicated Caps, BOOT1, left 3U, YWF and four-layer PCB: OK ({len(drc['violations'])} courtyard warnings).")
+    if args.donor:
+        print("Six USB/CC nets match the donor exactly (segment ends, widths, layers and via drills).")
 
 
 if __name__ == "__main__":

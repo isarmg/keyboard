@@ -337,8 +337,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "Atelier65-Matrix.kicad_sch",
-        "name": "Atelier65-Matrix",
+        "filename": "Atelier65-USB13.kicad_sch",
+        "name": "Atelier65-USB13",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

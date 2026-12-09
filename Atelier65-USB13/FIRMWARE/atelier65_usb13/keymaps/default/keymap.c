@@ -2,7 +2,10 @@
 #include QMK_KEYBOARD_H
 #include "usb_device_state.h"
 
-enum custom_keycodes { BACKLIGHT_TOGGLE = SAFE_RANGE };
+_Static_assert(STM32_HCLK == 90000000U, "USB13 power budget assumes 90 MHz HCLK");
+_Static_assert(STM32_PLL48CLK == 48000000U, "USB full-speed timebase must be 48 MHz");
+
+enum custom_keycodes { BACKLIGHT_TOGGLE = QK_KB_0 };
 enum layers { BASE, FN };
 static bool backlight_enabled;
 
@@ -26,6 +29,10 @@ static void update_backlight(usb_configure_state_t state) {
 void keyboard_pre_init_user(void) {
     gpio_write_pin_low(BACKLIGHT_ENABLE_PIN);
     gpio_set_pin_output(BACKLIGHT_ENABLE_PIN);
+}
+
+void suspend_power_down_user(void) {
+    gpio_write_pin_low(BACKLIGHT_ENABLE_PIN);
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {

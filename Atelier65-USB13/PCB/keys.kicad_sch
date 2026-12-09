@@ -1,0 +1,6313 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef")
+	(paper "A3" portrait)
+	(title_block
+		(title "Direct inputs and backlights / 13-key first article")
+		(company "Atelier65")
+		(comment 1 "USB13 • 13 soldered switches • left 3U first article")
+	)
+	(lib_symbols
+		(symbol "Atelier:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "LED"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Value" "LED"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(symbol "LED_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27) (xy 0.9525 0) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.1905 1.4986) (xy 1.143 2.6924) (xy 0.635 2.6162)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.7112 1.3716) (xy 2.0447 2.5654) (xy 1.524 2.4892)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 0) (xy 2.54 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 -1.27) (xy 1.016 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Atelier:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 0.8382)
+					(end 2.54 -0.8382)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Atelier:Switch"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Value" "Switch"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.1 1.1)
+					)
+				)
+			)
+			(symbol "Switch_0_1"
+				(circle
+					(center -2.159 0)
+					(radius 0.3302)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.2921) (xy 1.905 2.0955)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.159 0)
+					(radius 0.3302)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Switch_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.6035)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.6035)
+					(name ""
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.92 0.92)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Direct key inputs and backlights   /   13-key first article"
+		(exclude_from_sim no)
+		(at 13.97 17.78 0)
+		(effects
+			(font
+				(size 3.05 3.05)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "5e76ec76-0d35-5081-b8cb-1474206f3baa")
+	)
+	(text "Each switch closes to GND. The switched 5 V rail feeds one 2.7 kΩ resistor and one white LED per key."
+		(exclude_from_sim no)
+		(at 13.97 26.67 0)
+		(effects
+			(font
+				(size 1.45 1.45)
+			)
+			(justify left)
+		)
+		(uuid "832fc153-81bf-59c4-9cb2-4ea4fd15de77")
+	)
+	(rectangle
+		(start 15.24 36.83)
+		(end 144.78 73.66)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "fd99df62-42fa-5302-8305-d40abc0e21bb")
+	)
+	(text "04   Tab   /   PA8  ·  E12"
+		(exclude_from_sim no)
+		(at 20.32 43.18 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "440c9ab4-efd8-567a-8b86-58b9b63ee3b0")
+	)
+	(junction
+		(at 74.93 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3609505e-51dc-5fad-a3c9-e13bf25d9896")
+	)
+	(wire
+		(pts
+			(xy 74.93 67.31) (xy 99.06 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8a88b8f-9804-55de-b5b0-71c56faaa605")
+	)
+	(wire
+		(pts
+			(xy 69.85 67.31) (xy 74.93 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "564c34d9-61f1-5b42-a16e-f44179abd8c1")
+	)
+	(wire
+		(pts
+			(xy 82.55 50.8) (xy 86.36 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70872b69-e91a-50da-8d7d-df0df546ab4c")
+	)
+	(wire
+		(pts
+			(xy 72.39 50.8) (xy 68.58 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ed375e1-e45f-5a69-8726-cad3d7c0eac0")
+	)
+	(wire
+		(pts
+			(xy 59.69 67.31) (xy 55.88 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "980df7fc-59d7-5851-8e96-2e32b6e70f7a")
+	)
+	(wire
+		(pts
+			(xy 109.22 67.31) (xy 113.03 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0b8dfe6-2ad6-5f19-8446-81e891838565")
+	)
+	(wire
+		(pts
+			(xy 74.93 67.31) (xy 74.93 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77acbb80-9bf5-5527-a43d-9e4256cb79f7")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 67.31 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "5bd1f1b7-7c17-5d68-b208-79257487704f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_04"
+		(shape bidirectional)
+		(at 74.93 63.5 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "fe07a850-7d89-5c4d-bcc1-9b7f5428d246")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 50.8 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "d4d5f5d1-342c-5666-b741-024b0e948b86")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_04"
+		(shape bidirectional)
+		(at 68.58 50.8 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "15df2897-aa29-58e2-8fdf-921f1f1b05d0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 67.31 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "e7c6ab77-a387-5a1d-a7be-07fdda8b0d57")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "591267b5-85a8-5358-abb5-1905bafc7fda")
+		(property "Reference" "R104"
+			(at 64.77 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 65.405 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "d7d14642-7483-5e5b-85e9-bfb7ce64447f")
+		)
+		(pin "1"
+			(uuid "25753c7d-aab6-55dc-ad53-0fbc2aea034f")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a19ac4f2-ab77-5474-ade2-202c2061b51b")
+		(property "Reference" "SW4"
+			(at 77.47 46.609 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 48.514 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0d06f5a5-5afd-5e53-8305-01aa90c4aa73")
+		)
+		(pin "2"
+			(uuid "f19226a1-6e02-5a7b-a611-7b6314c3b7c5")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05b66df8-294d-5e5d-b07f-4afc2aa48d59")
+		(property "Reference" "LED104"
+			(at 104.14 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 64.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "868aaa94-8c50-581f-9ad1-30e14715191e")
+		)
+		(pin "1"
+			(uuid "75597a21-70db-51f0-b0a7-2699d1082b67")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 36.83)
+		(end 280.67 73.66)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cceb2618-54ea-5b6c-88eb-e0493ca6987d")
+	)
+	(text "05   Win   /   PC8  ·  F11"
+		(exclude_from_sim no)
+		(at 156.21 43.18 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "5e3ec550-8377-5397-aee7-a2a795e8fc72")
+	)
+	(junction
+		(at 210.82 67.31)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ec283c4c-bc97-5549-8da0-a7d64cd28acb")
+	)
+	(wire
+		(pts
+			(xy 210.82 67.31) (xy 234.95 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3c3b4f0-1559-54ac-b57f-da76cfd52610")
+	)
+	(wire
+		(pts
+			(xy 205.74 67.31) (xy 210.82 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e79863d7-b74f-515a-b033-cdaefcdad3a8")
+	)
+	(wire
+		(pts
+			(xy 218.44 50.8) (xy 222.25 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eafd9442-c4fb-537e-a0c2-aa2958478f5e")
+	)
+	(wire
+		(pts
+			(xy 208.28 50.8) (xy 204.47 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0867ffda-ef07-5fc9-92fa-4dd3c8870062")
+	)
+	(wire
+		(pts
+			(xy 195.58 67.31) (xy 191.77 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "068904a5-32a7-50a1-b98d-0e661a28cace")
+	)
+	(wire
+		(pts
+			(xy 245.11 67.31) (xy 248.92 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b132a61-711d-51b6-96e8-664407a04b2e")
+	)
+	(wire
+		(pts
+			(xy 210.82 67.31) (xy 210.82 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ec3822a-f9c5-520c-b19b-1760cb3f0e62")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 67.31 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "6a4f5bb7-8a33-5bad-a466-27ad089decea")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_05"
+		(shape bidirectional)
+		(at 210.82 63.5 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "d3726eda-e9c7-5196-a5aa-6e73a836c878")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 50.8 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "233c52ad-f885-5ac7-b75f-5d053f89bedc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_05"
+		(shape bidirectional)
+		(at 204.47 50.8 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "3d0e5959-d696-5685-a27a-ec25a0c15d89")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 67.31 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "7ac759ef-f73c-5480-ada2-c2c1824b8e3d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e81bfa7f-296d-552a-b7e8-ff6d4337c102")
+		(property "Reference" "R105"
+			(at 200.66 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 65.405 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "2baddbc3-4e6d-5eed-8b84-3d01f1d5679d")
+		)
+		(pin "1"
+			(uuid "b78cc8ad-4ca4-5f44-acc9-71c9600feb11")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "65c5122f-14e1-559f-8a7e-0beea37e6563")
+		(property "Reference" "SW5"
+			(at 213.36 46.609 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 48.514 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "275565a5-eb50-5ff6-94c0-ffb59316ad54")
+		)
+		(pin "2"
+			(uuid "549f5315-ef33-5567-ae27-746e794abb96")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 67.31 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e2ef2ae3-7bc9-55aa-a1ed-0ebbb7dc4d65")
+		(property "Reference" "LED105"
+			(at 240.03 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 64.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 67.31 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "993ad38a-ddf0-5ebf-84f1-f33f006e7068")
+		)
+		(pin "1"
+			(uuid "08dadc35-7dd0-5907-a877-17a89cb3bfeb")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 78.74)
+		(end 144.78 115.57)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0c9bec0b-1f85-5cd0-9cba-d6d3483146c6")
+	)
+	(text "06   Shift   /   PC7  ·  F12"
+		(exclude_from_sim no)
+		(at 20.32 85.09 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "0440e773-a154-560c-ac9c-1b12b0532ffe")
+	)
+	(junction
+		(at 74.93 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86f22e6c-63f5-5315-a729-b1145f1f179b")
+	)
+	(wire
+		(pts
+			(xy 74.93 109.22) (xy 99.06 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1ee1f0f-335d-5120-ac0a-43b529c0ff92")
+	)
+	(wire
+		(pts
+			(xy 69.85 109.22) (xy 74.93 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "450af7c4-5e3c-5c01-9a6c-7c70d8e9d706")
+	)
+	(wire
+		(pts
+			(xy 82.55 92.71) (xy 86.36 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d77f4eec-92a4-5dcf-82a0-e397f910cc8d")
+	)
+	(wire
+		(pts
+			(xy 72.39 92.71) (xy 68.58 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8201131-9e78-5e4f-af7c-72043fca487a")
+	)
+	(wire
+		(pts
+			(xy 59.69 109.22) (xy 55.88 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "661c74c4-611b-596b-9997-daae4f7db11e")
+	)
+	(wire
+		(pts
+			(xy 109.22 109.22) (xy 113.03 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b08939d0-adb2-5bad-8974-08df4c733fa1")
+	)
+	(wire
+		(pts
+			(xy 74.93 109.22) (xy 74.93 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e88a28c5-b33e-5065-9e16-20636f9558eb")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 109.22 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "c2b868b1-033e-5659-8ba8-d43f4062e137")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_06"
+		(shape bidirectional)
+		(at 74.93 105.41 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "fced6f61-089f-5e10-a897-24034e1697e4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 92.71 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "f4a5f278-2f5f-5527-b8ad-6c44f7f8f53a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_06"
+		(shape bidirectional)
+		(at 68.58 92.71 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "2443082d-b380-56a3-8581-959a3d0d4632")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 109.22 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "faf6e078-8cae-5c71-bc8b-13102c189e4f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "07001416-242e-5476-a890-cc97700bad73")
+		(property "Reference" "R106"
+			(at 64.77 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 107.315 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "cc7adf34-e14c-517e-b65e-18bfc7b20eca")
+		)
+		(pin "1"
+			(uuid "455a7be1-3ea8-5161-bf1c-22e80a575c16")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "27f6f9b9-7405-59ea-96e6-1a0eadc74ae7")
+		(property "Reference" "SW6"
+			(at 77.47 88.519 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 90.424 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee8e1d18-a9aa-584a-b3a0-d48a1ddad5f1")
+		)
+		(pin "2"
+			(uuid "6576df6b-1252-5c0a-984a-86b07c7ced2e")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bc0ac856-c0b7-5bf5-8014-dc257a32936e")
+		(property "Reference" "LED106"
+			(at 104.14 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "d15be8b9-42d6-5333-922e-cee3c762a6d3")
+		)
+		(pin "1"
+			(uuid "465d4e2a-785c-5fb5-880c-ac6a2512c529")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 78.74)
+		(end 280.67 115.57)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "eced0243-1cf5-574c-8987-bf8aaf2f1afd")
+	)
+	(text "07   Fn   /   PC6  ·  G12"
+		(exclude_from_sim no)
+		(at 156.21 85.09 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "7b3648ea-4a83-5d49-a66f-a24c5948642b")
+	)
+	(junction
+		(at 210.82 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "87c15d7d-fd1a-5c2f-a560-490cea21f6ff")
+	)
+	(wire
+		(pts
+			(xy 210.82 109.22) (xy 234.95 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2406ba58-155a-5fd9-8572-5dbd6dfcf23e")
+	)
+	(wire
+		(pts
+			(xy 205.74 109.22) (xy 210.82 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "484c1d22-fa0f-5e07-9a0e-960f422a0cbb")
+	)
+	(wire
+		(pts
+			(xy 218.44 92.71) (xy 222.25 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "300a6f27-3193-5ac5-9e18-3fb5c69d3438")
+	)
+	(wire
+		(pts
+			(xy 208.28 92.71) (xy 204.47 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "279d6858-fa3d-52c0-afd5-3e3e4b2a700b")
+	)
+	(wire
+		(pts
+			(xy 195.58 109.22) (xy 191.77 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b333bdd-1343-531a-8c4c-8ad43cb9434f")
+	)
+	(wire
+		(pts
+			(xy 245.11 109.22) (xy 248.92 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3487104a-d3d4-5a2d-8c9a-57c8b905aca7")
+	)
+	(wire
+		(pts
+			(xy 210.82 109.22) (xy 210.82 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec7ec11a-bb74-5677-a3a9-0988b9e66800")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 109.22 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "94b4717c-e017-5b5f-a19b-b2dfe3ff229c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_07"
+		(shape bidirectional)
+		(at 210.82 105.41 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "309f2f25-7d6f-53b7-ae2f-f64d07492460")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 92.71 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "18ed2549-c2c0-55e0-8a52-43462be3a057")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_07"
+		(shape bidirectional)
+		(at 204.47 92.71 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "10b82961-0999-530d-8cde-d45c3dde8171")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 109.22 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "44d52755-060e-5774-b285-05e03654078c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a21231f7-0281-5f8a-b007-b68934cab647")
+		(property "Reference" "R107"
+			(at 200.66 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 107.315 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "0097e2ee-cbf8-5e69-81dc-77d77a77535c")
+		)
+		(pin "1"
+			(uuid "c75fca78-94dc-58ea-afae-75abdb6019d7")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac7ce76e-dd7e-543f-b2af-6ede9a4529c5")
+		(property "Reference" "SW7"
+			(at 213.36 88.519 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 90.424 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ad8a208-607d-53bc-927d-9d663eb7cab8")
+		)
+		(pin "2"
+			(uuid "3493fed5-9d0c-5dde-bee0-8e225cfc51f7")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 109.22 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6a655dbf-8501-5ca2-813d-5e18c2f705fa")
+		(property "Reference" "LED107"
+			(at 240.03 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 106.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b27241fb-7bee-55be-93f9-3a17505b5d74")
+		)
+		(pin "1"
+			(uuid "c037b2da-3bfa-5b7d-93b0-6c3caf17ffa2")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 120.65)
+		(end 144.78 157.48)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c5095dbf-3e1d-5091-8630-aa34e319874a")
+	)
+	(text "08   Caps   /   PG8  ·  G11"
+		(exclude_from_sim no)
+		(at 20.32 127 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "68945ae9-edd1-5319-907f-0cc658609e30")
+	)
+	(junction
+		(at 74.93 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b150ce30-6d8a-5643-bd0d-710786e658b9")
+	)
+	(wire
+		(pts
+			(xy 74.93 151.13) (xy 99.06 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0647160d-6047-5976-830d-6243f6222111")
+	)
+	(wire
+		(pts
+			(xy 69.85 151.13) (xy 74.93 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88f4320f-a69d-5796-b327-dbd561d407a5")
+	)
+	(wire
+		(pts
+			(xy 82.55 134.62) (xy 86.36 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b9f6b4b-a530-526c-9dc1-d7ec514db6b7")
+	)
+	(wire
+		(pts
+			(xy 72.39 134.62) (xy 68.58 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccb12394-27d6-5446-828a-a9d09f411b1f")
+	)
+	(wire
+		(pts
+			(xy 59.69 151.13) (xy 55.88 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ac35160-e930-54bb-862c-17540f2ada14")
+	)
+	(wire
+		(pts
+			(xy 109.22 151.13) (xy 113.03 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c312f78b-f272-5168-9b68-aba6921fca4d")
+	)
+	(wire
+		(pts
+			(xy 74.93 151.13) (xy 74.93 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "045b27cf-8c97-5e0c-852e-67fa01a6585d")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 151.13 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "45f68bce-dde9-53c8-a3d5-7adb82292815")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_08"
+		(shape bidirectional)
+		(at 74.93 147.32 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "78ad637b-f9a4-5148-b382-0237fe899b1a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 134.62 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "bfaee286-ef2b-57d5-9f7a-2a143e156cc3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_08"
+		(shape bidirectional)
+		(at 68.58 134.62 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "bb0cb47e-d2be-506f-941a-029362d9f7f2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 151.13 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "f4895511-e4b8-5273-9f59-572ca73acba5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d745415-856e-5a69-9efb-1c19296b3dae")
+		(property "Reference" "R108"
+			(at 64.77 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 149.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "34b55dcf-997a-54f9-8db8-af99b70a182c")
+		)
+		(pin "1"
+			(uuid "05c42800-e615-52fa-a357-79d742e8a1c6")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0b7e7528-0ced-5cf6-97c0-5234611bd5c2")
+		(property "Reference" "SW8"
+			(at 77.47 130.429 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 132.334 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "273a38c4-c3a9-52f3-be81-18ff8fbe47a1")
+		)
+		(pin "2"
+			(uuid "2553ae38-d43d-53ff-a2f5-65bc4fb09b0f")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ada6cd4c-2ba3-5221-b45a-212c85b94b9a")
+		(property "Reference" "LED108"
+			(at 104.14 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 147.955 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "df13f580-7e93-52e7-a155-9bfde25685cc")
+		)
+		(pin "1"
+			(uuid "c40d0a86-e899-5435-b462-75b03485f76b")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 120.65)
+		(end 280.67 157.48)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "0b7024ac-ce1e-5bc1-8638-c73ef2070693")
+	)
+	(text "18   V   /   PD7  ·  A9"
+		(exclude_from_sim no)
+		(at 156.21 127 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "559a4135-51f7-59b8-8497-d0ec7c81a900")
+	)
+	(junction
+		(at 210.82 151.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7bf76f7c-c349-54c8-9ae3-7a31be6a7969")
+	)
+	(wire
+		(pts
+			(xy 210.82 151.13) (xy 234.95 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d329c5db-3903-5652-af5d-db861f6d2d16")
+	)
+	(wire
+		(pts
+			(xy 205.74 151.13) (xy 210.82 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1789cf36-364d-5b60-9d2c-ba91a0c05f15")
+	)
+	(wire
+		(pts
+			(xy 218.44 134.62) (xy 222.25 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f6fb7a0-7b49-54fc-9d23-ed46e694b964")
+	)
+	(wire
+		(pts
+			(xy 208.28 134.62) (xy 204.47 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1fdd7db-c12c-556d-8a36-950d7e7612be")
+	)
+	(wire
+		(pts
+			(xy 195.58 151.13) (xy 191.77 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef98fc77-9dfb-5362-8b43-f4e1dd14c053")
+	)
+	(wire
+		(pts
+			(xy 245.11 151.13) (xy 248.92 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "badf5bf5-8e57-5a05-a818-37aa10fef9eb")
+	)
+	(wire
+		(pts
+			(xy 210.82 151.13) (xy 210.82 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3fa4f72-64f9-58a9-b192-fac8190736cc")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 151.13 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "7102002b-2130-55e5-82f5-b42651dadd34")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_18"
+		(shape bidirectional)
+		(at 210.82 147.32 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "bf897fea-ab4c-5dc5-8c17-fd58972a1d3d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 134.62 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "72a6ffd2-391f-50f0-abd3-f04d7d281d29")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_18"
+		(shape bidirectional)
+		(at 204.47 134.62 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "689c6128-3562-568f-9dc6-e888870c265f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 151.13 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "84d3167b-67c3-5d6d-a52b-1775b81518c3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5bd49cf3-1d32-50d0-a02e-a65554540f37")
+		(property "Reference" "R118"
+			(at 200.66 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 149.225 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e6a046d6-ebf4-50bf-937a-25bf6be34f6f")
+		)
+		(pin "1"
+			(uuid "19267815-a86b-5a17-8129-fbfc55772406")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4af231a4-d306-50ee-9032-dcdb73635fe3")
+		(property "Reference" "SW18"
+			(at 213.36 130.429 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 132.334 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 134.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5f4205ca-ddbf-52fd-88e5-92187bc282e3")
+		)
+		(pin "2"
+			(uuid "c3342234-82b6-5bd0-876e-0839c2024edf")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d3643e7-01b7-5002-ae39-217ad49670e4")
+		(property "Reference" "LED118"
+			(at 240.03 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 147.955 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4eaa4ac1-d721-5def-bcb2-56077a906ae4")
+		)
+		(pin "1"
+			(uuid "528a119b-a6cf-5ba6-a36b-5d44aec9fd53")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 162.56)
+		(end 144.78 199.39)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c5b1b9f0-6a68-5633-a7f0-46966c3da638")
+	)
+	(text "19   Esc   /   PG12  ·  B8"
+		(exclude_from_sim no)
+		(at 20.32 168.91 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "5a473cba-3d07-508d-820c-83ed6c219d14")
+	)
+	(junction
+		(at 74.93 193.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a6651793-d625-5012-af4a-0d80a7732a92")
+	)
+	(wire
+		(pts
+			(xy 74.93 193.04) (xy 99.06 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64ee8d95-f366-547e-8daa-8fac3218ee8e")
+	)
+	(wire
+		(pts
+			(xy 69.85 193.04) (xy 74.93 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfda799e-c6b8-521e-ad57-8c55ef5609d2")
+	)
+	(wire
+		(pts
+			(xy 82.55 176.53) (xy 86.36 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f192899-f97e-58ee-a3c5-1c1eb97dbc0b")
+	)
+	(wire
+		(pts
+			(xy 72.39 176.53) (xy 68.58 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df49db60-a5b5-59f8-a63d-d6f223c89f84")
+	)
+	(wire
+		(pts
+			(xy 59.69 193.04) (xy 55.88 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11d40474-21d8-5eb4-8ffa-a93fd9f7ddf4")
+	)
+	(wire
+		(pts
+			(xy 109.22 193.04) (xy 113.03 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d87f0911-5ad5-5161-824d-2e1c2d427493")
+	)
+	(wire
+		(pts
+			(xy 74.93 193.04) (xy 74.93 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40015d3c-53e5-542c-9940-38c0a37463d2")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 193.04 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "19cb5fdd-dcc9-59d8-82f2-66e8929d8b32")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_19"
+		(shape bidirectional)
+		(at 74.93 189.23 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "d9732b24-c3bf-5b15-ab45-5d5b0c6c8fc2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 176.53 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "70d91db4-8b25-56ae-b792-ebcac1b9a662")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_19"
+		(shape bidirectional)
+		(at 68.58 176.53 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "d0783bbd-1e11-511e-8a8a-2a84577b39e3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 193.04 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "e38bcdd3-3ed2-5f72-9237-436d90b8cb43")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "165c9127-9b97-5587-aa8d-64aca1fd8927")
+		(property "Reference" "R119"
+			(at 64.77 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 191.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c0def716-698f-547c-a892-a04c8694742c")
+		)
+		(pin "1"
+			(uuid "7a226e62-f23b-525f-b05d-c70eecb939ae")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2918c459-f21d-5bb0-925e-9f0bd4defa42")
+		(property "Reference" "SW19"
+			(at 77.47 172.339 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 174.244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "47aa9fbf-4928-585c-b536-7934368863e3")
+		)
+		(pin "2"
+			(uuid "dc6aa2aa-727c-5ff3-b0f8-51c6c8da0685")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9f27b278-a0fc-59ed-9394-411c33c14be4")
+		(property "Reference" "LED119"
+			(at 104.14 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 189.865 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "eff462a5-c0f3-5998-9428-8a211aef9a91")
+		)
+		(pin "1"
+			(uuid "9e3a9544-5a3e-54d0-aea9-748836c7e01e")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED119")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 162.56)
+		(end 280.67 199.39)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a8042128-52b8-5dea-a37c-6bbf8b64882c")
+	)
+	(text "20   Enter   /   PD6  ·  A8"
+		(exclude_from_sim no)
+		(at 156.21 168.91 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "4fdbbe3a-a558-5fe1-a71a-727e87646b96")
+	)
+	(junction
+		(at 210.82 193.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0e48834c-b81f-5ccc-94c4-a1f5ba355ba4")
+	)
+	(wire
+		(pts
+			(xy 210.82 193.04) (xy 234.95 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e0781a4-1e89-58cc-a54c-d3ffe80057d1")
+	)
+	(wire
+		(pts
+			(xy 205.74 193.04) (xy 210.82 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b238e68-5731-5650-a53a-f5b0a6a47501")
+	)
+	(wire
+		(pts
+			(xy 218.44 176.53) (xy 222.25 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "701ddd56-e2a2-5cae-9e5b-559cc0e2cea0")
+	)
+	(wire
+		(pts
+			(xy 208.28 176.53) (xy 204.47 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e7c1fdc-2a48-50c6-bc4a-512213da1236")
+	)
+	(wire
+		(pts
+			(xy 195.58 193.04) (xy 191.77 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f55e3196-e2d3-58af-9e3a-24eeb1305cca")
+	)
+	(wire
+		(pts
+			(xy 245.11 193.04) (xy 248.92 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e25940db-e66a-5ef5-afa4-1fbe8de394e8")
+	)
+	(wire
+		(pts
+			(xy 210.82 193.04) (xy 210.82 189.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "576198ce-b644-5f86-94c7-62809aa495f7")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 193.04 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "957449ef-cf70-5ce1-9a96-da63e8a1e767")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_20"
+		(shape bidirectional)
+		(at 210.82 189.23 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "06bc7307-1af5-58e4-860f-08ff6b538873")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 176.53 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "16025539-17d4-5022-be5d-d12a9cb64558")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_20"
+		(shape bidirectional)
+		(at 204.47 176.53 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "a4a121ce-286d-5295-8695-3a8a9c99d702")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 193.04 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "0f2908a7-3922-56fd-9110-c5f0d341ab17")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "131396be-28c8-547a-b826-bf03e75d95b5")
+		(property "Reference" "R120"
+			(at 200.66 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 191.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "fbd84e7c-bebc-5694-8eb9-d2d89e09764f")
+		)
+		(pin "1"
+			(uuid "308123cb-40d3-5569-93c5-dfe909f80a8b")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 176.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "93ac6d24-a02d-553b-b532-3973864ccbd5")
+		(property "Reference" "SW20"
+			(at 213.36 172.339 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 174.244 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 176.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 176.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8944600e-ed82-5539-93d8-33422728324e")
+		)
+		(pin "2"
+			(uuid "09f9fb31-7669-53e3-9ab7-ac182ef7bbbe")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 193.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ed2860d-d25b-5048-aca9-87c6d3902721")
+		(property "Reference" "LED120"
+			(at 240.03 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 189.865 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 193.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e4cdd31b-81e8-5b2d-a4eb-35c5291d7047")
+		)
+		(pin "1"
+			(uuid "72078c3f-5d58-59e7-9d1b-c46b425ed9d8")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 204.47)
+		(end 144.78 241.3)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2531eae1-3c34-5249-ae22-04377543983d")
+	)
+	(text "21   1   /   PC13  ·  A1"
+		(exclude_from_sim no)
+		(at 20.32 210.82 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "a890c932-6acc-53ee-b529-833e21038280")
+	)
+	(junction
+		(at 74.93 234.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1d3fec60-1917-5fcc-861f-28fc8f062b2a")
+	)
+	(wire
+		(pts
+			(xy 74.93 234.95) (xy 99.06 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b73c64fd-4eed-56c1-89ad-6e9b581a2da8")
+	)
+	(wire
+		(pts
+			(xy 69.85 234.95) (xy 74.93 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee486ee2-cf05-57a9-8190-c4645dd34722")
+	)
+	(wire
+		(pts
+			(xy 82.55 218.44) (xy 86.36 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8f50c33-4300-5312-b1ec-3a075b31fc04")
+	)
+	(wire
+		(pts
+			(xy 72.39 218.44) (xy 68.58 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c932fda-ae6d-534a-b567-7d94f0eed3e0")
+	)
+	(wire
+		(pts
+			(xy 59.69 234.95) (xy 55.88 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09d3f218-7225-50db-b819-45fe282f5d5f")
+	)
+	(wire
+		(pts
+			(xy 109.22 234.95) (xy 113.03 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52f2b9e0-9df0-5de8-8a76-0985c52a90b6")
+	)
+	(wire
+		(pts
+			(xy 74.93 234.95) (xy 74.93 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edaea400-3930-5da9-b756-0c2b2426187f")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 234.95 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "2005cbe0-5933-59c4-9f5b-f859e5a85496")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_21"
+		(shape bidirectional)
+		(at 74.93 231.14 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "d6c9b786-38a8-5b45-b9e4-cd3080a2be2c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 218.44 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "8f9adf66-9b5d-5e94-a098-59105a3c9bb9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_21"
+		(shape bidirectional)
+		(at 68.58 218.44 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "cefb2c77-59fd-5291-aa5b-5df420341f0a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 234.95 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "cb363853-70b2-535e-a18e-779bfb45b5bf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 234.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "94d85240-c435-5347-a156-6aa9e93b77a4")
+		(property "Reference" "R121"
+			(at 64.77 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 233.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8498e95f-b96e-5329-a832-3ae9b44ee8b2")
+		)
+		(pin "1"
+			(uuid "d07355e0-9b02-553a-a5d6-4584809cd415")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ba1606c-d4a3-5825-9b14-15ae98df2a32")
+		(property "Reference" "SW21"
+			(at 77.47 214.249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 216.154 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ee76d9dc-c5a5-5a54-b3d5-f423a5bda411")
+		)
+		(pin "2"
+			(uuid "86f21fb8-a417-55de-b771-b2f77f5993f6")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 234.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d74b66e0-6a27-5f51-b978-b39aa253f63e")
+		(property "Reference" "LED121"
+			(at 104.14 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 231.775 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "098e5917-0756-5a33-8b87-e55bae45ba98")
+		)
+		(pin "1"
+			(uuid "40bce6d7-2fc9-5981-96bc-a0fe9b0b188c")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED121")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 204.47)
+		(end 280.67 241.3)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "14f92294-9474-52a5-8773-b2988c8d6321")
+	)
+	(text "22   C   /   PA0  ·  J2"
+		(exclude_from_sim no)
+		(at 156.21 210.82 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "454ceb3c-34c8-5e59-b128-7e5608eb04e9")
+	)
+	(junction
+		(at 210.82 234.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "81a06b45-1156-5b8f-ba59-7b962c80fa39")
+	)
+	(wire
+		(pts
+			(xy 210.82 234.95) (xy 234.95 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81b860c1-63f7-57a5-8d85-d451dd2a682a")
+	)
+	(wire
+		(pts
+			(xy 205.74 234.95) (xy 210.82 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fe22287-5c60-5e2c-9f5b-909f84e90d97")
+	)
+	(wire
+		(pts
+			(xy 218.44 218.44) (xy 222.25 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf15baa8-299a-574c-a63b-3710a25f8c29")
+	)
+	(wire
+		(pts
+			(xy 208.28 218.44) (xy 204.47 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73ce5e56-2ac2-5b87-9f59-ec22065b2313")
+	)
+	(wire
+		(pts
+			(xy 195.58 234.95) (xy 191.77 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a98978da-e5a2-5413-83cf-26d428df54ce")
+	)
+	(wire
+		(pts
+			(xy 245.11 234.95) (xy 248.92 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8cf4dd6-e87e-599a-bce9-8f870f995092")
+	)
+	(wire
+		(pts
+			(xy 210.82 234.95) (xy 210.82 231.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "631b4ac2-b581-5485-86b1-7f6fb1ce5afe")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 234.95 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "58384b8d-eba8-563f-9fce-c2098a6490ee")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_22"
+		(shape bidirectional)
+		(at 210.82 231.14 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "d9dc3aaa-68f5-5ec6-afb2-0672a447a5af")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 218.44 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "f5bd8532-beff-5e95-9cbb-be1e9becc83b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_22"
+		(shape bidirectional)
+		(at 204.47 218.44 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "d32f94eb-c6f1-504f-9c34-691b255158de")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 234.95 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "8f9d3cfb-1364-5514-bfd5-258b8e5c5e42")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 234.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7fec0026-8bc1-57b9-b732-fb104a79eae2")
+		(property "Reference" "R122"
+			(at 200.66 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 233.045 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a674cf7e-77c8-5562-9ae2-ce02a89ad4f1")
+		)
+		(pin "1"
+			(uuid "5bc04c5d-e375-5c83-bbed-cd03b396ade8")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d324c054-30d2-557b-9aa6-5855059ecabd")
+		(property "Reference" "SW22"
+			(at 213.36 214.249 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 216.154 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "639b5245-32d2-5660-87ac-c1f8c69a185b")
+		)
+		(pin "2"
+			(uuid "311a3a31-16a4-5c21-bcaa-89fedc234410")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 234.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "154182bd-e6b3-5aa7-bcdf-0b69ddda2507")
+		(property "Reference" "LED122"
+			(at 240.03 229.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 231.775 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 234.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 234.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ffb8b971-9e38-56fc-a4a9-7211868c0233")
+		)
+		(pin "1"
+			(uuid "a8c1c0fd-c33e-5b07-8e80-b8d403eb229a")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 246.38)
+		(end 144.78 283.21)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a58b26f0-233a-5150-8b42-7a5c7f1414b4")
+	)
+	(text "33   Space (3U)   /   PB9  ·  B5"
+		(exclude_from_sim no)
+		(at 20.32 252.73 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "b728e735-4409-593c-985a-97d78310e0e6")
+	)
+	(junction
+		(at 74.93 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "01659114-31b0-5daa-819b-2191d71f7bd2")
+	)
+	(wire
+		(pts
+			(xy 74.93 276.86) (xy 99.06 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "462dbc12-a9ec-53ab-b5ef-b5206dce3f80")
+	)
+	(wire
+		(pts
+			(xy 69.85 276.86) (xy 74.93 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39db6a60-498c-5cd2-bb05-648ad06a2e5e")
+	)
+	(wire
+		(pts
+			(xy 82.55 260.35) (xy 86.36 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "287c8555-0583-5d26-bfae-66b2a403561c")
+	)
+	(wire
+		(pts
+			(xy 72.39 260.35) (xy 68.58 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e066eb0-9df4-5e53-8584-6f9330b46da0")
+	)
+	(wire
+		(pts
+			(xy 59.69 276.86) (xy 55.88 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b01a94c1-9d81-5641-a33e-f01874f25232")
+	)
+	(wire
+		(pts
+			(xy 109.22 276.86) (xy 113.03 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22164b58-b1b5-5df3-80ea-188721b06011")
+	)
+	(wire
+		(pts
+			(xy 74.93 276.86) (xy 74.93 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f11cf2c9-bda3-5f42-9bb3-a108137b7ec0")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 276.86 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "c0403160-2e59-5f00-8025-1e02093ee1ee")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_33"
+		(shape bidirectional)
+		(at 74.93 273.05 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "310bc1b1-945c-52a4-a302-f4020da3657f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 260.35 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "aa90d97c-be61-5f32-b995-5fe6e3b0422f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_33"
+		(shape bidirectional)
+		(at 68.58 260.35 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "f08472a7-01d4-572e-bed2-f8b7e62922a4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 276.86 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "3f100262-4bb0-5cd2-914c-dc0b279d2a85")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2668cc01-e7e8-5ff8-a0d1-67fea8b942dc")
+		(property "Reference" "R133"
+			(at 64.77 273.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 274.955 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ae90bda7-819b-5907-8653-f98b406111ac")
+		)
+		(pin "1"
+			(uuid "1d95faae-f2bb-5de2-81bf-29e261a1e908")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b31242a4-7f92-54fb-ab95-1a842bd2925c")
+		(property "Reference" "SW33"
+			(at 77.47 256.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 258.064 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 260.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "82da98d9-eaf8-56cc-9ddd-49757e53d964")
+		)
+		(pin "2"
+			(uuid "cdc108da-7aa1-5550-b63e-3fb8c7cf15ca")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "76213711-a35a-5151-a7ca-1a66edac440c")
+		(property "Reference" "LED133"
+			(at 104.14 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 273.685 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "5052be03-81f8-576a-a0cc-5979c868c4f6")
+		)
+		(pin "1"
+			(uuid "7738aab7-8463-5f8c-a333-e74462ef3d5b")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED133")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 151.13 246.38)
+		(end 280.67 283.21)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "60e1490f-60aa-51f2-9b60-e946c30dda8a")
+	)
+	(text "35   Del   /   PF4  ·  E3"
+		(exclude_from_sim no)
+		(at 156.21 252.73 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "8e547088-0bee-506a-b5e2-ea3b2d8b4652")
+	)
+	(junction
+		(at 210.82 276.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3796a147-394f-57e2-bc2d-87284d5dc320")
+	)
+	(wire
+		(pts
+			(xy 210.82 276.86) (xy 234.95 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8c9e4d8-a57f-5a5d-9aa0-fa359b3b9a12")
+	)
+	(wire
+		(pts
+			(xy 205.74 276.86) (xy 210.82 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebfc957c-a479-5d56-96a3-3e4f01792fe3")
+	)
+	(wire
+		(pts
+			(xy 218.44 260.35) (xy 222.25 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a45ae92c-c7bf-5af7-b520-713f00da7311")
+	)
+	(wire
+		(pts
+			(xy 208.28 260.35) (xy 204.47 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12bc3ef2-48be-51ff-9ef7-ecc8d469a9f2")
+	)
+	(wire
+		(pts
+			(xy 195.58 276.86) (xy 191.77 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63df9c1c-c6aa-5f60-908b-929fc03db814")
+	)
+	(wire
+		(pts
+			(xy 245.11 276.86) (xy 248.92 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51540e0d-2436-5539-923d-6f360c1bf7a7")
+	)
+	(wire
+		(pts
+			(xy 210.82 276.86) (xy 210.82 273.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c19356c-81e3-5939-971a-b6de59472965")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 191.77 276.86 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "5816c453-d316-58b4-adb2-9e3c4e38d92b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_35"
+		(shape bidirectional)
+		(at 210.82 273.05 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "01b01088-90ef-594b-b775-c263812a63fc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.82 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 222.25 260.35 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "6b583155-aa3e-5266-b85b-8cffa63be0e2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 222.25 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_35"
+		(shape bidirectional)
+		(at 204.47 260.35 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "b1750ef2-6684-5e02-8887-91e74ba01469")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 204.47 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 248.92 276.86 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "1099f170-7877-5a7d-87d1-1931c977fa2f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 200.66 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d839579d-5db7-5125-857e-d7402aadfca9")
+		(property "Reference" "R135"
+			(at 200.66 273.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 200.66 274.955 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 200.66 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 200.66 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b1d3e1c6-22a2-5ccb-bc63-7f302e70afcc")
+		)
+		(pin "1"
+			(uuid "e7326a15-3f64-58a7-96fe-e84b18e54ebb")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 213.36 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa5987ec-9298-5bd7-8e1f-028fe17b2e40")
+		(property "Reference" "SW35"
+			(at 213.36 256.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 213.36 258.064 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 213.36 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 213.36 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 213.36 260.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0c6748b8-5747-5092-bae0-7f131a950f72")
+		)
+		(pin "2"
+			(uuid "c3f5cc8b-52d2-5e3a-9186-bf4cd8782818")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 240.03 276.86 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "19d6b153-e626-5301-8813-b5c2c005338f")
+		(property "Reference" "LED135"
+			(at 240.03 271.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 240.03 273.685 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 240.03 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 276.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9415b98e-9427-5659-b63c-d0b6c18ad090")
+		)
+		(pin "1"
+			(uuid "abce4d28-b80e-5033-a0f9-1fa68c1c8f96")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED135")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(rectangle
+		(start 15.24 288.29)
+		(end 144.78 325.12)
+		(stroke
+			(width 0.13)
+			(type default)
+			(color 110 130 140 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "571505d1-aec3-58a3-aea5-e93733f5bc8b")
+	)
+	(text "36   Backspace   /   PC0  ·  H1"
+		(exclude_from_sim no)
+		(at 20.32 294.64 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "815cb98b-7a6e-586d-96d2-b98a1dac3023")
+	)
+	(junction
+		(at 74.93 318.77)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "02682773-ca0e-5723-8509-5bcc648c5c60")
+	)
+	(wire
+		(pts
+			(xy 74.93 318.77) (xy 99.06 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "451f083b-6b36-5286-8b16-6346e2f6e1a6")
+	)
+	(wire
+		(pts
+			(xy 69.85 318.77) (xy 74.93 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad28ac58-34b5-5b6f-b7f3-c0ec48ef3360")
+	)
+	(wire
+		(pts
+			(xy 82.55 302.26) (xy 86.36 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b53e310-3809-55c2-8a4f-99fd10e5a28c")
+	)
+	(wire
+		(pts
+			(xy 72.39 302.26) (xy 68.58 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf1b884d-17ff-5f36-aeef-489286410717")
+	)
+	(wire
+		(pts
+			(xy 59.69 318.77) (xy 55.88 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed477c68-e444-588c-bdc4-f1f0342514e7")
+	)
+	(wire
+		(pts
+			(xy 109.22 318.77) (xy 113.03 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86903255-2bdd-512f-a4cb-fbbd5c3e523d")
+	)
+	(wire
+		(pts
+			(xy 74.93 318.77) (xy 74.93 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3a03ef3-c4e7-5fda-b424-aa6b75554251")
+	)
+	(global_label "LED_5V_SW"
+		(shape bidirectional)
+		(at 55.88 318.77 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "f0f37115-594c-5574-8c8a-27de3dcf6e6a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 55.88 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_LED_A_36"
+		(shape bidirectional)
+		(at 74.93 314.96 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "074e7465-c535-53e5-ade6-3e35602f2138")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 74.93 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 86.36 302.26 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "1a7e2622-00f8-52cc-902e-93ded954df17")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 86.36 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "KEY_36"
+		(shape bidirectional)
+		(at 68.58 302.26 180)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify right)
+		)
+		(uuid "9a5cb9a7-c0e0-5796-a911-22b60af2a4ce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 68.58 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 113.03 318.77 0)
+		(effects
+			(font
+				(size 0.92 0.92)
+			)
+			(justify left)
+		)
+		(uuid "09fc45d6-99a8-559c-a6b1-982ed7108b14")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 113.03 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 64.77 318.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0babe50f-32e5-5cc0-897a-7c00981b0151")
+		(property "Reference" "R136"
+			(at 64.77 314.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2.7k"
+			(at 64.77 316.865 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 64.77 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 64.77 318.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "22c129cd-b977-535a-8fbe-e8a7b2cff0aa")
+		)
+		(pin "1"
+			(uuid "766cc2cf-999f-5b46-b48c-6f99d7641d79")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "R136")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:Switch")
+		(at 77.47 302.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5fc38157-5c71-505d-bbb5-31b9a41110f7")
+		(property "Reference" "SW36"
+			(at 77.47 298.069 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "CPG1353S01D01-07"
+			(at 77.47 299.974 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered"
+			(at 77.47 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 302.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 302.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b1f2d64-589b-5da6-856c-125aa91da77c")
+		)
+		(pin "2"
+			(uuid "25a03abc-dad2-5203-a800-cf22b377f9cf")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "SW36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Atelier:LED")
+		(at 104.14 318.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "84853082-3558-5d34-9757-e87ff795efac")
+		(property "Reference" "LED136"
+			(at 104.14 313.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "LTW-C191DS5"
+			(at 104.14 315.595 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+			(at 104.14 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 104.14 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 104.14 318.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8bf5f4a0-a4c6-5755-869a-9fef92a16f3b")
+		)
+		(pin "1"
+			(uuid "fc58535c-bcd3-5d4f-8000-2878e1d39417")
+		)
+		(instances
+			(project "Atelier65-USB13"
+				(path "/e8895457-8c33-5f79-ade8-fdcee18adb81/fbb30fdf-b73a-5bc4-bdd5-3bcf255466ef"
+					(reference "LED136")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Only SW33 is electrical under the 3U Space key. Its two stabilizers are mechanical."
+		(exclude_from_sim no)
+		(at 15.24 335.28 0)
+		(effects
+			(font
+				(size 1.45 1.45)
+			)
+			(justify left)
+		)
+		(uuid "089af9a8-5b9e-54d2-8d93-7b62168ce1bd")
+	)
+)

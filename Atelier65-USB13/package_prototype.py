@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from hashlib import sha256
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -11,13 +12,41 @@ ARCHIVE = "Atelier65-USB13-Prototype.zip"
 PARTS = ("FAB", "FIRMWARE", "LAYOUT", "MECHANICAL", "PCB", "VIEWS")
 
 
-def package(root, output):
+def verify_ywf(snapshot):
+    def report(name):
+        return json.loads(snapshot[name])
+
+    def match(name, hexdigest):
+        if sha256(snapshot[name]).hexdigest() != hexdigest:
+            raise ValueError(f"Mixed revision in YWF package: {name}")
+
+    board = "PCB/Atelier65-USB13.kicad_pcb"
+    assembly = "MECHANICAL/Atelier65-USB13-Assembly.stp"
+    cad = report("MECHANICAL/revision-check.json")
+    fab = report("FAB/verification.json")
+    display = cad["independent_import_freecad"]
+    if cad["positive_volume_interference_mm3"] or cad["assembly"]["free_roots"] != 1:
+        raise ValueError("Mechanical validation did not pass")
+    if display["visible_direct_parts"] != cad["assembly"]["component_occurrences"]:
+        raise ValueError("FreeCAD did not display the entire assembly")
+    match(board, cad["board_sha256"])
+    match(board, fab["board_sha256"])
+    match(assembly, display["assembly_sha256"])
+    match("FAB/Atelier65-USB13-Fabrication.zip", fab["fabrication_zip_sha256"])
+    match("FAB/Atelier65-USB13-Assembly.zip", fab["assembly_zip_sha256"])
+    match("FIRMWARE/Atelier65-USB13.bin", fab["binary_sha256"])
+
+
+def package(root, output, *, ywf=False):
     files = [root / name for name in ("README.md", "verification.json", Path(__file__).name)]
     for name in PARTS:
         files.extend(path for path in (root / name).rglob("*")
-                     if path.is_file() and not any(part.startswith((".", "__"))
-                                                   for part in path.relative_to(root).parts))
+                     if path.is_file() and path.suffix not in (".kicad_prl", ".pyc", ".tmp")
+                     and not any(part.startswith((".", "__", "~")) or part in ("node_modules", "build")
+                                 for part in path.relative_to(root).parts))
     snapshot = {path.relative_to(root).as_posix(): path.read_bytes() for path in sorted(files)}
+    if ywf:
+        verify_ywf(snapshot)
     manifest = "".join(f"{sha256(data).hexdigest()}  {name}\n" for name, data in snapshot.items())
     snapshot["SHA256SUMS.txt"] = manifest.encode()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -41,5 +70,6 @@ def package(root, output):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / ARCHIVE)
+    parser.add_argument("--ywf", action="store_true", help="Require complete YWF manufacturing provenance")
     args = parser.parse_args()
-    package(ROOT, args.output)
+    package(ROOT, args.output, ywf=args.ywf)

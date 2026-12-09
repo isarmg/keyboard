@@ -11,10 +11,3 @@ U1,A9,KEY_18,130.400000,-21.270000,0.150,F.Cu,B.Cu,Solder-mask opening intersect
 U1,B5,KEY_33,131.200000,-24.470000,0.150,F.Cu,B.Cu,Solder-mask opening intersects drill
 U1,E12,KEY_04,133.600000,-18.800000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
 U1,F11,KEY_05,134.400000,-19.750000,0.200,F.Cu,B.Cu,Solder-mask opening intersects drill
-J1,SH1,GND,131.170000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,A12_B1,GND,132.770000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,A9_B4,VBUS,133.680000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,A6_B6,PORT_DP,135.500000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,A4_B9,VBUS,137.320000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,A1_B12,GND,138.230000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land
-J1,SH2,GND,139.830000,-11.450000,0.200,F.Cu,B.Cu,Interconnect under double-sided USB solder land

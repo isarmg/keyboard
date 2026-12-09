@@ -1,98 +1,76 @@
 {
-  "board_sha256": "054c3ea50218ce1f4cb3c8a22fdfb79c56584a304b448eba0c764426e67b6ea7",
+  "board_sha256": "d6b1c0846925739093e211a5d7a0d872187606bc5fc9e88d2ceeecf6f03b3911",
+  "drc_json_sha256": "518e3808508f3592d153f1860fb84bd076964dc852d9b96d86a8b1fec52c1d89",
   "keys": 13,
   "white_backlights": 13,
+  "dedicated_caps_indicator": "LED1 / PC2",
+  "caps_indicator_pcb_xy_mm": [
+    116.5,
+    40.5
+  ],
+  "boot1_pull_down": "R7 / 10k",
+  "physical_footprints": 92,
   "copper_layers": 4,
   "finished_thickness_mm": 0.8,
   "outline_mm": [
     95.0,
     59.8
   ],
-  "top_reflow_positions": 64,
-  "board_mounts_native_xy": [
-    [
+  "mount_holes_native_xy_mm": {
+    "H1": [
       62.1,
       21.5
     ],
-    [
+    "H2": [
       151.9,
       21.5
     ],
-    [
+    "H3": [
       62.1,
       61.9
     ],
-    [
+    "H4": [
       151.9,
       61.9
     ]
-  ],
-  "preserved_tracks": {
-    "USB_DP": 5,
-    "USB_DN": 5,
-    "PORT_DP": 3,
-    "PORT_DN": 13,
-    "HSE_IN": 9,
-    "HSE_OUT": 5
   },
-  "adopted_connector": "HK-TYCF-J7C-0165B",
+  "stabilizer_slots": 2,
+  "stabilizer_slot_width_mm": 7.5,
+  "stabilizer_keepout_mm": 1,
+  "adopted_connector": "PTCFW-H22A-132",
+  "guide_drill_mm": 0.5,
+  "guide_copper_diameter_mm": 0.8,
+  "nominal_guide_copper_ring_mm": 0.15,
+  "guide_to_nearest_signal_land_mm": [
+    0.105,
+    0.105
+  ],
+  "usb_and_cc_copper_geometry_sha256": {
+    "CC1": "eb4afd7c57fc806d48b9d8d6d5b6884fe11dd1c3a3a1b5f532bf4135550436c8",
+    "CC2": "31f4e1e78e515f6c57d3afb8f6f916628a111c2045dd91608558fdd6b4fe089b",
+    "PORT_DP": "bcf198e1774d8d823c810067fc1a9e951cd32b401f0d3a8bc6d444538bb185e5",
+    "PORT_DN": "b41f7fbfc7038f1b8b498c0acadc988c0217a35b79c99f04e2a953f04b05796a",
+    "USB_DP": "c96c611e203858869681404687dd37aed5332dda8745b088c20526b8cb4fe849",
+    "USB_DN": "5c0cf32145df48fcd7cd6d773a7d36b1ed3a07ab865a5c225c969475391b5577"
+  },
+  "usb_and_cc_routed_items": {
+    "CC1": 19,
+    "CC2": 7,
+    "PORT_DP": 9,
+    "PORT_DN": 10,
+    "USB_DP": 5,
+    "USB_DN": 5
+  },
   "via_counts": {
+    "F.Cu to B.Cu": 245,
     "F.Cu to In1.Cu": 4,
-    "F.Cu to B.Cu": 234,
     "In2.Cu to B.Cu": 5
   },
-  "selectively_filled_holes": 19,
-  "stabilizer_copper_keepout_mm": 1.0,
-  "placed_component_deviations": {
-    "R108": {
-      "from_native_xy": [
-        148.3,
-        6.75
-      ],
-      "to_native_xy": [
-        146.0875,
-        19.96
-      ],
-      "angle": 0.0
-    }
+  "drc": {
+    "errors": 0,
+    "unconnected": 0,
+    "schematic_parity_violations": 0,
+    "courtyard_warnings": 79
   },
-  "routing_clearances": {
-    "axis_locator": {
-      "count": 13,
-      "minimum_mm": 1.815,
-      "nearest": [
-        "SW20",
-        "",
-        "KEY_LED_A_20"
-      ]
-    },
-    "axis_solder_drill_foreign_net": {
-      "count": 26,
-      "minimum_mm": 2.23414,
-      "nearest": [
-        "SW21",
-        "2",
-        "KEY_21"
-      ]
-    },
-    "case_mount": {
-      "count": 4,
-      "minimum_mm": 2.64186,
-      "nearest": [
-        "H2",
-        "",
-        "LED_5V_SW"
-      ]
-    }
-  },
-  "backside_placements": 0,
-  "verified_against_source_commit": "39f71fa3a74ecf572af6573d93b5a9e25d652100",
-  "minimum_smt_land_to_switch_or_mount_hole": {
-    "lower_bound_mm": 1.68816,
-    "nearest": {
-      "hole": "SW8 locator",
-      "land": "LED108.2"
-    },
-    "method": "Conservative distance from the native pad bounding rectangle to the nominal cylindrical bore edge"
-  }
+  "physical_first_article": "pending"
 }

@@ -1,0 +1,16 @@
+ATELIER65 USB13 / YWF PTCFW-H22A-132 — candidate-specific PCB order
+95.00 × 59.80 mm; 0.80 mm finished four-layer FR-4, ENIG. Follow the Gerber job stack:
+35 / 15 / 15 / 35 µm copper; 0.10 / 0.48 / 0.10 mm nominal dielectrics. At J1,
+finished thickness is 0.80 ±0.05 mm. Obtain written process confirmation before fabrication.
+Use the actual Edge.Cuts profile including the reworked USB cutout and two open-ended
+stabilizer slots; no panel tab at any of the three slots. Keep copper clearance and registration.
+Drill matrices are independent: plated L1–L4, non-plated L1–L4, blind L1–L2 and L3–L4.
+Fill, planarize and copper cap only the {fill_count} holes in Atelier65-USB13-filled-vias.csv
+at their specified layer spans. Leave component terminals, four grounded connector slots,
+two floating metal guides, thirteen pairs of switch contacts and all locating/mounting holes open.
+J1 rear SH1/SH2 0.55 × 1.90 mm and front SH3/SH4 0.50 × 1.55 mm, open plated slots,
+finished width and length ±0.05 mm. Two isolated J1 guide holes nominal Ø0.50 mm finished inside Ø0.80 mm lands;
+verify finished ID ≥0.49 mm against the actual-lot guide and agreed positional tolerances; test each annulus independently. Confirm copper annuli and registration from actual CAM with
+the factory, including maximum hole diameter and etch/drill tolerance; a positive nominal
+ring alone is not process acceptance. Gauge the first panel using the actual connector lot.
+Netlist electrical-test against IPC-D-356A and the per-pin no-connect list supplied.
