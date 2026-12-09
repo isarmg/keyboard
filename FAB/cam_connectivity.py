@@ -13,10 +13,15 @@ from shapely.geometry import GeometryCollection, LineString, Point, Polygon
 
 if __package__:
     from .design_population import NC_FILE, nc_order
-    from .inspect_cam import ipc_records, need
+    from .inspect_cam import ipc_records, need, quantized
 else:
     from design_population import NC_FILE, nc_order
-    from inspect_cam import ipc_records, need
+    from inspect_cam import ipc_records, need, quantized
+
+# Two independently floating locating holes in the YWF bare PCB. KiCad exports both
+# with an empty pad number. Distinguish them by their actual plated-hole site.
+LOCATOR_XY_MM = {"P1": (131.40, 10.40), "P2": (139.60, 10.40)}
+
 
 # Millimetres. Arc chords stay inside the circular shape by at most 0.5 micrometre.
 CHORD_ERROR = .0005
@@ -171,6 +176,9 @@ def connectivity(fabrication, ipc_data):
     declared_nc = nc_order(fabrication.read(NC_FILE))
     nc_names = set(declared_nc.values())
     observed_nc = set()
+    expected_guides = {(quantized(round(x * 1e6), 2540), quantized(round(-y * 1e6), 2540)): name
+                       for name, (x, y) in LOCATOR_XY_MM.items()}
+    observed_guides = set()
     assigned = defaultdict(set)
     by_net = defaultdict(set)
     exposed = defaultdict(int)
@@ -203,7 +211,12 @@ def connectivity(fabrication, ipc_data):
         # A singleton is defined by its schematic flag and exact physical pad ID.
         # Its exported native net name must survive D-356 alias expansion.
         pin = site.ref, site.pin
-        if pin in declared_nc:
+        if pin == ("J1", "") and site.code == "317" and site.net == "N/C":
+            locator = expected_guides.get((site.x, site.y))
+            need(locator and locator not in observed_guides, f"Unknown or duplicate unassigned J1 guide at {point.wkt}")
+            observed_guides.add(locator)
+            net = ("J1 isolated guide", locator)
+        elif pin in declared_nc:
             need(pin not in observed_nc and declared_nc[pin] == site.net, f"NC identity mismatch at {pin}: {site.net}")
             observed_nc.add(pin)
             net = ("N/C", *pin)
@@ -215,12 +228,14 @@ def connectivity(fabrication, ipc_data):
         assigned[root].add(net)
         by_net[net].add(root)
         ipc_sites += 1
+    need(observed_guides == set(LOCATOR_XY_MM), "Missing independently isolated unassigned J1 guide")
     need(observed_nc == set(declared_nc), f"Missing declared NC terminals: {set(declared_nc) - observed_nc}")
     shorts = [sorted(netset) for netset in assigned.values() if len(netset) > 1]
     opens = {k[0]: len(v) for k, v in by_net.items() if len(v) > 1}
     need(not shorts and not opens, f"CAM copper vs IPC electrical mismatch: shorts {shorts[:5]}, open nets {opens}")
     return {"copper_components_after_drilling_by_layer": counts, "plated_barrels": len(barrels),
-            "ipc_sites_mapped": ipc_sites, "named_nets": sum(k[0] != "N/C" for k in by_net),
+            "ipc_sites_mapped": ipc_sites, "named_nets": sum(k[0] not in {"N/C", "J1 isolated guide"} for k in by_net),
+            "unassigned_isolated_plated_alignment_holes": sorted(observed_guides),
             "isolated_no_connect_terminals": len(observed_nc),
             "isolated_terminal_ids": sorted(f"{ref}.{pin}" for ref, pin in observed_nc),
             "open_nets": opens, "shorted_nets": shorts, "exposed_terminal_centers_by_layer": dict(exposed),

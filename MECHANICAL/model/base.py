@@ -66,18 +66,6 @@ def build_base(board_path=DEFAULT_BOARD):
         templates[diameter] = cq.Workplane(obj=blank).edges('<Z').fillet(relief.floor_radius).val()
     pockets = [templates[diameter].translate((x,y,0))
                for _, _, x, y, diameter in relief_sites(board_path)]
-    usb = design.USB
-    port_relief = (cq.Workplane('XY', origin=(0,0,usb.bottom_pocket_floor_z))
-                   .polyline(usb.bottom_pocket).close().extrude(design.BASE_TOP-usb.bottom_pocket_floor_z+.10)
-                   .edges('|Z').fillet(usb.bottom_pocket_plan_radius)
-                   .edges('<Z').fillet(usb.bottom_pocket_floor_radius).val())
-    plate = stock.cut(facing, *holes).cut(port_relief, *pockets).clean().Solids()[0]
-    # Where the blind cut opens onto the straight rear edge it leaves two
-    # exposed vertical ends. Blend the finished material there as well.
-    rear_corners = [edge for edge in plate.Edges() if edge.geomType()=='LINE'
-                    and abs(edge.Center().y-usb.base_edge_y)<1e-5
-                    and abs(abs(edge.Center().x-usb.x)-7.30)<1e-5
-                    and edge.BoundingBox().zlen>.20]
-    if len(rear_corners)!=2:
-        raise ValueError('The USB pocket must have two corners at its open rear edge')
-    return plate.fillet(.30, rear_corners).clean()
+    # The H22A-132 sits above the flat deck. Its six plated features have a
+    # separate back-solder gauge, so the rear edge needs no additional recess.
+    return stock.cut(facing, *holes).cut(*pockets).clean().Solids()[0]

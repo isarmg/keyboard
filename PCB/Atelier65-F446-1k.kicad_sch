@@ -1543,7 +1543,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Atelier:KRCONN_TCR31_16121602_01"
+		(symbol "Atelier:YWF_PTCFW_H22A_132"
 			(pin_names
 				(offset 0.68)
 			)
@@ -1562,7 +1562,7 @@
 					)
 				)
 			)
-			(property "Value" "KRCONN_TCR31_16121602_01"
+			(property "Value" "YWF_PTCFW_H22A_132"
 				(at 0 -6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1572,7 +1572,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Atelier:USB_C_KRCONN_TCR31_16121602_01"
+			(property "Footprint" "Atelier:USB_C_YWF_PTCFW_H22A_132"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1583,7 +1583,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/product-detail/C55613534.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C55338454.html"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1594,7 +1594,7 @@
 					)
 				)
 			)
-			(property "MPN" "TCR31-16121602-01"
+			(property "MPN" "PTCFW-H22A-132"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1605,7 +1605,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C55613534"
+			(property "LCSC" "C55338454"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1627,7 +1627,7 @@
 					)
 				)
 			)
-			(symbol "KRCONN_TCR31_16121602_01_0_1"
+			(symbol "YWF_PTCFW_H22A_132_0_1"
 				(rectangle
 					(start -11.43 20.32)
 					(end 11.43 -30.48)
@@ -1640,7 +1640,7 @@
 					)
 				)
 			)
-			(symbol "KRCONN_TCR31_16121602_01_1_1"
+			(symbol "YWF_PTCFW_H22A_132_1_1"
 				(pin passive line
 					(at -15.24 -7.62 0)
 					(length 3.81)
@@ -2261,7 +2261,7 @@
 		)
 		(uuid "1b9b798c-8971-5260-83e1-dee3d571e839")
 	)
-	(text "J1  /  16 solder tails on 12 lands. The four plated shell slots connect to GND. A8 and B8 stay isolated."
+	(text "J1  /  16 tails on 12 lands. Four plated shell slots to GND. Two plated locating holes have no assigned net."
 		(exclude_from_sim no)
 		(at 26.67 105.41 0)
 		(effects
@@ -2271,6 +2271,28 @@
 			(justify left)
 		)
 		(uuid "321f95c0-3019-58cc-9bfe-2de5a80725d6")
+	)
+	(text "Customer land table, component side, mouth down. Confirm each bare PTCFW-H22A-132 tail on the first article."
+		(exclude_from_sim no)
+		(at 26.67 108.3 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "e16094f2-95ed-5df1-91a6-08cf0b1ab9d0")
+	)
+	(text "1–6: A1/B12, A4/B9, A5, B8, B7, A6.    7–12: B6, A7, B5, A8, B4/A9, A12/B1."
+		(exclude_from_sim no)
+		(at 26.67 111.2 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "ffe13fb6-dbdc-57f0-bc44-6c41f0279b26")
 	)
 	(text "Design sheets"
 		(exclude_from_sim no)
@@ -7032,7 +7054,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Atelier:KRCONN_TCR31_16121602_01")
+		(lib_id "Atelier:YWF_PTCFW_H22A_132")
 		(at 62.23 71.12 0)
 		(unit 1)
 		(body_style 1)
@@ -7052,7 +7074,7 @@
 				)
 			)
 		)
-		(property "Value" "TCR31-16121602-01"
+		(property "Value" "PTCFW-H22A-132"
 			(at 62.23 47.625 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7062,7 +7084,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:USB_C_KRCONN_TCR31_16121602_01"
+		(property "Footprint" "Atelier:USB_C_YWF_PTCFW_H22A_132"
 			(at 62.23 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7073,7 +7095,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C55613534.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55338454.html"
 			(at 62.23 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7084,7 +7106,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCR31-16121602-01"
+		(property "MPN" "PTCFW-H22A-132"
 			(at 62.23 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7095,7 +7117,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C55613534"
+		(property "LCSC" "C55338454"
 			(at 62.23 71.12 0)
 			(hide yes)
 			(show_name no)

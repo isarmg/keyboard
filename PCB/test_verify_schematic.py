@@ -55,7 +55,7 @@ class SchematicParity(unittest.TestCase):
             for node in xml.findall("nets/net/node[@ref='J1']"):
                 if node.get("pin") in reversed_nets:
                     node.set("pin", "A7" if node.get("pin") == "A6" else "A6")
-            with self.assertRaisesRegex(ValueError, "J1 pin labels disagree with the released receptacle drawing"):
+            with self.assertRaisesRegex(ValueError, "J1 contact functions disagree with the USB pin contract"):
                 verifier.compare_netlist(xml, board_path)
 
     def test_mirrored_copper_lands_with_unchanged_net_names(self):
@@ -76,6 +76,35 @@ class SchematicParity(unittest.TestCase):
                     pad.SetPosition(pcbnew.VECTOR2I(2 * axis - position.x, position.y))
             pcbnew.SaveBoard(str(board_path), board)
             with self.assertRaisesRegex(ValueError, "front-copper tail order"):
+                verifier.compare_netlist(xml, board_path)
+
+    def test_wrong_customer_tail_table_with_matching_copper_and_netlist(self):
+        cli = os.environ.get("KICAD_CLI", "kicad-cli")
+        with TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            copy_project(staging)
+            table = staging / verifier.CUSTOMER_PINOUT
+            data = table.read_text()
+            self.assertEqual(data.count("3,A5,CC1,A5,CC1"), 1)
+            table.write_text(data.replace("3,A5,CC1,A5,CC1", "3,B8,SBU2,B8,NC"))
+            with self.assertRaisesRegex(ValueError, "Customer USB land table"):
+                verifier.compare_netlist(verifier.read_netlist(cli, staging), staging / verifier.BOARD)
+
+    def test_plated_guide_wrongly_grounded(self):
+        import pcbnew
+
+        cli = os.environ.get("KICAD_CLI", "kicad-cli")
+        with TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            copy_project(staging)
+            xml = verifier.read_netlist(cli, staging)
+            board_path = staging / verifier.BOARD
+            board = pcbnew.LoadBoard(str(board_path))
+            receptacle = board.FindFootprintByReference("J1")
+            guide = next(pad for pad in receptacle.Pads() if not pad.GetNumber())
+            guide.SetNet(board.FindNet("GND"))
+            pcbnew.SaveBoard(str(board_path), board)
+            with self.assertRaisesRegex(ValueError, "two isolated unnumbered plated guide holes"):
                 verifier.compare_netlist(xml, board_path)
 
     def test_swapped_usb_shell_anchors_with_correct_nets(self):

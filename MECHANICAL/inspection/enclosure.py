@@ -103,8 +103,8 @@ def walls(upper, base, installed_board, upper_faces):
     # the housing corners and all switch lugs must keep their tangent rounds.
     for j in upper_junctions:
         x, y = j['xy_mm']
-        require(abs(x-USB.x) <= USB.receiver_width/2+.01
-                and USB.inner_y-1.01 <= y <= USB.outer_y+.01,
+        require(abs(x-USB.x) <= USB.opening_width/2+.01
+                and USB.guide_end_y-.01 <= y <= USB.outer_y+.01,
                 f'Unexpected vertical corner outside the USB passage: {j}')
     for side in (-1,1):
         require(any(near(j['xy_mm'][1],USB.outer_y)
@@ -160,25 +160,22 @@ def screw_axes(upper, base, board_rings):
 def pcb_slot(board):
     board_y_origin = pcb_to_case(0, 0)[1]
     root_y = USB.slot_root_y - board_y_origin
-    mid_y = (USB.slot_root_y + USB.board_edge_y) / 2 - board_y_origin
-    sides, roots = [], []
-    for face in board.Faces():
-        b = face.BoundingBox()
-        if face.geomType() != 'PLANE' or not b.zmin < BOARD_THICKNESS / 2 < b.zmax:
-            continue
-        if near(b.xlen, 0) and b.ymin < mid_y < b.ymax and abs(b.xmin - USB.x) < USB.slot_width / 2 + 2:
-            sides.append(b.xmin)
-        if near(b.ylen, 0) and b.xmin < USB.x < b.xmax and abs(b.ymin - root_y) < 1.5:
-            roots.append(b.ymin)
-    left, right = sorted(sides)
-    root, = roots
-    gaps = [USB.x - USB.mouth_width / 2 - left, right - USB.x - USB.mouth_width / 2]
-    root_gap = root_y + USB.root_clearance - root
-    require(near(right - left, USB.slot_width) and all(near(d, USB.side_clearance) for d in gaps)
-            and near(root_gap, USB.root_clearance), 'USB PCB slot geometry')
-    return {'slot_wall_x_mm': [round(left, 4), round(right, 4)], 'slot_width_mm': round(right - left, 4),
-            'nominal_metal_shell_width_mm': USB.mouth_width, 'left_and_right_gaps_mm': [round(d, 4) for d in gaps],
-            'root_gap_mm': round(root_gap, 4)}
+    flats = [f.BoundingBox() for f in board.Faces() if f.geomType()=='PLANE'
+             and f.BoundingBox().zmin<BOARD_THICKNESS/2<f.BoundingBox().zmax]
+    stations = []
+    for board_y,clearance in ((5.80,USB.side_clearance),(8.40,USB.stake_side_clearance)):
+        y = -board_y
+        sides = sorted(b.xmin for b in flats if near(b.xlen,0) and b.ymin<y<b.ymax
+                       and abs(b.xmin-USB.x)<USB.slot_width/2+1)
+        left, right = sides
+        gaps = [USB.x-USB.mouth_width/2-left,right-USB.x-USB.mouth_width/2]
+        require(all(near(gap,clearance) for gap in gaps),f'USB slot walls at board Y {board_y}')
+        stations.append({'board_y_mm':board_y,'wall_x_mm':[round(v,5) for v in sides],
+                         'width_mm':round(right-left,5),'side_allowance_mm':[round(v,5) for v in gaps]})
+    root, = [b.ymin for b in flats if near(b.ylen,0) and b.xmin<USB.x<b.xmax and abs(b.ymin-root_y)<1.]
+    require(near(root,root_y),'USB PCB slot root')
+    return {'stations':stations,'root_board_y_mm':round(-root,5),
+            'nominal_immersed_shell_width_mm':USB.mouth_width}
 
 
 def rear_profile(upper, base, upper_faces):
@@ -187,7 +184,7 @@ def rear_profile(upper, base, upper_faces):
     require(near(back, USB.base_edge_y), 'Base rear edge position')
     for dx in (-15., -USB.opening_width / 2, 0., USB.opening_width / 2, 15.):
         x = USB.x + dx
-        floor = USB.bottom_pocket_floor_z if abs(dx) < 5 else BASE_TOP
+        floor = BASE_TOP
         require(deck(x, back - .01, floor / 2) and not deck(x, back + .01, floor / 2)
                 and deck(x, back - 3., floor - .01) and not deck(x, back - 3., floor + .01),
                 'Base floor and rear edge at the port')
@@ -212,22 +209,17 @@ def rear_profile(upper, base, upper_faces):
                     x = USB.x + sx * (rx + radius * math.cos(theta))
                     z = USB.center_z + sz * (rz + radius * math.sin(theta))
                     require(wall(x, y, z) == (offset > 0), f'USB wall profile at {(x, y, z)}')
-    # The thicker lower rear wall remains below the board. The central cap
-    # bears on the top of the asymmetric shutter while the adjacent switch
-    # apertures retain their own complete cutouts.
-    port_floor = USB.receiver_center_z - USB.receiver_height/2
-    port_roof = max(CONTROLLER.ceiling_z, USB.receiver_center_z + USB.receiver_height/2)
-    for y in (USB.inner_y+.02, USB.shroud_y-.02, USB.guide_end_y-.02):
-        for dx in (-1.,0.,1.):
-            require(wall(USB.x+dx,y,port_floor-.01) and not wall(USB.x+dx,y,port_floor+.01)
-                    and wall(USB.x+dx,y,port_roof+.01) and not wall(USB.x+dx,y,port_roof-.01),
-                    f'Missing upper/lower socket bearing at Y={y}')
+    # The metal starts inboard of the straight guide. Check the stock between
+    # SW7 and SW8 is open from the board to the unmodified controller ceiling.
+    for y in (USB.shroud_y-.03,USB.shroud_y+.03,USB.guide_end_y-.03):
+        line = cq.Edge.makeLine((USB.x,y,BASE_RECESS_Z+.01),(USB.x,y,STOCK_TOP+.1))
+        rib, = upper.intersect(line).Edges()
+        require(near(rib.BoundingBox().zmin,CONTROLLER.ceiling_z),
+                f'Unexpected protrusion above J1 at Y={y}')
     return {'width_mm': dims[0], 'height_mm': dims[1], 'corner_r_mm': arcs,
             'mouth_center_xyz_mm': [USB.x, USB.outer_y, USB.center_z],
             'plug_guide_depth_mm': USB.guide_depth,
-            'receiver_width_height_radius_mm':[USB.receiver_width,USB.receiver_height,USB.receiver_radius],
-            'receiver_center_z_mm':USB.receiver_center_z,
-            'receiver_inboard_y_mm':USB.inner_y,
-            'nominal_metal_capture_depth_mm':round(USB.shroud_y-USB.inner_y,5),
+            'metal_shroud_behind_guide_mm':round(USB.guide_end_y-USB.shroud_y,5),
+            'nominal_metal_capture_depth_mm':0.,
             'base_rear_edge_y_mm': round(back, 4), 'base_setback_from_outer_face_mm': round(USB.outer_y - back, 4),
             'flat_deck_top_z_mm': BASE_TOP, 'board_edge_clearance_wall_y_mm': USB.board_wall_y}

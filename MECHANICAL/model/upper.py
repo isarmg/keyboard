@@ -130,18 +130,16 @@ def build_upper():
                                        (lamp.x, lamp.y, lamp.ceiling_z))
     pilots = [cq.Solid.makeCylinder(PILOT_DIAMETER / 2, PILOT_FLOOR_Z - design.PCB_POCKET_Z,
                                     (x, y, design.PCB_POCKET_Z)) for x, y in design.screw_sites()]
-    # Both cuts are in the same side wall. The outer passage guides the plug
-    # before it reaches the tongue. The wider inboard profile receives metal.
+    # A single profile through the original side wall guides the cable shell.
+    # The connector's own four soldered stakes support its recessed metal root.
     def passage(width, height, radius, z, y0, y1):
         billet = cq.Solid.makeBox(width, y1-y0, height, (usb.x-width/2,y0,z-height/2))
         return cq.Workplane(obj=billet).edges('|Y').fillet(radius).val()
 
     guide = passage(usb.opening_width, usb.opening_height, usb.opening_radius,
                     usb.center_z, usb.guide_end_y, usb.outer_y+1)
-    receiver = passage(usb.receiver_width, usb.receiver_height, usb.receiver_radius,
-                       usb.receiver_center_z, usb.inner_y-1, usb.guide_end_y)
     frame = stock.cut(plate_recess).cut(board_room, skim).cut(controller).clean()
-    frame = frame.cut(*pilots, counterbore, light_bore, guide, receiver).clean()
+    frame = frame.cut(*pilots, counterbore, light_bore, guide).clean()
     switches = [tool.cut(rear_floor) if tool.BoundingBox().ymax > usb.inner_y else tool
                 for tool in switch_tools()]
     frame = frame.cut(*switches)

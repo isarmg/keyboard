@@ -113,7 +113,7 @@ class ProcessTests(unittest.TestCase):
             for name in order.namelist():
                 data = order.read(name)
                 if name.endswith("-pos.csv"):
-                    data, n = re.subn(rb"(?m)^(J1,[^\n]*?,135\.500000,)-7\.500000,",
+                    data, n = re.subn(rb"(?m)^(J1,[^\n]*?,136\.700000,)-8\.500000,",
                                       rb"\g<1>-1.500000,", data)
                     self.assertEqual(n, 1)
                 changed.writestr(name, data)

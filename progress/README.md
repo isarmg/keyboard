@@ -4,12 +4,14 @@
 
 在提供 KiCad Python 和 Shapely 2 的环境中运行 `python3 progress/tools/audit_copper.py`，可从原生板重新测量 140 个轴脚的焊环、孔壁至布线铜边的最近距离，逐孔计算布线过孔与轴脚的钻孔净距，并将四条 USB 数据线投影到相邻地铜实际填充区。使用 `--reference-board 旧版.kicad_pcb` 可同时比较两个版本的 USB 铜线和过孔。两个测量文件均记录输入板的 SHA-256。[铜线及钻孔净距](current-clearance.json) · [USB 地铜投影](current-usb-reference.json)
 
-以下命令从本次优化前后的原生 KiCad 板复算逐网长度、过孔、贴装坐标、焊盘网络和六条受保护线路。计算中心线时，程序将同网、同层、共线的区段投影到整数纳米坐标，分别报告原生线段总和与去掉重合部分后的长度。器件至焊环的检查使用采购表里的封装最大尺寸，报告同时记录该表的 SHA-256。[逐网布线对比](production-routing.json)
+以下命令以首版 70 键主板为基准，复算当前宇文发 USB-C 版本的逐网长度、过孔、贴装坐标、焊盘网络和六条受保护线路。计算中心线时，程序将同网、同层、共线的区段投影到整数纳米坐标，分别报告原生线段总和与去掉重合部分后的长度。器件至焊环的检查使用采购表里的封装最大尺寸，报告同时记录该表的 SHA-256。[逐网布线对比](production-routing.json)
 
 ```bash
-git show 0dee852:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
-python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.kicad_pcb --routing-report --allow-68-to-70
+git show 2011449:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_pcb
+python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.kicad_pcb --routing-report --replace-receptacle
 ```
+
+相对上一版精睿母座（提交 `dc0beff`），本次重接 CC1、CC2、VBUS、GND 和母座至静电保护器的 D+、D−。全板走线中心线合计缩短 4.466 mm，普通贯通过孔仍为 480 个。70 个按键和 268 个原有非 J1 器件的位置均保持原版。四个屏蔽脚接地。两个镀通定位孔保持无网，布线到其独立铜环的最小距离为 0.321 mm。
 
 如需比较其它两版，可用 `--board` 指定新版、`--reference-board` 指定旧版，并用 `--output` 指定报告目录。`design_notes` 保存本次工程评审给出的展宽和电阻网络模型结果；这些注释只随同一对板文件保留。
 

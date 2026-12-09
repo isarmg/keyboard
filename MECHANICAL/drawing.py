@@ -180,12 +180,12 @@ def chassis_page(upper, base, pcb):
                         "上壳外圈下基准至已锁钉尖 5.95–6.25。",
                         "锁紧扭矩按首件试验确定。"],spacing=.026)
     note(fig,.365,.195,[f"导向孔 {usb.opening_width:.2f} × {usb.opening_height:.2f}，R{usb.opening_radius:.2f}，深 {usb.guide_depth:.2f}。",
-                        f"承托孔 {usb.receiver_width:.2f} × {usb.receiver_height:.2f}，R{usb.receiver_radius:.2f}。",
-                        f"导向中心 Z={usb.center_z:.2f}，承托中心 Z={usb.receiver_center_z:.2f}。",
-                        f"成品承托孔各加工面偏差 ±{usb.machined_profile_tolerance:.2f}。",
-                        f"底板 USB 浅腔敞向直后缘 Y={usb.base_edge_y:.2f}。",
-                        f"腔底 Z={usb.bottom_pocket_floor_z:.2f}，底角 R{usb.bottom_pocket_floor_radius:.2f}，",
-                        f"俯视内角 R{usb.bottom_pocket_plan_radius:.2f}，两个敞口外棱 R0.30。"],spacing=.026)
+                        f"导向中心 Z={usb.center_z:.2f}，内缘 Y={usb.guide_end_y:.2f}。",
+                        f"罩前缘 Y={usb.shroud_y:.2f}，与导向内缘相距 {usb.guide_end_y-usb.shroud_y:.2f}。",
+                        f"成品导向孔加工面允许偏差 ±{usb.machined_profile_tolerance:.2f}。",
+                        "侧壁截面提供插头导向，四个原件壳脚焊入主板。",
+                        f"母座下方保留完整平底，内面 Z={design.BASE_TOP:.2f}。",
+                        f"两侧壳脚及导片的板背焊锡峰高不超过 {usb.finished_stake_solder_height:.2f}。"],spacing=.026)
     note(fig,.675,.195,["外侧出光孔 Ø2.00，内侧同心沉孔 Ø2.60。",
                         f"孔肩 Z={design.INDICATOR.ceiling_z:.2f}，基面 Z={design.PCB_POCKET_Z:.2f}。",
                         "灯孔轴 X=21.50、Y=59.50。",
@@ -357,7 +357,8 @@ def usb_assembly_detail(upper, base, pcb, board):
     colors = {"J1_shell":"#a9b6c1", "J1_outer_shell":"#6e8290",
               "J1_fork_left":"#bd6641", "J1_fork_right":"#bd6641",
               "J1_front_left":"#9870a1", "J1_front_right":"#9870a1",
-              "J1_housing":"#394755", "J1_midplate":"#b9a99b", "J1_contacts":"#d3a647"}
+              "J1_housing":"#394755", "J1_midplate":"#b9a99b", "J1_contacts":"#d3a647",
+              "J1_emi":"#617b88", "J1_locator_left":"#557967", "J1_locator_right":"#557967"}
     local = [(region(upper,127,144,85,100), METAL), (region(base,127,144,85,100), BASE),
              (region(pcb,127,144,85,100), BOARD)]
     solids = local + [(shape,colors[name]) for name,shape in socket.items()]
@@ -381,7 +382,7 @@ def usb_assembly_detail(upper, base, pcb, board):
     ax.axvline(usb.outer_y,ls="--",lw=.7,c=ACCENT)
     callout(ax,"机壳入口",(usb.outer_y,5.1),(97.2,7.45),ACCENT)
     callout(ax,"舌尖",(tongue_y,usb.center_z),(94.8,6.65),"#394755")
-    callout(ax,"内罩前缘",(lip_y,usb.center_z-1.45),(91.2,.4))
+    callout(ax,"内罩前缘",(lip_y,exact_bounds(socket["J1_shell"]).zmin+.07),(91.2,.4))
     callout(ax,"插合止面",(stop_y,usb.center_z+.83),(88.05,6.65))
     for bounds, y, title in [
         ((.515,.548,.43,.292),nose,"裸露舌片与铝孔"),
@@ -395,15 +396,15 @@ def usb_assembly_detail(upper, base, pcb, board):
     contact_bounds = exact_bounds(socket["J1_contacts"])
     pad_bounds=(foot_bounds.xmin-1.1,foot_bounds.xmax+1.1,contact_bounds.ymin-1.3,foot_bounds.ymax+1.2)
     ax = panel(fig,(.515,.158,.43,.272),pad_bounds,
-               "焊端俯视  ·  16 个触点 / 单排 12 盘 / 4 个壳脚","XY",True)
+               "焊端俯视  ·  16 焊尾、12 铜盘、4 壳脚、2 导片","XY",True)
     board_top = design.BOARD_TOP_Z
     section(ax,local[2][0],"XY",board_top-.02,BOARD)
     pcb_pads(ax,board,pad_bounds,include_ref="J1")
     for name,shape in socket.items():
         section(ax,shape,"XY",board_top+usb.mount_standoff+.03,colors[name])
     note(fig,.06,.101,[f"外壁 Y={usb.outer_y:.2f}。舌尖退入 {usb.outer_y-tongue_y:.2f}，内罩前缘退入 {usb.outer_y-lip_y:.2f}，插合中心 Z={usb.center_z:.2f}。",
-                        f"厂图标示舌尖至止面 4.45。壳外面至止面实测 {usb.outer_y-stop_y:.2f}，首件插合深度验收 6.00–6.40。",
-                        "灰蓝为双层金属罩，深灰为舌片，金色为端子，绿色为 PCB，棕色为后固定脚，紫色为前槽脚。"])
+                        f"厂图舌尖至止面 4.45，壳外面至硬止面 {usb.outer_y-stop_y:.2f}。首件记录两面实际就位深度与锁扣接合。",
+                        "灰蓝为双层金属罩，深灰为舌片，金色为端子，青绿为 PCB，棕色为后壳脚，紫色为前壳脚，深绿为小导片。"])
     return fig
 
 
@@ -430,6 +431,8 @@ def render(output, upper, base, pcb, board):
     export_details(upper, output)
     from MECHANICAL.usb_solder_drawing import export_soldering
     export_soldering(pcb, board, output)
+    from MECHANICAL.usb_pin_drawing import export_pinout
+    export_pinout(board, output)
     fig = clip_detail(upper)
     fig.savefig(output / "Atelier65-usb-and-clip-detail.png", dpi=153)
     plt.close(fig)

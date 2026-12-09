@@ -1,9 +1,9 @@
 {
-  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
-  "upper_sha256": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
-  "purchasing_sha256": "1a633cfec545a32d4aff3dee4e4cc5d7a60c541fcbd03c9d2df31849563a7f46",
+  "pcb_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
+  "upper_sha256": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
+  "purchasing_sha256": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff",
   "native_model_sha256": {
-    "hardware_design.py": "aa6cfa5c0d03b40aff4c254caca8569a264502a070d3858a629bc21d5b9af8e1",
+    "hardware_design.py": "53dce33db74225051b687ebed5ff4f06c19cb6cb1484389b68b66f84788e4a6c",
     "MECHANICAL/model/components.py": "a035d2acbf10e8f41efc9e0508ef28289177f5f112ba7748dc1fad23f0b2e134",
     "MECHANICAL/model/packages.py": "6b2f1118fd48f4c776e33fb098817ab2eb96ca0e14f688bd5223a1a893aea4bf"
   },

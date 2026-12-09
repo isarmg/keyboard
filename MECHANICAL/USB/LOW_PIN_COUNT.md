@@ -1,19 +1,17 @@
 # USB 2.0 裸母座选型
 
-本机的铝壳厚 7.30 mm。以外底面为 Z=0，主板背、正面铜层分别位于 Z=2.10、2.90 mm。精睿母座的舌片中心与侧壁导向孔中心都在 Z=2.90 mm，低于壳体中线 0.75 mm。后缘保持直线，母座下方从内侧局部铣至 Z=0.85 mm。
+本版采用宇文发 **PTCFW-H22A-132**（立创 C55338454）。0.80 mm 主板背、正面铜层分别位于 Z=2.10、2.90 mm，均从机壳外底面起算。母座直接回流在主板上，舌片轴心按原厂截面和产品参数取 Z=3.25 mm，较 7.30 mm 机壳的中线低 0.40 mm。原厂标题栏的 0.52 mm 是沉板量，装机舌片高度另以实物量测。[原厂尺寸图](https://www.szywf.com.cn/digikey-lib/drawing/PTCFW-H22A-132.pdf) · [立创料号与参数](https://www.lcsc.com/product-detail/C55338454.html)
 
-## 已选精睿 TCR31-16121602-01
+16 个舌片触点在本设计对应 12 个 SMT 焊盘。采用用户提供的单排焊盘表，厂图第 2 页的器件面视图中，1 号为左端 A1/B12，12 号为右端 A12/B1。键盘元件面朝观察者、USB 口朝上时，从左到右为 12 至 1。两颗 5.1 kΩ 电阻分别接 CC1、CC2。两组 D+ 分别接至 PORT_DP，两组 D− 分别接至 PORT_DN，SBU1 和 SBU2 各自空接。四个屏蔽脚各进一个镀槽，两枚金属导片另有定位孔。[12 焊盘对应表](../../PCB/YWF-PTCFW-H22A-132-pinout.csv) · [装板方向及焊盘图](../review/Atelier65-USB-pinout.pdf)
 
-采购精睿 KRCONN TCR31-16121602-01，立创编号 C55613534。原厂 C-DWG-TCR31-01 Rev B 第 1 页给出器件面焊盘图、端子功能表和带插头的 A–A 剖面。16 个端子落在一排 12 个焊盘上，四个宽盘分别承接两根电源或地尾脚。两组 D+/D− 在主板上对应并联，CC1 和 CC2 各有独立 5.1 kΩ 下拉。两侧各有一前一后两个金属固定脚，使用四个镀通长孔。原件直接装到主板，12 个电气焊盘回流焊接，四只壳脚随后选择焊。[原厂尺寸和焊盘图](https://datasheet.lcsc.com/datasheet/pdf/8beb4e0c92854d0ef9ced1bfba0c16bc.pdf) · [采购料号](https://www.lcsc.com/product-detail/C55613534.html)
-
-舌片中心和回流焊脚的安装平面均距金属罩底面 1.58 mm，金属罩高度 3.46 mm。短罩沿插入方向长 3.90 mm，舌尖向前露出 2.45 mm。本机从侧壁外表面到舌尖留出 1.75 mm，厂图完全插入时从舌尖到止面为 4.45 mm，合计有效深度 6.20 mm。厂图给出插入力 5–20 N，额定寿命 10,000 次。0.80 mm 板上的壳脚焊接、装机导向、两面枚举和插拔载荷须用首件确认。[原厂 A–A 剖面及机械指标](https://datasheet.lcsc.com/datasheet/pdf/8beb4e0c92854d0ef9ced1bfba0c16bc.pdf) · [USB Type-C 规范 §3.2.1](https://www.usb.org/document-library/usb-type-cr-cable-and-connector-specification-release-25)
+主板开槽入口宽 9.74 mm，母座两侧各留 0.50 mm。到屏蔽脚处，槽宽收至 9.38 mm，两侧各留 0.32 mm，槽根留 0.31 mm。收窄处给镀槽铜环留足板料。USB 下方沿用底板 Z=1.50 mm 的平面。四个壳脚和两个导片处的成品背面伸出量（含焊锡及测量不确定度）限 0.20 mm。
 
 ## 比较过的裸座
 
 | 型号 | 电气焊盘与固定 | 与本机的配合 | 依据 |
 | --- | --- | --- | --- |
+| 精睿 TCR31-16121602-01（C55613534） | 16 尾、12 个电气盘，前后各两只镀槽壳脚，原厂有逐盘引线 | 同一板位时舌心 Z=2.90 mm，罩顶 Z=4.78 mm。宇文发的口轴高 0.35 mm，罩顶则降至 Z=4.37 mm | [精睿原厂图](https://datasheet.lcsc.com/datasheet/pdf/8beb4e0c92854d0ef9ced1bfba0c16bc.pdf) |
 | 品赞 GT-USB-7095B（C22387146） | 16 尾，14 个独立窄盘，最外侧 B12 和 B1 分别与根部壳脚共用接地铜；四个壳脚槽 | 露舌 2.45 mm，总长 6.65 mm，较精睿短 0.75 mm。原厂侧视图标明舌心比落板面低 0.10 mm，装机 Z=2.80 mm | [原厂图 Rev A0](https://datasheet.lcsc.com/datasheet/pdf/491d8eebf6a89d20426eba54c70be759.pdf) |
-| 宇文发 PTCFW-H22A-132（C55338454） | 原厂第 2 页标出 8 个窄盘和 4 个宽盘，共 12 个电气盘，另有 4 个固定槽与 2 个定位孔 | 手机式半包，厂图标示沉板 0.52 mm。立创标注中心高 +0.35 mm，按本机板位估算 Z=3.25 mm。原厂图没有将八个中间信号焊盘逐一对应到端子，未采用 | [厂图 P-TCF-200 Rev A0](https://datasheet.lcsc.com/datasheet/pdf/e758431fb8b41bb5ba6c58e1eca03f75.pdf) · [立创参数](https://www.lcsc.com/product-detail/C55338454.html) |
 | 新升跃 XSUA 101046-211150（C55608198） | 两排各 12 个独立电气盘，另有两个直槽与两个 L 形镀孔 | 适配 0.80 mm 板，露舌 2.40 mm，中心高 0 mm。使用本机 USB 2.0 时仍须为 24 尾制板和印锡 | [厂图 C-101046 Rev A](https://datasheet.lcsc.com/datasheet/pdf/f284bb749e9d01ca916378ad9ca70d4a.pdf) |
 | 虹康 HK-TYCF-J79Y-0656 | 16 尾、12 电气盘，两个根部壳脚和两个带 Ø1.50 mm 孔的侧耳 | 露舌 2.45 mm，侧耳总宽 16.20 mm。两外角接近本机相邻轴的定位柱，若把螺耳改作贴焊应另行确认可焊面与强度 | [产品](https://www.shunhongkang.com/product_921.html) · [侧耳及焊盘图](https://www.shunhongkang.com/upload/month_2111/202111120951181021.jpg) |
 | 虹康 HK-TYCF-D4W-0549 | 16 尾、12 电气盘，两对镀槽壳脚 | 半包，露舌 1.90 mm，沉板 1.60 mm，中心高 −0.02 mm | [尺寸、针表和推荐铜盘](https://www.shunhongkang.com/upload/month_2108/202108041022263459.jpg) |
@@ -27,7 +25,7 @@
 
 立创在该料号下同时列出宇文发 H22A-130、-086、-032、-056 等型号。它们各有单独的尺寸图与料号；其中 -032 的图号为 P-TCF-044，板孔和外壳轮廓均与 -132 不同。宇文发官网的 16P 沉板系列页列出 0.8、1.0、1.6、2.1 mm 四种规格。官网另一页的“舌片外漏”产品标为 H22A-085、24 针双排。现有公开资料未给出这些型号与 -132 共用引线架的声明。[宇文发 16P 系列](https://www.szywf.com.cn/product1-1/61.html) · [H22A-085 原厂型号图](https://www.szywf.cn/public/uploads/ckeditor/images/20230803/6627edb28dfc415855ae01fee724b496.jpg) · [H22A-032 厂图](https://datasheet.lcsc.com/datasheet/pdf/d327653ee41fcbab53bde7ea93b08b18.pdf#page=2)
 
-若改用 -132，向宇文发索取“P-TCF-200、PTCFW-H22A-132 器件面俯视，12 个 SMT 焊盘从左到右各自连接的 A/B 端子编号”。也可用 A、B 触点独立引出的测试插头，对一颗未装板母座逐脚测通断，记录 16 个触点与 12 个焊盘的对应。普通数据线内部已将部分触点并接，不能代替这项测量。[宇文发官方联系方式](https://www.szywf.cn/list/111.html)
+首件来料用 A、B 触点独立引出的测试插头，对未装板母座逐脚测通断，记录 16 个触点与 12 个焊盘的对应；与工程表相符后按既定针序装板。也可向宇文发索取“P-TCF-200、PTCFW-H22A-132 器件面俯视，12 个 SMT 焊盘从左到右各自连接的 A/B 端子编号”。普通 USB 数据线内部已将部分触点并接。[宇文发官方联系方式](https://www.szywf.cn/list/111.html)
 
 ## 其余少针型号
 

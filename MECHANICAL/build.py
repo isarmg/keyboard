@@ -47,8 +47,7 @@ def nominal_dimensions():
         "usb": {**asdict(design.USB), "tongue_tip_y": design.USB.tongue_y,
                 "shroud_front_y": design.USB.shroud_y, "mating_stop_y": design.USB.stop_y,
                 "guide_end_y": design.USB.guide_end_y,
-                "effective_mating_length_mm": round(design.USB.outer_y-design.USB.stop_y, 4),
-                "shroud_length_in_receiver_mm": round(design.USB.shroud_y-design.USB.inner_y, 4)},
+                "effective_mating_length_mm": round(design.USB.outer_y-design.USB.stop_y, 4)},
         "screw_centres_xy": design.screw_sites(),
         "screw_holes": {"thread": "M1.6 x 0.35-6H", "finished_full_thread_depth_mm": [2.55, 2.58],
                         "upper_pad_outside_diameter_mm": CLAMP_DIAMETER,
@@ -68,6 +67,7 @@ def export_manifest(board, upper, base, products, section=None):
               "base_sha256": sha(base), "purchasing_sha256": sha(design.ROOT / "FAB/sources/purchasing.csv"),
               "layout_svg_sha256": sha(design.FRONT_LAYOUT), "pin_map_sha256": sha(design.PIN_MAP),
               "connector_source_sha256": connector_sources,
+              "connector_pinout_sha256": sha(design.ROOT / "PCB/YWF-PTCFW-H22A-132-pinout.csv"),
               "firmware_layout_sha256": sha(design.ROOT / "FIRMWARE/layout-reference.json"),
               "package_geometry": "Published supplier envelopes for all populated SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
               "published_files_sha256": {p.name: sha(p) for p in products}}
@@ -104,7 +104,7 @@ def generate_assembly(args, stage, upper, base):
     models = args.board.resolve().parent / "3D"
     native_inputs = (args.board, upper, base, purchasing, design.FRONT_LAYOUT, design.PIN_MAP,
                      design.ROOT / "FIRMWARE/layout-reference.json",
-                     models / design.USB.step_filename)
+                     models / design.USB.step_filename, design.ROOT / "PCB/YWF-PTCFW-H22A-132-pinout.csv")
     inputs = {path: sha(path) for path in native_inputs}
     bare, populated, assembly = build_assembly(args.board, upper, base, review, args.kicad_cli)
     export_films(args.board, review)

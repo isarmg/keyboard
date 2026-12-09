@@ -167,17 +167,20 @@ class FirstArticle(unittest.TestCase):
         files = {p: b"test" for p in (app.BOARD, app.FIRMWARE, app.PCBA_ZIP, app.PURCHASING)}
         files[app.FAB_ZIP] = zip_data.getvalue()
         drawing = "Atelier65-USB-soldering.pdf"
+        pinout = "Atelier65-USB-pinout.pdf"
         names = {side: stem + ".dxf" for side, stem in app.FILM_NAMES.items()}
         film_checks = {side: {"dxf": name, "sha256": sha256(name.encode()).hexdigest()}
                        for side, name in names.items()}
         assembly = BytesIO()
         with ZipFile(assembly, "w") as archive:
             archive.writestr(drawing, b"original drawing")
+            archive.writestr(pinout, b"pin table")
             for name in names.values():
                 archive.writestr(name, name.encode())
         files[app.PCBA_ZIP] = assembly.getvalue()
         sha = app.Snapshot(files).sha
         files[app.REVIEW + drawing] = b"original drawing"
+        files[app.REVIEW + pinout] = b"pin table"
         files.update({app.REVIEW + name: name.encode() for name in names.values()})
         archives = {Path(p).name: sha[p] for p in (app.FAB_ZIP, app.PCBA_ZIP)}
         files["FAB/verification.json"] = encoded({"archives": archives, "firmware_sha256": sha[app.FIRMWARE]})
@@ -185,7 +188,8 @@ class FirstArticle(unittest.TestCase):
         files["FAB/release-check.json"] = encoded({"file_comparison_passed": True, "errors": {}, "open_items": [],
             "inputs_sha256": {Path(p).name: digest for p, digest in sha.items()},
             "checks": {"insulation_patterns": {"sides": film_checks}, "cam_connectivity": cam, "ipc_d356": {"named_nets": 2},
-                       "order_instructions": {"usb_soldering_drawing_sha256": sha256(b"original drawing").hexdigest()}}})
+                       "order_instructions": {"usb_soldering_drawing_sha256": sha256(b"original drawing").hexdigest(),
+                                              "usb_pinout_drawing_sha256": sha256(b"pin table").hexdigest()}}})
 
         def altered_result(archive, ipc_data):
             self.assertEqual(ipc_data, "from actual nested ZIP")

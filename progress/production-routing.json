@@ -1,7 +1,7 @@
 {
   "baseline_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
-  "final_board_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "pcb_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
+  "final_board_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
   "board": {
     "before": {
       "planar_centerline_mm": 9178.07785,
@@ -13,16 +13,16 @@
       "unique_centerline_mm": 9178.07785
     },
     "after": {
-      "planar_centerline_mm": 9239.73388,
-      "native_segments": 3672,
+      "planar_centerline_mm": 9235.26771,
+      "native_segments": 3673,
       "through_vias": 480,
       "microvias": 21,
       "blind_or_buried_vias": 0,
       "coincident_centerline_mm": 0,
-      "unique_centerline_mm": 9239.73388
+      "unique_centerline_mm": 9235.26771
     },
-    "planar_centerline_change_mm": 61.65603,
-    "unique_centerline_change_mm": 61.65603
+    "planar_centerline_change_mm": 57.18986,
+    "unique_centerline_change_mm": 57.18986
   },
   "by_changed_net": {
     "3V3": {
@@ -53,8 +53,8 @@
     },
     "CC1": {
       "before_mm": 14.24364,
-      "after_mm": 15.35592,
-      "length_change_mm": 1.11228,
+      "after_mm": 15.38092,
+      "length_change_mm": 1.13728,
       "segments": [
         18,
         17
@@ -66,8 +66,8 @@
     },
     "CC2": {
       "before_mm": 5.17451,
-      "after_mm": 6.34809,
-      "length_change_mm": 1.17358,
+      "after_mm": 6.27368,
+      "length_change_mm": 1.09917,
       "segments": [
         5,
         5
@@ -79,11 +79,11 @@
     },
     "GND": {
       "before_mm": 179.05839,
-      "after_mm": 183.22371,
-      "length_change_mm": 4.16532,
+      "after_mm": 181.0417,
+      "length_change_mm": 1.98331,
       "segments": [
         358,
-        361
+        359
       ],
       "through_vias": [
         133,
@@ -157,37 +157,37 @@
     },
     "PORT_DN": {
       "before_mm": 6.12957,
-      "after_mm": 6.39396,
-      "length_change_mm": 0.26439,
+      "after_mm": 6.97318,
+      "length_change_mm": 0.8436,
       "segments": [
         11,
         8
       ],
       "through_vias": [
         2,
-        0
+        2
       ]
     },
     "PORT_DP": {
       "before_mm": 3.05264,
-      "after_mm": 8.13028,
-      "length_change_mm": 5.07765,
+      "after_mm": 5.29975,
+      "length_change_mm": 2.24711,
       "segments": [
         3,
-        8
+        9
       ],
       "through_vias": [
         0,
-        2
+        0
       ]
     },
     "VBUS": {
       "before_mm": 59.05114,
-      "after_mm": 60.34452,
-      "length_change_mm": 1.29338,
+      "after_mm": 60.36109,
+      "length_change_mm": 1.30995,
       "segments": [
         88,
-        88
+        90
       ],
       "through_vias": [
         9,
@@ -212,7 +212,7 @@
   },
   "pad_netlist": {
     "before": 754,
-    "after": 759,
+    "after": 761,
     "same_pad_uuid_number_and_net": false,
     "same_pad_uuid_number_and_connectivity": false,
     "isolated_pads_with_native_nc_name_change": 0
@@ -220,7 +220,7 @@
   "measurement": "Planar centerline summed over four copper layers. Unique centerline counts collinear copper once per layer and net, independent of track width; via barrels contribute zero planar length.",
   "receptacle_change": {
     "previous_mpn": "HK-TYCF-J7C-0165B",
-    "current_mpn": "TCR31-16121602-01",
+    "current_mpn": "PTCFW-H22A-132",
     "unchanged_other_references": 268,
     "pin_nets": {
       "A1_B12": "GND",

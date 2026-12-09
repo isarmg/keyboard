@@ -18,7 +18,7 @@ from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash
 from gerbonara.utils import MM
 
-from cam_connectivity import CHORD_ERROR, connectivity, holes, image, paint, polygon
+from cam_connectivity import CHORD_ERROR, LOCATOR_XY_MM, connectivity, holes, image, paint, polygon
 from design_population import NC_FILE, nc_order, schematic_nc, switch_population
 from stencil import inspect_stencil
 from inspect_cam import drills, equal_rows, ipc, need, outline, xy
@@ -135,10 +135,11 @@ def assembly_data(board, package, purchasing):
         angle_error = (float(row["Rot"]) - fp.GetOrientationDegrees() + 180) % 360 - 180
         a, b = xy(fp.GetPosition())
         if ref == "J1":
-            # The supplier drawing marks a Ø2.50 pickup surface. Its center is
-            # 4.25 mm behind the tongue tip and 6.00 mm behind the outer wall.
-            a += 6_000_000 * fp.GetOrientation().Sin()
-            b -= 6_000_000 * fp.GetOrientation().Cos()
+            # On the assembled top face the taught roof location is 1.20 mm
+            # right of the centerline and 5.25 mm behind the recessed tongue.
+            angle = fp.GetOrientation()
+            a += 1_200_000 * angle.Cos() + 7_000_000 * angle.Sin()
+            b += 1_200_000 * angle.Sin() - 7_000_000 * angle.Cos()
         need(abs(angle_error) < 1e-6 and abs(float(row["PosX"]) * 1e6 - a) < 0.51
              and abs(float(row["PosY"]) * 1e6 - b) < 0.51, f"Position or angle of {ref}")
     need(placed == smt, f"SMT placements omitted {smt - placed}")
@@ -259,19 +260,20 @@ def mounting_seats(board, plots):
 
 
 def usb_footprint(board, fabrication):
-    """Check all lands against KRCONN C-DWG-TCR31-01 Rev B, rotated for rear-edge entry."""
+    """Check all lands against YWF P-TCF-200 A0 dimensions and the project-approved numbered tail drawing."""
     socket = board.FindFootprintByReference("J1")
-    need(socket.GetValue() == "TCR31-16121602-01"
-         and socket.GetFPIDAsString() == "Atelier:USB_C_KRCONN_TCR31_16121602_01",
-         "Wrong KRCONN short-shell receptacle or footprint")
+    need(socket.GetValue() == "PTCFW-H22A-132"
+         and socket.GetFPIDAsString() == "Atelier:USB_C_YWF_PTCFW_H22A_132",
+         "Wrong YWF short-shell receptacle or footprint")
     # The drawing shows the opening at the foot of the page. On this board the
     # mating cable comes from decreasing KiCad Y. Read the rotated row left-to-right.
     row = (
-        ("A12_B1", "GND", -3.20), ("A9_B4", "VBUS", -2.40), ("B5", "CC2", -1.75),
-        ("B6", "PORT_DP", -1.25), ("B7", "PORT_DN", -.75),
-        ("B8", "unconnected-(J1-SBU2-PadB8)", -.25), ("A8", "unconnected-(J1-SBU1-PadA8)", .25),
-        ("A7", "PORT_DN", .75), ("A6", "PORT_DP", 1.25), ("A5", "CC1", 1.75),
-        ("A4_B9", "VBUS", 2.40), ("A1_B12", "GND", 3.20),
+        ("A12_B1", "GND", -3.27), ("A9_B4", "VBUS", -2.42),
+        ("A8", "unconnected-(J1-SBU1-PadA8)", -1.75), ("B5", "CC2", -1.25),
+        ("A7", "PORT_DN", -.75), ("B6", "PORT_DP", -.25),
+        ("A6", "PORT_DP", .25), ("B7", "PORT_DN", .75),
+        ("B8", "unconnected-(J1-SBU2-PadB8)", 1.25), ("A5", "CC1", 1.75),
+        ("A4_B9", "VBUS", 2.42), ("A1_B12", "GND", 3.27),
     )
     for pin, net, offset in row:
         pad = socket.FindPadByNumber(pin)
@@ -279,23 +281,28 @@ def usb_footprint(board, fabrication):
              and all(pad.IsOnLayer(layer) for layer in (pcb.F_Cu, pcb.F_Mask, pcb.F_Paste))
              and not pad.IsOnLayer(pcb.B_Cu), f"USB front contact or net at {pin}")
         bounds = pad.GetBoundingBox()
-        need(tuple(pad.GetPosition()) == (round((135.50 + offset) * 1e6), 10375000)
-             and (bounds.GetWidth(), bounds.GetHeight()) == (600000 if "_" in pin else 300000, 950000),
+        need(tuple(pad.GetPosition()) == (round((135.50 + offset) * 1e6), 10350000)
+             and (bounds.GetWidth(), bounds.GetHeight()) == (650000 if "_" in pin else 300000, 800000),
              f"USB solder-land position or size at {pin}")
-    anchors = {
-        "SH1": (131.18, 10.45, .65, .90), "SH2": (139.82, 10.45, .65, .90),
-        "SH3": (129.68, 6.84, .70, 1.65), "SH4": (141.32, 6.84, .70, 1.65),
+    # Component-side dimensions in mm; front/rear refer to the insertion mouth.
+    anchor_sites = {
+        "SH1": (129.85, 10.10, .55, 1.90), "SH2": (141.15, 10.10, .55, 1.90),
+        "SH3": (130.15, 8.175, .50, 1.55), "SH4": (140.85, 8.175, .50, 1.55),
     }
-    measures = {}
+    all_sites = {**anchor_sites, **{name: (*xy_mm, .52, .52) for name, xy_mm in LOCATOR_XY_MM.items()}}
+    measures, guides = {}, {}
     bores = holes(fabrication)
     edge_stroke = image(member(fabrication, ".gm1"))
     faces = {face: GerberFile.from_string(member(fabrication, ext).decode())
              for face, ext in (("F.Cu", ".gtl"), ("B.Cu", ".gbl"))}
-    for pin, (x, y, width, length) in anchors.items():
-        pad = socket.FindPadByNumber(pin)
-        need(pad and pad.GetAttribute() == pcb.PAD_ATTRIB_PTH and pad.GetNetname() == "GND"
+    for pin, (x, y, width, length) in all_sites.items():
+        is_guide = pin in LOCATOR_XY_MM
+        pad_number = "" if is_guide else pin
+        [pad] = [p for p in socket.Pads() if p.GetNumber() == pad_number
+                 and tuple(p.GetPosition()) == (round(x * 1e6), round(y * 1e6))]
+        need(pad.GetAttribute() == pcb.PAD_ATTRIB_PTH and pad.GetNetname() == ("" if is_guide else "GND")
              and all(pad.IsOnLayer(layer) for layer in (pcb.F_Cu, pcb.B_Cu, pcb.F_Mask, pcb.B_Mask))
-             and not pad.IsOnLayer(pcb.F_Paste), f"USB shell-anchor grounding or process at {pin}")
+             and not pad.IsOnLayer(pcb.F_Paste), f"USB anchor/guide process or electrical assignment at {pin}")
         hole = pad.GetEffectiveHoleShape()
         half_travel = (length - width) / 2
         endpoints = {(round(x*1e6), round((y+t)*1e6)) for t in (-half_travel, half_travel)}
@@ -308,29 +315,39 @@ def usb_footprint(board, fabrication):
         ring = {}
         for face, plot in faces.items():
             [flash] = [obj for obj in plot.objects if isinstance(obj, Flash)
-                       and obj.attrs.get(".P") == ("J1", pin)]
+                       and obj.attrs.get(".P") == ("J1", pad_number)
+                       and abs(obj.unit.convert_to(MM, obj.x) - x) < .001
+                       and abs(obj.unit.convert_to(MM, obj.y) + y) < .001]
             stamp = paint((p.polarity_dark, polygon(p)) for p in flash.to_primitives(MM))
             need(stamp.covers(bore), f"{face} pad does not enclose full {pin} plated slot")
             # Subtract chords at both boundaries. The edge stroke itself is a
             # conservative limit because the mechanical profile is its centerline.
             ring[face] = round(min(bore.distance(stamp.boundary), bore.distance(edge_stroke))
                                - 2 * CHORD_ERROR, 5)
-        # Maximum finished width/length both grow by .05, increasing radius .025.
-        # Quote the remaining budget for registration and copper etching separately.
-        need(min(ring.values()) > .025, f"Maximum-size plated slot breaks out of pad at {pin}")
-        measures[pin] = {"x_mm": x, "y_mm": y, "finished_slot_mm": [width, length],
-                         "width_and_length_tolerance_mm": .05, "minimum_nominal_external_ring_mm": ring,
-                         "radial_registration_and_etch_budget_at_maximum_slot_mm": round(min(ring.values()) - .025, 5)}
-    need(len(list(socket.Pads())) == len(row) + len(anchors), "Unexpected USB lands or anchors")
+        tolerance = .02 if is_guide else .05
+        margin = min(ring.values()) - tolerance / 2
+        need(margin > 0, f"Maximum finished hole could break out of pad at {pin}")
+        site = {"x_mm": x, "y_mm": y, "minimum_nominal_external_ring_mm": ring}
+        if is_guide:
+            guides[pin] = {**site, "finished_diameter_mm": width, "diameter_tolerance_mm": tolerance,
+                           "radial_registration_and_etch_budget_at_maximum_hole_mm": round(margin, 5)}
+        else:
+            measures[pin] = {**site, "finished_slot_mm": [width, length], "width_and_length_tolerance_mm": tolerance,
+                             "radial_registration_and_etch_budget_at_maximum_slot_mm": round(margin, 5)}
+    need(len(list(socket.Pads())) == len(row) + len(all_sites), "Unexpected USB lands, anchors or guides")
     return {"receptacle": socket.GetValue(), "contact_lands_top_bottom": [len(row), 0],
             "soldered_contact_tails": 16, "shared_two_tail_lands": 4,
-            "open_grounded_shell_slots": measures}
+            "open_grounded_shell_slots": measures, "electrically_unassigned_plated_guides": guides}
 
 
-def package_notes(board, fabrication, assembly, source_dir, soldering_drawing):
+
+def package_notes(board, fabrication, assembly, source_dir, soldering_drawing, pinout_drawing):
     work_drawing = assembly.read("Atelier65-USB-soldering.pdf")
     need(work_drawing.startswith(b"%PDF-") and work_drawing == soldering_drawing.read_bytes(),
          "Assembly order does not include the current J1 soldering drawing")
+    pinout_pdf = assembly.read("Atelier65-USB-pinout.pdf")
+    need(pinout_pdf.startswith(b"%PDF-") and pinout_pdf == pinout_drawing.read_bytes(),
+         "Assembly order does not include the current numbered J1 contact drawing")
     filled = csv_rows(member(fabrication, "-filled-vias.csv"))
     pos = csv_rows(member(assembly, "-pos.csv"))
     switches = [fp for fp in board.GetFootprints() if re.fullmatch(r"SW\d+", fp.GetReference()) and not fp.IsDNP()]
@@ -350,7 +367,8 @@ def package_notes(board, fabrication, assembly, source_dir, soldering_drawing):
         resistor = board.FindFootprintByReference(ref)
         need({p.GetNetname() for p in resistor.Pads()} == {cc, "GND"} and resistor.GetValue() == "5.1 kΩ",
              f"USB sink termination at {ref}")
-    return {"text_templates_match": True, "usb_soldering_drawing_sha256": sha256(work_drawing).hexdigest(),
+    return {"text_templates_match": True, "usb_pinout_drawing_sha256": sha256(pinout_pdf).hexdigest(),
+            "usb_soldering_drawing_sha256": sha256(work_drawing).hexdigest(),
             "direct_solder_switches": len(switches), "open_switch_plated_lead_holes": 2 * len(switches),
             "unplated_switch_locating_holes": len(switches), **usb_footprint(board, fabrication), "independent_cc_pulldowns_ohm": 5100}
 
@@ -412,6 +430,7 @@ def main():
     parser.add_argument("--sources", type=Path, help="Production notes and purchasing.csv")
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
     parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review")
+    parser.add_argument("--usb-pinout", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-pinout.pdf")
     parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--output", type=Path, default=ROOT / "FAB/release-check.json")
@@ -435,6 +454,8 @@ def main():
     def check_manifest(package):
         for path in (fab_path, asm_path):
             need(digests[path.name] == manifest["archives"][path.name], f"{path.name} differs from manifest")
+        need(manifest["usb_pinout_sha256"] == sha256(package.read("Atelier65-USB-pinout.pdf")).hexdigest(),
+             "J1 contact drawing differs from package manifest")
         need(manifest["pcb_sha256"] == digests[args.board.name], "Board differs from package manifest")
         need(manifest["firmware_sha256"] == digests[args.firmware.name] == sha256(member(package, ".bin")).hexdigest(),
              "Flash image differs from repository or order manifest")
@@ -464,7 +485,7 @@ def main():
         check("stencil", inspect_stencil, board, member(asm, ".gtp"), member(fab, ".gtl"), member(fab, ".gts"),
               {row["Ref"] for row in csv_rows(member(asm, "-pos.csv"))}, asm.read("Assembly-notes.txt").decode())
         check("assembly", assembly_data, board, asm, source)
-        check("order_instructions", package_notes, board, fab, asm, source.parent, args.usb_soldering)
+        check("order_instructions", package_notes, board, fab, asm, source.parent, args.usb_soldering, args.usb_pinout)
     assembly = report["checks"].get("assembly", {})
     if assembly.get("designators_without_fixed_mpn_or_manufacturer"):
         report["open_items"].append("PCB BOM contains parts specified by value and package without a named manufacturer/MPN.")

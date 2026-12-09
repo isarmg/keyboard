@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "board_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "board_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
   "units": "mm",
   "permanent_thickness_with_adhesive_mm": 0.1,
   "cut_profile_tolerance_mm": 0.1,
@@ -9,43 +9,43 @@
   "frame": "assembly XY, top view for both sheets",
   "sides": {
     "Top": {
-      "area_mm2": 17801.2685266852,
+      "area_mm2": 17802.450997363245,
       "holes": 253,
-      "minimum_clearance_to_reserved_geometry_mm": 0.5574409917551274,
-      "minimum_board_edge_setback_mm": 0.5659999999999729,
+      "minimum_clearance_to_reserved_geometry_mm": 0.5574409917551327,
+      "minimum_board_edge_setback_mm": 0.5659999999999543,
       "minimum_design_web_mm": 1.0,
       "discarded_eroded_cores": 9,
-      "coverage_of_board_outline_percent": 76.73728922671687,
+      "coverage_of_board_outline_percent": 76.73238268700923,
       "maximum_cut_to_design_deviation_mm": 0.01171074918583694,
-      "reopened_cut_area_mm2": 17793.942227355587,
-      "reopened_step_volume_mm3": 1779.3474963171175,
+      "reopened_cut_area_mm2": 17795.10612857064,
+      "reopened_step_volume_mm3": 1779.463582860085,
       "reopened_step_z_mm": [
         2.9,
         3.0
       ],
-      "minimum_toleranced_gap_mm": 0.1947302425692905,
-      "dxf_sha256": "145ff061bb140f00ab20041274092b7a403e8c4b81dd7114820806a7dcd7cb29",
-      "step_sha256": "50ecdcc097daeaf311220b7e7be82a84847afe659a9f91eb0f6b6ac91f614d74",
+      "minimum_toleranced_gap_mm": 0.19473024256929583,
+      "dxf_sha256": "3fb9c10f869a44e1969b24118f90cc1ef06c45c21d510a50d3e385eeb2fba9bc",
+      "step_sha256": "bc25b79a5ad2ecef5d1840830a34299f82904ebf54ad3baad1f93084eb1d423f",
       "adhesive_normal_in_assembly_z": -1
     },
     "Bottom": {
-      "area_mm2": 19492.37038498312,
+      "area_mm2": 19492.554175340683,
       "holes": 217,
-      "minimum_clearance_to_reserved_geometry_mm": 0.5577588291823128,
-      "minimum_board_edge_setback_mm": 0.5659999999999904,
+      "minimum_clearance_to_reserved_geometry_mm": 0.5577588323162798,
+      "minimum_board_edge_setback_mm": 0.5659999999999905,
       "minimum_design_web_mm": 1.0,
       "discarded_eroded_cores": 0,
-      "coverage_of_board_outline_percent": 84.02725129978555,
+      "coverage_of_board_outline_percent": 84.0170899361573,
       "maximum_cut_to_design_deviation_mm": 0.011820640138264843,
-      "reopened_cut_area_mm2": 19484.880664818178,
-      "reopened_step_volume_mm3": 1948.4492479637638,
+      "reopened_cut_area_mm2": 19485.064870702987,
+      "reopened_step_volume_mm3": 1948.467533556076,
       "reopened_step_z_mm": [
         2.0,
         2.1
       ],
-      "minimum_toleranced_gap_mm": 0.19493818904404792,
-      "dxf_sha256": "60d858d83e84bcd7289e0c676cfd1b128957cb88c9cf9d0eea5084f012887eb5",
-      "step_sha256": "1c883801f1afe088e99d26fcfc49421752e10f1736fb7591ff5c016579864db0",
+      "minimum_toleranced_gap_mm": 0.1949381921780149,
+      "dxf_sha256": "6854e52e3ee7dd1b5fac592c6b8aa51ce56d0218562048d03b11ffc5976273ac",
+      "step_sha256": "590b5278aba37f8b34a3637e89c2690aadada037d3542b07ef4f4240529386f8",
       "adhesive_normal_in_assembly_z": 1
     }
   }

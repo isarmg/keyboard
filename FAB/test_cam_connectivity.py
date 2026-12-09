@@ -74,6 +74,18 @@ class ReleaseCopperTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"shorts .*N/C"):
             connectivity(self.bridge(*coordinates), self.ipc)
 
+    def test_floating_usb_guide_shorted_to_ground_land(self):
+        # Both plated alignment rings have blank pin numbers and the D-356 label
+        # N/C. Their bare-board copper must remain individually isolated.
+        sites = list(ipc_records(self.ipc))
+        left_guide = min((p for p in sites if p.ref == "J1" and p.pin == "" and p.code == "317"),
+                         key=lambda p: p.x)
+        left_gnd = min((p for p in sites if p.ref == "J1" and p.net == "GND" and p.code == "327"),
+                       key=lambda p: p.x)
+        points = [f"X{p.x * 2540}Y{p.y * 2540}" for p in (left_guide, left_gnd)]
+        with self.assertRaisesRegex(ValueError, r"shorts .*J1 isolated guide"):
+            connectivity(self.bridge(*points), self.ipc)
+
     def test_swapped_explicit_nc_native_names(self):
         # Keep both real pads, assembly file, IPC locations and all copper.
         # Swapping the NNAME destinations must fail rather than merging a prefix.

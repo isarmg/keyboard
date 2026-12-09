@@ -1,4 +1,4 @@
-"""Inspect the low board's screened switch/socket stack and its open-backed base pocket."""
+"""Inspect the low board's screened switch/socket stack and its flat base deck."""
 from math import sqrt
 
 import cadquery as cq
@@ -18,7 +18,7 @@ def _solder_envelopes(board_path):
         if pad.GetAttribute() != pcbnew.PAD_ATTRIB_PTH:
             continue
         polygon = pad.GetEffectivePolygon(pcbnew.B_Cu)
-        require(polygon.OutlineCount()==1, 'Unexpected disconnected back shield pad')
+        require(polygon.OutlineCount()==1, 'Unexpected disconnected backside anchor/locator pad')
         chain = polygon.COutline(0)
         ring = [design.pcb_to_case(pcbnew.ToMM(v.x), pcbnew.ToMM(v.y))
                 for v in (chain.CPoint(i) for i in range(chain.PointCount()))]
@@ -28,11 +28,14 @@ def _solder_envelopes(board_path):
         allowance = design.BASE_RELIEFS
         loss = (allowance.board_thickness_error + allowance.seat_error + allowance.board_deflection
                 + allowance.floor_machining_error + allowance.installed_base_flush_error)
-        lowest = design.PCB_SEAT_Z - allowance.finished_solder_height - loss
-        envelopes[pad.GetNumber()] = (cq.Workplane('XY',origin=(0,0,lowest))
+        height = design.USB.finished_stake_solder_height
+        lowest = design.PCB_SEAT_Z - height - loss
+        x=pcbnew.ToMM(pad.GetPosition().x)
+        name = pad.GetNumber() or ('locator_left' if x<design.USB.x else 'locator_right')
+        envelopes[name] = (cq.Workplane('XY',origin=(0,0,lowest))
                                      .polyline(list(profile.exterior.coords)[:-1]).close()
-                                     .extrude(allowance.finished_solder_height).val())
-    require(len(envelopes)==4, 'Four grounded shell stakes are required')
+                                     .extrude(height).val())
+    require(len(envelopes)==6, 'Expected four shell anchors and two independent plated alignment holes')
     return envelopes
 
 
@@ -55,7 +58,7 @@ def low_board_fit(parts, board_path, source_gauge):
     require(loaded_upper_gap>1e-5, 'Loaded and registered maximum socket hits the machined sidewall')
     solders = {ref: round(envelope.distance(base),6)
                for ref,envelope in _solder_envelopes(board_path).items()}
-    require(min(base_gap,*solders.values()) > .05, 'USB base pocket fails the solder or shell load envelope')
+    require(min(base_gap,*solders.values()) > .05, 'USB solder or shell reaches the flat base with loaded tolerances')
     sleeve_xy = shell.BoundingBox()
     paired = {}
     for name in ('SW7','SW8'):
@@ -76,13 +79,13 @@ def low_board_fit(parts, board_path, source_gauge):
         paired[name] = {'nominal_body_to_shield_vertical_mm':round(minimum,6),
                         'nominal_all_material_distance_mm':round(nominal,6),
                         'minimum_post_or_terminal_XY_bound_after_registration_mm':round(min(independent),6)}
-    return {'base_pocket_floor_z_mm':u.bottom_pocket_floor_z,'base_pocket_nominal_remaining_stock_mm':u.bottom_pocket_floor_z,
+    return {'flat_base_top_z_mm':design.BASE_TOP,'under_connector_pocket_depth_mm':0.,
             'nominal_complete_socket_to_base_mm':round(shell.distance(base),6),
             'maximum_registered_and_loaded_barrel_to_base_mm':round(base_gap,6),
             'maximum_registered_and_loaded_barrel_to_upper_mm':round(loaded_upper_gap,6),
-            'maximum_solder_envelope_to_base_mm':solders,'maximum_finished_peak_mm':rel.finished_solder_height,
+            'maximum_solder_envelope_to_base_mm':solders,'maximum_finished_peak_mm':u.finished_stake_solder_height,
             'socket_registration_each_XY_mm':.10,'solder_spread_mm':.15,'body_down_stack_mm':down_error,
             'paired_switches':paired,'minimum_actual_paired_gap_before_load_mm':u.minimum_paired_switch_gap,
             'allowable_upward_board_motion_mm':rel.board_deflection,'combined_pair_gauging_uncertainty_mm':u.paired_measurement_uncertainty,
             'guaranteed_gap_for_measured_accepted_pairs_mm':round(u.minimum_paired_switch_gap-rel.board_deflection-u.paired_measurement_uncertainty,5),
-            'first_article':'Measure both installed switch undersides against the highest actual metal over their overlap including the XY placement window. Accept pairs only at 0.27 mm or greater. CAD establishes nominal fit; this incoming and assembly screening is required.'}
+            'first_article':'Measure both installed switch undersides against the highest actual metal over their overlap including the XY placement window. Confirm the measured unloaded gap meets the recorded first-article minimum. CAD establishes nominal fit; this incoming and assembly screening is required.'}

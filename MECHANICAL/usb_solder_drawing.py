@@ -1,4 +1,4 @@
-"""Draw the stock KRCONN connector, its single terminal row and its four shield anchors from the actual board and STEP."""
+"""Section the YWF solder tails, shield anchors and two locating tabs against the actual laminate."""
 from pathlib import Path
 
 import cadquery as cq
@@ -78,43 +78,49 @@ def export_soldering(pcb, board, output):
     usb = design.USB
     socket = drawing.placed_usb(board)
     footprint = board.FindFootprintByReference("J1")
-    lands = [p for p in footprint.Pads() if p.IsOnLayer(pcbnew.F_Cu) and p.GetNumber()]
+    lands = [p for p in footprint.Pads() if p.IsOnLayer(pcbnew.F_Cu)]
     terminals = sorted((p for p in lands if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD),
                        key=lambda pad: pad_center(pad)[0])
-    shield = [p for p in lands if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    plated = [p for p in lands if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    shield = [p for p in plated if p.GetNumber() in ("SH1","SH2","SH3","SH4")]
+    locators = [p for p in plated if p.GetDrillSize().x == p.GetDrillSize().y]
     rows = {round(pad_center(p)[1], 5) for p in terminals}
     if (tuple(p.GetNumber() for p in terminals) != LAND_ORDER or len(rows) != 1
-            or len(shield) != 4 or len(socket["J1_contacts"].Solids()) != 16):
-        raise ValueError("Expected 16 continuous conductors, 12 ordered SMT lands and four shield stakes")
+            or len(shield) != 4 or len(locators) != 2):
+        raise ValueError("Expected twelve ordered electrical lands, four shield slots and two guide holes")
     rear_y, = rows
     pins = exact_bounds(socket["J1_contacts"])
     front_names = ("J1_front_left", "J1_front_right")
     rear_names = ("J1_fork_left", "J1_fork_right")
+    guide_names = ("J1_locator_left", "J1_locator_right")
     outer = exact_bounds(cq.Compound.makeCompound([socket[k] for k in (*front_names,*rear_names)]))
     limits = (outer.xmin-1.1, outer.xmax+1.1, min(rear_y,pins.ymin)-1.3, usb.tongue_y+1)
     local = drawing.region(pcb,limits[0]-.2,limits[1]+.2,limits[2]-.2,limits[3]+.2)
     section_z = design.BOARD_TOP_Z - .04
     board_area = section_area(local, section_z)
-    for name in (*front_names, *rear_names):
+    for name in (*front_names, *rear_names, *guide_names):
         metal_in_board = section_area(socket[name], section_z)
         if metal_in_board.area <= .005 or metal_in_board.intersection(board_area).area > .0001:
             raise ValueError(f"{name}: the finished anchor and the physical PCB hole do not match")
-    pads = [(pad,copper_area(pad).intersection(board_area)) for pad in terminals+shield]
+    pads = [(pad,copper_area(pad).intersection(board_area)) for pad in terminals+shield+locators]
     if any(area.is_empty for _, area in pads):
         raise ValueError("A receptacle copper land lies entirely outside the finished laminate")
-    fig = drawing.sheet(f"Atelier65  /  精睿 {usb.mpn} 焊接与装配",
-                        "按原厂图重构的母座 STEP、KiCad 正面焊盘和裸板 STEP 实体。+Y 朝键盘外侧，单位 mm。")
+    fig = drawing.sheet(f"Atelier65  /  宇文发 {usb.mpn} 焊接与装配",
+                        "母座 STEP 取自 P-TCF-200 Rev. A0 外形重构。板图均为元件面，USB 口朝上，单位 mm。")
     colors = {"J1_midplate":"#ad9d83", "J1_housing":INSULATOR,"J1_contacts":CONTACT,
               "J1_shell":INNER_SHELL, "J1_outer_shell":OUTER_SHELL,
+              "J1_emi":"#66808c", **dict.fromkeys(guide_names, "#557967"),
               **dict.fromkeys(front_names, FRONT_STAKE), **dict.fromkeys(rear_names, REAR_STAKE)}
-    ax = drawing.panel(fig,(.055,.535,.42,.30),limits,"原厂半包母座  ·  四处壳脚","XY",True)
+    ax = drawing.panel(fig,(.055,.535,.42,.30),limits,"原厂半包母座  ·  壳脚与导片","XY",True)
     for name,color in colors.items():
         fill(ax,upper_projection(socket[name]),color)
-    ax = drawing.panel(fig,(.525,.535,.42,.30),limits,"正面铜盘与四个镀槽  ·  俯视","XY",True)
+    ax = drawing.panel(fig,(.525,.535,.42,.30),limits,"正面铜盘、四个镀槽与两个定位孔","XY",True)
     fill(ax,board_area,drawing.BOARD)
     for pad, area in pads:
         if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
             color = CONTACT
+        elif pad.GetDrillSize().x == pad.GetDrillSize().y:
+            color = "#557967"
         else:
             color = FRONT_STAKE if pad.GetNumber() in ("SH3", "SH4") else REAR_STAKE
         fill(ax, area, color)
@@ -124,13 +130,18 @@ def export_soldering(pcb, board, output):
     ax = drawing.panel(fig,(.054,.164,.48,.235),row_limits,
                        "焊尾与铜盘  ·  顺序取自主板元件面","XY",True)
     fill(ax,board_area,"#deebe3")
-    for pad, area in pads:
-        if pad.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
-            fill(ax,area,CONTACT)
-            x,y = pad_center(pad)
-            ax.text(x,y-.84,pad.GetNumber().replace("_","/"),ha="center",va="center",
-                    fontsize=7.4,color=drawing.INK,rotation=62)
-    tail_sections = section_area(socket["J1_contacts"],design.BOARD_TOP_Z+usb.mount_standoff+.03)
+    for number,(pad, area) in zip(range(12,0,-1), pads[:len(terminals)]):
+        fill(ax,area,CONTACT)
+        x,y = pad_center(pad)
+        ax.text(x,y-.83,str(number),ha="center",va="center",fontsize=8,color=drawing.INK)
+    # The native model contains the exposed mating strips and a separate set of
+    # visible solder tails. Section the tail row only so the drawing makes no
+    # claim about the manufacturer's undocumented embedded lead frame.
+    tails = [solid for solid in socket["J1_contacts"].Solids()
+             if exact_bounds(solid).ymin <= rear_y + .02]
+    if len(tails) != 16:
+        raise ValueError("Expected sixteen visible YWF solder tails along the copper row")
+    tail_sections = section_area(cq.Compound.makeCompound(tails),design.BOARD_TOP_Z+usb.mount_standoff+.03)
     fill(ax,tail_sections,TIN)
     drills = {p.GetNumber(): tuple(sorted((pcbnew.ToMM(p.GetDrillSize().x),
                                               pcbnew.ToMM(p.GetDrillSize().y)))) for p in shield}
@@ -138,13 +149,13 @@ def export_soldering(pcb, board, output):
         raise ValueError("The two front or two rear plated slot sizes differ")
     fw, fl = drills["SH3"]
     rw, rl = drills["SH1"]
-    drawing.note(fig,.60,.382,[f"单排 12 个电气焊盘中心位于机壳 Y={rear_y:.2f}。",
+    drawing.note(fig,.60,.382,[f"12 个电气盘中心位于机壳 Y={rear_y:.2f}，左到右为厂图位置号 12 至 1。",
                                "金色为正面铜盘，蓝灰为焊尾实体在铜面上方 0.03 处的截面。",
                                "16 个焊尾落在 12 盘；4 个宽铜盘各承接两个焊尾。",
                                f"紫色前脚焊入两只 {fw:.2f} × {fl:.2f} 槽，棕色后脚焊入两只 {rw:.2f} × {rl:.2f} 槽。",
-                               f"槽尺寸为镀后成品值，宽、长各 ±0.05，主板正面 Z={design.BOARD_TOP_Z:.2f}，插合轴心 Z={usb.center_z:.2f}。"])
-    drawing.note(fig,.056,.085,["正面板图由裸板在铜面下 0.04 处剖切。钢壳固定脚上的焊锡与槽壁润湿须在首件实测。",
-                               "原厂图舌尖至插合止面 4.45。首件逐针量通断，再以两个朝向检验 USB 数据与插合。"])
+                               f"绿色为两小导片。主板正面 Z={design.BOARD_TOP_Z:.2f}，插合轴心 Z={usb.center_z:.2f}。"])
+    drawing.note(fig,.056,.085,["正面板图取自裸板铜面下 0.04 的实体截面。四壳脚与两导片位的焊后背面锡峰限高 0.20。",
+                               "针表见配套《焊盘与端子》。逐针量通断，再以两个朝向检验 USB 数据与插合。"])
     output = Path(output)
     fig.savefig(output/"Atelier65-USB-soldering.pdf",metadata={"CreationDate":None})
     fig.savefig(output/"Atelier65-USB-soldering.png",dpi=153)

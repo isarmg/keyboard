@@ -35,7 +35,7 @@ def check_plug(parts, wall, base, entry, stop):
     rigid = probe.cut(front,main,ramp)
     molded = box(x-6.425,x+6.425,stop+6.51,entry+14.,z-3.50,z+3.50)
     result = {}
-    innards = compound(parts[n] for n in ('J1_housing','J1_midplate','J1_contacts'))
+    innards = compound(parts[n] for n in ('J1_housing','J1_midplate','J1_contacts','J1_emi'))
     for angle in (0,180):
         exterior = probe.rotate((x,0,z),(x,1,z),angle)
         tongue_gauge = rigid.rotate((x,0,z),(x,1,z),angle)
@@ -55,33 +55,37 @@ def check_plug(parts, wall, base, entry, stop):
 def read_slot(pcb, shell, housing):
     """Use only the socket material between the PCB surfaces to measure its cutout."""
     u = design.USB
-    y = (u.board_edge_y + u.slot_root_y) / 2
-    wires = cq.Workplane('XZ', origin=(0, y, 0)).newObject([pcb]).section().val().Wires()
-    bounds = [wire.BoundingBox() for wire in wires]
-    left = max(b.xmax for b in bounds if b.xmax < u.x)
-    right = min(b.xmin for b in bounds if b.xmin > u.x)
     laminate = pcb.BoundingBox()
-    slab = box(left-1, right+1, y-12, u.outer_y+1, laminate.zmin, laminate.zmax)
-    submerged = compound([shell, housing]).intersect(slab).BoundingBox()
-    gaps = [submerged.xmin-left, right-submerged.xmax]
-    require(all(near(gap, u.side_clearance) for gap in gaps), 'USB shell-to-slot lateral gaps')
-
-    # The central flat is deeper than the two shoulders below the rear stakes.
-    # Read the real routed planes on the central and lateral spans independently.
-    flats = [f.BoundingBox() for f in pcb.Faces() if f.geomType() == 'PLANE']
-    roots = []
-    for x in (u.x, u.x-4.35, u.x+4.35):
-        roots.append(max(b.ymax for b in flats if b.ylen < 2e-6 and b.xmin < x < b.xmax
-                         and b.ymax < y and b.zlen > design.BOARD_THICKNESS-.01))
-    root_gaps = [submerged.ymin-root for root in roots]
-    require(near(roots[0], u.slot_root_y) and near(root_gaps[0], u.root_clearance)
-            and all(near(gap, u.root_shoulder_clearance) for gap in root_gaps[1:]),
-            f'USB shell-to-slot rear gaps {root_gaps}')
-    return {'section_y_mm': round(y,5), 'walls_x_mm': [round(left,5), round(right,5)],
-            'slot_width_mm': round(right-left,5), 'closed_shield_to_slot_sides_mm': [round(g,5) for g in gaps],
-            'root_y_mm': round(roots[0],5), 'root_gap_mm': round(root_gaps[0],5),
-            'shoulder_y_mm': [round(v,5) for v in roots[1:]],
-            'shoulder_clearance_mm': [round(v,5) for v in root_gaps[1:]]}
+    slab = box(u.x-6,u.x+6,u.slot_root_y-.01,u.outer_y+1,laminate.zmin,laminate.zmax)
+    submerged = compound([shell,housing]).intersect(slab)
+    b = submerged.BoundingBox()
+    require(near(b.xlen,u.mouth_width), 'Width of metal in the laminate plane differs from the drawing')
+    result = []
+    for label, board_y, target in (('entrance',5.80,u.side_clearance),
+                                  ('beside_stakes',8.40,u.stake_side_clearance)):
+        y = design.pcb_to_case(0,board_y)[1]
+        faces = cq.Workplane('XZ',origin=(0,y,0)).newObject([pcb]).section().val().Faces()
+        bounds = [f.BoundingBox() for f in faces]
+        left = max(f.xmax for f in bounds if f.xmax<u.x)
+        right = min(f.xmin for f in bounds if f.xmin>u.x)
+        gaps = [b.xmin-left,right-b.xmax]
+        require(all(near(g,target) for g in gaps),f'{label}: lateral cutout margin {gaps}')
+        section=cq.Workplane('XZ',origin=(0,y,0)).newObject([submerged]).section().val()
+        material_here=bool(section.Faces())
+        if material_here:
+            extent=section.BoundingBox()
+            require(near(extent.xmin,b.xmin) and near(extent.xmax,b.xmax),
+                    'The side-gap station does not span the full immersed shell')
+        result.append({'station':label,'case_y_mm':round(y,5),'slot_walls_x_mm':[round(left,5),round(right,5)],
+                       'width_mm':round(right-left,5),'each_side_to_immersed_width_mm':[round(g,5) for g in gaps],
+                       'immersed_shell_present_at_this_section':material_here})
+    flats = [f.BoundingBox() for f in pcb.Faces() if f.geomType()=='PLANE']
+    root = max(f.ymax for f in flats if f.ylen<2e-6 and f.xmin<u.x<f.xmax and f.ymax<u.board_edge_y
+               and f.zlen>design.BOARD_THICKNESS-.01)
+    gap = b.ymin-root
+    require(near(root,u.slot_root_y) and near(gap,u.root_clearance),f'USB shell-to-slot root gap {gap}')
+    return {'stations':result,'root_y_mm':round(root,5),'root_gap_mm':round(gap,5),
+            'immersed_shell_width_mm':round(b.xlen,5),'rear_of_immersed_material_y_mm':round(b.ymin,5)}
 
 
 def verify_source_part(path, parts):
@@ -129,8 +133,8 @@ def measure(files=AssemblyFiles()):
     candidate=[]
     for face in parts['J1_housing'].Faces():
         b=face.BoundingBox()
-        if (face.geomType()=='PLANE' and b.ylen<2e-5 and abs((tip-b.ymax)-u.tongue_to_stop)<.30
-                and b.xlen>5 and b.zlen>1 and face.normalAt().y>.999):
+        if (face.geomType()=='PLANE' and b.ylen<2e-5 and abs((tip-b.ymax)-u.tongue_to_stop)<.01
+                and b.xlen>.3 and b.zlen>1 and face.normalAt().y>.999):
             candidate.append(b.ymax)
     require(bool(candidate),'No transverse physical mating shoulder in released connector')
     stop=max(candidate)
@@ -170,7 +174,7 @@ def measure(files=AssemblyFiles()):
     arc=shell_clearance(machined,case,poses,angle_error=ANGLE_ERROR,center_z=roof)
     print('registered shell',arc,flush=True)
     groups={'PCB':board_boxes(pcb), 'SMT':[s for n,s in parts.items() if re.fullmatch(r'(?:R|C|LED|FB|Y|U)\d+',n)],
-            'shield_stakes':[s for n,s in parts.items() if n.startswith(('J1_front_','J1_fork_'))],
+            'shield_stakes':[s for n,s in parts.items() if n.startswith(('J1_front_','J1_fork_','J1_locator_'))],
             'unshielded_rear_corners':[]}
     # The thin projecting tongue extends in front of the larger shell gauge.
     lip_tip=box(x-3.4,x+3.4,hood_y,tip,z-.49,z+.49)
@@ -178,7 +182,7 @@ def measure(files=AssemblyFiles()):
     # Partition the actual solids rather than sweeping a signal contact's
     # complete bounding box (which would fill a fictitious volume from its
     # central tongue trace to its higher, laterally displaced rear bend).
-    for name in ('J1_shell','J1_outer_shell','J1_housing','J1_midplate','J1_contacts'):
+    for name in ('J1_shell','J1_outer_shell','J1_housing','J1_midplate','J1_contacts','J1_emi'):
         for component in parts[name].Solids():
             outside=component.cut(maximum,lip_tip)
             groups['unshielded_rear_corners'].extend(s for s in outside.Solids() if s.Volume()>1e-8)
@@ -215,8 +219,8 @@ def measure(files=AssemblyFiles()):
             'housing_sha256':{p.name:digest(p) for p in (files.housing/'ATELIER65_UPPER.stp',files.housing/'ATELIER65_BASE.stp')},
             'system_entry_xyz_mm':[x,round(entry,5),z],'tongue_tip_y_mm':round(tip,5),'shroud_front_y_mm':round(hood_y,5),
             'entry_to_tongue_mm':round(entry-tip,5),'entry_to_shroud_mm':round(entry-hood_y,5),'measured_model_stop_y_mm':round(stop,5),
-            'model_stop_basis':'KRCONN Rev. B section A-A dimensions 4.45 mm from tongue to internal stop. Verify fully mated effective depth from the housing entrance on first articles.',
-            'enclosure_capture_mm':round(hood_y-u.inner_y,5),'guide_sections':profiles,'wall_sections':rear_wall_sections(case),
+            'model_stop_basis':'YWF P-TCF-200 A0 section A-A dimensions 4.45 mm from tongue to internal stop. Verify fully mated effective depth from the housing entrance on first articles.',
+            'enclosure_capture_mm':0.,'free_distance_from_guide_to_shield_mm':round(u.guide_end_y-hood_y,5),'guide_sections':profiles,'wall_sections':rear_wall_sections(case),
             'plug':plug,'soldered_shield_stakes':stakes,'contact_to_smt_lands':solder_lands(files.board,parts['J1_contacts'],parts['J1_housing']),
             'PCB_notch':read_slot(pcb,shell,parts['J1_housing']), 'low_board_and_switch_fit':low_board_fit(parts, files.board, body_gauge),'shell_to_flat_base_mm':round(shell.distance(rear_base),5),
             'registered_gauge_to_installed_base_mm':round(gauge_to_base,6),
@@ -235,7 +239,7 @@ def measure(files=AssemblyFiles()):
              'finished_board_thickness_plus_minus_mm':BOARD_THICKNESS_TOLERANCE,
              'refined_intervals':refinements,'method':'Open bottom. Register on front copper; lock pitch and XY before the last vertical rise. Stop against all nine upper clamping surfaces. Convex endpoint hulls bound interpolation and rotation of PCB, shield stakes, SMT and leads.'},
             'interference_mm3':volumes,'intersection_limit_mm3':INTERFERENCE_LIMIT,
-            'release_checks':'Measure incoming stock and completed stepped opening. Record tongue lead-in >=1.50, effective shell depth 6.00..6.40, both orientations, plug/cable shoulder clearance, solder joint strength and insertion/withdrawal forces.'}
+            'release_checks':'Measure incoming stock and finished straight guide. Record tongue lead-in >=1.50, effective shell depth 6.00..6.40, both orientations, plug/cable shoulder clearance, solder joint strength and insertion/withdrawal forces.'}
 
 
 if __name__=='__main__':

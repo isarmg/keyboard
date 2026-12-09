@@ -4,17 +4,17 @@
 | --- | --- |
 | [整套首件工单与交付包](Atelier65-first-article.zip) | 制板、贴装、CNC、装配 STEP、键帽样件、固件与本版云端验收记录。解压后从 START-HERE.txt 开始 |
 | [制板包](Atelier65-PCB-fabrication.zip) | 四层 Gerber X2、板框、PTH/NPTH、两组激光盲孔、填孔坐标、IPC-D-356、原理图逐脚空接清单和板厂说明 |
-| [贴装包](Atelier65-PCB-assembly.zip) | BOM、181 个正面回流坐标、正面钢网、J1 单排回流及四只屏蔽脚焊接工艺、正/背绝缘膜 DXF、70 个插件轴位及固件 |
+| [贴装包](Atelier65-PCB-assembly.zip) | BOM、181 个正面回流坐标、正面钢网、J1 的 12 盘编号针序图、单排回流及四只屏蔽脚焊接工艺、正/背绝缘膜 DXF、70 个插件轴位及固件 |
 | [上壳和底壳](../MECHANICAL/CASE.md) | 70 个 R1.00 轴位、九组螺钉座、后侧壁 USB 轮廓通孔及加工检验图 |
 | [版本校验](verification.json) | 主板、固件、制板包及贴装包 SHA-256 |
 
-PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。按制板包坐标选择性填孔盖铜。精睿 TCR31-16121602-01 有 12 个电气铜盘和四个原装屏蔽脚镀槽。前两槽为 0.70 × 1.65 mm，后两槽为 0.65 × 0.90 mm。按工单验收成品镀槽全周铜环和实际装配余量。首件使用生产料确认焊后舌片高度、平面度和外露端子到内底的间隙。[制板工艺](sources/Fabrication-notes.txt) · [接口图](../MECHANICAL/USB/README.md)
+PCB 为 **260.60 × 89.20 mm、0.80 mm 四层 FR-4、ENIG**。按制板包坐标选择性填孔盖铜。宇文发 PTCFW-H22A-132 使用 12 个正面电气铜盘、四个壳脚镀槽及两个电气未分配的镀圆孔。按成孔图和工单检查完整铜环、铣边、定位脚及实料配合。首件使用实际母座确认针序及回流后的姿态。[制板工艺](sources/Fabrication-notes.txt) · [接口和针序](../MECHANICAL/USB/README.md)
 
 底排原空格键位置装三枚 1u，按 PCB 的 X 从小到大为 SW69（Space）、SW61（PgUp）、SW70（PgDn）。SW69 和 SW70 各配一只新白色背光灯及 2.7 kΩ 电阻，位号为 LED169/R169 和 LED170/R170。背光使能下拉 R10 为 2.2 kΩ。[逐键引脚表](../PCB/key-pin-map.csv) · [采购料表](sources/purchasing.csv)
 
 C1、C102、C26 均在正面。KiCad 主板坐标分别为 C1 (120.80, 27.60) mm、90°，C102 (113.40, 28.50) mm、−90°，C26 (132.70, 34.00) mm、−90°。C1 的布线新增两颗普通通孔过孔。Caps Lock 限流电阻 R9 位于 Q 键轴座下的原有空间，主板坐标 (26.50, 37.25) mm、180°。背光供电线最宽 0.70 mm，底层模拟 3.3 V 供电线最宽 0.35 mm。本版从实际 ZIP 回读 Gerber、全部钻孔及镀长槽、IPC-D-356、钢网、BOM 和坐标，并与 KiCad 原板核对。251 个装配位号均有厂家和订货料号。[本版制板清单](verification.json) · [交付文件验货报告](release-check.json) · [本版 DRC](../PCB/drc.json)
 
-J1 为精睿 TCR31-16121602-01，立创 C55613534，16 个端子单排落在 12 个焊盘上。逐个检查焊尾润湿及四个长槽壳脚的孔内填充。70 个凯华轴后续插件直焊。先修整背面金属与锡峰并复查开短路，以当地背面成品铜为基准逐点验收最大 0.50 mm。正、背面绝缘膜各含胶 0.10 mm，按面避开零件和焊点，在开窗内的固定绝缘元件顶面按位号薄涂电子级绝缘硅脂。64,208 字节固件写入 0x08000000，样机 USB VID/PID 为 FEED:676D。[正面膜](../MECHANICAL/review/Atelier65-insulation-front.dxf) · [背面膜](../MECHANICAL/review/Atelier65-insulation-back.dxf) · [首件规程](first-article.md) · [固件](../FIRMWARE/README.md)
+J1 为宇文发 PTCFW-H22A-132，立创 C55338454。两个用户提供的 12 盘参考图作为本次布板依据。裸座通过逐针独立夹具确认映射后，检查 16 尾/12 盘的润湿和四个镀槽的焊料填充，实测六个固定与定位位置的背面限高 0.20 mm。70 个凯华轴后续插件直焊。先修整背面金属与锡峰并复查开短路，以当地背面成品铜为基准逐点验收最大 0.50 mm。正、背面绝缘膜各含胶 0.10 mm，按面避开零件和焊点，在开窗内的固定绝缘元件顶面按位号薄涂电子级绝缘硅脂。64,208 字节固件写入 0x08000000，样机 USB VID/PID 为 FEED:676D。[正面膜](../MECHANICAL/review/Atelier65-insulation-front.dxf) · [背面膜](../MECHANICAL/review/Atelier65-insulation-back.dxf) · [首件规程](first-article.md) · [固件](../FIRMWARE/README.md)
 
 ## 从源文件生成生产包
 
@@ -24,7 +24,7 @@ J1 为精睿 TCR31-16121602-01，立创 C55613534，16 个端子单排落在 12 
 python3 FAB/export.py --output build/fab
 ```
 
-输出目录包含制板 ZIP、贴装 ZIP 和记录源板、固件及压缩包 SHA-256 的 `verification.json`。可用 `--kicad-cli` 指定同时支持 PCB 与原理图导出的 KiCad 命令行工具，`--board`、`--schematic`、`--pin-map`、`--sources` 与 `--firmware` 可分别指定本版主板、原理图、轴脚表、采购工艺和 BIN。也可用 `--usb-soldering` 指定焊接 PDF，`--insulation-dir` 指定两面 DXF 及对应的绝缘膜几何报告目录。验货时须使用同一组输入。
+输出目录包含制板 ZIP、贴装 ZIP 和记录源板、固件及压缩包 SHA-256 的 `verification.json`。可用 `--kicad-cli` 指定同时支持 PCB 与原理图导出的 KiCad 命令行工具，`--board`、`--schematic`、`--pin-map`、`--sources` 与 `--firmware` 可分别指定本版主板、原理图、轴脚表、采购工艺和 BIN。也可用 `--usb-soldering`、`--usb-pinout` 分别指定焊接图与编号针序图 PDF，`--insulation-dir` 指定两面 DXF 及对应的绝缘膜几何报告目录。验货时须使用同一组输入。
 
 从同一主板导出正反面俯视图时，使用 KiCad 10 命令行与 Inkscape。以下命令将底面镜像，按 1800 像素宽、白色背景写入 `progress/board-top.png` 和 `progress/board-bottom.png`。
 
@@ -36,7 +36,7 @@ python3 progress/tools/board_views.py
 
 ## 首件交付复核
 
-使用可导入 KiCad 10 `pcbnew`、Gerbonara 1.5 和 Shapely 2 的 Python。验货脚本逐层重绘四层铜、双面阻焊与丝印、板框和正面钢网。随后直接从 ZIP 的铜图形重建导电区域，扣除实际钻孔，只在指定层间的镀孔孔壁接通，还原 IPC-D-356 表中的长网名，再逐脚核对原理图逐脚定义的空接焊盘、功能网络和两面焊点的阻焊开口。轴号、信号脚和地脚以当前按键引脚表为准。负例测试在内存中修改制板包，覆盖走线断开、无网络标注的铜桥及阻焊漏开窗。[CAM 电气提取](cam_connectivity.py) · [电气负例](test_cam_connectivity.py)
+使用可导入 KiCad 10 `pcbnew`、Gerbonara 1.5 和 Shapely 2 的 Python。验货脚本逐层重绘四层铜、双面阻焊与丝印、板框和正面钢网。随后直接从 ZIP 的铜图形重建导电区域，扣除实际钻孔，只在指定层间的镀孔孔壁接通，还原 IPC-D-356 表中的长网名，再逐脚核对原理图逐脚定义的空接焊盘、功能网络和两面焊点的阻焊开口。轴号、信号脚和地脚以当前按键引脚表为准。数字验货在独立的实际铜图像中定位两个空脚号的镀圆孔，并分别检查它们对功能网络和彼此的隔离。负例覆盖走线断开、无网名铜桥、定位孔碰地及漏开阻焊窗。[CAM 电气提取](cam_connectivity.py) · [电气负例](test_cam_connectivity.py)
 
 贴装验货逐个核对回流铜盘与钢网开口。工单指定 0.100 ±0.005 mm 钢网，按最厚箔核算面积比，并与正面实际裸铜和阻焊开窗叠合。钢网开口总数、最大箔厚时的最低面积比、最窄钢桥及其位置见实测报告。九孔夹持区还逐层测四层铜及两面开窗、裸铜、丝印，按上环最大 Ø3.63 和下环最大 Ø3.73 记录各孔径向余量。加工和注册偏差由工厂纳入首件数据。[完整 CAM 测量记录](release-check.json)
 

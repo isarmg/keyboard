@@ -18,14 +18,17 @@ def mating_lip(shell):
 def rear_wall_sections(case):
     u = design.USB
     result = []
-    for y in (u.inner_y+.02, u.shroud_y-.02, u.guide_end_y-.02,
+    for y in (u.shroud_y-.02, u.inner_y+.02, u.guide_end_y-.02,
               u.guide_end_y+.02, (u.outer_y+u.guide_end_y)/2, u.outer_y-.02):
         line = cq.Edge.makeLine((u.x,y,-1),(u.x,y,design.STOCK_TOP+1))
-        lower, upper = sorted((e.BoundingBox() for e in case.intersect(line).Edges()),
-                              key=lambda b:b.zmin)
-        require(near(lower.zmin,0.) and near(upper.zmax,design.STOCK_TOP),
-                f'Rear wall interrupted at Y={y}')
-        result.append({'y_mm':round(y,5),'lower_ligament_mm':round(lower.zlen,5),
+        spans = sorted((e.BoundingBox() for e in case.intersect(line).Edges()),key=lambda b:b.zmin)
+        upper = spans[-1]
+        require(near(upper.zmax,design.STOCK_TOP), f'Interrupted upper rear wall at Y={y}')
+        if y < u.inner_y:
+            require(len(spans)==1 and near(upper.zmin,design.CONTROLLER.ceiling_z),f'Blocked open base side at Y={y}')
+        else:
+            require(len(spans)==2 and near(spans[0].zmin,0.),f'Interrupted original lower rear wall at Y={y}')
+        result.append({'y_mm':round(y,5),'lower_ligament_mm':round(spans[0].zlen if len(spans)==2 else 0,5),
                        'upper_ligament_mm':round(upper.zlen,5)})
     return result
 
@@ -36,9 +39,9 @@ def shield_stakes(board_path, pcb, parts):
     board = pcbnew.LoadBoard(str(board_path))
     fp = board.FindFootprintByReference('J1')
     pads = [p for p in fp.Pads() if p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH]
-    stakes = {n:s for n,s in parts.items() if n.startswith(('J1_front_','J1_fork_'))}
-    require(len(stakes)==len(pads)==4 and all(p.GetNetname()=='GND' for p in pads),
-            'The two forward and two rear shield stakes must be present and grounded')
+    stakes = {n:s for n,s in parts.items() if n.startswith(('J1_front_','J1_fork_','J1_locator_'))}
+    require(len(stakes)==len(pads)==6 and sum(p.GetNetname()=='GND' for p in pads)==4,
+            'Four grounded anchors plus two unconnected metal locators are required')
     bounds = pcb.BoundingBox()
     layer = bounds.zmax-.18
     core, = section_at(pcb,layer).Faces()
@@ -63,21 +66,23 @@ def shield_stakes(board_path, pcb, parts):
             pos=pad.GetPosition()
             x,y=design.pcb_to_case(pcbnew.ToMM(pos.x),pcbnew.ToMM(pos.y))
             if opening.distance(cq.Vertex.makeVertex(x,y,layer))<1e-5:
-                matched.append(pad.GetNumber())
-        require(len(matched)==1,f'{name} hole must be one J1 plated GND drill')
+                matched.append(pad)
+        require(len(matched)==1,f'{name} hole must be one distinct J1 plated drill')
         gap=wire.distance(section)
         overlap=volume(stake.intersect(pcb))
         require(gap>1e-5 and overlap<1e-6,f'{name} contacts laminate or misses the plated hole')
         b=wire.BoundingBox()
-        pad, = (p for p in pads if p.GetNumber()==matched[0])
+        pad, = matched
+        locator = name.startswith('J1_locator_')
+        require((not pad.GetNetname()) if locator else pad.GetNetname()=='GND', f'Incorrect net on {name}')
         require(near(pcbnew.ToMM(pad.GetDrillSize().x), b.xlen) and near(pcbnew.ToMM(pad.GetDrillSize().y), b.ylen), f'{name} STEP differs from the KiCad plated slot')
-        expected = (.70, 1.65) if name.startswith('J1_front_') else (.65, .90)
+        expected = (.52,.52) if locator else ((.50,1.55) if name.startswith('J1_front_') else (.55,1.90))
         require(near(b.xlen, expected[0]) and near(b.ylen, expected[1]), f'{name} is not the released project slot {expected}')
-        results[name]={'pad':sorted(set(matched)),'actual_slot_width_length_mm':[round(b.xlen,5),round(b.ylen,5)],'metal_center_xy_mm':[round(loc.x,5),round(loc.y,5)],
+        results[name]={'pad':[pad.GetNumber()],'net':pad.GetNetname(),'actual_slot_width_length_mm':[round(b.xlen,5),round(b.ylen,5)],'metal_center_xy_mm':[round(loc.x,5),round(loc.y,5)],
                        'hole_bounds_xy_mm':[round(b.xmin,5),round(b.xmax,5),round(b.ymin,5),round(b.ymax,5)],
                        'section_to_plated_wall_mm':round(gap,6),
                        'insertion_from_front_copper_mm':round(bounds.zmax-stake.BoundingBox().zmin,5),
                        'toe_from_back_copper_mm':round(stake.BoundingBox().zmin-bounds.zmin,5),
                        'metal_in_fr4_mm3':round(overlap,8)}
-    require(len({tuple(r['pad']) for r in results.values()}) == 4, 'The four stakes must land in distinct slots')
+    require(len({tuple(r['hole_bounds_xy_mm']) for r in results.values()}) == 6, 'The six metal features must land in distinct holes')
     return results

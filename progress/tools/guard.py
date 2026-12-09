@@ -47,7 +47,7 @@ def check(d):
         for l,polys in z['fill'].items():
             if not polys:continue
             zones.append((z['name'],z['net'],l,make_valid(poly(polys))))
-    allowed={'mount':2.5,'locator':1.75,'leg':1.80,'usb':1.0}
+    allowed={'mount':2.5,'locator':1.75,'leg':1.80,'usb':1.0,'usb_guide':.20}
     allowed={key:value for key,value in allowed.items() if any(h['family']==key for h in hs)}
     for h in hs:
         ref=h['ref']; pin=h['pin'];cat=h['family'];land=h['land']
@@ -89,27 +89,27 @@ def check(d):
         all_=[r for r in smd if r[-1]==cat]
         surface[cat]=dict(nearest=all_[0],nearest_excluding_fixed_J1=next(r for r in all_ if r[2]!='J1'))
     counts = Counter(h['family'] for h in hs)
-    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and four plated shell anchors. Mechanical CAD measures the shield.',
+    metrics={'pcb_sha256':d['hash'],'units':'mm','surface_geometry':'Union in XY of the exterior mask opening, land and worst-case package envelope; USB receptacle includes its row of solder lands and plated shield anchors. Unnumbered plated alignment rings on J1 are electrically isolated. Mechanical CAD measures the shield.',
       'reference':'Plated rings measured to actual top solder-mask opening. Nonplated holes measured from the finished wall. Trace/via widths and all four copper layers included.',
-      'surface_to_hole':surface,'switch_solder_lands':counts['leg'],'locators':counts['locator'],'mounts':counts['mount'],'usb_slots':counts['usb'],
+      'surface_to_hole':surface,'switch_solder_lands':counts['leg'],'locators':counts['locator'],'mounts':counts['mount'],'usb_slots':counts['usb'],'usb_plated_guides':counts['usb_guide'],
       'led_to_own_resistor':profile([r[0] for r in pairs]),'led_resistor_by_key':pairs,
       'surface_to_switch_ring':sorted(r for r in smd if r[-1]=='leg' and r[0]<7),
       'nearest_other_footprints_by_assembly_envelope':report['near_parts'][:16],
       'per_hole':hrows,'connected_own_pad_departure_items':len(intrinsic),'same_net_unrelated_in_clearance':stray,
       'zone_setback_by_fill_and_hole_type':zone_min,'zone_to_drill_wall':zone_j,
       'routing_setback_per_hole':{c:{k:profile([r[k] for r in hrows if r['family']==c and r[k]<999]) for k in ('copper_edge_to_ring_or_bore_mm','copper_edge_to_bore_mm')} for c in allowed},
-      'limits':{'component_to_switch_ring':2.10,'each_LED_to_own_resistor':5.00,'foreign_copper_to_switch_ring':1.78,'routing_to_locator':1.75,'routing_to_mount':2.50,'foreign_routing_to_USB_shell_pad':1.0},
+      'limits':{'component_to_switch_ring':2.10,'each_LED_to_own_resistor':5.00,'foreign_copper_to_switch_ring':1.78,'routing_to_locator':1.75,'routing_to_mount':2.50,'foreign_routing_to_USB_shell_pad':1.0,'routing_to_isolated_USB_guide_ring':.20},
     }
     errors=[]
     if surface['leg']['nearest'][0]<2.1:errors.append('SMT/switch ring')
     if pairs[0][0]<5:errors.append('LED/resistor')
     for row in hrows:
         c=row['family'];v=row['copper_edge_to_ring_or_bore_mm']
-        if v<{'leg':1.78,'mount':2.5,'locator':1.75,'usb':1.0}[c]-.001:errors.append(row)
+        if v<{'leg':1.78,'mount':2.5,'locator':1.75,'usb':1.0,'usb_guide':.20}[c]-.001:errors.append(row)
     for k,record in zone_min.items():
         cat=k.rsplit('|',1)[1]
         if cat=='usb':continue
-        if record[0]<{'leg':1.77,'locator':1.75,'mount':2.5}[cat]-.002:errors.append(['zone',k,record])
+        if record[0]<{'leg':1.77,'locator':1.75,'mount':2.5,'usb_guide':.12}[cat]-.002:errors.append(['zone',k,record])
     if stray:errors.append(['unrelated same-net copper',len(stray)])
     metrics['failures']=errors
     vias = [t for t in traces if t['drill']]

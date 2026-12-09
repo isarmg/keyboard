@@ -15,6 +15,16 @@ def body(part):
     return affinity.rotate(box(x-w/2,y-h/2,x+w/2,y+h/2),-part['angle'],origin=(x,y))
 def physical(part):
     return union_all(([body(part)] if part['body'] else []) +[poly(p['mask'] or p['cu']) for p in part['pads'] if p['cu']])
+def hole_family(reference, pad):
+    if reference.startswith('SW'):
+        return 'leg' if pad['plated'] else 'locator'
+    if reference.startswith('H'):
+        return 'mount'
+    if reference == 'J1' and pad['plated'] and not pad['num']:
+        return 'usb_guide'
+    return 'usb'
+
+
 def holes(data):
     for ref,f in data['parts'].items():
         for p in f['pads']:
@@ -23,7 +33,7 @@ def holes(data):
             if p['drill']:
                 a,b,r=p['drill']
                 yield dict(ref=ref,pin=p['num'],net=p['net'],a=a,b=b,r=r,
-                           family='leg' if ref.startswith('SW') and p['plated'] else 'locator' if ref.startswith('SW') else 'mount' if ref.startswith('H') else 'usb',
+                           family=hole_family(ref, p),
                            axis=axis(a,b),land=poly(p['mask'] or p['cu']) if p['plated'] else None)
 
 def evaluate(data):

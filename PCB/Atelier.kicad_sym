@@ -4348,7 +4348,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "KRCONN_TCR31_16121602_01"
+	(symbol "YWF_PTCFW_H22A_132"
 		(pin_names
 			(offset 0.68)
 		)
@@ -4367,7 +4367,7 @@
 				)
 			)
 		)
-		(property "Value" "KRCONN_TCR31_16121602_01"
+		(property "Value" "YWF_PTCFW_H22A_132"
 			(at 0 -6.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4377,7 +4377,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Atelier:USB_C_KRCONN_TCR31_16121602_01"
+		(property "Footprint" "Atelier:USB_C_YWF_PTCFW_H22A_132"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4388,7 +4388,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C55613534.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C55338454.html"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4399,7 +4399,7 @@
 				)
 			)
 		)
-		(property "MPN" "TCR31-16121602-01"
+		(property "MPN" "PTCFW-H22A-132"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4410,7 +4410,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C55613534"
+		(property "LCSC" "C55338454"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4432,7 +4432,7 @@
 				)
 			)
 		)
-		(symbol "KRCONN_TCR31_16121602_01_0_1"
+		(symbol "YWF_PTCFW_H22A_132_0_1"
 			(rectangle
 				(start -11.43 20.32)
 				(end 11.43 -30.48)
@@ -4445,7 +4445,7 @@
 				)
 			)
 		)
-		(symbol "KRCONN_TCR31_16121602_01_1_1"
+		(symbol "YWF_PTCFW_H22A_132_1_1"
 			(pin passive line
 				(at -15.24 -7.62 0)
 				(length 3.81)

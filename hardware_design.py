@@ -71,54 +71,44 @@ BASE_RELIEFS = BaseReliefs()
 
 @dataclass(frozen=True)
 class USBInterface:
-    mpn: str = "TCR31-16121602-01"
-    step_filename: str = "KRCONN-TCR31-16121602-01.step"
-    manufacturer_source: str = "KRCONN TCR31-16121602-01, Rev. B, section A-A and recommended PCB layout"
+    mpn: str = "PTCFW-H22A-132"
+    step_filename: str = "YWF-PTCFW-H22A-132.step"
+    manufacturer_source: str = "Yuwenfa PTCFW-H22A-132 drawing P-TCF-200 A0, section A-A and recommended PCB layout"
     x: float = 135.50
     outer_y: float = 98.50
     mount_standoff: float = 0.0
-    center_z: float = BOARD_TOP_Z
+    center_z: float = round(BOARD_TOP_Z + .35, 4)
     tongue_setback: float = 1.75
-    tongue_to_shroud: float = 2.45
+    tongue_to_shroud: float = 4.45
     tongue_to_stop: float = 4.45
     opening_width: float = 8.38
     opening_height: float = 2.58
     opening_radius: float = 1.00
     guide_depth: float = 3.40
-    receiver_width: float = 9.92
-    receiver_height: float = 4.30
-    receiver_radius: float = 1.10
-    receiver_center_z: float = round(BOARD_TOP_Z + .11, 4)
-    shell_gauge_center_z: float = round(BOARD_TOP_Z + .15, 4)
+    shell_gauge_center_z: float = round(BOARD_TOP_Z + .50, 4)
     machined_profile_tolerance: float = .03
     gauge_source: str = "Project maximum barrel gauge. Measured installed roof-to-switch clearance is qualified independently."
-    maximum_shell_width: float = 9.72
-    maximum_shell_height: float = 3.64
-    minimum_gauge_radius: float = 1.12
-    nominal_shell_width: float = 9.54
-    nominal_shell_height: float = 3.46
-    mouth_width: float = 8.94
+    maximum_shell_width: float = 9.64
+    maximum_shell_height: float = 2.12
+    minimum_gauge_radius: float = .32
+    nominal_shell_width: float = 9.40
+    nominal_shell_height: float = 1.935
+    mouth_width: float = 8.74
     side_clearance: float = .50
-    root_clearance: float = .30
-    root_shoulder_clearance: float = .15
-    slot_root_y: float = 90.10
-    neck_radius: float = .30
+    root_clearance: float = .31
+    stake_side_clearance: float = .32
+    shoulder_begin_board_y: float = 6.45
+    shoulder_end_board_y: float = 7.03
+    slot_root_y: float = 90.26
+    neck_radius: float = .25
     board_edge_y: float = 94.80
     inner_y: float = 93.75
     board_wall_y: float = 95.10
     base_edge_y: float = 93.65
     rear_shelf_z: float = 1.57
-    bottom_pocket_floor_z: float = .85
-    bottom_pocket_plan_radius: float = .45
-    bottom_pocket_floor_radius: float = .20
-    minimum_paired_switch_gap: float = .27
+    finished_stake_solder_height: float = .20
+    minimum_paired_switch_gap: float = .42
     paired_measurement_uncertainty: float = .02
-
-    @property
-    def bottom_pocket(self):
-        """X is relative to the port axis; Y is in the assembly frame."""
-        half = ((5.60,88.35), (5.60,89.30), (7.30,91.50), (7.30,94.85))
-        return tuple((self.x+x,y) for x,y in half) + tuple((self.x-x,y) for x,y in reversed(half))
 
     @property
     def guide_end_y(self):

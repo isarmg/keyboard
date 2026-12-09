@@ -81,17 +81,17 @@ def write_bom(board, pos_path, dest, purchasing):
 def set_receptacle_pickup(board, pos_path):
     """Use the controlled short-shell pickup point for placement."""
     socket = board.FindFootprintByReference("J1")
-    if socket.GetFPIDAsString() != "Atelier:USB_C_KRCONN_TCR31_16121602_01":
+    if socket.GetFPIDAsString() != "Atelier:USB_C_YWF_PTCFW_H22A_132":
         raise ValueError("No pickup definition for the selected USB receptacle")
     with pos_path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
         fields = reader.fieldnames
         rows = list(reader)
     [row] = [r for r in rows if r["Ref"] == "J1"]
-    # Project teaching point on the metal cover, 4.25 mm behind the tongue tip.
+    # Vision-teach a clear part of the short steel roof, offset from its laser welds.
     angle = socket.GetOrientation()
-    row["PosX"] = f"{float(row['PosX']) + 6.00 * angle.Sin():.6f}"
-    row["PosY"] = f"{float(row['PosY']) - 6.00 * angle.Cos():.6f}"
+    row["PosX"] = f"{float(row['PosX']) + 1.20 * angle.Cos() + 7.00 * angle.Sin():.6f}"
+    row["PosY"] = f"{float(row['PosY']) + 1.20 * angle.Sin() - 7.00 * angle.Cos():.6f}"
     write_csv(pos_path, fields, ([r[field] for field in fields] for r in rows))
 
 
@@ -205,6 +205,7 @@ def export_orders(args, work):
         shutil.copyfile(pattern, assembly / name)
         films[name] = digest(pattern)
     shutil.copyfile(args.firmware, assembly / args.firmware.name)
+    shutil.copyfile(args.usb_pinout, assembly / "Atelier65-USB-pinout.pdf")
     shutil.copyfile(args.usb_soldering, assembly / "Atelier65-USB-soldering.pdf")
 
     layers = []
@@ -217,14 +218,18 @@ def export_orders(args, work):
     socket = board.FindFootprintByReference("J1")
     usb_lands = sum(p.GetAttribute() == pcb.PAD_ATTRIB_SMD and p.IsOnLayer(pcb.F_Cu) and not p.GetNumber().startswith("SH")
                     for p in socket.Pads())
-    shell_slots = sum(p.GetAttribute() == pcb.PAD_ATTRIB_PTH for p in socket.Pads())
-    if socket.GetFPIDAsString() != "Atelier:USB_C_KRCONN_TCR31_16121602_01" or (usb_lands, shell_slots) != (12, 4):
-        raise ValueError("Expected the KRCONN TCR31-16121602-01 with 12 separate contact lands and four plated anchors")
+    holes = [p for p in socket.Pads() if p.GetAttribute() == pcb.PAD_ATTRIB_PTH]
+    anchors = {p.GetNumber() for p in holes if p.GetDrillSize().x != p.GetDrillSize().y and p.GetNetname() == "GND"}
+    guides = [p for p in holes if p.GetDrillSize().x == p.GetDrillSize().y and not p.GetNetname()]
+    if (socket.GetFPIDAsString() != "Atelier:USB_C_YWF_PTCFW_H22A_132" or usb_lands != 12 or len(holes) != 6
+            or anchors != {"SH1", "SH2", "SH3", "SH4"} or len(guides) != 2):
+        raise ValueError("Expected YWF 12 top lands, four grounded anchor slots and two isolated plated guides")
     manifest = {"pcb_sha256": digest(args.board), "layers": layers, "plated_vias_by_layer": dict(spans),
                 "selective_filled_and_capped_vias": fill["total"], "leaded_switches": switch_count,
                 "switch_references": switch_refs, "key_pin_map_sha256": digest(key_map), "declared_no_connects": len(no_connects),
                 "front_placements": front_count, "insulation_patterns_sha256": films, "surface_mount_receptacle": socket.GetValue(),
-                "soldered_contact_tails": 16, "electrical_padstacks": usb_lands, "grounded_shell_anchors": shell_slots,
+                "soldered_contact_tails": 16, "electrical_padstacks": usb_lands, "grounded_shell_anchors": len(anchors),
+                "electrically_unassigned_plated_guides": len(guides), "usb_pinout_sha256": digest(args.usb_pinout),
                 "front_oblong_plated_slots": 2, "rear_oblong_plated_slots": 2,
                 "fill_breakdown": fill, "firmware_sha256": digest(args.firmware), "archives": {}}
     for folder in (fab, assembly):
@@ -247,6 +252,7 @@ def main():
     parser.add_argument("--firmware", type=Path, default=ROOT / "FIRMWARE/Atelier65-F446-1k-Backlight.bin")
     parser.add_argument("--insulation-dir", type=Path, default=ROOT / "MECHANICAL/review",
                         help="Released front and back insulation patterns and their independent geometry report")
+    parser.add_argument("--usb-pinout", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-pinout.pdf")
     parser.add_argument("--usb-soldering", type=Path, default=ROOT / "MECHANICAL/review/Atelier65-USB-soldering.pdf",
                         help="Controlled soldering and inspection drawing for J1")
     parser.add_argument("--kicad-cli", default="kicad-cli")

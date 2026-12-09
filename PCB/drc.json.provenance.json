@@ -1,16 +1,16 @@
 {
   "schematic_parity_enabled": true,
   "input_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+    "Atelier65-F446-1k.kicad_pcb": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
     "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
-    "Atelier65-F446-1k.kicad_dru": "7f4e95bb1e952499687521bccd0b213940dc6903fde33b9db7cb43836368065b",
-    "Atelier65-F446-1k.kicad_sch": "1a8ef565f95cf9cc15af82e1e00442bbbe7f1e8cde11f247e482071a24c4776a",
+    "Atelier65-F446-1k.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
+    "Atelier65-F446-1k.kicad_sch": "731b17af5b1724c32831def6aeed9a07cf891a46be2496a9df50a9563419c889",
     "controller.kicad_sch": "d6401631a04eb5af673786849aa6a9aed0085db6c0d4242215173d6fd612d9e6",
     "keys-01-34.kicad_sch": "746c93b7d88ea4f93523418b7b022096131a3c7814e24449b7572f377b7e2d05",
     "keys-35-70.kicad_sch": "11265e4aede92f14cee6a0c3000a7143fc116d7a274d8d17c82de1fd95328e56",
-    "Atelier.kicad_sym": "f237c6183c3af92a8bd09e6fb7233aaf892fd92749201debfceece7a3cb64a2d",
+    "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
     "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840"
   },
-  "report_sha256": "7bcebd3e00b795f7ffd9f348f1f7d08d965dc9e2cead7e67e0d760851b01a006"
+  "report_sha256": "c09fc5da53d3588f15400b0018a0dcbee9e464131beeb604ebae76ed43ae0dab"
 }

@@ -32,7 +32,7 @@ def material(name, solid):
         return 'stem' if bounds.zmin > design.STOCK_TOP + 1.2 else 'switch'
     if name == 'J1_contacts':
         return 'copper'
-    if name in ('J1_shell', 'J1_outer_shell', 'J1_midplate',
+    if name in ('J1_shell', 'J1_outer_shell', 'J1_midplate', 'J1_emi', 'J1_locator_left', 'J1_locator_right',
                 'J1_fork_left', 'J1_fork_right', 'J1_front_left', 'J1_front_right',
                 'Y1') or name.startswith('Case screw'):
         return 'steel'

@@ -31,8 +31,10 @@ FILM_FILES = tuple(REVIEW + stem + ext for stem in FILM_NAMES.values() for ext i
 FILM_REPORT = REVIEW + "insulation-check.json"
 UPPER = "MECHANICAL/STP/ATELIER65_UPPER.stp"
 BASE = "MECHANICAL/STP/ATELIER65_BASE.stp"
-CONNECTOR_MODEL = "PCB/3D/KRCONN-TCR31-16121602-01.step"
-CONNECTOR_NOTE = "PCB/3D/KRCONN-TCR31-16121602-01-model.md"
+CONNECTOR_MODEL = "PCB/3D/YWF-PTCFW-H22A-132.step"
+CONNECTOR_NOTE = "PCB/3D/YWF-PTCFW-H22A-132-model.md"
+CONTACT_TABLE = "PCB/YWF-PTCFW-H22A-132-pinout.csv"
+PIN_DRAWINGS = tuple(REVIEW + "Atelier65-USB-pinout." + ext for ext in ("pdf", "png"))
 PIN_MAP = "PCB/key-pin-map.csv"
 PINS = "PCB/stm32f446-ufbga144.csv"
 PROJECT, RULES = (str(Path(BOARD).with_suffix(suffix)) for suffix in (".kicad_pro", ".kicad_dru"))
@@ -64,7 +66,7 @@ CONTENTS = (
     "PCB/drc.json", "PCB/drc.json.provenance.json", LAYOUT,
     "MECHANICAL/CASE.md", "MECHANICAL/SCREWS.md", "MECHANICAL/USB/README.md", "MECHANICAL/USB/LOW_PIN_COUNT.md",
     "MECHANICAL/KEYCAPS.md", "MECHANICAL/THICKNESS.md",
-    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, FILM_REPORT, *FILM_FILES, REVIEW + "usb-solder-check.json",
+    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, FILM_REPORT, *FILM_FILES, *PIN_DRAWINGS, REVIEW + "usb-solder-check.json",
     REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png",
     "MECHANICAL/review/Atelier65-case-machining.pdf", ASSEMBLY,
     "MECHANICAL/review/Atelier65-Bare-PCB.step", "MECHANICAL/review/Atelier65-Populated-PCB.step",
@@ -266,10 +268,12 @@ def check_cam(snapshot):
     manifest = snapshot.report("FAB/verification.json")
     snapshot.named_hashes(manifest["archives"], (FAB_ZIP, PCBA_ZIP))
     snapshot.match(FIRMWARE, manifest["firmware_sha256"])
-    drawing = "Atelier65-USB-soldering.pdf"
-    snapshot.match(REVIEW + drawing, release["checks"]["order_instructions"]["usb_soldering_drawing_sha256"])
+    drawings = {"Atelier65-USB-soldering.pdf": "usb_soldering_drawing_sha256",
+                "Atelier65-USB-pinout.pdf": "usb_pinout_drawing_sha256"}
+    for name, key in drawings.items():
+        snapshot.match(REVIEW + name, release["checks"]["order_instructions"][key])
     with ZipFile(BytesIO(snapshot.files[PCBA_ZIP])) as assembly:
-        names = [drawing]
+        names = list(drawings)
         for side, stem in FILM_NAMES.items():
             name = stem + ".dxf"
             row = release["checks"]["insulation_patterns"]["sides"][side]
@@ -345,6 +349,16 @@ def check_mechanical(snapshot):
     solder = snapshot.report(REVIEW + "usb-solder-check.json")
     snapshot.match(CONNECTOR_MODEL, solder["model_sha256"])
     snapshot.match(BOARD, solder["board_sha256"])
+    snapshot.match(CONTACT_TABLE, solder["pinout_sha256"])
+    snapshot.match(CONTACT_TABLE, snapshot.report("PCB/verification.json")["j1"]["pinout_sha256"])
+    pinout = list(csv.DictReader(StringIO(snapshot.files[CONTACT_TABLE].decode("utf-8"))))
+    require(solder["land_order_along_positive_case_x"] == [r["kicad_pad"] for r in reversed(pinout)]
+            and (solder["contact_count"], solder["tail_count"], solder["land_count"]) == (16, 16, 12),
+            "The mounted USB connector and the reference land table differ")
+    guides = solder["mechanical_guides"]
+    require(set(guides) == {"left", "right"} and all(row["native_pad"] is None and row["net"] is None
+            and row["worst_screened_corner_to_minimum_hole_wall_mm"] > 0 for row in guides.values()),
+            "The two YWF guide holes must be separate, isolated and pass the fit gauge")
     require(solder["status"] == "pass" and len(solder["solder_tails"]) == 16
             and len(solder["rear_stakes"]) == len(solder["front_stakes"]) == 2
             and solder["tongue_tip_setback_from_case_mm"] == design.USB.tongue_setback
@@ -359,7 +373,7 @@ def check_mechanical(snapshot):
             "Base pockets or finished back-side clearance differ from the first-article limits")
     check_films(snapshot)
     published = exports["published_files_sha256"]
-    required = [bare, populated, ASSEMBLY, *FILM_FILES, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
+    required = [bare, populated, ASSEMBLY, *FILM_FILES, *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
                 REVIEW + "Atelier65-case-machining.pdf", REVIEW + "Atelier65-side-cutaway.png",
                 REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png"]
     require(all(Path(path).name in published for path in required), "Mechanical export manifest omits a required output")
@@ -384,6 +398,9 @@ def check_mechanical(snapshot):
             and loaded["guaranteed_gap_for_measured_accepted_pairs_mm"] > 0
             and min(loaded["maximum_registered_and_loaded_barrel_to_base_mm"],
                     loaded["maximum_registered_and_loaded_barrel_to_upper_mm"]) > 0
+            and loaded["flat_base_top_z_mm"] == design.BASE_TOP and loaded["under_connector_pocket_depth_mm"] == 0
+            and loaded["maximum_finished_peak_mm"] == design.USB.finished_stake_solder_height
+            and set(loaded["maximum_solder_envelope_to_base_mm"]) == {"SH1", "SH2", "SH3", "SH4", "locator_left", "locator_right"}
             and min(loaded["maximum_solder_envelope_to_base_mm"].values()) > 0,
             "The accepted switch/socket pairing or loaded connector exceeds the available pocket")
     travel = usb["installation_motion"]["insulation_film_travel"]

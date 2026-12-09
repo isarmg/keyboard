@@ -109,7 +109,8 @@ def add_usb(assembly, footprint, board_path):
     colors = {'J1_shell': SHIELD, 'J1_outer_shell': (.49, .56, .63),
               'J1_fork_left': SHIELD, 'J1_fork_right': SHIELD, 'J1_housing': PLASTIC,
               'J1_front_left': SHIELD, 'J1_front_right': SHIELD,
-              'J1_contacts': (.89, .71, .28), 'J1_midplate': SHIELD}
+              'J1_contacts': (.89, .71, .28), 'J1_midplate': SHIELD,
+              'J1_emi': (.52, .61, .66), 'J1_locator_left': SHIELD, 'J1_locator_right': SHIELD}
     for name, shape in located_usb_parts(footprint, board_path):
         add(assembly, name, shape, colors[name])
 
