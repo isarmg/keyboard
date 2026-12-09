@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+  "pcb_sha256": "d2e6520655df9f5a6818b57e9ac749116abe6e5f082aa382b366b99840331347",
   "layers": [
     "Copper,L4,Bot",
     "Soldermask,Bot",
@@ -108,7 +108,7 @@
   },
   "firmware_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "c1a08a263c1cf4f11e4a99c8d44411dad2a4eb2139e34772dbafcb8ffdc888bc",
-    "Atelier65-PCB-assembly.zip": "42e828db34e8aa864e1358769f428aca9fac437fa3604b792326334e4ba9b486"
+    "Atelier65-PCB-fabrication.zip": "cafaf2c24f13f05a2e0faac780b5d9b13bb08f3ae013d15918e20238230e3d23",
+    "Atelier65-PCB-assembly.zip": "af8cc8914c48b5e1982e3c4777555ce9e0532ba57fbb1379a6f086cbbc5683c5"
   }
 }

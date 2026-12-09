@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+  "pcb_sha256": "d2e6520655df9f5a6818b57e9ac749116abe6e5f082aa382b366b99840331347",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
   "routing_items": 4161,
@@ -125,19 +125,9 @@
   },
   "individual_backlight_emitters": 70,
   "inner_ground_pour_mm2": {
-    "In1.Cu": 16108.39,
-    "In2.Cu": 15083.779
+    "In1.Cu": 16108.37,
+    "In2.Cu": 15082.349
   },
-  "historical_comparison": {
-    "file": "predecessor.kicad_pcb",
-    "source_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-    "outline_edges_removed": 7,
-    "outline_edges_added": 17,
-    "switch_and_mount_drills_match": true
-  },
-  "source_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-  "reference_board": "checkpoint",
-  "switch_and_case_mount_drills_match_source": true,
   "drc_severities": {
     "warning": 192
   },
@@ -146,7 +136,7 @@
   "drc_source": {
     "schematic_parity_enabled": true,
     "input_sha256": {
-      "Atelier65-F446-1k.kicad_pcb": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+      "Atelier65-F446-1k.kicad_pcb": "d2e6520655df9f5a6818b57e9ac749116abe6e5f082aa382b366b99840331347",
       "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
       "Atelier65-F446-1k.kicad_dru": "2d6c568dc1245cb9c452ad9335005f74659cca9e39664b44a58eb9074118e271",
       "Atelier65-F446-1k.kicad_sch": "731b17af5b1724c32831def6aeed9a07cf891a46be2496a9df50a9563419c889",
@@ -157,7 +147,7 @@
       "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
       "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840"
     },
-    "report_sha256": "375c65110f6c34519c57efa229313865149a0092a95058ca4bc17992ea5bb131"
+    "report_sha256": "4c9d595179bcfd985cd8b215d3fa5e0716e763598af39f7ea8fae490b8a1eb80"
   },
   "drc_kicad_version": "10.0.8"
 }

@@ -1,5 +1,7 @@
 # Atelier65 首件生产文件
 
+本版将 SW37.1 附近的 KEY_64 换层孔移远，焊孔到最近过孔净距从 2.320 增至 2.925 mm。阻焊、钢网与贴装资料不变。[布线比对](../progress/sw37-via-setback.json)
+
 | 交付 | 内容 |
 | --- | --- |
 | [机壳尺寸复核](../MECHANICAL/review/BASELINE-REVIEW.md) | 完整机械首件暂停；旧整机首件 ZIP 撤回 |

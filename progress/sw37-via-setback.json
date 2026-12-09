@@ -1,0 +1,115 @@
+{
+  "board_before_sha256": "04ca22c4373b1e0bf6b5b9c9654223325ebd337e975d841a2091c9143627dbe8",
+  "board_after_sha256": "d2e6520655df9f5a6818b57e9ac749116abe6e5f082aa382b366b99840331347",
+  "updated_net": "KEY_64",
+  "changed_objects": [
+    [
+      [
+        "KEY_64",
+        "PCB_TRACK",
+        [
+          154.64,
+          42.15
+        ],
+        [
+          161.12,
+          42.15
+        ],
+        0
+      ],
+      [
+        "KEY_64",
+        "PCB_TRACK",
+        [
+          154.64,
+          42.15
+        ],
+        [
+          158.0,
+          42.15
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "KEY_64",
+        "PCB_VIA",
+        [
+          161.12,
+          42.15
+        ],
+        [
+          161.12,
+          42.15
+        ],
+        0
+      ],
+      [
+        "KEY_64",
+        "PCB_VIA",
+        [
+          158.0,
+          42.15
+        ],
+        [
+          158.0,
+          42.15
+        ],
+        0
+      ]
+    ],
+    [
+      [
+        "KEY_64",
+        "PCB_TRACK",
+        [
+          161.12,
+          42.15
+        ],
+        [
+          163.04,
+          42.15
+        ],
+        6
+      ],
+      [
+        "KEY_64",
+        "PCB_TRACK",
+        [
+          158.0,
+          42.15
+        ],
+        [
+          163.04,
+          42.15
+        ],
+        6
+      ]
+    ]
+  ],
+  "switch_hole_clearance_to_nearest_via_bore_mm": {
+    "SW37.1": {
+      "before_mm": 2.31981,
+      "after_mm": 2.92535
+    }
+  },
+  "changed_pads": 0,
+  "drill_count_before_and_after": 723,
+  "mask_and_outline_equivalent": {
+    ".gts": true,
+    ".gbs": true,
+    ".gm1": true,
+    ".gtl_exposed_copper_delta_mm2": 0.0,
+    ".gbl_exposed_copper_delta_mm2": 0.0
+  },
+  "unchanged_assembly_members": [
+    "Assembly-notes.txt",
+    "Atelier65-BOM.csv",
+    "Atelier65-F446-1k-Backlight.bin",
+    "Atelier65-USB-pinout.pdf",
+    "Atelier65-USB-soldering.pdf",
+    "Atelier65-front-pos.csv"
+  ],
+  "unchanged_paste": true
+}
