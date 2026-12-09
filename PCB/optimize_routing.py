@@ -25,7 +25,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from progress.tools.routing_metrics import line_interval
+from PCB.routing_metrics import line_interval
 
 
 DEFAULT_NETS = ('KEY_[0-9][0-9]', 'KEY_LED_A_[0-9][0-9]', 'CAPS_LED',

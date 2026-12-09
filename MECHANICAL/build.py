@@ -11,8 +11,9 @@ from tempfile import TemporaryDirectory
 import cadquery as cq
 
 import hardware_design as design
-from .model.base import BORE_DIAMETER, COUNTERSINK_DIAMETER, build_base
-from .model.upper import PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z, build_upper
+from .model.base import BORE_DIAMETER, COUNTERSINK_DIAMETER
+from .model import case7
+from .model.upper import PILOT_DEPTH, PILOT_DIAMETER, PILOT_FLOOR_Z
 
 
 def sha(path):
@@ -77,19 +78,31 @@ def export_manifest(board, upper, base, products, section=None):
     return record
 
 
-def generate_housing(stage, board=None):
+def generate_housing(stage):
     stp = stage / "STP"
     review = stage / "review"
     stp.mkdir()
     review.mkdir()
     upper = stp / "ATELIER65_UPPER.stp"
     base = stp / "ATELIER65_BASE.stp"
-    if board is None:
-        board = design.ROOT / "PCB/Atelier65-F446-1k.kicad_pcb"
-    cq.exporters.export(build_upper(), str(upper), exportType="STEP")
-    cq.exporters.export(build_base(board), str(base), exportType="STEP")
-
     dimensions = nominal_dimensions()
+    upper_shape, base_shape = case7.build_review_upper(), case7.build_review_base()
+    dimensions["drawing_datums"].update(
+        case_bottom_z=case7.BOTTOM_Z, base_floor_z=case7.MATING_Z,
+        base_recess_z=case7.MATING_Z, base_rim_top_z=case7.MATING_Z,
+        pcb_back_to_floor_mm=round(design.PCB_SEAT_Z - case7.MATING_Z, 4),
+    )
+    dimensions["base_clearance_pockets"] = {
+        "shape": "rounded_square", "count": design.KEY_COUNT,
+        "side_mm": case7.BASE_POCKET_SIDE, "radius_mm": case7.BASE_POCKET_RADIUS,
+        "depth_mm": case7.BASE_POCKET_DEPTH,
+        "floor_z_mm": round(case7.MATING_Z - case7.BASE_POCKET_DEPTH, 4),
+    }
+    dimensions["usb"]["review_inner_wall_mm"] = case7.USB_WALL
+    dimensions["usb"]["review_relief_radius_mm"] = case7.USB_RELIEF_RADIUS
+    cq.exporters.export(upper_shape, str(upper), exportType="STEP")
+    cq.exporters.export(base_shape, str(base), exportType="STEP")
+
     dimensions["source_sha256"] = {path.name: sha(path) for path in (upper, base)}
     write_record(review / "housing-machining.json", dimensions)
     return upper, base
@@ -167,7 +180,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output) as scratch:
         stage = Path(scratch)
-        upper, base = generate_housing(stage, args.board)
+        upper, base = generate_housing(stage)
         if not args.housing_only:
             generate_assembly(args, stage, upper, base)
         if args.inspect:

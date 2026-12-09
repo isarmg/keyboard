@@ -15,8 +15,6 @@ PLATE_SEAT = (3.50, 267.50, 3.50, design.USB.inner_y)
 BOARD_CAVITY = (4.90, 266.10, 4.90, 95.10)
 BOARD_CAVITY_RADIUS = 1.00
 
-CLAMP_DIAMETER = 3.60
-CLAMP_BORE = 2.00
 PILOT_DIAMETER = 1.60
 PILOT_DEPTH = 2.00
 PILOT_FLOOR_Z = round(design.PCB_POCKET_Z + PILOT_DEPTH, 4)
@@ -78,17 +76,6 @@ def build_upper():
                        corners.PLATE_SEAT_DEGREE, corners.PLATE_SEAT_MULTIPLICITIES)
     plate_recess = cq.Solid.extrudeLinear(seat, [], (0, 0, design.BASE_RECESS_Z))
     board_room = rounded_block(BOARD_CAVITY, BOARD_CAVITY_RADIUS, design.BASE_RECESS_Z, design.PCB_POCKET_Z)
-    # Leave a concentric annular bearing above each NPTH when the pocket ceiling
-    # sits above the board top. Otherwise cut the clearance bore up to THREAD_ENTRY_Z.
-    clamp_height = design.PCB_POCKET_Z - design.BOARD_TOP_Z
-    rings = []
-    if clamp_height > 1e-6:
-        for x, y in design.screw_sites():
-            start = (x, y, design.BOARD_TOP_Z)
-            outer = cq.Solid.makeCylinder(CLAMP_DIAMETER / 2, clamp_height, start)
-            bore = cq.Solid.makeCylinder(CLAMP_BORE / 2, clamp_height, start)
-            rings.append(outer.cut(bore))
-    board_room = board_room.cut(*rings) if rings else board_room
     usb = design.USB
     # The rectangular cut follows the bounding box of these four square apertures.
     # Its tangent R5 corners lie within the openings. Only a symmetric cross is

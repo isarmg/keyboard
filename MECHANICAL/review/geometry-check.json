@@ -1,0 +1,32 @@
+{
+  "upper": {
+    "bounds_mm": [
+      1.5,
+      269.5,
+      1.5,
+      98.5,
+      0.3,
+      7.3
+    ],
+    "reference_volume_mm3": 54658.92216,
+    "new_volume_mm3": 54658.92216,
+    "missing_mm3": 0.0,
+    "extra_mm3": 0.0,
+    "face_count": 1424
+  },
+  "backplate": {
+    "bounds_mm": [
+      3.6,
+      267.4,
+      3.6,
+      96.4,
+      0.3,
+      1.8
+    ],
+    "reference_volume_mm3": 29601.69261,
+    "new_volume_mm3": 29601.69261,
+    "missing_mm3": 0.0,
+    "extra_mm3": 0.0,
+    "face_count": 658
+  }
+}

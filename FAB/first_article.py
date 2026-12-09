@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from PCB import verify_schematic as schematic
 import hardware_design as design
-from progress.tools.routing_metrics import BASELINE_70_STRADDLE
+from PCB.routing_metrics import BASELINE_70_STRADDLE
 
 BOARD = "PCB/Atelier65-F446-1k.kicad_pcb"
 ASSEMBLY = "MECHANICAL/review/Atelier65-Assembly.step"
