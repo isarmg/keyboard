@@ -12,7 +12,8 @@
     "Atelier65-machining-details.png": "b684040a5b9a78dee704badc32914731ca93293f64d41d497aa4fb652fd18f13",
     "Atelier65-stabilizer-slots.png": "8418c9162ca62b1e7bc9f937f9ec06a977b773a5e487182522da5e7ae822ef5f",
     "Atelier65-stabilizer-window.png": "683778f2371625328d021b6b23d0a26ea74d2d8a85da5e9bb9899200dfeaa7df",
-    "Atelier65-usb-and-clip-detail.png": "43c82ffb5167668c8dd0b78fd5c04a47a35000bb6b3876e935687e6e880e508e"
+    "Atelier65-usb-and-clip-detail.png": "43c82ffb5167668c8dd0b78fd5c04a47a35000bb6b3876e935687e6e880e508e",
+    "Atelier65-side-cutaway.png": "1de35ef17cc9582658ef6e330a44f51613db0e7a79f00abcc229b9c3b5347256"
   },
   "R9": {
     "side": "F.Cu",
@@ -29,5 +30,16 @@
     "key": "Q"
   },
   "previous_assembly_interference_report_commit": "de18698390a52d3f189f4da4fa33b9014f7924ec",
-  "previous_side_cutaway_commit": "de18698390a52d3f189f4da4fa33b9014f7924ec"
+  "side_cutaway": {
+    "filename": "Atelier65-side-cutaway.png",
+    "source_assembly_sha256": "59ab2a718917816a70c2f86e93c572834cdf142e37a0571813ca53851ce91af6",
+    "cut_x_mm": 145.0,
+    "five_switch_centers": [
+      "SW8",
+      "SW22",
+      "SW36",
+      "SW50",
+      "SW67"
+    ]
+  }
 }
