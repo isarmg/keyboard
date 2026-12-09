@@ -2,8 +2,8 @@
   "record_type": "CAD dimensional inspection of released STEP solids",
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
-    "ATELIER65_BASE.stp": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b",
+    "ATELIER65_UPPER.stp": "42256179395c9d10b4c4cb7b6745180da296a2a52588ab2144efba663fbe067c",
+    "ATELIER65_BASE.stp": "4822f4540af5d523f0f655f71d358d77d1a2f2f09491a0c0c54b3acdd4a38570",
     "Atelier65-Bare-PCB.step": "1fc5442abeffbb22ef4f5007384f2a4cc8d1db2b68154d83d7a424896292d6b3",
     "key-pin-map.csv": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2"
   },
@@ -7324,8 +7324,8 @@
     "plug_guide_depth_mm": 3.4,
     "metal_shroud_behind_guide_mm": 2.7,
     "nominal_metal_capture_depth_mm": 0.0,
-    "base_rear_edge_y_mm": 93.65,
-    "base_setback_from_outer_face_mm": 4.85,
+    "base_rear_edge_y_mm": 96.4,
+    "base_setback_from_outer_face_mm": 2.1,
     "flat_deck_top_z_mm": 1.5,
     "board_edge_clearance_wall_y_mm": 95.1
   }

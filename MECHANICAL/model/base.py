@@ -10,9 +10,11 @@ from .perimeter import corner_wire
 PLATE_LEFT = 3.60
 PLATE_RIGHT = 267.40
 PLATE_FRONT = 3.60
+DECK_BOUNDS = (5.00, 266.00, 5.00, 95.00)
+DECK_RADIUS = 0.90
 BOSS_DIAMETER = 3.70
-BORE_DIAMETER = 1.90
-COUNTERSINK_DIAMETER = 3.15
+BORE_DIAMETER = 2.20
+COUNTERSINK_DIAMETER = 4.00
 # A 90-degree countersink gains one radius per mm of depth.
 COUNTERSINK_DEPTH = (COUNTERSINK_DIAMETER - BORE_DIAMETER) / 2
 
@@ -59,6 +61,17 @@ def build_base(board_path=DEFAULT_BOARD):
         outline, [], cq.Vector(0, 0, design.PCB_SEAT_Z - design.BASE_TOP)
     ).translate((0, 0, design.BASE_TOP))
     facing = face_allowance.cut(*bosses)
+    # Step down the outer perimeter rim by 0.60 mm (to BASE_RIM_TOP = 0.90 mm)
+    # to mate beneath the upper shell's thickened Z=1.00 mm perimeter ledge.
+    xmin, xmax, ymin, ymax = DECK_BOUNDS
+    deck_box = cq.Solid.makeBox(xmax - xmin, ymax - ymin,
+                                design.BASE_TOP - design.BASE_RIM_TOP + 0.02,
+                                (xmin, ymin, design.BASE_RIM_TOP))
+    deck_keep = cq.Workplane(obj=deck_box).edges('|Z').fillet(DECK_RADIUS).val()
+    rim_allowance = cq.Solid.extrudeLinear(
+        outline, [], cq.Vector(0, 0, design.BASE_TOP - design.BASE_RIM_TOP + 0.02)
+    ).translate((0, 0, design.BASE_RIM_TOP))
+    rim_step = rim_allowance.cut(deck_keep)
     relief = design.BASE_RELIEFS
     templates = {}
     for diameter in (relief.post_diameter, relief.solder_diameter):
@@ -68,4 +81,4 @@ def build_base(board_path=DEFAULT_BOARD):
                for _, _, x, y, diameter in relief_sites(board_path)]
     # The H22A-132 sits above the flat deck. Its six plated features have a
     # separate back-solder gauge, so the rear edge needs no additional recess.
-    return stock.cut(facing, *holes).cut(*pockets).clean().Solids()[0]
+    return stock.cut(facing, rim_step, *holes).cut(*pockets).clean().Solids()[0]

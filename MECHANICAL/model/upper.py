@@ -17,8 +17,8 @@ BOARD_CAVITY_RADIUS = 1.00
 
 CLAMP_DIAMETER = 3.60
 CLAMP_BORE = 2.00
-PILOT_DIAMETER = 1.25
-PILOT_DEPTH = 2.85
+PILOT_DIAMETER = 1.60
+PILOT_DEPTH = 2.00
 PILOT_FLOOR_Z = round(design.PCB_POCKET_Z + PILOT_DEPTH, 4)
 
 
@@ -78,44 +78,17 @@ def build_upper():
                        corners.PLATE_SEAT_DEGREE, corners.PLATE_SEAT_MULTIPLICITIES)
     plate_recess = cq.Solid.extrudeLinear(seat, [], (0, 0, design.BASE_RECESS_Z))
     board_room = rounded_block(BOARD_CAVITY, BOARD_CAVITY_RADIUS, design.BASE_RECESS_Z, design.PCB_POCKET_Z)
-    # Leave a concentric annular bearing above each NPTH. The clearance bore
-    # below the threaded mouth passes the screw without changing its engagement.
+    # Leave a concentric annular bearing above each NPTH when the pocket ceiling
+    # sits above the board top. Otherwise cut the clearance bore up to THREAD_ENTRY_Z.
     clamp_height = design.PCB_POCKET_Z - design.BOARD_TOP_Z
     rings = []
-    for x, y in design.screw_sites():
-        start = (x, y, design.BOARD_TOP_Z)
-        outer = cq.Solid.makeCylinder(CLAMP_DIAMETER / 2, clamp_height, start)
-        bore = cq.Solid.makeCylinder(CLAMP_BORE / 2, clamp_height, start)
-        rings.append(outer.cut(bore))
-    # A continuous lower rear wall carries the bottom of the shell without
-    # projecting into the PCB plane. Its top is below the tilted board path.
-    # Run the long shelf into the existing corner tangencies at each end.
-    # This keeps all four R1 wall faces continuous through their full height.
-    uy = design.USB.inner_y
-    by = design.USB.board_wall_y
-    rear_profile = (cq.Workplane('XY').moveTo(5.90,by)
-                  .bezier([(7.15,by),(8.20,uy),(9.45,uy)], includeCurrent=True)
-                  .lineTo(261.55,uy)
-                  .bezier([(262.80,uy),(263.85,by),(265.10,by)], includeCurrent=True)
-                  .lineTo(265.10,EXTERIOR[3]+1).lineTo(5.90,EXTERIOR[3]+1).close().val())
-    rear_floor = cq.Solid.extrudeLinear(rear_profile, [], (0,0,design.USB.rear_shelf_z))
-    # The low board carries adhesive film underneath. Face the shelf where the
-    # routed board can pass over it, while preserving the exterior and its corners.
-    face_depth = design.BASE_RECESS_Z - design.USB.rear_shelf_z
-    # Overlap the already-open base recess across its front edge. A cut
-    # merely tangent to that rim would create a thin remnant at either end.
-    skim = cq.Solid.makeBox(259.20, 12., face_depth+.001, (5.90, 84., design.USB.rear_shelf_z))
-    skim = skim.intersect(rounded_block(BOARD_CAVITY, BOARD_CAVITY_RADIUS, design.USB.rear_shelf_z, design.BASE_RECESS_Z+.001))
-    # Fade the depth to zero along with the shelf's plan width at each corner.
-    # Without this ramp, two opposing vertical walls terminate in a knife edge.
-    hi, lo = design.BASE_RECESS_Z+.001, design.USB.rear_shelf_z
-    ramps = (cq.Workplane('XZ',origin=(0,99,0)).moveTo(5.90,hi)
-             .bezier([(7.08,hi),(8.27,lo),(9.45,lo)],includeCurrent=True)
-             .lineTo(261.55,lo)
-             .bezier([(262.73,lo),(263.92,hi),(265.10,hi)],includeCurrent=True)
-             .lineTo(265.10,hi+.10).lineTo(5.90,hi+.10).close().extrude(12).val())
-    skim = skim.intersect(ramps)
-    board_room = board_room.cut(*rings, rear_floor)
+    if clamp_height > 1e-6:
+        for x, y in design.screw_sites():
+            start = (x, y, design.BOARD_TOP_Z)
+            outer = cq.Solid.makeCylinder(CLAMP_DIAMETER / 2, clamp_height, start)
+            bore = cq.Solid.makeCylinder(CLAMP_BORE / 2, clamp_height, start)
+            rings.append(outer.cut(bore))
+    board_room = board_room.cut(*rings) if rings else board_room
     usb = design.USB
     # The rectangular cut follows the bounding box of these four square apertures.
     # Its tangent R5 corners lie within the openings. Only a symmetric cross is
@@ -138,11 +111,9 @@ def build_upper():
 
     guide = passage(usb.opening_width, usb.opening_height, usb.opening_radius,
                     usb.center_z, usb.guide_end_y, usb.outer_y+1)
-    frame = stock.cut(plate_recess).cut(board_room, skim).cut(controller).clean()
+    frame = stock.cut(plate_recess).cut(board_room).cut(controller).clean()
     frame = frame.cut(*pilots, counterbore, light_bore, guide).clean()
-    switches = [tool.cut(rear_floor) if tool.BoundingBox().ymax > usb.inner_y else tool
-                for tool in switch_tools()]
-    frame = frame.cut(*switches)
+    frame = frame.cut(*switch_tools())
     # Merge coplanar machining patches while keeping the measured spline corners
     # as independent, clamped curves at the mating rim.
     merge = ShapeUpgrade_UnifySameDomain(frame.wrapped, False, True, False)

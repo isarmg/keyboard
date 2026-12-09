@@ -50,7 +50,6 @@ def corner_sheet(upper):
         f"两条截线重合。内角 R{radius:.2f}，两端分别与相邻直壁相切。",
         f"直壁从 Z={design.BASE_RECESS_Z:.2f} 延至 Z={design.STOCK_TOP:.2f}。",
         f"左右直壁 X={left:.2f} / {right:.2f}，前后直壁 Y={front:.2f} / {rear:.2f}。",
-        f"后壁两端各用 3.55 长度收刀，退面宽度与 {design.BASE_RECESS_Z-design.USB.rear_shelf_z:.2f} 深度同时平滑减至零。",
     ])
     return fig
 

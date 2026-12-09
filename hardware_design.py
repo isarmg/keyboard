@@ -14,7 +14,8 @@ KEY_COUNT = 70
 CASE_Y_DATUM = 100.0
 BOARD_THICKNESS = 0.80
 BASE_TOP = 1.50
-BASE_RECESS_Z = 1.70
+BASE_RIM_TOP = 0.90
+BASE_RECESS_Z = 1.00
 STOCK_TOP = 7.30
 
 
@@ -27,7 +28,7 @@ def below_plate(depth):
 # The 1.50 mm base and its exterior countersinks register on the outside bottom.
 PCB_SEAT_Z = below_plate(5.20)
 BOARD_TOP_Z = round(PCB_SEAT_Z + BOARD_THICKNESS, 4)
-PCB_POCKET_Z = below_plate(3.50)
+PCB_POCKET_Z = BOARD_TOP_Z
 CLIP_SEAT_Z = below_plate(1.20)
 
 
@@ -105,10 +106,9 @@ class USBInterface:
     slot_root_y: float = 90.36
     neck_radius: float = .50
     board_edge_y: float = 94.80
-    inner_y: float = 93.75
+    inner_y: float = 96.50
     board_wall_y: float = 95.10
-    base_edge_y: float = 93.65
-    rear_shelf_z: float = 1.57
+    base_edge_y: float = 96.40
     finished_stake_solder_height: float = .20
     minimum_paired_switch_gap: float = .42
     paired_measurement_uncertainty: float = .02
@@ -143,16 +143,16 @@ class USBInterface:
 class IndicatorInterface:
     x: float = 21.50
     y: float = 59.50
-    bore_diameter: float = 2.00
-    counterbore_diameter: float = 2.60
-    ceiling_z: float = below_plate(2.20)
+    bore_diameter: float = 1.50
+    counterbore_diameter: float = 3.00
+    ceiling_z: float = round(PCB_POCKET_Z + 3.00, 4)
 
 
 @dataclass(frozen=True)
 class ControllerPocket:
     switches: tuple = ("SW7", "SW8", "SW21", "SW22")
     radius: float = 5.00
-    ceiling_z: float = below_plate(1.55)
+    ceiling_z: float = round(USBInterface.center_z + USBInterface.opening_height / 2, 4)
 
     @property
     def inspection_z(self):
