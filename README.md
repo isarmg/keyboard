@@ -16,7 +16,7 @@
 
 **机械首件暂停放行。** 本版按 [原提交 `84ef4d7`](https://github.com/isarmg/keyboard/commit/84ef4d74f901cf6b7962220d7971326681b4c80b) 恢复，再叠加无下支承圆台、210 处深 0.50 mm 平底槽及不建模绝缘膜。保留原始 Ø2.20 底孔、Ø4.00 沉头及 Ø1.60×2.00 上壳盲孔。
 
-[最新设计核对](MECHANICAL/review/BASELINE-REVIEW.md) · [首件工单](FAB/first-article.md) · [螺钉实配核对](MECHANICAL/SCREWS.md) · [PCB 焊接余量](progress/SOLDER-MARGINS.md)
+[最新设计核对](MECHANICAL/review/BASELINE-REVIEW.md) · [首件工单](FAB/first-article.md) · [螺钉实配核对](MECHANICAL/SCREWS.md) · [PCB 焊接余量](progress/SOLDER-MARGINS.md) · [USB-C 局部钢网](FAB/USB-C-stencil/README.md)
 
 完整 PCB 外形 **260.60 × 89.20 mm**。上一轮整套首件 ZIP 撤回；本版 CAD 供审核，不用于下单。
 

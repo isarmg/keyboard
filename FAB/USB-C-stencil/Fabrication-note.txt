@@ -1,0 +1,12 @@
+ATELIER65 70-KEY / J1 YWF PTCFW-H22A-132 / LOCAL SOLDER PASTE STENCIL
+One loose, frameless, laser-cut, electropolished stainless-steel foil.
+Target finished thickness 0.100 +/- 0.005 mm. Please confirm actual foil thickness.
+Outside size 40.00 x 30.00 mm with a narrow toe. Cut the external profile on
+the centerline of J1-Foil-Outline.gko. This is not a PCB profile or a paste opening.
+J1-F_Paste.gtp is the ONLY aperture layer: positive, TOP side, 1:1, metric.
+Do not mirror, auto-resize, round, reduce, subdivide the four common lands,
+panelize or add stencil fiducials, markings, drill or shell holes to the paste image.
+As viewed from squeegee side with USB opening up, the larger chamfer is upper left.
+Keep the two layers registered to their supplied common absolute origin.
+Count: 8 rectangles 0.30 x 0.80 mm and 4 rectangles 0.65 x 0.80 mm.
+Minimum nominal steel web 0.195 mm. Inspect approved aperture artwork before cutting.
