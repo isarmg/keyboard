@@ -84,7 +84,8 @@
     "outer_y": 98.5,
     "mount_standoff": 0.0,
     "center_z": 3.25,
-    "tongue_setback": 1.75,
+    "footprint_case_y": 98.6,
+    "footprint_origin_to_tongue": 1.75,
     "tongue_to_shroud": 4.45,
     "tongue_to_stop": 4.45,
     "opening_width": 8.38,
@@ -100,13 +101,12 @@
     "nominal_shell_width": 9.4,
     "nominal_shell_height": 1.935,
     "mouth_width": 8.74,
-    "side_clearance": 0.5,
     "root_clearance": 0.31,
     "stake_side_clearance": 0.32,
-    "shoulder_begin_board_y": 6.45,
-    "shoulder_end_board_y": 7.03,
-    "slot_root_y": 90.26,
-    "neck_radius": 0.25,
+    "front_relief_width": 13.8,
+    "support_front_board_y": 6.8,
+    "slot_root_y": 90.36,
+    "neck_radius": 0.5,
     "board_edge_y": 94.8,
     "inner_y": 93.75,
     "board_wall_y": 95.1,
@@ -115,11 +115,11 @@
     "finished_stake_solder_height": 0.2,
     "minimum_paired_switch_gap": 0.42,
     "paired_measurement_uncertainty": 0.02,
-    "tongue_tip_y": 96.75,
-    "shroud_front_y": 92.3,
-    "mating_stop_y": 92.3,
+    "tongue_tip_y": 96.85,
+    "shroud_front_y": 92.4,
+    "mating_stop_y": 92.4,
     "guide_end_y": 95.1,
-    "effective_mating_length_mm": 6.2
+    "entry_to_hard_stop_mm": 6.1
   },
   "screw_centres_xy": [
     [
@@ -175,7 +175,7 @@
     "remaining_roof_mm": 0.65
   },
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
-    "ATELIER65_BASE.stp": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b"
+    "ATELIER65_BASE.stp": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b",
+    "ATELIER65_UPPER.stp": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e"
   }
 }

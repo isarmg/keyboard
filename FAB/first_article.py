@@ -70,7 +70,7 @@ CONTENTS = (
     REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png",
     "MECHANICAL/review/Atelier65-case-machining.pdf", ASSEMBLY,
     "MECHANICAL/review/Atelier65-Bare-PCB.step", "MECHANICAL/review/Atelier65-Populated-PCB.step",
-    "MECHANICAL/review/Atelier65-USB-port-section.png", "MECHANICAL/review/Atelier65-side-cutaway.png",
+    REVIEW + "Atelier65-USB-edge.png", "MECHANICAL/review/Atelier65-USB-port-section.png", "MECHANICAL/review/Atelier65-side-cutaway.png",
     "MECHANICAL/review/Atelier65-bottom-row.png",
     "MECHANICAL/review/Atelier65-controller-pocket.png", "MECHANICAL/review/Atelier65-case-corners.png",
     "MECHANICAL/review/Atelier65-usb-and-clip-detail.png", "MECHANICAL/review/Atelier65-machining-details.png",
@@ -173,8 +173,11 @@ def check_board(snapshot):
             "Reworked USB launch or protected controller and crystal routing differs")
     change = route["receptacle_change"]
     placements = route["placements"]
+    j1_site = [round(mm, 6) for mm in design.pcb_to_case(design.USB.x, design.USB.footprint_case_y)]
+    expected_move = {"J1": {"at": [[135.5, 1.5], j1_site], "angle": [0, 0], "side": ["F.Cu", "F.Cu"]}}
     require(change["current_mpn"] == design.USB.mpn and change["unchanged_other_references"] == 268
-            and not any(placements[k] for k in ("added", "removed", "renumbered", "changed")),
+            and placements["changed"] == expected_move
+            and not any(placements[k] for k in ("added", "removed", "renumbered")),
             "Unexpected placement or component change outside the J1 replacement")
     if "drc_sha256" in route:
         snapshot.match("PCB/drc.json", route["drc_sha256"])
@@ -373,7 +376,7 @@ def check_mechanical(snapshot):
             "Base pockets or finished back-side clearance differ from the first-article limits")
     check_films(snapshot)
     published = exports["published_files_sha256"]
-    required = [bare, populated, ASSEMBLY, *FILM_FILES, *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
+    required = [bare, populated, ASSEMBLY, REVIEW + "Atelier65-USB-edge.png", *FILM_FILES, *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
                 REVIEW + "Atelier65-case-machining.pdf", REVIEW + "Atelier65-side-cutaway.png",
                 REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png"]
     require(all(Path(path).name in published for path in required), "Mechanical export manifest omits a required output")
@@ -391,6 +394,18 @@ def check_mechanical(snapshot):
     require(fit["status"] == usb["status"] == "pass", "Unresolved mechanical interference")
     require(fit["minimum_smt_or_port_envelope_to_switch_model"]["mm"] > 0,
             "A switch contacts a component or the USB connector in the released assembly")
+    notch = usb["PCB_notch"]
+    require(notch["exposed_tongue_over_pcb_projection_mm3"] == 0
+            and notch["projected_tongue_to_board_gap_mm"] > 0
+            and abs(usb["entry_to_tongue_mm"] - design.USB.tongue_setback) < .001
+            and notch["unsupported_tongue_length_mm"] == design.USB.tongue_to_shroud,
+            "The released PCB must carry the root and clear the full projecting tongue")
+    plug = usb["plug"]
+    seats = plug["seating_by_orientation"]
+    require(set(seats) == {"0", "180"} and min(row["first_contact_depth_bracket_mm"][0] for row in seats.values()) >= 6.00
+            and all(row["minimum_depth_clearance_mm"] > 0 for row in seats.values())
+            and 6.0 <= plug["entry_to_supplier_hard_stop_mm"] <= 6.4,
+            "USB entry length or reversible rigid-plug travel differs from the mounted design")
     loaded = usb["low_board_and_switch_fit"]
     require(set(loaded["paired_switches"]) == {"SW7", "SW8"}
             and all(info["nominal_body_to_shield_vertical_mm"] >= loaded["minimum_actual_paired_gap_before_load_mm"]

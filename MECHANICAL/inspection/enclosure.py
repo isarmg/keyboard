@@ -163,15 +163,21 @@ def pcb_slot(board):
     flats = [f.BoundingBox() for f in board.Faces() if f.geomType()=='PLANE'
              and f.BoundingBox().zmin<BOARD_THICKNESS/2<f.BoundingBox().zmax]
     stations = []
-    for board_y,clearance in ((5.80,USB.side_clearance),(8.40,USB.stake_side_clearance)):
+    for board_y, width in ((5.80, USB.front_relief_width), (8.40, USB.mouth_width + 2*USB.stake_side_clearance)):
         y = -board_y
-        sides = sorted(b.xmin for b in flats if near(b.xlen,0) and b.ymin<y<b.ymax
-                       and abs(b.xmin-USB.x)<USB.slot_width/2+1)
-        left, right = sides
-        gaps = [USB.x-USB.mouth_width/2-left,right-USB.x-USB.mouth_width/2]
-        require(all(near(gap,clearance) for gap in gaps),f'USB slot walls at board Y {board_y}')
-        stations.append({'board_y_mm':board_y,'wall_x_mm':[round(v,5) for v in sides],
-                         'width_mm':round(right-left,5),'side_allowance_mm':[round(v,5) for v in gaps]})
+        # At the mounting feet this transverse section also passes through
+        # plated slots. Measure the first substrate boundary on each side of J1.
+        z = BOARD_THICKNESS / 2
+        probe = cq.Edge.makeLine((USB.x - 8, y, z), (USB.x + 8, y, z))
+        material = [e.BoundingBox() for e in board.intersect(probe).Edges()]
+        require(all(b.xmax < USB.x or b.xmin > USB.x for b in material),
+                f'USB cutout blocked at board Y {board_y}')
+        left = max(b.xmax for b in material if b.xmax < USB.x)
+        right = min(b.xmin for b in material if b.xmin > USB.x)
+        require(near(left, USB.x - width/2) and near(right, USB.x + width/2),
+                f'USB slot walls at board Y {board_y}')
+        stations.append({'board_y_mm': board_y, 'wall_x_mm': [round(left, 5), round(right, 5)],
+                         'width_mm': round(right - left, 5)})
     root, = [b.ymin for b in flats if near(b.ylen,0) and b.xmin<USB.x<b.xmax and abs(b.ymin-root_y)<1.]
     require(near(root,root_y),'USB PCB slot root')
     return {'stations':stations,'root_board_y_mm':round(-root,5),

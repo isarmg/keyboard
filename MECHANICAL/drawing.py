@@ -408,6 +408,48 @@ def usb_assembly_detail(upper, base, pcb, board):
     return fig
 
 
+def usb_edge_view(upper, pcb, board):
+    """Project the mounted part over an actual cross-section of its routed PCB."""
+    from matplotlib.patches import Rectangle
+    from MECHANICAL.usb_solder_drawing import upper_projection, fill
+    from MECHANICAL.model.step import exact_bounds
+
+    u = design.USB
+    parts = placed_usb(board)
+    tip = exact_bounds(parts['J1_housing']).ymax
+    rim = exact_bounds(parts['J1_shell']).ymax
+    metal = cq.Compound.makeCompound([parts[n] for n in parts if n.startswith(('J1_front_', 'J1_fork_'))])
+    roots = exact_bounds(metal)
+    face = exact_bounds(upper).ymax
+    fig, ax = plt.subplots(figsize=(10.4, 6.9), facecolor=BACKGROUND)
+    fig.subplots_adjust(left=.08, right=.95, bottom=.14, top=.87)
+    ax.set_facecolor(BACKGROUND)
+    ax.set_aspect('equal')
+    ax.set(xlim=(u.x-10.5, u.x+11), ylim=(face+1.4, rim-5.0))
+    substrate = pcb.intersect(cq.Solid.makeBox(23, 12, 2, (u.x-11,rim-5.1,design.PCB_SEAT_Z-.1)))
+    section(ax, substrate, 'XY', (design.PCB_SEAT_Z+design.BOARD_TOP_Z)/2, BOARD)
+    pcb_pads(ax, board, (u.x-8,u.x+8,rim-5,face+1), include_ref='J1')
+    for name, color in (('J1_housing','#383f47'), ('J1_contacts','#d5a847'), ('J1_shell','#b7c4cc'),
+                        ('J1_outer_shell','#8999a5'), ('J1_emi','#a8b5be')):
+        fill(ax, upper_projection(parts[name]), color)
+    for key, shape in parts.items():
+        if key.startswith(('J1_fork_','J1_front_','J1_locator_')):
+            fill(ax, upper_projection(shape), '#806f65')
+    ax.add_patch(Rectangle((roots.xmin-.24,rim), roots.xlen+.48,-(rim-roots.ymin)-.27,
+                           fill=False, lw=1.6, ls='--', ec='#b83c32'))
+    ax.axhline(face, color='#555e64', lw=1.3)
+    ax.plot([u.x-4.45,u.x+4.45],[tip,tip],color='#2956ad',lw=2)
+    ax.annotate('', (u.x+4.05,tip), (u.x+4.05,face), arrowprops={'arrowstyle':'<->','color':'#2956ad'})
+    ax.text(u.x+4.35,(tip+face)/2, f'{face-tip:.2f} mm', va='center', color='#254c93')
+    ax.text(u.x-10.2,face+.35, '后壳外表面', va='top', color='#434e55')
+    ax.text(u.x-4.4,tip-.22, '舌尖', va='bottom', ha='right', color='#254c93')
+    ax.set(xlabel='装配 X (mm)', ylabel='装配 Y (mm)')
+    ax.tick_params(labelsize=8)
+    fig.suptitle('宇文发 USB-C  /  裸舌片与 PCB 板边', x=.08, ha='left', y=.98, size=18, color=INK)
+    fig.text(.08,.035,'青绿为主板实体截面，红框为根部焊接固定区，蓝线为舌尖。图形取自本版 PCB 与装配 STEP。',size=10,color=INK)
+    return fig
+
+
 def render(output, upper, base, pcb, board):
     from MECHANICAL.model.insulation import build_films
     films = build_films(Path(board.GetFileName()))
@@ -426,6 +468,9 @@ def render(output, upper, base, pcb, board):
             plt.close(fig)
     fig = usb_assembly_detail(upper,base,pcb,board)
     fig.savefig(output / "Atelier65-USB-port-section.png", dpi=153)
+    plt.close(fig)
+    fig = usb_edge_view(upper,pcb,board)
+    fig.savefig(output / "Atelier65-USB-edge.png", dpi=160)
     plt.close(fig)
     from MECHANICAL.detail_drawing import export_details
     export_details(upper, output)

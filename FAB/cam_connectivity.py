@@ -20,7 +20,7 @@ else:
 
 # Two independently floating locating holes in the YWF bare PCB. KiCad exports both
 # with an empty pad number. Distinguish them by their actual plated-hole site.
-LOCATOR_XY_MM = {"P1": (131.40, 10.40), "P2": (139.60, 10.40)}
+LOCATOR_XY_MM = {"P1": (131.40, 10.30), "P2": (139.60, 10.30)}
 
 
 # Millimetres. Arc chords stay inside the circular shape by at most 0.5 micrometre.

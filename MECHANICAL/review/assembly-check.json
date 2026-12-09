@@ -1,7 +1,7 @@
 {
-  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
-  "upper_sha256": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
-  "base_sha256": "a28d018541940938bccc67037412644962377aabd85099a72e55e0af0a3bd940",
+  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
+  "upper_sha256": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
+  "base_sha256": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b",
   "units": "mm",
   "models": "Released STEP boundary representations. Switches and keycaps are nominal external models; SMT uses package envelopes with 0.05 mm allowance. No physical sample or solder meniscus measured.",
   "smt_placements": 180,
@@ -10,7 +10,7 @@
   "native_pcb_to_step_registration": {
     "smt_centers": 180,
     "switch_centers": 70,
-    "J1_datum": "system entry plane, from the exposed tongue tip and the separate short metal collar",
+    "J1_datum": "Native footprint origin, located from the exposed tongue tip along the insertion axis and centred on the inner shield.",
     "maximum_axis_center_error_mm": 1e-07,
     "maximum_switch_blade_to_plated_pad_axis_error_mm": 0.0,
     "switch_interfaces": {
@@ -3842,7 +3842,7 @@
         4.93
       ],
       "package_to_switch_solid_mm": 1.5,
-      "package_to_connector_mm": 2.673857,
+      "package_to_connector_mm": 3.147524,
       "physical_check": "Compare key illumination and uniformity with the other switches."
     }
   },
@@ -3915,17 +3915,20 @@
   "connector_model_leaves": [
     "J1_shell",
     "J1_outer_shell",
-    "J1_housing",
     "J1_midplate",
+    "J1_emi",
     "J1_contacts",
     "J1_front_left",
     "J1_fork_left",
+    "J1_locator_left",
     "J1_front_right",
-    "J1_fork_right"
+    "J1_fork_right",
+    "J1_locator_right",
+    "J1_housing"
   ],
   "reopened_step_files": {
     "Bare-PCB": {
-      "sha256": "e0544f69c7eecf5abc6f5fdfc984b201771571cf229aceab1f2203d0c423f4e1",
+      "sha256": "1fc5442abeffbb22ef4f5007384f2a4cc8d1db2b68154d83d7a424896292d6b3",
       "solids": 1,
       "extents_mm": [
         260.6,
@@ -3934,17 +3937,17 @@
       ]
     },
     "Populated-PCB": {
-      "sha256": "833cd738bd960c99f7a3eb1397ba6380bb9a6081147297a9bbaf4e748fc248ad",
-      "solids": 207,
+      "sha256": "97fb175c2568b667ad611b4a5f0128fcfbbdd909d4a1fa35db682daf5d30a09b",
+      "solids": 227,
       "extents_mm": [
         260.6,
-        91.15,
-        3.46
+        91.25,
+        2.4
       ]
     },
     "Assembly": {
-      "sha256": "943e4300943907455f5e8039136c46b21363bc6c44f62d845f8de2001c09c6e9",
-      "solids": 638,
+      "sha256": "5bd1b2f403d34d8cc6abd26b469ef587a8e812f031a207bad053bbf75e2c257d",
+      "solids": 658,
       "extents_mm": [
         268.0,
         97.0,
@@ -3974,7 +3977,7 @@
   },
   "touching_or_interfering_smt_to_case_mm3": {},
   "projected_courtyard_review": {
-    "native_drc_sha256": "7bcebd3e00b795f7ffd9f348f1f7d08d965dc9e2cead7e67e0d760851b01a006",
+    "native_drc_sha256": "923a26ae5267e6eea3be6a8329102758b09606a68da459abaac682618f19da85",
     "procedure": "Minimum Euclidean boundary distance of installed STEP geometry for every reported pair. A test point is an exposed front-copper disk at the actual PCB position with no populated body. Switch electrical blades are measured separately from the plastic housing, center guide and stem.",
     "pairs": 192,
     "counts": {
@@ -5887,7 +5890,7 @@
   "keycap_registration": {
     "artwork_sha256": "28ccebdceae63a5f55093935d6f50d0d4c885e1999afdb6ee487e6dbc1f2eaa8",
     "part_sha256": {
-      "1u": "1d98f0b4e3f4259d835fe1f9ce21c357a8b0ab94fc7dc9c389560eb2519b0961"
+      "1u": "62a80e024db3710b71a2d78be29db281c1477d498607f1b85850781953049d97"
     },
     "verified_installed_caps": 70,
     "1u_count": 70,
@@ -5920,7 +5923,7 @@
           2.9,
           3.0
         ],
-        "material_volume_mm3": 1779.3475,
+        "material_volume_mm3": 1779.3966,
         "local_exact_booleans": 43
       },
       "Bottom insulation film": {
@@ -5928,7 +5931,7 @@
           2.0,
           2.1
         ],
-        "material_volume_mm3": 1948.44925,
+        "material_volume_mm3": 1948.45859,
         "local_exact_booleans": 38
       }
     },
@@ -5942,7 +5945,7 @@
     ]
   },
   "minimum_smt_or_port_envelope_to_switch_model": {
-    "mm": 0.32,
+    "mm": 0.73,
     "components": [
       "J1_outer_shell",
       "SW7"

@@ -1,12 +1,12 @@
 {
   "status": "pass",
   "pass": true,
-  "board_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
+  "board_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
   "model_sha256": "fae91e61f83a8ac09ae95fa0454225e36ada33a070930b3607922ce1ac76e72f",
   "pinout_sha256": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",
   "manufacturer": "Yuwenfa PTCFW-H22A-132 drawing P-TCF-200 A0, section A-A and recommended PCB layout",
   "model": "Dimensioned YWF reconstruction; stock component installed directly",
-  "tongue_tip_setback_from_case_mm": 1.75,
+  "tongue_tip_setback_from_case_mm": 1.65,
   "exposed_tongue_in_front_of_shield_mm": 4.45,
   "front_copper_world_z_mm": 2.9,
   "back_copper_world_z_mm": 2.1,
@@ -47,7 +47,7 @@
     "A1_B12"
   ],
   "mating_section_behind_tongue_tip_mm": 1.25,
-  "mating_section_y_mm": 95.5,
+  "mating_section_y_mm": 95.6,
   "mating_contacts": {
     "A1": {
       "mating_contact_xz_offset_mm": [

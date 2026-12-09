@@ -9,6 +9,7 @@ from .inspection.geometry import near, require, rounded_rectangle, volume
 from .inspection.installation import (ANGLE_ERROR, BOARD_REGISTRATION, BOARD_THICKNESS_TOLERANCE,
                                      LEVEL_APPROACH, PIVOT, SHELL_REGISTRATION,
                                      board_boxes, fixture_poses, obround, shell_clearance, swept_box)
+from .inspection.usb_plug import check_plug
 from .inspection.usb_mount import mating_lip, shield_stakes, rear_wall_sections
 from .inspection.usb_tails import solder_lands
 from .inspection.usb_low_board import low_board_fit
@@ -17,42 +18,7 @@ from .model.components import box
 from .verify_assembly import INTERFERENCE_LIMIT, compound, digest, intersection_volume, step_parts
 
 
-def check_plug(parts, wall, base, entry, stop):
-    """USB-IF R2.5 Fig 3-12. Separate the plug OD gauge from its open tongue socket."""
-    u = design.USB
-    x,z = u.x,u.center_z
-    # The selected R1.00 physical gauge profile is part of this product's fit
-    # test. USB-IF defines the limiting width and height on p66.
-    probe = obround(8.28,2.43,1.00,stop,entry+8.)
-    # Minimum widths and heights and the shorter deep section from Fig. 3-12,
-    # sections A/C and detail G. Omit compliant contacts from the rigid gauge.
-    front = box(x-6.805/2,x+6.805/2,stop-.01,stop+1.545,z-1.275/2,z+1.275/2)
-    main = box(x-6.805/2,x+6.805/2,stop+1.545,entry+8.01,z-.775/2,z+.775/2)
-    # Detail G specifies 2× C0.13±0.05 at 45° on the internal shoulder.
-    # At the minimum chamfer a .08 mm ramp lies on the narrow-hole side.
-    ramp = cq.Solid.makeLoft([cq.Workplane('XZ',origin=(x,stop+depth,z)).rect(6.805,h).val()
-                              for depth,h in ((1.545,.935),(1.625,.775))],ruled=True)
-    rigid = probe.cut(front,main,ramp)
-    molded = box(x-6.425,x+6.425,stop+6.51,entry+14.,z-3.50,z+3.50)
-    result = {}
-    innards = compound(parts[n] for n in ('J1_housing','J1_midplate','J1_contacts','J1_emi'))
-    for angle in (0,180):
-        exterior = probe.rotate((x,0,z),(x,1,z),angle)
-        tongue_gauge = rigid.rotate((x,0,z),(x,1,z),angle)
-        row = {'plug_to_upper_mm3':volume(exterior.intersect(wall)),
-               'plug_to_base_mm3':volume(exterior.intersect(base)),
-               'plug_to_shield_mm3':volume(exterior.intersect(parts['J1_shell'])),
-               'tongue_to_rigid_socket_gauge_mm3':volume(tongue_gauge.intersect(innards))}
-        result[str(angle)]={k:round(v,8) for k,v in row.items()}
-    return {'effective_depth_mm':round(entry-stop,5),'nominal_overmold_standoff_mm':round(molded.distance(wall),5),
-            'minimum_exposed_plug_shell_mm':6.51,'minimum_standoff_at_6_40_depth_mm':.11,
-            'plug_maximum_width_height_mm':[8.28,2.43],'project_corner_radius_mm':1.,
-            'minimum_plug_socket_width_mm':6.805,'nose_and_tongue_slot_heights_mm':[1.275,.775],
-            'wide_nose_depth_mm':1.545,'minimum_internal_lead_chamfer_mm':.08,'intersections_by_orientation':result,
-            'scope':'Rigid dimensional gauges. Verify the spring contact zone, side latches, force, tolerance and actual cable shells on first articles.'}
-
-
-def read_slot(pcb, shell, housing):
+def read_slot(pcb, shell, housing, connector):
     """Use only the socket material between the PCB surfaces to measure its cutout."""
     u = design.USB
     laminate = pcb.BoundingBox()
@@ -61,7 +27,7 @@ def read_slot(pcb, shell, housing):
     b = submerged.BoundingBox()
     require(near(b.xlen,u.mouth_width), 'Width of metal in the laminate plane differs from the drawing')
     result = []
-    for label, board_y, target in (('entrance',5.80,u.side_clearance),
+    for label, board_y, target in (('open_front',5.80,(u.front_relief_width-u.mouth_width)/2),
                                   ('beside_stakes',8.40,u.stake_side_clearance)):
         y = design.pcb_to_case(0,board_y)[1]
         faces = cq.Workplane('XZ',origin=(0,y,0)).newObject([pcb]).section().val().Faces()
@@ -84,7 +50,23 @@ def read_slot(pcb, shell, housing):
                and f.zlen>design.BOARD_THICKNESS-.01)
     gap = b.ymin-root
     require(near(root,u.slot_root_y) and near(gap,u.root_clearance),f'USB shell-to-slot root gap {gap}')
+    # Project the actual bare tongue region onto substrate. Dropping each part
+    # through an extruded mid-board section also checks above-plane overhang.
+    local = pcb.intersect(box(u.x-7.5,u.x+7.5,u.stop_y,u.outer_y,laminate.zmin-.1,laminate.zmax+.1))
+    section = cq.Workplane('XY',origin=(0,0,(laminate.zmin+laminate.zmax)/2)).newObject([local]).section().val()
+    columns = [cq.Solid.extrudeLinear(f.outerWire(),f.innerWires(),(0,0,4)).translate((0,0,-2))
+               for f in section.Faces()]
+    require(columns, 'No substrate found beside the exposed tongue')
+    projection = compound(columns)
+    front = box(u.x-6.5,u.x+6.5,u.stop_y+.00001,u.tongue_y+.01,u.center_z-1,u.center_z+1)
+    suspended = connector.intersect(front)
+    overlap = volume(projection.intersect(suspended))
+    require(overlap < 1e-7 and projection.distance(suspended) > 0,
+            'Material ahead of the root overlaps the plan area of the PCB')
     return {'stations':result,'root_y_mm':round(root,5),'root_gap_mm':round(gap,5),
+            'unsupported_tongue_length_mm':u.tongue_to_shroud,
+            'exposed_tongue_over_pcb_projection_mm3':round(overlap,8),
+            'projected_tongue_to_board_gap_mm':round(projection.distance(suspended),6),
             'immersed_shell_width_mm':round(b.xlen,5),'rear_of_immersed_material_y_mm':round(b.ymin,5)}
 
 
@@ -96,7 +78,7 @@ def verify_source_part(path, parts):
     require(local.keys() == installed.keys(), 'Assembly and source differ in connector subparts')
     for name, product in local.items():
         a = installed[name]
-        b = product.translate((u.x, u.outer_y, design.BOARD_TOP_Z + u.mount_standoff))
+        b = product.translate((u.x, u.footprint_case_y, design.BOARD_TOP_Z + u.mount_standoff))
         # Cut only the small socket subpart. Check both directions so no metal
         # can be silently added or removed when nesting the supplier reconstruction.
         require(abs(a.Volume() - b.Volume()) < 1e-5 and volume(a.cut(b)) < 1e-6,
@@ -222,7 +204,7 @@ def measure(files=AssemblyFiles()):
             'model_stop_basis':'YWF P-TCF-200 A0 section A-A dimensions 4.45 mm from tongue to internal stop. Verify fully mated effective depth from the housing entrance on first articles.',
             'enclosure_capture_mm':0.,'free_distance_from_guide_to_shield_mm':round(u.guide_end_y-hood_y,5),'guide_sections':profiles,'wall_sections':rear_wall_sections(case),
             'plug':plug,'soldered_shield_stakes':stakes,'contact_to_smt_lands':solder_lands(files.board,parts['J1_contacts'],parts['J1_housing']),
-            'PCB_notch':read_slot(pcb,shell,parts['J1_housing']), 'low_board_and_switch_fit':low_board_fit(parts, files.board, body_gauge),'shell_to_flat_base_mm':round(shell.distance(rear_base),5),
+            'PCB_notch':read_slot(pcb,shell,parts['J1_housing'],socket), 'low_board_and_switch_fit':low_board_fit(parts, files.board, body_gauge),'shell_to_flat_base_mm':round(shell.distance(rear_base),5),
             'registered_gauge_to_installed_base_mm':round(gauge_to_base,6),
             'machined_wall_profile_tolerance_mm':tolerance,
             'incoming_barrel_GO_width_height_radius_mm':list(body_gauge[:3]),

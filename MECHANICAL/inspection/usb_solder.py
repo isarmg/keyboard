@@ -33,7 +33,7 @@ def register_footprint(board, model):
     for vector, value in ((transform.m_Offset, 0), (transform.m_Rotation, 0), (transform.m_Scale, 1)):
         require(all(near(a, value) for a in (vector.x, vector.y, vector.z)), "Unexpected model transform")
     placement = design.pcb_to_case(*(pcbnew.ToMM(a) for a in fp.GetPosition()))
-    require(near(placement[0], design.USB.x) and near(placement[1], design.USB.outer_y),
+    require(near(placement[0], design.USB.x) and near(placement[1], design.USB.footprint_case_y),
             "Footprint and mounting entrance do not register")
     return fp, (*placement, design.BOARD_TOP_Z)
 
@@ -161,9 +161,9 @@ def inspect(board_path, model_path):
     tongue = parts["J1_housing"]
     shell, cover = (exact_bounds(parts[n]) for n in ("J1_shell", "J1_outer_shell"))
     tip = exact_bounds(tongue).ymax
-    setback = -tip
+    setback = design.USB.outer_y - (pose[1] + tip)
     exposure = tip - max(shell.ymax, cover.ymax)
-    require(near(setback, 1.75) and near(exposure, 4.45) and near(cover.zmax, 1.47),
+    require(near(setback, design.USB.tongue_setback) and near(exposure, 4.45) and near(cover.zmax, 1.47),
             "Wrong stop, roof or tongue setback")
     pins = solder_lands(board_path, parts["J1_contacts"].translate(pose), tongue.translate(pose))
     require(len(parts["J1_contacts"].Solids()) == 32 and pins["contact_count"] == pins["tail_count"] == 16,

@@ -1,7 +1,7 @@
 {
   "baseline_pcb_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
-  "pcb_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
-  "final_board_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
+  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
+  "final_board_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
   "board": {
     "before": {
       "planar_centerline_mm": 9178.07785,
@@ -13,16 +13,16 @@
       "unique_centerline_mm": 9178.07785
     },
     "after": {
-      "planar_centerline_mm": 9235.26771,
+      "planar_centerline_mm": 9236.26771,
       "native_segments": 3673,
       "through_vias": 480,
       "microvias": 21,
       "blind_or_buried_vias": 0,
       "coincident_centerline_mm": 0,
-      "unique_centerline_mm": 9235.26771
+      "unique_centerline_mm": 9236.26771
     },
-    "planar_centerline_change_mm": 57.18986,
-    "unique_centerline_change_mm": 57.18986
+    "planar_centerline_change_mm": 58.18986,
+    "unique_centerline_change_mm": 58.18986
   },
   "by_changed_net": {
     "3V3": {
@@ -53,8 +53,8 @@
     },
     "CC1": {
       "before_mm": 14.24364,
-      "after_mm": 15.38092,
-      "length_change_mm": 1.13728,
+      "after_mm": 15.48092,
+      "length_change_mm": 1.23728,
       "segments": [
         18,
         17
@@ -66,8 +66,8 @@
     },
     "CC2": {
       "before_mm": 5.17451,
-      "after_mm": 6.27368,
-      "length_change_mm": 1.09917,
+      "after_mm": 6.37368,
+      "length_change_mm": 1.19917,
       "segments": [
         5,
         5
@@ -79,8 +79,8 @@
     },
     "GND": {
       "before_mm": 179.05839,
-      "after_mm": 181.0417,
-      "length_change_mm": 1.98331,
+      "after_mm": 181.2417,
+      "length_change_mm": 2.18331,
       "segments": [
         358,
         359
@@ -157,8 +157,8 @@
     },
     "PORT_DN": {
       "before_mm": 6.12957,
-      "after_mm": 6.97318,
-      "length_change_mm": 0.8436,
+      "after_mm": 7.17318,
+      "length_change_mm": 1.0436,
       "segments": [
         11,
         8
@@ -170,8 +170,8 @@
     },
     "PORT_DP": {
       "before_mm": 3.05264,
-      "after_mm": 5.29975,
-      "length_change_mm": 2.24711,
+      "after_mm": 5.49975,
+      "length_change_mm": 2.44711,
       "segments": [
         3,
         9
@@ -183,8 +183,8 @@
     },
     "VBUS": {
       "before_mm": 59.05114,
-      "after_mm": 60.36109,
-      "length_change_mm": 1.30995,
+      "after_mm": 60.56109,
+      "length_change_mm": 1.50995,
       "segments": [
         88,
         90
@@ -205,7 +205,28 @@
     "HSE_OUT": true
   },
   "placements": {
-    "changed": {},
+    "changed": {
+      "J1": {
+        "at": [
+          [
+            135.5,
+            1.5
+          ],
+          [
+            135.5,
+            1.4
+          ]
+        ],
+        "angle": [
+          0.0,
+          0.0
+        ],
+        "side": [
+          "F.Cu",
+          "F.Cu"
+        ]
+      }
+    },
     "renumbered": [],
     "added": [],
     "removed": []

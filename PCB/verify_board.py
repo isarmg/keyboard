@@ -80,39 +80,43 @@ def profile(board):
     # The case/PCB XY reflection is its own inverse.
     _, rear = design.pcb_to_case(usb.x, usb.slot_root_y)
     _, edge = design.pcb_to_case(usb.x, usb.board_edge_y)
-    # The entrance spans 9.74 mm. Near the shell mounting lands the board
-    # retains 0.18 mm of extra material on each side for the annular copper.
-    support_half_width = usb.mouth_width / 2 + usb.stake_side_clearance
-    transition_start = usb.shoulder_begin_board_y
-    transition_end = usb.shoulder_end_board_y
-    root_radius = usb.neck_radius
+    radius = usb.neck_radius
+    support_half = usb.mouth_width / 2 + usb.stake_side_clearance
     for x in (5.20, 265.80):
         check(has_straight_edge(edges, 0, x, 8.20, 91.40), "Side rail differs from the case")
     for y, lo, hi in ((edge, 8.32, left), (edge, right, 262.68), (94.40, 8.32, 262.68)):
         check(has_straight_edge(edges, 1, y, lo, hi), "Front or rear perimeter rail differs")
-    check(has_straight_edge(edges, 1, rear, usb.x-support_half_width, usb.x+support_half_width),
-          "USB slot root differs from the mounted envelope")
-    for side in (-1, 1):
-        opening = usb.x + side * usb.slot_width / 2
-        support = usb.x + side * support_half_width
-        check(has_straight_edge(edges, 0, opening, edge, transition_start)
-              and has_straight_edge(edges, 0, support, transition_end, rear-2*root_radius),
-              "USB entrance or mounting-land support differs")
-        # Check both tangential transition arcs and the semicircular root relief.
-        halfway = ((opening+support)/2, (transition_start+transition_end)/2)
-        stations = (((opening, transition_start), halfway),
-                    (halfway, (support, transition_end)),
-                    ((support, rear-2*root_radius), (support, rear)))
-        arcs = {(a, b): mid for kind, a, b, mid in edges if kind == k.SHAPE_T_ARC}
-        for first, last in stations:
-            endpoints = tuple(sorted((mm_point(*first), mm_point(*last))))
-            check(endpoints in arcs, f"Missing round USB notch transition at {first}")
-        root_ends = tuple(sorted((mm_point(support, rear-2*root_radius), mm_point(support, rear))))
-        check(math.dist(arcs[root_ends], mm_point(support+side*root_radius, rear-root_radius)) <= 3,
-              "USB notch root relief has the wrong radius or direction")
+
+    # The two shoulders carry the forward shield slots. The full-width mouth
+    # opens onto a narrower central notch, with a constant tool radius.
+    front = usb.support_front_board_y
+    wide = usb.front_relief_width / 2
+    corners = [(usb.x - wide, edge), (usb.x - wide, front), (usb.x - support_half, front),
+               (usb.x - support_half, rear), (usb.x + support_half, rear), (usb.x + support_half, front),
+               (usb.x + wide, front), (usb.x + wide, edge)]
+    path = [(left - 1, edge), *corners, (right + 1, edge)]
+    arcs = {(start, end): mid for kind, start, end, mid in edges if kind == k.SHAPE_T_ARC}
+    prior = None
+    for a, c, b in zip(path, path[1:], path[2:]):
+        inward = tuple((t - f) / math.dist(a, c) for f, t in zip(a, c))
+        onward = tuple((t - f) / math.dist(c, b) for f, t in zip(c, b))
+        start = tuple(v - d * radius for v, d in zip(c, inward))
+        end = tuple(v + d * radius for v, d in zip(c, onward))
+        centre = tuple(v + d * radius for v, d in zip(start, onward))
+        midpoint = tuple(v + (i - o) * radius / math.sqrt(2) for v, i, o in zip(centre, inward, onward))
+        key = tuple(sorted((mm_point(*start), mm_point(*end))))
+        check(key in arcs and math.dist(arcs[key], mm_point(*midpoint)) <= 3,
+              f"USB support corner at {c} must be a tangent R{radius} arc")
+        if prior is not None:
+            axis = 0 if prior[0] == start[0] else 1
+            ends = sorted((prior[1-axis], start[1-axis]))
+            check(prior[axis] == start[axis] and has_straight_edge(edges, axis, start[axis], *ends),
+                  f"Missing straight USB support edge between {prior} and {start}")
+        prior = end
     return {"bounds_mm": [5.20, 5.20, 265.80, 94.40], "stabilizer_slots": 0,
-            "slot_width_mm": usb.slot_width, "slot_root_y_pcb_mm": round(rear, 6),
-            "slot_width_near_fixing_lands_mm": 2*support_half_width, "slot_root_relief_radius_mm": root_radius}
+            "slot_width_at_outer_edge_mm": usb.slot_width, "slot_root_y_pcb_mm": round(rear, 6),
+            "support_front_y_pcb_mm": front, "board_edge_setback_beside_front_stakes_mm": round(front-edge, 4),
+            "slot_width_near_fixing_lands_mm": 2*support_half, "support_corner_radius_mm": radius}
 
 
 def pads_of(footprint):
@@ -211,7 +215,7 @@ def routing_stack(board):
 def check_port(footprint, parts, pinout_path):
     usb = design.USB
     check(footprint.GetValue() == usb.mpn, "Wrong edge receptacle")
-    mouth = mm_point(*design.pcb_to_case(usb.x, usb.outer_y))
+    mouth = mm_point(*design.pcb_to_case(usb.x, usb.footprint_case_y))
     check(xy(footprint.GetPosition()) == mouth and footprint.GetOrientationDegrees() == 0,
           "Wrong USB mating-face datum")
     # P-TCF-200 sheet 2 faces the board edge downward. The first board
@@ -223,8 +227,9 @@ def check_port(footprint, parts, pinout_path):
     check([int(row["reference_pad"]) for row in order] == list(range(1, 13)),
           "USB pinout must specify reference pads 1 through 12 in drawing order")
     contacts = pads_of(footprint)
-    anchors = {"SH1": (-5.65, 10.10, .55, 1.90), "SH2": (5.65, 10.10, .55, 1.90),
-               "SH3": (-5.35, 8.175, .50, 1.55), "SH4": (5.35, 8.175, .50, 1.55)}
+    _, footprint_y = design.pcb_to_case(usb.x, usb.footprint_case_y)
+    anchors = {"SH1": (-5.65, 8.60, .55, 1.90), "SH2": (5.65, 8.60, .55, 1.90),
+               "SH3": (-5.35, 6.675, .50, 1.55), "SH4": (5.35, 6.675, .50, 1.55)}
     check(set(contacts) == {row["kicad_pad"] for row in order} | anchors.keys(),
           "Unexpected YWF contact or shield land")
     for offset, row in zip(offsets, reversed(order), strict=True):
@@ -234,19 +239,19 @@ def check_port(footprint, parts, pinout_path):
         if net == "NC":
             net = no_connect_name("J1", pin, row["usb_signal"])
         width = .65 if "/" in row["contacts"] else .30
-        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x + offset, 10.35)
+        check(pad.GetNetname() == net and xy(pad.GetPosition()) == mm_point(usb.x + offset, footprint_y + 8.85)
               and xy(pad.GetSize()) == mm_point(width, .80) and pad.GetAttribute() == k.PAD_ATTRIB_SMD
               and pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.F_Paste) and not pad.IsOnLayer(k.B_Cu),
               f"YWF reference pad {row['reference_pad']} ({pin}) differs from the specified connection or land")
     for pin, (offset, y, width, length) in anchors.items():
         pad = contacts[pin]
-        check(pad.GetNetname() == "GND" and xy(pad.GetPosition()) == mm_point(usb.x + offset, y)
+        check(pad.GetNetname() == "GND" and xy(pad.GetPosition()) == mm_point(usb.x + offset, footprint_y + y)
               and pad.GetAttribute() == k.PAD_ATTRIB_PTH and pad.GetDrillShape() == k.PAD_DRILL_SHAPE_OBLONG
               and xy(pad.GetDrillSize()) == mm_point(width, length)
               and all(pad.IsOnLayer(layer) for layer in LAYERS) and not pad.IsOnLayer(k.F_Paste),
               f"YWF shell mounting land {pin} differs")
     guides = [pad for pad in footprint.Pads() if not pad.GetNumber()]
-    check({xy(pad.GetPosition()) for pad in guides} == {mm_point(usb.x+x, 10.40) for x in (-4.10, 4.10)}
+    check({xy(pad.GetPosition()) for pad in guides} == {mm_point(usb.x+x, footprint_y + 8.90) for x in (-4.10, 4.10)}
           and len(guides) == 2 and all(pad.GetAttribute() == k.PAD_ATTRIB_PTH and pad.GetNetCode() == 0
                                       and xy(pad.GetDrillSize()) == mm_point(.52, .52) for pad in guides),
           "The two plated YWF guide holes must be isolated")
@@ -261,7 +266,7 @@ def check_port(footprint, parts, pinout_path):
     return {"mpn": footprint.GetValue(), "electrical_lands": len(order), "metal_terminals": 16,
             "pinout_sha256": digest(pinout_path), "isolated_guide_holes": 2,
             "rear_shell_mount_sites": 2, "front_shell_mount_sites": 2, "slot_width_mm": usb.slot_width,
-            "nominal_each_side_at_entry_mm": usb.side_clearance,
+            "front_support_y_pcb_mm": usb.support_front_board_y,
             "nominal_each_side_at_stakes_mm": usb.stake_side_clearance, "nominal_root_gap_mm": usb.root_clearance}
 
 

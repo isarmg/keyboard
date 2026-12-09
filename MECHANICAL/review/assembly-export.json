@@ -1,36 +1,40 @@
 {
   "units": "mm",
-  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
-  "upper_sha256": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
-  "base_sha256": "a28d018541940938bccc67037412644962377aabd85099a72e55e0af0a3bd940",
-  "purchasing_sha256": "1a633cfec545a32d4aff3dee4e4cc5d7a60c541fcbd03c9d2df31849563a7f46",
+  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
+  "upper_sha256": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
+  "base_sha256": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b",
+  "purchasing_sha256": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff",
   "layout_svg_sha256": "28ccebdceae63a5f55093935d6f50d0d4c885e1999afdb6ee487e6dbc1f2eaa8",
   "pin_map_sha256": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2",
   "connector_source_sha256": {
-    "KRCONN-TCR31-16121602-01.step": "0db2de7bffcd07fe681493d4c7cfe3301ae5df9c76cba9e2015627aafdc6f521"
+    "YWF-PTCFW-H22A-132.step": "fae91e61f83a8ac09ae95fa0454225e36ada33a070930b3607922ce1ac76e72f"
   },
+  "connector_pinout_sha256": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",
   "firmware_layout_sha256": "9df153a4ed5272a23e3472ae3c0d29a3a2f425c249dcc2bab639d246d9bd6f92",
   "package_geometry": "Published supplier envelopes for all populated SMT placements, plus assembly allowance; nominal switch, connector and moving mechanisms.",
   "published_files_sha256": {
-    "Atelier65-Assembly.step": "943e4300943907455f5e8039136c46b21363bc6c44f62d845f8de2001c09c6e9",
-    "Atelier65-Bare-PCB.step": "e0544f69c7eecf5abc6f5fdfc984b201771571cf229aceab1f2203d0c423f4e1",
-    "Atelier65-Populated-PCB.step": "833cd738bd960c99f7a3eb1397ba6380bb9a6081147297a9bbaf4e748fc248ad",
-    "Atelier65-USB-port-section.png": "0413dfec3914427423bf71859f9801bb5d56298cd18fc1fa45779d36d7034eb7",
-    "Atelier65-USB-soldering.pdf": "8e16dcdbd133c952d54844369c75ed703c520aa7337b52f3c6a4ef472c0b2cea",
-    "Atelier65-USB-soldering.png": "f963ece4ee305772b2c539abba1fe435f182c099f7e5e248660d56ae31d6d346",
+    "Atelier65-Assembly.step": "5bd1b2f403d34d8cc6abd26b469ef587a8e812f031a207bad053bbf75e2c257d",
+    "Atelier65-Bare-PCB.step": "1fc5442abeffbb22ef4f5007384f2a4cc8d1db2b68154d83d7a424896292d6b3",
+    "Atelier65-Populated-PCB.step": "97fb175c2568b667ad611b4a5f0128fcfbbdd909d4a1fa35db682daf5d30a09b",
+    "Atelier65-USB-edge.png": "16f91c5ac98d06a755344b27d5f4fe747e585de086b2260be87969ac1aa88f8f",
+    "Atelier65-USB-pinout.pdf": "5e8ac99e6b4af369948199a50e6b8fb90066d90638d8650d9d3c69dcfeddfe3d",
+    "Atelier65-USB-pinout.png": "a80ed0a0c2e84ea847f438308f584fb9dcc511373466308f7d89e713fbbfc039",
+    "Atelier65-USB-port-section.png": "b1c564a2b2b69a1e92cc98f633cfeb8530cd2d80699ceaaef453b8009e11dbad",
+    "Atelier65-USB-soldering.pdf": "69151ceb22e497bb2211d8223d73ee6b1e40f471213624fe7dc65556e0061fc0",
+    "Atelier65-USB-soldering.png": "00cafe9a6e0569e665d7868ca47d8f2df1fbd588a2cd14fa9cb4587deb7cc0f0",
     "Atelier65-bottom-row.png": "9b1d2e83cea513f79b75508de9e9a45d8ee55df97c1d2fa2f0bb573464e10d34",
     "Atelier65-case-corners.png": "d850deefe3a3ac67dd725ee4a7263dd28e234fda2be189ff2684425dd5ce6ffb",
-    "Atelier65-case-machining.pdf": "9266b09f8ec760aaa01157dfe20387187000ca62238f2e017080b88d9bf0d76e",
-    "Atelier65-controller-pocket.png": "f6c16d80af543e44d49d34f767d15ec9cd3abdfb375b259ca865b452ad23bd3f",
-    "Atelier65-insulation-back.dxf": "60d858d83e84bcd7289e0c676cfd1b128957cb88c9cf9d0eea5084f012887eb5",
-    "Atelier65-insulation-back.step": "1c883801f1afe088e99d26fcfc49421752e10f1736fb7591ff5c016579864db0",
-    "Atelier65-insulation-front.dxf": "145ff061bb140f00ab20041274092b7a403e8c4b81dd7114820806a7dcd7cb29",
-    "Atelier65-insulation-front.step": "50ecdcc097daeaf311220b7e7be82a84847afe659a9f91eb0f6b6ac91f614d74",
-    "Atelier65-keycap-1u.step": "1d98f0b4e3f4259d835fe1f9ce21c357a8b0ab94fc7dc9c389560eb2519b0961",
+    "Atelier65-case-machining.pdf": "29c6b84e4440dd2ca3098860d368e67b170ba27b39b17ec898e4a2e085ebd02f",
+    "Atelier65-controller-pocket.png": "dc6fd38de922f16f0e747788810e1c466374c3736390881af4678f758ad97cfe",
+    "Atelier65-insulation-back.dxf": "d8b87f512ecb26973efdeff06e491c1c9a70942236a5c9479e5632c88eef6154",
+    "Atelier65-insulation-back.step": "bb3078d87b68f8b1055d430c13527ebaf0ce50af9a91f4a3b8f23d96dbb26971",
+    "Atelier65-insulation-front.dxf": "a2ea4066f480ef7fedde3f01dff4e9393dbd594abac46974f63c24214af9a608",
+    "Atelier65-insulation-front.step": "0d903f264ab089b53b0eda73a4c5c514d005b26748b80eced96633a0ca988fdd",
+    "Atelier65-keycap-1u.step": "62a80e024db3710b71a2d78be29db281c1477d498607f1b85850781953049d97",
     "Atelier65-keycap-geometry.png": "2216971276a314c10e4d88a9b15044bcd42618d19bc446a8da829b04e73150fc",
     "Atelier65-machining-details.png": "3b4e0b355aa4e037591053394dd208ba2f84cb97b3f451764d1fffc1d669dc24",
-    "Atelier65-side-cutaway.png": "c6ec6fa734fdb0980a44de012b4979c63f7d3f21e26accad13087d0241987f4b",
-    "Atelier65-usb-and-clip-detail.png": "119e504b552a81f2b87b197cbe2db85bcf9b307c0cf732091c9fbcf7cb10c917"
+    "Atelier65-side-cutaway.png": "caa6a6dfbab8c15418964a4416498ca56c4ae76360812d2c3537a78fad0197f0",
+    "Atelier65-usb-and-clip-detail.png": "05e96237a5efeec8fffcd4d862f2a9854269c14dd647b4ad764563397068aaa2"
   },
   "side_cutaway": {
     "cut_x_mm": 145.0,
@@ -61,7 +65,7 @@
       "Upper"
     ],
     "filename": "Atelier65-side-cutaway.png",
-    "source_assembly_sha256": "943e4300943907455f5e8039136c46b21363bc6c44f62d845f8de2001c09c6e9",
-    "image_sha256": "c6ec6fa734fdb0980a44de012b4979c63f7d3f21e26accad13087d0241987f4b"
+    "source_assembly_sha256": "5bd1b2f403d34d8cc6abd26b469ef587a8e812f031a207bad053bbf75e2c257d",
+    "image_sha256": "caa6a6dfbab8c15418964a4416498ca56c4ae76360812d2c3537a78fad0197f0"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "2ffe1d6f2f8b65f8f2b6e5225f79387b3a15fe64e334447fd735c31b5fc384d3",
+  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
   "baseline_sha256": "8c86e39031f0bbd0286a7836b7fc3ad1cb41686d4b2aea820516bb86e1db0a3a",
   "protected_pair_geometry_unchanged": false,
   "measurements": {
@@ -25,18 +25,18 @@
       {
         "trace_layer": "F.Cu",
         "adjacent_reference_layer": "In1.Cu",
-        "length_mm": 5.299747,
+        "length_mm": 5.499747,
         "length_outside_adjacent_ground_mm": 0.0,
-        "length_over_adjacent_ground_mm": 5.299747
+        "length_over_adjacent_ground_mm": 5.499747
       }
     ],
     "PORT_DN": [
       {
         "trace_layer": "F.Cu",
         "adjacent_reference_layer": "In1.Cu",
-        "length_mm": 5.473178,
+        "length_mm": 5.673178,
         "length_outside_adjacent_ground_mm": 1.014536,
-        "length_over_adjacent_ground_mm": 4.458642
+        "length_over_adjacent_ground_mm": 4.658642
       },
       {
         "trace_layer": "B.Cu",

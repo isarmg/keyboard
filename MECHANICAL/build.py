@@ -47,7 +47,7 @@ def nominal_dimensions():
         "usb": {**asdict(design.USB), "tongue_tip_y": design.USB.tongue_y,
                 "shroud_front_y": design.USB.shroud_y, "mating_stop_y": design.USB.stop_y,
                 "guide_end_y": design.USB.guide_end_y,
-                "effective_mating_length_mm": round(design.USB.outer_y-design.USB.stop_y, 4)},
+                "entry_to_hard_stop_mm": round(design.USB.outer_y-design.USB.stop_y, 4)},
         "screw_centres_xy": design.screw_sites(),
         "screw_holes": {"thread": "M1.6 x 0.35-6H", "finished_full_thread_depth_mm": [2.55, 2.58],
                         "upper_pad_outside_diameter_mm": CLAMP_DIAMETER,

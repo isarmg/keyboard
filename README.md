@@ -1,6 +1,6 @@
 # Atelier65 · 70 键直焊键盘
 
-**工程进度提交。** 宇文发 PTCFW-H22A-132 已接入原理图和 PCB。[当前进度及加工包状态](TASK_PROGRESS.md)
+**USB-C 首件采用宇文发 PTCFW-H22A-132。** 裸舌片全长悬在主板外，距键盘后壁外表面 1.65 mm。主板在金属根部承托四个接地壳脚、两个定位脚和十二个电气焊盘。[板边与舌尖](MECHANICAL/review/Atelier65-USB-edge.png) · [整机侧剖](MECHANICAL/review/Atelier65-side-cutaway.png)
 
 268 × 97 mm，70 个独立 GPIO，0.80 mm 四层主板，USB 2.0，1 kHz 键盘轮询。70 枚 1u 键帽沿用 iOS G4 圆角外形、垂直侧壁和 19 mm 轴距。
 

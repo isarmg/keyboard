@@ -281,13 +281,13 @@ def usb_footprint(board, fabrication):
              and all(pad.IsOnLayer(layer) for layer in (pcb.F_Cu, pcb.F_Mask, pcb.F_Paste))
              and not pad.IsOnLayer(pcb.B_Cu), f"USB front contact or net at {pin}")
         bounds = pad.GetBoundingBox()
-        need(tuple(pad.GetPosition()) == (round((135.50 + offset) * 1e6), 10350000)
+        need(tuple(pad.GetPosition()) == (socket.GetPosition().x + round(offset * 1e6), socket.GetPosition().y + 8850000)
              and (bounds.GetWidth(), bounds.GetHeight()) == (650000 if "_" in pin else 300000, 800000),
              f"USB solder-land position or size at {pin}")
     # Component-side dimensions in mm; front/rear refer to the insertion mouth.
     anchor_sites = {
-        "SH1": (129.85, 10.10, .55, 1.90), "SH2": (141.15, 10.10, .55, 1.90),
-        "SH3": (130.15, 8.175, .50, 1.55), "SH4": (140.85, 8.175, .50, 1.55),
+        "SH1": (129.85, 10.00, .55, 1.90), "SH2": (141.15, 10.00, .55, 1.90),
+        "SH3": (130.15, 8.075, .50, 1.55), "SH4": (140.85, 8.075, .50, 1.55),
     }
     all_sites = {**anchor_sites, **{name: (*xy_mm, .52, .52) for name, xy_mm in LOCATOR_XY_MM.items()}}
     measures, guides = {}, {}

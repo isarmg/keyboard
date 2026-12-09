@@ -11,7 +11,7 @@ git show 2011449:PCB/Atelier65-F446-1k.kicad_pcb > /tmp/atelier65-before.kicad_p
 python3 progress/tools/audit_copper.py --reference-board /tmp/atelier65-before.kicad_pcb --routing-report --replace-receptacle
 ```
 
-相对上一版精睿母座（提交 `dc0beff`），本次重接 CC1、CC2、VBUS、GND 和母座至静电保护器的 D+、D−。全板走线中心线合计缩短 4.466 mm，普通贯通过孔仍为 480 个。70 个按键和 268 个原有非 J1 器件的位置均保持原版。四个屏蔽脚接地。两个镀通定位孔保持无网，布线到其独立铜环的最小距离为 0.321 mm。
+相对上一版精睿母座（提交 `dc0beff`），本次重接 CC1、CC2、VBUS、GND 和母座至静电保护器的 D+、D−。全板走线中心线合计缩短 3.466 mm，普通贯通过孔仍为 480 个。其余 268 个器件的位置和角度均未变动，其中包括 70 个按键。四个屏蔽脚接地。两个镀通定位孔的铜环各自独立，走线至铜环边缘的最小净距为 0.321 mm。[铜层净距报告](current-clearance.json)
 
 如需比较其它两版，可用 `--board` 指定新版、`--reference-board` 指定旧版，并用 `--output` 指定报告目录。`design_notes` 保存本次工程评审给出的展宽和电阻网络模型结果；这些注释只随同一对板文件保留。
 

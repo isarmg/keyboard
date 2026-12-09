@@ -250,7 +250,7 @@ def registration(assembly, bounds, smt, switches, base_skin, board_path):
         if ref == 'J1':
             shroud_y, rim = mating_lip(assembly['J1_shell'])
             tongue_y = assembly['J1_housing'].BoundingBox().ymax
-            step_y = tongue_y + design.USB.tongue_setback
+            step_y = tongue_y + design.USB.footprint_origin_to_tongue
             step_x = rim.center.x
             if abs(tongue_y-shroud_y-design.USB.tongue_to_shroud) > 2e-5:
                 raise ValueError('Half-shield setback from the exposed tongue differs from the drawing')
@@ -276,7 +276,8 @@ def registration(assembly, bounds, smt, switches, base_skin, board_path):
                'physical_check':'Compare key illumination and uniformity with the other switches.'}
     measured = switch_pins.inspect(assembly, footprints, switches, base_skin)
     blade_error = max(p['center_error_mm'] for row in measured['switches'] for p in row['pins'])
-    return {'smt_centers':len(smt),'switch_centers':len(switches),'J1_datum':'system entry plane, from the exposed tongue tip and the separate short metal collar',
+    return {'smt_centers':len(smt),'switch_centers':len(switches),
+            'J1_datum':'Native footprint origin, located from the exposed tongue tip along the insertion axis and centred on the inner shield.',
             'maximum_axis_center_error_mm':round(center_error,7),
             'maximum_switch_blade_to_plated_pad_axis_error_mm':round(blade_error,7), 'switch_interfaces': measured,'usb_adjacent_emitter':optical}
 

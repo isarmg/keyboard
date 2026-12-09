@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "79a9a904b3a9694fa644318760fb1961ad5a036e578d9dd74ae6e30d1044f7fe",
+  "pcb_sha256": "1d71283aa66495af1f3cb6e94ef2b1627584b5880db09c1bb7ee1be5d65c89cc",
   "layers": [
     "Copper,L4,Bot",
     "Soldermask,Bot",
@@ -94,13 +94,15 @@
   "declared_no_connects": 39,
   "front_placements": 181,
   "insulation_patterns_sha256": {
-    "Atelier65-insulation-front.dxf": "145ff061bb140f00ab20041274092b7a403e8c4b81dd7114820806a7dcd7cb29",
-    "Atelier65-insulation-back.dxf": "60d858d83e84bcd7289e0c676cfd1b128957cb88c9cf9d0eea5084f012887eb5"
+    "Atelier65-insulation-front.dxf": "a2ea4066f480ef7fedde3f01dff4e9393dbd594abac46974f63c24214af9a608",
+    "Atelier65-insulation-back.dxf": "d8b87f512ecb26973efdeff06e491c1c9a70942236a5c9479e5632c88eef6154"
   },
-  "surface_mount_receptacle": "TCR31-16121602-01",
+  "surface_mount_receptacle": "PTCFW-H22A-132",
   "soldered_contact_tails": 16,
   "electrical_padstacks": 12,
   "grounded_shell_anchors": 4,
+  "electrically_unassigned_plated_guides": 2,
+  "usb_pinout_sha256": "5e8ac99e6b4af369948199a50e6b8fb90066d90638d8650d9d3c69dcfeddfe3d",
   "front_oblong_plated_slots": 2,
   "rear_oblong_plated_slots": 2,
   "fill_breakdown": {
@@ -110,7 +112,7 @@
   },
   "firmware_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "4e1df0b8c7e024f49f2e672a41f8fe748e445dd6fc24cbe68412f580ada19325",
-    "Atelier65-PCB-assembly.zip": "62a4d7d5c2a851c3fa6394452da88e7f18abf3c9973ce3ddc452a49072be596d"
+    "Atelier65-PCB-fabrication.zip": "8f68a5959d796e9029111ab2876d26f1fd1f0e85895168ac7ebec8c1197296c7",
+    "Atelier65-PCB-assembly.zip": "35cffbb16f4bc2003772f4bd637dbc89e17683c6f018ddb2655dc177553e8da8"
   }
 }

@@ -2,9 +2,9 @@
   "record_type": "CAD dimensional inspection of released STEP solids",
   "units": "mm",
   "source_sha256": {
-    "ATELIER65_UPPER.stp": "f5e701f627ad23c710ff6fb4bbc335fdbc92cf9819bc6ab9deadcf87c3216ad7",
-    "ATELIER65_BASE.stp": "a28d018541940938bccc67037412644962377aabd85099a72e55e0af0a3bd940",
-    "Atelier65-Bare-PCB.step": "e0544f69c7eecf5abc6f5fdfc984b201771571cf229aceab1f2203d0c423f4e1",
+    "ATELIER65_UPPER.stp": "d78dee01d7691b4250c615b46cff27de0ab857b526496c109cd5587b85c3a48e",
+    "ATELIER65_BASE.stp": "031a5c198c66d06c380c57b59659af1ff348427db7c845a6c11d97e8f5d3176b",
+    "Atelier65-Bare-PCB.step": "1fc5442abeffbb22ef4f5007384f2a4cc8d1db2b68154d83d7a424896292d6b3",
     "key-pin-map.csv": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2"
   },
   "exterior_z_interval_mm": [
@@ -5834,7 +5834,7 @@
     {
       "switch": "SW21",
       "radius_mm": 1.0,
-      "section_z_mm": 4.97,
+      "section_z_mm": 5.145,
       "arc_center_xy_mm": [
         119.9,
         62.9
@@ -5844,7 +5844,7 @@
     {
       "switch": "SW22",
       "radius_mm": 1.0,
-      "section_z_mm": 4.97,
+      "section_z_mm": 5.145,
       "arc_center_xy_mm": [
         151.1,
         62.9
@@ -5854,7 +5854,7 @@
     {
       "switch": "SW7",
       "radius_mm": 1.0,
-      "section_z_mm": 4.97,
+      "section_z_mm": 5.145,
       "arc_center_xy_mm": [
         119.9,
         94.1
@@ -5864,7 +5864,7 @@
     {
       "switch": "SW8",
       "radius_mm": 1.0,
-      "section_z_mm": 4.97,
+      "section_z_mm": 5.145,
       "arc_center_xy_mm": [
         151.1,
         94.1
@@ -5873,7 +5873,7 @@
     }
   ],
   "controller_pocket": {
-    "section_z_mm": 4.97,
+    "section_z_mm": 5.145,
     "ceiling_z_mm": 5.75,
     "center_xy_mm": [
       135.5,
@@ -6047,8 +6047,8 @@
           95.1
         ],
         "z_mm": [
-          2.61,
-          3.19
+          2.96,
+          3.54
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -6058,8 +6058,8 @@
           98.5
         ],
         "z_mm": [
-          2.61,
-          3.19
+          2.96,
+          3.54
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -6069,8 +6069,8 @@
           95.1
         ],
         "z_mm": [
-          2.61,
-          3.19
+          2.96,
+          3.54
         ],
         "wall_normal_angle_deg": 90.0
       },
@@ -6080,8 +6080,8 @@
           98.5
         ],
         "z_mm": [
-          2.61,
-          3.19
+          2.96,
+          3.54
         ],
         "wall_normal_angle_deg": 90.0
       }
@@ -7286,17 +7286,26 @@
   "indicator_aperture_diameter": 2.0,
   "indicator_pocket_ceiling_z": 5.1,
   "usb_main_board_clearances": {
-    "slot_wall_x_mm": [
-      130.53,
-      140.47
+    "stations": [
+      {
+        "board_y_mm": 5.8,
+        "wall_x_mm": [
+          128.6,
+          142.4
+        ],
+        "width_mm": 13.8
+      },
+      {
+        "board_y_mm": 8.4,
+        "wall_x_mm": [
+          130.81,
+          140.19
+        ],
+        "width_mm": 9.38
+      }
     ],
-    "slot_width_mm": 9.94,
-    "nominal_metal_shell_width_mm": 8.94,
-    "left_and_right_gaps_mm": [
-      0.5,
-      0.5
-    ],
-    "root_gap_mm": 0.3
+    "root_board_y_mm": 9.64,
+    "nominal_immersed_shell_width_mm": 8.74
   },
   "usb_sidewall_through_profile": {
     "width_mm": 8.38,
@@ -7310,17 +7319,11 @@
     "mouth_center_xyz_mm": [
       135.5,
       98.5,
-      2.9
+      3.25
     ],
     "plug_guide_depth_mm": 3.4,
-    "receiver_width_height_radius_mm": [
-      9.92,
-      4.3,
-      1.1
-    ],
-    "receiver_center_z_mm": 3.01,
-    "receiver_inboard_y_mm": 93.75,
-    "nominal_metal_capture_depth_mm": 0.55,
+    "metal_shroud_behind_guide_mm": 2.7,
+    "nominal_metal_capture_depth_mm": 0.0,
     "base_rear_edge_y_mm": 93.65,
     "base_setback_from_outer_face_mm": 4.85,
     "flat_deck_top_z_mm": 1.5,

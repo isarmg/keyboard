@@ -1,7 +1,6 @@
 """YWF PTCFW-H22A-132, reconstructed from P-TCF-200 A0, 2020-12-15.
 
-Coordinates are in mm. Y=0 is the exterior plug entrance and the tongue tip is
-recessed 1.75 mm. Board F.Cu, bottom of solder tails = Z0. The mating axis is
+Coordinates are in mm. Y=0 is the footprint datum, 1.75 mm in front of the tongue tip. Board F.Cu, bottom of solder tails = Z0. The mating axis is
 Z+0.35. The manufacturer does not provide the concealed lead-frame geometry.
 """
 from pathlib import Path

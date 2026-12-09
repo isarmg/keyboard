@@ -199,7 +199,7 @@ def ipc(board, data, no_connects):
 
 
 def outline(board, data):
-    """Compare actual routing centerlines, including the two rear-notch arcs and their handedness."""
+    """Compare the plot to the native closed profile, including signed circular arcs."""
     import pcbnew as pcb
 
     actual, expected, ref_points = Counter(), Counter(), Counter()
@@ -218,6 +218,19 @@ def outline(board, data):
             orient = item.GetArcAngle().AsDegrees()
             # The board Y axis points down. Positive CAD sweep is clockwise after Y inversion.
             expected["arc", *ends, center, (orient > 0) == (a == ends[0])] += 1
+    # KiCad reconstructs a plotted arc endpoint from the radius and angle. It
+    # can differ by a few nanometres from the stored three-point arc vertex.
+    # Keep centres, winding, straight lines and edge multiplicity exact.
+    arc_endpoint_limit_nm = 10
+    arc_endpoint_errors = []
+
+    def arc_vertex(plotted):
+        candidates = [v for v in ref_points if math.dist(v, plotted) <= arc_endpoint_limit_nm]
+        need(len(candidates) == 1, f"Outline arc endpoint {plotted} has no unique native vertex")
+        vertex, = candidates
+        arc_endpoint_errors.append(math.dist(vertex, plotted))
+        return vertex
+
     mode, pos = "line", None
     for line in data.splitlines():
         if line in ("G01*", "G02*", "G03*"):
@@ -227,12 +240,13 @@ def outline(board, data):
             need(m, f"Unrecognized outline coordinate: {line}")
             point = int(m[1]), int(m[2])
             if m[5] == "1":
-                ends = tuple(sorted((pos, point)))
                 if mode == "line":
-                    actual["line", *ends] += 1
+                    actual["line", *sorted((pos, point))] += 1
                 else:
                     center = pos[0] + int(m[3]), pos[1] + int(m[4])
-                    actual["arc", *ends, center, (mode == "cw") == (pos == ends[0])] += 1
+                    start, end = arc_vertex(pos), arc_vertex(point)
+                    ends = tuple(sorted((start, end)))
+                    actual["arc", *ends, center, (mode == "cw") == (start == ends[0])] += 1
             pos = point
     equal_rows(actual, expected, "Board edge centerline")
     need(all(degree == 2 for degree in ref_points.values()), "Board profile has open or branched vertices")
@@ -251,4 +265,6 @@ def outline(board, data):
     xs, ys = zip(*ref_points)
     return {"closed_loops": 1, "lines": sum(v for k, v in actual.items() if k[0] == "line"),
             "arcs": sum(v for k, v in actual.items() if k[0] == "arc"),
+            "maximum_arc_endpoint_displacement_nm": round(max(arc_endpoint_errors, default=0), 3),
+            "arc_endpoint_limit_nm": arc_endpoint_limit_nm,
             "centerline_bounds_mm": [min(xs) / 1e6, min(ys) / 1e6, max(xs) / 1e6, max(ys) / 1e6]}

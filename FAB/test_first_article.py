@@ -42,7 +42,8 @@ def board_inputs(finding="courtyards_overlap"):
     files[app.ROUTING] = encoded({"final_board_sha256": sha[app.BOARD], "pcb_sha256": sha[app.BOARD],
         "baseline_pcb_sha256": app.BASELINE_70_STRADDLE, "protected_conductors_equal": protected,
         "receptacle_change": {"current_mpn": app.design.USB.mpn, "unchanged_other_references": 268},
-        "placements": {"added": [], "removed": [], "changed": {}, "renumbered": []}})
+        "placements": {"added": [], "removed": [], "changed": {"J1": {"at": [[135.5, 1.5], [135.5, 1.4]],
+            "angle": [0, 0], "side": ["F.Cu", "F.Cu"]}}, "renumbered": []}})
     return files
 
 

@@ -1,6 +1,6 @@
 # Atelier65 70 键直焊版进度
 
-宇文发版本已锁定 PCB 和原理图。两面的绝缘膜、整机 STEP 和 12 盘焊接图已导出。插头极限配合、侧壳承力及首件归档仍在核对，当前工作提交中继承的首件 ZIP 属于前一版。
+宇文发 PTCFW-H22A-132 的 12 个电气焊盘已按来图接线，裸舌片在主板轮廓外。机壳外壁至舌尖 1.65 mm，至母座钢罩止面 6.10 mm。两处壳脚前的承托板边向内退让 1.60 mm。首件须测实物端子通断、正反插就位、卡扣保持与带载功能。[板边俯视](MECHANICAL/review/Atelier65-USB-edge.png) · [USB 装配剖面](MECHANICAL/review/Atelier65-USB-port-section.png)
 
 ## 键盘与机壳
 

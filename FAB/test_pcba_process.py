@@ -1,6 +1,7 @@
 """Regression cases for physical PCBA defects with valid placement and IPC positions."""
+import csv
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -113,9 +114,16 @@ class ProcessTests(unittest.TestCase):
             for name in order.namelist():
                 data = order.read(name)
                 if name.endswith("-pos.csv"):
-                    data, n = re.subn(rb"(?m)^(J1,[^\n]*?,136\.700000,)-8\.500000,",
-                                      rb"\g<1>-1.500000,", data)
-                    self.assertEqual(n, 1)
+                    rows = csv_rows(data)
+                    connector, = (row for row in rows if row["Ref"] == "J1")
+                    origin = self.board.FindFootprintByReference("J1").GetPosition()
+                    connector["PosX"] = f"{pcb.ToMM(origin.x):.6f}"
+                    connector["PosY"] = f"{-pcb.ToMM(origin.y):.6f}"
+                    stream = StringIO()
+                    writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+                    writer.writeheader()
+                    writer.writerows(rows)
+                    data = stream.getvalue().encode()
                 changed.writestr(name, data)
             with self.assertRaisesRegex(ValueError, "Position or angle of J1"):
                 assembly_data(self.board, changed, ROOT / "FAB/sources/purchasing.csv")

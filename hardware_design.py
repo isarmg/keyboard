@@ -78,7 +78,11 @@ class USBInterface:
     outer_y: float = 98.50
     mount_standoff: float = 0.0
     center_z: float = round(BOARD_TOP_Z + .35, 4)
-    tongue_setback: float = 1.75
+    # Native footprint/STEP origin sits 1.75 mm ahead of the part's tongue.
+    # The case entrance is fixed separately. All solder and steel sites move
+    # together when the footprint placement changes.
+    footprint_case_y: float = 98.60
+    footprint_origin_to_tongue: float = 1.75
     tongue_to_shroud: float = 4.45
     tongue_to_stop: float = 4.45
     opening_width: float = 8.38
@@ -94,13 +98,12 @@ class USBInterface:
     nominal_shell_width: float = 9.40
     nominal_shell_height: float = 1.935
     mouth_width: float = 8.74
-    side_clearance: float = .50
     root_clearance: float = .31
     stake_side_clearance: float = .32
-    shoulder_begin_board_y: float = 6.45
-    shoulder_end_board_y: float = 7.03
-    slot_root_y: float = 90.26
-    neck_radius: float = .25
+    front_relief_width: float = 13.80
+    support_front_board_y: float = 6.80
+    slot_root_y: float = 90.36
+    neck_radius: float = .50
     board_edge_y: float = 94.80
     inner_y: float = 93.75
     board_wall_y: float = 95.10
@@ -116,7 +119,11 @@ class USBInterface:
 
     @property
     def tongue_y(self):
-        return round(self.outer_y - self.tongue_setback, 4)
+        return round(self.footprint_case_y - self.footprint_origin_to_tongue, 4)
+
+    @property
+    def tongue_setback(self):
+        return round(self.outer_y - self.tongue_y, 4)
 
     @property
     def shroud_y(self):
@@ -128,7 +135,7 @@ class USBInterface:
 
     @property
     def slot_width(self):
-        return round(self.mouth_width + 2 * self.side_clearance, 4)
+        return round(self.front_relief_width + 2 * self.neck_radius, 4)
 
 
 
