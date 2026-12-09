@@ -1,7 +1,7 @@
 {
   "assembly_zip_sha256": "05058221a2696a35775749f3607ed1ea5b185e87305216e816594c6991c66ff0",
   "binary_sha256": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
-  "board_sha256": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
+  "board_sha256": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
   "checks": {
     "assembly": {
       "designators_with_purchasing_datasheet_link": 66,
@@ -237,10 +237,10 @@
     },
     "gerbers": {
       "compared_gerber_lines": {
-        "Copper,L1,Top": 4196,
+        "Copper,L1,Top": 4091,
         "Copper,L2,Inr": 13255,
         "Copper,L3,Inr": 24954,
-        "Copper,L4,Bot": 18489,
+        "Copper,L4,Bot": 18352,
         "Legend,Bot": 13,
         "Legend,Top": 1025,
         "Paste,Top": 555,
@@ -423,7 +423,7 @@
   "drc_report_sha256": "6da29d24adf7de82fa7e1d2f862f60ce349b6102c7bdef5c77ad1ea38ad1e5eb",
   "erc_report_sha256": "8f96b85ba4426e85a46a07898a3c02b3215c0a89cbf43114ab4714a268349cfe",
   "explicitly_isolated_electrical_pins": 96,
-  "fabrication_zip_sha256": "4269599ad9ab2ea56d910c15d7079c2f17add841321484fdf6aa563ef93f9807",
+  "fabrication_zip_sha256": "3b54e1ca4319775363c1ebbe0446d237904ce5e50ae36c2e553d99791e358959",
   "filled_via_count": 9,
   "front_reflow_positions": 66,
   "kicad": "10.0.8",
@@ -447,7 +447,7 @@
     "FAB/YWF-first-article.md": "20d37866765e923699dedeb3794b52e3012f3eb9a493a794c1b0f7aedd687e14",
     "FIRMWARE/Atelier65-USB13.bin": "dfbe5b8d17ad762f55870c356b14e2ff9f6530ff446baabcdaddc349b8fe2b8d",
     "FIRMWARE/atelier65_usb13/keyboard.json": "bb9abbace467a34ac168f1a77e7cf4b6a6c6765e07e7a26ea20016c6f98c7fe8",
-    "FIRMWARE/verification.json": "27a657df0e3fa9f05e8f9c422966dbe006af9d760417609865e90722ab51f646",
+    "FIRMWARE/verification.json": "0a4d1b38b38c024f820639dd958c03f73f987d746634df59d1a9124df73235c0",
     "PCB/Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "PCB/Atelier.pretty/C_0402_1005Metric_CompactSilk.kicad_mod": "2bea47eda2c85ec12734c39ac9d6a2f6931d76c17552b9c2de111f7537d99653",
     "PCB/Atelier.pretty/Crystal_SMD_3225-4Pin_CompactSilk.kicad_mod": "10aa8eabc7de457b410ea929533e99a5caecda09c98e85107820aeef46e3189c",
@@ -456,7 +456,7 @@
     "PCB/Atelier.pretty/SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered_Edge.kicad_mod": "ccb0a4ab377faef68c5e00c1261192d6c8c1659d8d57c9fe9a71221c097ca6ef",
     "PCB/Atelier.pretty/USB_C_YWF_PTCFW_H22A_132.kicad_mod": "876b6bf274f93c66d3f1abdedc0f0ddd74a0c1429b5f042d021dfa43cdd60f3e",
     "PCB/Atelier65-USB13.kicad_dru": "b8f2de1aa9f5253728182b00954320347ab9a6beea20f23b3ce029ec5cd04a96",
-    "PCB/Atelier65-USB13.kicad_pcb": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
+    "PCB/Atelier65-USB13.kicad_pcb": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
     "PCB/Atelier65-USB13.kicad_pro": "d4834e9e8553a59d9dfad352eaddd1371c2f943b7e41ed760642c8fac32e5fd1",
     "PCB/Atelier65-USB13.kicad_sch": "f83407a3b4e415bd3af4026366d1f03e5ea04d91465c370d840e08efa893be31",
     "PCB/YWF-PTCFW-H22A-132-pinout.csv": "49acd4e63b2f91fc20a499e2a7882fe5468cee2cb3e3eb2a2544ab15664aafab",

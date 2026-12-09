@@ -2,7 +2,7 @@
   "design_input_sha256": {
     "Atelier.kicad_sym": "cbf70fa5e594c85475dd6b08c6b91ee027e44419832ff275a6c7b53efe586154",
     "Atelier65-USB13.kicad_dru": "b8f2de1aa9f5253728182b00954320347ab9a6beea20f23b3ce029ec5cd04a96",
-    "Atelier65-USB13.kicad_pcb": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
+    "Atelier65-USB13.kicad_pcb": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
     "Atelier65-USB13.kicad_pro": "d4834e9e8553a59d9dfad352eaddd1371c2f943b7e41ed760642c8fac32e5fd1",
     "Atelier65-USB13.kicad_sch": "f83407a3b4e415bd3af4026366d1f03e5ea04d91465c370d840e08efa893be31",
     "controller.kicad_sch": "5683b11c0cd2532d910866cbdb6b16da7b5eca9d31f57fc07e29b68b9c8a57b9",
@@ -10,8 +10,8 @@
     "keys.kicad_sch": "7cbb4e2be19d538a086d4d1a62c4ba50e24efe736074952c4b6b72c840b3b5af",
     "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315"
   },
-  "board_sha256": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
-  "drc_json_sha256": "8caf236bc846f3344f44626d51f79599fd5493e4c238ffb6824965d6899201f8",
+  "board_sha256": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
+  "drc_json_sha256": "38743e7687129f9add5c93f5b4201ca50a6bd46864353f4598f2a16bcd6cb33b",
   "keys": 12,
   "white_backlights": 12,
   "dedicated_caps_indicator": "LED1 / PC2",

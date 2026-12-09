@@ -1,13 +1,14 @@
 {
-  "pcb_sha256": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
+  "pcb_sha256": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
   "reports": {
-    "FAB/verification.json": "16b3d68764eae4634cc47934cdd29c790a3b307e495cd67d74749d42158659cd",
-    "FIRMWARE/verification.json": "27a657df0e3fa9f05e8f9c422966dbe006af9d760417609865e90722ab51f646",
+    "FAB/verification.json": "4b3a6d06d4d045bf0be2694dc6227d058b9d62661e240cbe70144ca52060a108",
+    "FIRMWARE/verification.json": "0a4d1b38b38c024f820639dd958c03f73f987d746634df59d1a9124df73235c0",
     "MECHANICAL/case-check.json": "91f86ee867584fd79c97633ea59f4277540c0a1f94151c513f44e5c116646748",
-    "MECHANICAL/revision-check.json": "06237265f44b6612befb835b317703b3518da382b26462133944d28dfafd740e",
-    "PCB/verification.json": "a171e73890285efacd4b79bd2c0704bf251791fb7121061e83e1ce949708587c",
+    "MECHANICAL/revision-check.json": "313080223c6acc4d4a656d8dbc362856db63c48cad66f2cb1e15452c53cae74d",
+    "PCB/verification.json": "c5c56259564f225cbaa6b0c4f3acca228c7c92003aed34fe5274272b4be427ab",
     "Windows/ui-check.json": "6e6486f6dc1ada4c39f73ad57bb36bd66a86d8eb7d99adb7aef2f80b63102fcd",
-    "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78"
+    "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78",
+    "PCB/routing-refinement.json": "310c24d4b7e60a99e4914f64e7b2a4c297a6f4e3a349321958f183dbe2f89319"
   },
   "representations": {
     "assembly": "188 visible solids, no nominal collisions; SW5 and SW18 rotated 90 degrees with matching clip reliefs and backplate pockets",
@@ -17,6 +18,6 @@
     "windows": "cross-built and tested in Chrome/ARM emulation, native USB pending",
     "mounting": "Four Ø2.20 mm mechanical PCB through bores; existing centers and machined cases unchanged; M2 nominal radial PCB clearance 0.10 mm"
   },
-  "source_base": "d30b14480d029cb15e5cc615bfc81b128fd23b8e",
+  "source_base": "9bee879cdb2d4227d2c5f8132e954dc55d3a01e5",
   "variant": "12 standard 1U keys, 3×4 1:1 crop; shell 78×59×7 mm"
 }

@@ -1,0 +1,116 @@
+{
+  "before_pcb_sha256": "3bbb1134d0c02290af62f20eed15fa50462d94eb3f9b104a9a9240b5bc74ff77",
+  "after_pcb_sha256": "b8eb88bfd233269e360128cf0bede9bdabe7454a5130d56db0d94869e59a1848",
+  "after_cam_sha256": "3b54e1ca4319775363c1ebbe0446d237904ce5e50ae36c2e553d99791e358959",
+  "removed_segments": 88,
+  "added_segments": 28,
+  "routing_mm_saved": 2.310634,
+  "nets": {
+    "KEY_33": {
+      "before_mm": 48.006682,
+      "removed_segments": 9,
+      "added_segments": 2,
+      "saved_mm": 0.175736,
+      "after_mm": 47.830946
+    },
+    "KEY_LED_A_05": {
+      "before_mm": 4.524611,
+      "removed_segments": 4,
+      "added_segments": 2,
+      "saved_mm": 0.0,
+      "after_mm": 4.524611
+    },
+    "KEY_LED_A_19": {
+      "before_mm": 9.623219,
+      "removed_segments": 13,
+      "added_segments": 4,
+      "saved_mm": 0.0,
+      "after_mm": 9.623219
+    },
+    "KEY_LED_A_33": {
+      "before_mm": 11.639232,
+      "removed_segments": 15,
+      "added_segments": 4,
+      "saved_mm": 0.0,
+      "after_mm": 11.639232
+    },
+    "KEY_LED_A_35": {
+      "before_mm": 9.961774,
+      "removed_segments": 7,
+      "added_segments": 2,
+      "saved_mm": 0.0,
+      "after_mm": 9.961774
+    },
+    "KEY_LED_A_36": {
+      "before_mm": 9.961774,
+      "removed_segments": 7,
+      "added_segments": 2,
+      "saved_mm": -0.0,
+      "after_mm": 9.961774
+    },
+    "SWDIO": {
+      "before_mm": 97.504832,
+      "removed_segments": 12,
+      "added_segments": 4,
+      "saved_mm": 2.010045,
+      "after_mm": 95.494787
+    },
+    "BOOT0": {
+      "before_mm": 46.850438,
+      "removed_segments": 3,
+      "added_segments": 2,
+      "saved_mm": 0.0,
+      "after_mm": 46.850438
+    },
+    "KEY_07": {
+      "before_mm": 110.292636,
+      "removed_segments": 3,
+      "added_segments": 2,
+      "saved_mm": 0.066274,
+      "after_mm": 110.226362
+    },
+    "KEY_18": {
+      "before_mm": 61.993008,
+      "removed_segments": 17,
+      "added_segments": 6,
+      "saved_mm": 0.058579,
+      "after_mm": 61.934429
+    }
+  },
+  "unchanged_drill_mask_outline_and_assembly_members": true,
+  "exposed_copper_delta_mm2": {
+    ".gtl": 2.821935098944002e-15,
+    ".gbl": 9.812029660993815e-18
+  },
+  "solder_margins_mm": {
+    "front": {
+      "switch_posts": {
+        "drill_to_other_local_copper_mm": 1.12138,
+        "mask_web_mm": 1.12138
+      },
+      "switch_leads": {
+        "drill_to_other_local_copper_mm": 2.3141,
+        "mask_web_mm": 2.204
+      },
+      "usb_c": {
+        "drill_to_other_local_copper_mm": 0.254,
+        "mask_web_mm": 0.104
+      }
+    },
+    "back": {
+      "switch_posts": {
+        "drill_to_other_local_copper_mm": 1.12138,
+        "mask_web_mm": 1.12138
+      },
+      "switch_leads": {
+        "drill_to_other_local_copper_mm": 2.1745,
+        "mask_web_mm": 2.204
+      },
+      "usb_c": {
+        "drill_to_other_local_copper_mm": 0.2795,
+        "mask_web_mm": 0.699
+      }
+    }
+  },
+  "baseline": "9bee879cdb2d4227d2c5f8132e954dc55d3a01e5"
+}

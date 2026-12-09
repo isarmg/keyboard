@@ -13,6 +13,8 @@
 - [原理图及 PCB](PCB/Atelier65-USB13.kicad_pro) · [GPIO 表](PCB/key-pin-map.csv) · [首件检查](FAB/YWF-first-article.md)
 - [固件与烧录](FIRMWARE/README.md) · [Windows 改键工具](Windows/README.md)
 
+本轮整理 10 个普通信号和背光支路，净少 60 段走线。板框、钻孔、焊盘、钢网与元件位置不变。[布线和焊接余量核验](PCB/routing-refinement.json)
+
 数字核验不代替首件实测。旧样板烧录文件、生产包与本版不通用。绝缘膜由装配方自行处理，不纳入 CAD。
 
 完整 ZIP 用 `python3 package_prototype.py --ywf --compact` 从同一组已核验文件复打包；裸板和贴装板独立预览仍在 `MECHANICAL/`，ZIP 内保留彩色整机与零件树。
