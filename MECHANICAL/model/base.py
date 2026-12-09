@@ -76,7 +76,8 @@ def build_base(board_path=DEFAULT_BOARD):
     templates = {}
     for diameter in (relief.post_diameter, relief.solder_diameter):
         blank = cq.Solid.makeCylinder(diameter / 2, relief.depth + .10, (0, 0, relief.floor_z))
-        templates[diameter] = cq.Workplane(obj=blank).edges('<Z').fillet(relief.floor_radius).val()
+        templates[diameter] = (cq.Workplane(obj=blank).edges('<Z').fillet(relief.floor_radius).val()
+                               if relief.floor_radius else blank)
     pockets = [templates[diameter].translate((x,y,0))
                for _, _, x, y, diameter in relief_sites(board_path)]
     # The H22A-132 sits above the flat deck. Its six plated features have a

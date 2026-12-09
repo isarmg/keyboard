@@ -50,8 +50,8 @@ class SwitchInterface:
 
 @dataclass(frozen=True)
 class BaseReliefs:
-    depth: float = .45
-    floor_radius: float = .20
+    depth: float = .50
+    floor_radius: float = .00
     post_diameter: float = 6.50
     solder_diameter: float = 3.40
     finished_solder_height: float = .50

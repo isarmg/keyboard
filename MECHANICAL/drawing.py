@@ -334,7 +334,7 @@ def bottom_row_page(upper, base, pcb, films):
     section(cut,upper,"XZ",cy)
     relief = design.BASE_RELIEFS
     note(fig,.065,.175,[f"70 个中心柱避让 Ø{relief.post_diameter:.2f}，140 个焊点避让 Ø{relief.solder_diameter:.2f}。",
-                         f"均由底板内面 Z={design.BASE_TOP:.2f} 铣深 {relief.depth:.2f}，槽底 Z={relief.floor_z:.2f}，底角 R{relief.floor_radius:.2f}。"])
+                         f"均由底板内面 Z={design.BASE_TOP:.2f} 铣深 {relief.depth:.2f}，槽底 Z={relief.floor_z:.2f}，槽底不另倒圆。"])
     note(fig,.55,.175,[f"主板背面 Z={design.PCB_SEAT_Z:.2f}，正面 Z={design.BOARD_TOP_Z:.2f}。",
                         "两膜各厚 0.10（含胶）。黄色为正面、蓝色为背面，膜孔为实际裁切轮廓。"])
     note(fig,.065,.050,[f"空格、PgUp、PgDn 的轴心 X={centers[0][0]:.2f}、{centers[1][0]:.2f}、{centers[2][0]:.2f}。底板外面连续。"])

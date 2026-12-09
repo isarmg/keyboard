@@ -61,8 +61,8 @@
     "ceiling_z": 5.9
   },
   "base_clearance_pockets": {
-    "depth": 0.45,
-    "floor_radius": 0.2,
+    "depth": 0.5,
+    "floor_radius": 0.0,
     "post_diameter": 6.5,
     "solder_diameter": 3.4,
     "finished_solder_height": 0.5,
@@ -72,7 +72,7 @@
     "seat_error": 0.03,
     "floor_machining_error": 0.03,
     "installed_base_flush_error": 0.03,
-    "floor_z_mm": 1.05,
+    "floor_z_mm": 1.0,
     "center_post_pockets": 70,
     "solder_joint_pockets": 140
   },
@@ -175,6 +175,6 @@
   },
   "source_sha256": {
     "ATELIER65_UPPER.stp": "5cccdbc8617e3a1fcfc13cc569b87f8dab8f267574d2d844818b05809fec6223",
-    "ATELIER65_BASE.stp": "d7478af0db4120a7c5a584cc2234dc59d79eb193a7dd89277b6a49d0d4f1df00"
+    "ATELIER65_BASE.stp": "15f94c88de2b859117f71c445127c713a4113ace840cb556a2763ea449b999d4"
   }
 }
