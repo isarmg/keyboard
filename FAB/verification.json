@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f",
+  "pcb_sha256": "390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc",
   "layers": [
     "Profile,NP",
     "Soldermask,Bot",
@@ -12,16 +12,31 @@
     "Copper,L2,Inr"
   ],
   "plated_vias_by_layer": {
-    "F.Cu-B.Cu": 507,
-    "F.Cu-In1.Cu": 12,
+    "F.Cu-B.Cu": 496,
+    "F.Cu-In1.Cu": 11,
     "In2.Cu-B.Cu": 10
   },
-  "selective_filled_and_capped_vias": 29,
+  "selective_filled_and_capped_vias": 31,
   "leaded_switches": 68,
   "front_placements": 177,
   "firmware_sha256": "db10c7340d8df6e75ca49c63d9c14fea050c2c0d50e5486d2cc90fb59fd0f285",
   "archives": {
-    "Atelier65-PCB-fabrication.zip": "5f569ca1efa3068f66b7a6245cbfe77c68069c953063a3ad778398c182492c3b",
-    "Atelier65-PCB-assembly.zip": "4aba3a819f1aa8ab90609902c675a3cec91204bdf7056da5f8dc1dcf5f9b1df8"
-  }
+    "Atelier65-PCB-fabrication.zip": "248ba6a3482d97748d1121b9827946fd15ade22ded6eb84ed0bf8834c81ee088",
+    "Atelier65-PCB-assembly.zip": "b21c95a70e95738a048e90fbcbcd2033f40aff96f2f7a6431c58a7ff1250b117"
+  },
+  "front_smd_drill_overlaps": 29,
+  "additional_marked_bga_escape_vias": [
+    {
+      "net": "KEY_40",
+      "ball": "M8",
+      "hole_edge_to_copper_land_mm": 0.02,
+      "drill_overlaps_solder_mask_opening": true
+    },
+    {
+      "net": "KEY_65",
+      "ball": "M4",
+      "hole_edge_to_copper_land_mm": 0.02,
+      "drill_overlaps_solder_mask_opening": true
+    }
+  ]
 }

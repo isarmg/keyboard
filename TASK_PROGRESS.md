@@ -1,18 +1,27 @@
-# 四层键盘生产版
+# Atelier65 布线与布局优化
 
-已完成审阅版剩下的 16 路按键和铺铜连通修复。KiCad 10.0.8 报告 **0 项错误、0 项未连接**。剩余 189 项庭院投影警告，涉及现有贴装和轴体的平面投影，另有18 项走线末端提示。安装干涉以同版三维模型复核。[PCB](PCB/Atelier65-F446-1k.kicad_pcb) · [全板 DRC](PCB/drc.json) · [装配检查](MECHANICAL/review/assembly-check.json)
+本版以制板提交 `1123276` 为基准，调整了 60 个背光限流电阻和主控附近的 8 个电容、1 个电阻。KiCad 10.0.8 对重新铺铜的主板报告 **0 项错误、0 项未连接、0 项走线末端警告**。[布线和坐标对比](progress/routing-optimization.json) · [全板 DRC](PCB/drc.json)
 
-主板 SHA-256 为 `fe3508b7495abf724ae76e319184f0a7225e8462ab27720a232eea62117d064f`。
+| 项目 | 上一版 | 本版 |
+| --- | ---: | ---: |
+| 四层走线中心线总长 | 9,914.02 mm | 9,502.27 mm |
+| 68 路按键信号线总长 | 6,205.31 mm | 6,054.39 mm |
+| 68 路背光电阻至 LED 的走线总长 | 1,044.07 mm | 864.29 mm |
+| SWDIO 调试数据线 | 149.70 mm | 104.34 mm |
+| 过孔总数 | 529 | 517 |
+| 走线末端警告 | 18 | 0 |
 
-## 电气和机械
+线长按四层铜箔上的走线对象中心线累加，过孔只数孔数。清理的对象包括支线、重复线段和绕行。背光发光位置、按键 GPIO 分配以及 USB 差分对几何均已逐项核对。USB_DP 和 USB_DN 主线中心线全程投影在 In1.Cu 地铜上。连接器端换层的局部避空另见报告。[板级检查](PCB/verification.json) · [USB 地参考](progress/current-usb-reference.json)
 
-- 校核 0.80 mm 板厚、四层板框、固定孔、68 键 GPIO 和 68 组背光网络。刷写镜像所含按键引脚与引脚表一致。[板级校验](PCB/verification.json) · [固件验证](FIRMWARE/verification.json)
-- 异网走线和过孔至轴脚焊环的最小净距为 **1.814 mm**，至轴定位孔、安装孔孔壁的最小净距分别为 **1.780 mm**、**2.534 mm**。报告同时记录孔周铺铜。[轴孔与安装孔净距](progress/current-clearance.json)
-- USB_DP 与 USB_DN 主差分对的中心线均有 In1.Cu 地铜覆盖。连接器端的既有换层和避空经同样的投影复核。[USB 地参考](progress/current-usb-reference.json)
-- 重建裸板、贴装板和整机 STEP。按抬升、平移、最后抬高、就位和底壳闭合检查，模型未检出体积干涉。C6 至上壳的名义净距为 **1.376 mm**。[裸板 STEP](MECHANICAL/review/Atelier65-Bare-PCB.step) · [贴装板 STEP](MECHANICAL/review/Atelier65-Populated-PCB.step) · [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
+## 贴装与装壳
+
+- C17 与主控 U1 的最小平面间距从 0.52 mm 增至 1.52 mm。C18 与 C4 从 0.413 mm 增至 0.537 mm，C5 与 C15 从 0.315 mm 增至 0.435 mm。间距按封装包络、焊盘和阻焊开窗的并集计算。[逐项测量](progress/routing-optimization.json)
+- 仍有 185 项庭院投影警告。174 项涉及抬高的轴体与正面器件，另 11 项涉及同一面相邻封装。整机按标称模型复核，PCB 装入、沿导向平移、就位及底壳闭合均无体积干涉。[装配检查](MECHANICAL/review/assembly-check.json)
+- 异网走线或过孔到轴脚焊环、轴定位孔壁、安装孔壁的最小净距分别为 1.814、1.780、2.534 mm。[全板孔距检查](progress/current-clearance.json)
+- 整机侧剖沿装配坐标 X = 145.00 mm，穿过 SW8、SW22、SW36、SW50、SW67 五颗轴的中心。外壳和 PCB 取自本版 CAD，键帽、轴体及贴装器件按标称模型显示。[彩色侧剖图](MECHANICAL/review/Atelier65-side-cutaway.png) · [整机 STEP](MECHANICAL/review/Atelier65-Assembly.step)
 
 ## 制造交接
 
-四层板使用 L1–L2 激光盲孔 12 个、L3–L4 激光盲孔 10 个。制板包内含 29 个与正面可焊焊盘重叠、需要填孔和平坦化的过孔位置。首件实物检验尚待完成。[工艺与下单文件](FAB/README.md) · [顶层板图](progress/board-top.png) · [底层板图](progress/board-bottom.png)
+本版有 496 个通孔过孔、11 个 L1–L2 盲孔、10 个 L3–L4 盲孔。制板包列出了全部 31 个进入正面贴装焊盘阻焊开窗、需要填孔和平坦化的过孔。逐个复核了 177 个正面贴装坐标、旋转角以及固件镜像。[下单文件](FAB/README.md) · [校验清单](FAB/verification.json)
 
-布线审阅版位于提交 `4a4cf62`，早期停工版位于 `9b54f70`。
+主板 SHA-256 为 `390a5603513aca70e973c9f57d6e08711a58ce46c7bfdf290b65fd96a020c2cc`。首件实物的烧录、USB 正反插、68 键、背光、电流与装壳测试待完成。

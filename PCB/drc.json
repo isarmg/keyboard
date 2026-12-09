@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T18:03:15",
+    "date": "2026-12-09T01:38:18",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -137,29 +137,6 @@
                     "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
                 },
                 {
-                    "description": "Footprint C27",
-                    "pos": {
-                        "x": 131.5,
-                        "y": 32.25
-                    },
-                    "uuid": "758825a4-1354-4df9-830a-3613ac419b27"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint Y1",
-                    "pos": {
-                        "x": 133.9,
-                        "y": 30.12
-                    },
-                    "uuid": "03013922-61b5-4eac-a140-03ecb02bef6b"
-                },
-                {
                     "description": "Footprint U1",
                     "pos": {
                         "x": 134.8,
@@ -185,8 +162,8 @@
                 {
                     "description": "Footprint R124",
                     "pos": {
-                        "x": 178.65,
-                        "y": 36.1
+                        "x": 179.16,
+                        "y": 36.61
                     },
                     "uuid": "71520199-a88c-4e36-ac1f-e19b58aba280"
                 }
@@ -252,29 +229,6 @@
                     "uuid": "075ebe97-e3cb-45f6-b3ca-ac5c750495c0"
                 },
                 {
-                    "description": "Footprint C18",
-                    "pos": {
-                        "x": 141.8,
-                        "y": 23.4
-                    },
-                    "uuid": "604868f2-5364-4ef6-8b1b-132f768f2c68"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint C4",
-                    "pos": {
-                        "x": 143.8,
-                        "y": 24.5
-                    },
-                    "uuid": "075ebe97-e3cb-45f6-b3ca-ac5c750495c0"
-                },
-                {
                     "description": "Footprint SW22",
                     "pos": {
                         "x": 145.0,
@@ -323,8 +277,8 @@
                 {
                     "description": "Footprint R149",
                     "pos": {
-                        "x": 121.65,
-                        "y": 74.1
+                        "x": 122.16,
+                        "y": 73.59
                     },
                     "uuid": "a520d3c0-a6e3-4daa-83db-ff142b856d8b"
                 }
@@ -361,8 +315,8 @@
                 {
                     "description": "Footprint R132",
                     "pos": {
-                        "x": 64.65,
-                        "y": 55.1
+                        "x": 69.319231,
+                        "y": 55.68
                     },
                     "uuid": "0c8bb031-cbcf-4327-8349-ded0d3792771"
                 },
@@ -407,8 +361,8 @@
                 {
                     "description": "Footprint R161",
                     "pos": {
-                        "x": 102.65,
-                        "y": 93.1
+                        "x": 102.86,
+                        "y": 92.79
                     },
                     "uuid": "0eecb748-58db-4041-8219-10c1f8097fd2"
                 },
@@ -507,8 +461,8 @@
                 {
                     "description": "Footprint R135",
                     "pos": {
-                        "x": 121.65,
-                        "y": 55.1
+                        "x": 126.264286,
+                        "y": 55.68
                     },
                     "uuid": "61f30605-2bfc-42c7-b7ec-9b656a51974c"
                 }
@@ -523,7 +477,7 @@
                     "description": "Footprint C8",
                     "pos": {
                         "x": 139.7,
-                        "y": 29.0
+                        "y": 29.12
                     },
                     "uuid": "11afb004-6157-4aac-ad6a-cb7e79a9def9"
                 },
@@ -546,7 +500,7 @@
                     "description": "Footprint C8",
                     "pos": {
                         "x": 139.7,
-                        "y": 29.0
+                        "y": 29.12
                     },
                     "uuid": "11afb004-6157-4aac-ad6a-cb7e79a9def9"
                 },
@@ -568,8 +522,8 @@
                 {
                     "description": "Footprint R138",
                     "pos": {
-                        "x": 178.65,
-                        "y": 55.1
+                        "x": 183.264286,
+                        "y": 55.68
                     },
                     "uuid": "11da08f5-5c0d-46ca-946b-83490d9fcdaa"
                 },
@@ -599,8 +553,8 @@
                 {
                     "description": "Footprint R167",
                     "pos": {
-                        "x": 140.65,
-                        "y": 93.1
+                        "x": 141.06,
+                        "y": 92.69
                     },
                     "uuid": "2d40b1fb-d9dc-4a72-a7ef-bd9fda85904e"
                 }
@@ -660,8 +614,8 @@
                 {
                     "description": "Footprint R151",
                     "pos": {
-                        "x": 159.65,
-                        "y": 74.1
+                        "x": 164.264286,
+                        "y": 74.68
                     },
                     "uuid": "1319fcab-b931-4df6-aa09-91a54cc8258b"
                 },
@@ -714,8 +668,8 @@
                 {
                     "description": "Footprint R130",
                     "pos": {
-                        "x": 26.65,
-                        "y": 55.1
+                        "x": 31.264286,
+                        "y": 55.68
                     },
                     "uuid": "fba119ec-1b10-486b-9286-fb6146faf343"
                 }
@@ -729,8 +683,8 @@
                 {
                     "description": "Footprint R141",
                     "pos": {
-                        "x": 235.65,
-                        "y": 55.1
+                        "x": 240.19,
+                        "y": 55.48
                     },
                     "uuid": "13699556-5069-4c0d-985e-a267b17d1ac1"
                 },
@@ -783,8 +737,8 @@
                 {
                     "description": "Footprint R109",
                     "pos": {
-                        "x": 168.65,
-                        "y": 7.2
+                        "x": 168.0,
+                        "y": 6.6
                     },
                     "uuid": "6078bbf9-9d6a-44fd-a47d-3cf25c4ba5d2"
                 }
@@ -844,18 +798,18 @@
                 {
                     "description": "Footprint R129",
                     "pos": {
-                        "x": 16.65,
-                        "y": 45.2
+                        "x": 8.5,
+                        "y": 62.0
                     },
                     "uuid": "15aace77-aa15-4131-bb13-1d7d5f9ff452"
                 },
                 {
-                    "description": "Footprint SW29",
+                    "description": "Footprint SW43",
                     "pos": {
                         "x": 12.0,
-                        "y": 50.0
+                        "y": 69.0
                     },
-                    "uuid": "c40924ca-5f85-4088-a1c4-953961c79c0f"
+                    "uuid": "e2b9f92f-0c24-463e-87c3-b69e70c1a6c0"
                 }
             ],
             "severity": "warning",
@@ -898,8 +852,8 @@
                 {
                     "description": "Footprint R153",
                     "pos": {
-                        "x": 197.65,
-                        "y": 74.1
+                        "x": 198.16,
+                        "y": 73.59
                     },
                     "uuid": "4b9076aa-51cb-42d3-b843-bdfc025906e1"
                 }
@@ -982,8 +936,8 @@
                 {
                     "description": "Footprint R113",
                     "pos": {
-                        "x": 244.65,
-                        "y": 7.2
+                        "x": 244.25,
+                        "y": 6.8
                     },
                     "uuid": "1900a5f2-20fd-4d9d-b6d3-385984895c3b"
                 },
@@ -1005,8 +959,8 @@
                 {
                     "description": "Footprint R162",
                     "pos": {
-                        "x": 178.65,
-                        "y": 93.1
+                        "x": 178.86,
+                        "y": 92.79
                     },
                     "uuid": "1921c0df-ca17-4028-bb36-581c30318fee"
                 },
@@ -1028,8 +982,8 @@
                 {
                     "description": "Footprint R128",
                     "pos": {
-                        "x": 254.65,
-                        "y": 36.1
+                        "x": 263.0,
+                        "y": 24.0
                     },
                     "uuid": "1aac5a5f-928f-4f80-9cdf-41a40adf7fe1"
                 },
@@ -1143,8 +1097,8 @@
                 {
                     "description": "Footprint R158",
                     "pos": {
-                        "x": 26.65,
-                        "y": 93.1
+                        "x": 26.86,
+                        "y": 92.79
                     },
                     "uuid": "1e2c99ab-1189-45a5-8e8d-e65231554e30"
                 },
@@ -1243,8 +1197,8 @@
                 {
                     "description": "Footprint R126",
                     "pos": {
-                        "x": 216.65,
-                        "y": 36.1
+                        "x": 221.264286,
+                        "y": 36.68
                     },
                     "uuid": "6f24a658-e1ff-444a-a0a7-bf5096939f80"
                 }
@@ -1404,8 +1358,8 @@
                 {
                     "description": "Footprint R159",
                     "pos": {
-                        "x": 45.65,
-                        "y": 93.1
+                        "x": 46.06,
+                        "y": 92.69
                     },
                     "uuid": "af027f8c-c91f-4414-85d5-db032e78bca7"
                 }
@@ -1488,8 +1442,8 @@
                 {
                     "description": "Footprint R147",
                     "pos": {
-                        "x": 83.65,
-                        "y": 74.1
+                        "x": 88.19,
+                        "y": 74.48
                     },
                     "uuid": "34b2c2ae-365d-4ed8-bf10-713a1381209e"
                 },
@@ -1534,8 +1488,8 @@
                 {
                     "description": "Footprint R134",
                     "pos": {
-                        "x": 102.65,
-                        "y": 55.1
+                        "x": 103.06,
+                        "y": 54.59
                     },
                     "uuid": "3a83c315-7b84-4d02-bec3-46f498df8a33"
                 },
@@ -1557,8 +1511,8 @@
                 {
                     "description": "Footprint R106",
                     "pos": {
-                        "x": 111.65,
-                        "y": 7.2
+                        "x": 111.216667,
+                        "y": 6.766667
                     },
                     "uuid": "3b10427b-7577-4083-a7e4-877ea0f7e685"
                 },
@@ -1657,8 +1611,8 @@
                 {
                     "description": "Footprint R148",
                     "pos": {
-                        "x": 102.65,
-                        "y": 74.1
+                        "x": 107.264286,
+                        "y": 74.68
                     },
                     "uuid": "ed75434b-bf50-4f37-ac43-2f685d35157e"
                 }
@@ -1887,8 +1841,8 @@
                 {
                     "description": "Footprint R116",
                     "pos": {
-                        "x": 26.2,
-                        "y": 35.65
+                        "x": 26.17,
+                        "y": 35.7
                     },
                     "uuid": "da0e9d9a-aad6-4f47-b025-1185007bbb77"
                 }
@@ -1910,8 +1864,8 @@
                 {
                     "description": "Footprint R114",
                     "pos": {
-                        "x": 264.1,
-                        "y": 16.65
+                        "x": 252.0,
+                        "y": 8.0
                     },
                     "uuid": "73b30723-43a1-4c2d-8c43-5d947c3eadc9"
                 }
@@ -2015,6 +1969,29 @@
             "description": "Courtyards overlap",
             "items": [
                 {
+                    "description": "Footprint SW28",
+                    "pos": {
+                        "x": 259.0,
+                        "y": 31.0
+                    },
+                    "uuid": "4ee8e6e7-d986-40da-9730-cd3ae522598a"
+                },
+                {
+                    "description": "Footprint R142",
+                    "pos": {
+                        "x": 261.96,
+                        "y": 37.25
+                    },
+                    "uuid": "8ebbbbbc-f0a7-445b-8f15-2e048e2c3fed"
+                }
+            ],
+            "severity": "warning",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
                     "description": "Footprint SW21",
                     "pos": {
                         "x": 126.0,
@@ -2095,7 +2072,7 @@
                     "description": "Footprint C27",
                     "pos": {
                         "x": 131.5,
-                        "y": 32.25
+                        "y": 32.35
                     },
                     "uuid": "758825a4-1354-4df9-830a-3613ac419b27"
                 }
@@ -2255,8 +2232,8 @@
                 {
                     "description": "Footprint R102",
                     "pos": {
-                        "x": 35.65,
-                        "y": 7.2
+                        "x": 35.216667,
+                        "y": 6.766667
                     },
                     "uuid": "ab65daa1-7843-46fc-97bd-3c92c467b7cb"
                 }
@@ -2362,8 +2339,8 @@
                 {
                     "description": "Footprint R105",
                     "pos": {
-                        "x": 92.65,
-                        "y": 7.2
+                        "x": 92.25,
+                        "y": 6.8
                     },
                     "uuid": "5d21d6f2-28fb-44c9-9d57-f86b37967894"
                 },
@@ -2416,8 +2393,8 @@
                 {
                     "description": "Footprint R145",
                     "pos": {
-                        "x": 45.65,
-                        "y": 74.1
+                        "x": 47.74,
+                        "y": 74.09
                     },
                     "uuid": "b57eb0f4-307f-49e8-863d-a152ed3e896f"
                 }
@@ -2485,8 +2462,8 @@
                 {
                     "description": "Footprint R110",
                     "pos": {
-                        "x": 187.65,
-                        "y": 7.2
+                        "x": 187.25,
+                        "y": 6.8
                     },
                     "uuid": "fec7e5d2-d3a5-4086-8de1-c8e55ea9907b"
                 }
@@ -2500,8 +2477,8 @@
                 {
                     "description": "Footprint C18",
                     "pos": {
-                        "x": 141.8,
-                        "y": 23.4
+                        "x": 141.76,
+                        "y": 23.28
                     },
                     "uuid": "604868f2-5364-4ef6-8b1b-132f768f2c68"
                 },
@@ -2554,8 +2531,8 @@
                 {
                     "description": "Footprint R117",
                     "pos": {
-                        "x": 45.65,
-                        "y": 36.1
+                        "x": 46.16,
+                        "y": 35.59
                     },
                     "uuid": "d7bb6362-ac3d-4eb1-928e-f8ec0c310f4c"
                 }
@@ -2592,8 +2569,8 @@
                 {
                     "description": "Footprint R165",
                     "pos": {
-                        "x": 235.65,
-                        "y": 93.1
+                        "x": 235.86,
+                        "y": 92.79
                     },
                     "uuid": "645b8d08-1701-42e0-ab3f-757093255717"
                 },
@@ -2615,8 +2592,8 @@
                 {
                     "description": "Footprint R111",
                     "pos": {
-                        "x": 206.65,
-                        "y": 7.2
+                        "x": 206.25,
+                        "y": 6.8
                     },
                     "uuid": "650fc5f5-8632-499c-a864-44ef6c4fb39a"
                 },
@@ -2669,8 +2646,8 @@
                 {
                     "description": "Footprint R154",
                     "pos": {
-                        "x": 216.65,
-                        "y": 74.1
+                        "x": 221.264286,
+                        "y": 74.68
                     },
                     "uuid": "f98e3f90-48cb-44fe-8e10-f778f41404cf"
                 }
@@ -2684,8 +2661,8 @@
                 {
                     "description": "Footprint R118",
                     "pos": {
-                        "x": 64.65,
-                        "y": 36.1
+                        "x": 65.16,
+                        "y": 35.59
                     },
                     "uuid": "66663ad4-6f94-4c0d-859f-35b110bbab0e"
                 },
@@ -2761,8 +2738,8 @@
                 {
                     "description": "Footprint R107",
                     "pos": {
-                        "x": 119.85,
-                        "y": 11.25
+                        "x": 119.8825,
+                        "y": 11.28
                     },
                     "uuid": "966b52a8-134c-494f-86fe-387d6f6448e9"
                 }
@@ -2853,8 +2830,8 @@
                 {
                     "description": "Footprint R104",
                     "pos": {
-                        "x": 73.65,
-                        "y": 7.2
+                        "x": 73.216667,
+                        "y": 6.766667
                     },
                     "uuid": "99783781-c4c4-4b23-a058-6d34feed8e49"
                 }
@@ -2876,8 +2853,8 @@
                 {
                     "description": "Footprint R140",
                     "pos": {
-                        "x": 216.65,
-                        "y": 55.1
+                        "x": 221.19,
+                        "y": 55.48
                     },
                     "uuid": "d33df1f5-8c07-48c8-948c-506a5ab7b412"
                 }
@@ -2914,8 +2891,8 @@
                 {
                     "description": "Footprint R150",
                     "pos": {
-                        "x": 140.65,
-                        "y": 74.1
+                        "x": 141.16,
+                        "y": 73.59
                     },
                     "uuid": "6a27e488-773c-44dd-a3a0-8d7a0b15bb82"
                 },
@@ -2968,8 +2945,8 @@
                 {
                     "description": "Footprint R164",
                     "pos": {
-                        "x": 216.65,
-                        "y": 93.1
+                        "x": 216.86,
+                        "y": 92.79
                     },
                     "uuid": "bfc61e34-c356-45c9-a5ef-db3d0d16bb45"
                 }
@@ -3018,29 +2995,6 @@
                         "y": 12.0
                     },
                     "uuid": "99161c4c-d98f-456d-844a-501620ba458d"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint C15",
-                    "pos": {
-                        "x": 139.92,
-                        "y": 17.4
-                    },
-                    "uuid": "6affaa79-8dca-4fd1-9858-07e39464505a"
-                },
-                {
-                    "description": "Footprint C5",
-                    "pos": {
-                        "x": 141.1,
-                        "y": 16.3
-                    },
-                    "uuid": "cbb100e4-b33b-4357-ab1d-740b3e8c51a7"
                 }
             ],
             "severity": "warning",
@@ -3152,8 +3106,8 @@
                 {
                     "description": "Footprint R127",
                     "pos": {
-                        "x": 235.65,
-                        "y": 36.1
+                        "x": 240.264286,
+                        "y": 36.68
                     },
                     "uuid": "b1f31af8-4256-40c9-8af2-0eb7f46fe4a1"
                 }
@@ -3267,8 +3221,8 @@
                 {
                     "description": "Footprint R152",
                     "pos": {
-                        "x": 178.65,
-                        "y": 74.1
+                        "x": 179.16,
+                        "y": 73.59
                     },
                     "uuid": "df3bb947-40aa-4b06-933f-25d1e5239c8c"
                 }
@@ -3282,8 +3236,8 @@
                 {
                     "description": "Footprint R166",
                     "pos": {
-                        "x": 254.65,
-                        "y": 93.1
+                        "x": 259.5,
+                        "y": 82.5
                     },
                     "uuid": "7c6d32c3-05a6-4aef-8bad-075489c48ae0"
                 },
@@ -3336,8 +3290,8 @@
                 {
                     "description": "Footprint R133",
                     "pos": {
-                        "x": 83.65,
-                        "y": 55.1
+                        "x": 85.74,
+                        "y": 55.09
                     },
                     "uuid": "83931cb1-0c4e-443b-afef-a6f59ed1a02d"
                 }
@@ -3382,8 +3336,8 @@
                 {
                     "description": "Footprint R119",
                     "pos": {
-                        "x": 83.65,
-                        "y": 36.1
+                        "x": 88.19,
+                        "y": 36.48
                     },
                     "uuid": "a744a8b8-a1ef-4964-91cb-e5793e0352fe"
                 }
@@ -3420,8 +3374,8 @@
                 {
                     "description": "Footprint R112",
                     "pos": {
-                        "x": 225.65,
-                        "y": 7.2
+                        "x": 225.25,
+                        "y": 6.8
                     },
                     "uuid": "7fd31dcf-adc8-4683-8d13-e6f2ee979279"
                 },
@@ -3451,8 +3405,8 @@
                 {
                     "description": "Footprint C19",
                     "pos": {
-                        "x": 141.0,
-                        "y": 21.7
+                        "x": 141.2,
+                        "y": 21.65
                     },
                     "uuid": "8c319f3e-7b2e-4f1f-9d0f-6e12e6efde7c"
                 }
@@ -3497,8 +3451,8 @@
                 {
                     "description": "Footprint C14",
                     "pos": {
-                        "x": 136.65,
-                        "y": 17.48
+                        "x": 136.77,
+                        "y": 17.36
                     },
                     "uuid": "aa787508-4f40-4cbd-aeae-bb497374fafb"
                 }
@@ -3541,32 +3495,9 @@
                     "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
                 },
                 {
-                    "description": "Footprint C17",
-                    "pos": {
-                        "x": 140.68,
-                        "y": 26.55
-                    },
-                    "uuid": "d8749355-2020-4f3f-96d5-71e86cadd5e4"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint U1",
-                    "pos": {
-                        "x": 134.8,
-                        "y": 23.27
-                    },
-                    "uuid": "81c65ebc-3be7-430b-9dfe-a424a678eb1f"
-                },
-                {
                     "description": "Footprint C16",
                     "pos": {
-                        "x": 141.0,
+                        "x": 141.16,
                         "y": 20.1
                     },
                     "uuid": "e301d2d0-9d5c-4c83-ab77-2a0a73377a44"
@@ -3612,8 +3543,8 @@
                 {
                     "description": "Footprint R131",
                     "pos": {
-                        "x": 45.65,
-                        "y": 55.1
+                        "x": 50.5,
+                        "y": 56.0
                     },
                     "uuid": "ab8be38e-0852-4508-b6ab-aa5a67311a39"
                 }
@@ -3725,29 +3656,6 @@
                     "uuid": "892d2fa9-be8c-4890-9883-6e98b7c41c46"
                 },
                 {
-                    "description": "Footprint R142",
-                    "pos": {
-                        "x": 254.65,
-                        "y": 55.1
-                    },
-                    "uuid": "8ebbbbbc-f0a7-445b-8f15-2e048e2c3fed"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint SW42",
-                    "pos": {
-                        "x": 259.0,
-                        "y": 50.0
-                    },
-                    "uuid": "892d2fa9-be8c-4890-9883-6e98b7c41c46"
-                },
-                {
                     "description": "Footprint LED142",
                     "pos": {
                         "x": 263.93,
@@ -3819,8 +3727,8 @@
                 {
                     "description": "Footprint R146",
                     "pos": {
-                        "x": 64.65,
-                        "y": 74.1
+                        "x": 66.74,
+                        "y": 74.09
                     },
                     "uuid": "daed43c0-f5c3-49b0-8df9-59dd0302c161"
                 }
@@ -3834,8 +3742,8 @@
                 {
                     "description": "Footprint R123",
                     "pos": {
-                        "x": 159.65,
-                        "y": 36.1
+                        "x": 160.12,
+                        "y": 36.6
                     },
                     "uuid": "8df9d3b5-7124-4f78-a30e-1f8dda59c980"
                 },
@@ -3880,8 +3788,8 @@
                 {
                     "description": "Footprint R136",
                     "pos": {
-                        "x": 140.65,
-                        "y": 55.1
+                        "x": 145.264286,
+                        "y": 55.68
                     },
                     "uuid": "9831c85b-a44c-4e15-b5d7-b5c54d4369f8"
                 },
@@ -3911,8 +3819,8 @@
                 {
                     "description": "Footprint R155",
                     "pos": {
-                        "x": 235.65,
-                        "y": 74.1
+                        "x": 236.16,
+                        "y": 73.59
                     },
                     "uuid": "ea8284e8-16a8-4129-95dd-aec89616a717"
                 }
@@ -3934,8 +3842,8 @@
                 {
                     "description": "Footprint C14",
                     "pos": {
-                        "x": 136.65,
-                        "y": 17.48
+                        "x": 136.77,
+                        "y": 17.36
                     },
                     "uuid": "aa787508-4f40-4cbd-aeae-bb497374fafb"
                 }
@@ -3958,7 +3866,7 @@
                     "description": "Footprint C5",
                     "pos": {
                         "x": 141.1,
-                        "y": 16.3
+                        "y": 16.18
                     },
                     "uuid": "cbb100e4-b33b-4357-ab1d-740b3e8c51a7"
                 }
@@ -3981,7 +3889,7 @@
                     "description": "Footprint R5",
                     "pos": {
                         "x": 137.58,
-                        "y": 14.78
+                        "y": 14.63
                     },
                     "uuid": "ce95b29e-5087-45cb-af9c-29f86b54c135"
                 }
@@ -4018,8 +3926,8 @@
                 {
                     "description": "Footprint R157",
                     "pos": {
-                        "x": 7.2,
-                        "y": 83.2
+                        "x": 18.5,
+                        "y": 89.5
                     },
                     "uuid": "9dc07e17-8957-4a0a-9a0f-3f8913ed4cd0"
                 },
@@ -4087,8 +3995,8 @@
                 {
                     "description": "Footprint R160",
                     "pos": {
-                        "x": 64.65,
-                        "y": 93.1
+                        "x": 65.06,
+                        "y": 92.69
                     },
                     "uuid": "a020f7bd-2edc-4407-8713-23e408a0e72a"
                 },
@@ -4118,8 +4026,8 @@
                 {
                     "description": "Footprint R163",
                     "pos": {
-                        "x": 197.65,
-                        "y": 93.1
+                        "x": 197.86,
+                        "y": 92.79
                     },
                     "uuid": "b946b294-abc3-488f-89dd-6faacf5162e5"
                 }
@@ -4133,8 +4041,8 @@
                 {
                     "description": "Footprint R103",
                     "pos": {
-                        "x": 54.65,
-                        "y": 7.2
+                        "x": 54.216667,
+                        "y": 6.766667
                     },
                     "uuid": "b1a21370-6a4c-4b94-b8e2-151e57446c86"
                 },
@@ -4179,8 +4087,8 @@
                 {
                     "description": "Footprint R125",
                     "pos": {
-                        "x": 197.65,
-                        "y": 36.1
+                        "x": 198.16,
+                        "y": 36.71
                     },
                     "uuid": "c36c74ba-f012-4e1d-8575-033fcce60045"
                 },
@@ -4210,8 +4118,8 @@
                 {
                     "description": "Footprint C17",
                     "pos": {
-                        "x": 140.68,
-                        "y": 26.55
+                        "x": 141.68,
+                        "y": 26.9
                     },
                     "uuid": "d8749355-2020-4f3f-96d5-71e86cadd5e4"
                 }
@@ -4233,8 +4141,8 @@
                 {
                     "description": "Footprint R168",
                     "pos": {
-                        "x": 159.65,
-                        "y": 93.1
+                        "x": 160.06,
+                        "y": 92.69
                     },
                     "uuid": "fc87acac-3ccd-4964-bffd-ae894fe4608c"
                 }
@@ -4317,8 +4225,8 @@
                 {
                     "description": "Footprint R144",
                     "pos": {
-                        "x": 26.65,
-                        "y": 74.1
+                        "x": 27.16,
+                        "y": 73.59
                     },
                     "uuid": "e21e70c5-214c-43da-9577-496bbab1f80f"
                 },
@@ -4348,8 +4256,8 @@
                 {
                     "description": "Footprint R143",
                     "pos": {
-                        "x": 16.65,
-                        "y": 64.2
+                        "x": 9.5,
+                        "y": 75.5
                     },
                     "uuid": "e4665b36-6015-4234-8f64-c8db16569231"
                 }
@@ -4363,8 +4271,8 @@
                 {
                     "description": "Footprint R139",
                     "pos": {
-                        "x": 197.65,
-                        "y": 55.1
+                        "x": 202.264286,
+                        "y": 55.68
                     },
                     "uuid": "f7532d8e-05ea-4892-8b8e-cde3ea0ceedd"
                 },
@@ -4379,276 +4287,6 @@
             ],
             "severity": "warning",
             "type": "courtyards_overlap"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_35] on In1.Cu, length 5.2000 mm",
-                    "pos": {
-                        "x": 131.9,
-                        "y": 37.54
-                    },
-                    "uuid": "3d28b51d-953e-4730-b2eb-cff33648a358"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [3V3] on F.Cu, length 0.6500 mm",
-                    "pos": {
-                        "x": 141.75,
-                        "y": 22.3
-                    },
-                    "uuid": "2ea464dc-e1b2-4ae1-af68-1fe0cfe701f9"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_58] on In1.Cu, length 4.0000 mm",
-                    "pos": {
-                        "x": 130.8,
-                        "y": 38.074
-                    },
-                    "uuid": "16555acf-4d2a-4ee7-813c-a194cb30aab9"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_26] on In1.Cu, length 0.4800 mm",
-                    "pos": {
-                        "x": 147.32,
-                        "y": 24.59
-                    },
-                    "uuid": "03c918ef-4d84-4170-a97f-50a913f0313f"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_26] on In1.Cu, length 0.9409 mm",
-                    "pos": {
-                        "x": 141.52,
-                        "y": 20.08
-                    },
-                    "uuid": "0da858f0-e2f1-4fda-a520-2f01639538e6"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_32] on B.Cu, length 2.4000 mm",
-                    "pos": {
-                        "x": 124.0257,
-                        "y": 24.5257
-                    },
-                    "uuid": "88dba0e6-8465-4929-a9ad-875daa110e23"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [VBUS] on F.Cu, length 2.2627 mm",
-                    "pos": {
-                        "x": 113.7,
-                        "y": 15.35
-                    },
-                    "uuid": "331c3d0e-ce12-443b-b6aa-df055f11dc26"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_21] on In2.Cu, length 5.7700 mm",
-                    "pos": {
-                        "x": 130.72,
-                        "y": 35.36
-                    },
-                    "uuid": "7028b589-e9b2-4dba-8209-9b870e36b307"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_45] on In1.Cu, length 0.7800 mm",
-                    "pos": {
-                        "x": 114.8,
-                        "y": 34.6
-                    },
-                    "uuid": "0f1a79d5-40f6-4404-9fc5-48a89d55a759"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_45] on In1.Cu, length 0.0566 mm",
-                    "pos": {
-                        "x": 126.76,
-                        "y": 26.59
-                    },
-                    "uuid": "7faf473d-9c3c-4dc1-8a65-03a6c6a4bcb1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_17] on F.Cu, length 1.1314 mm",
-                    "pos": {
-                        "x": 119.7651,
-                        "y": 24.7251
-                    },
-                    "uuid": "42e74eaf-523e-4e3c-8c69-1e3cb1318949"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_07] on B.Cu, length 11.4991 mm",
-                    "pos": {
-                        "x": 143.108916,
-                        "y": 19.868916
-                    },
-                    "uuid": "72d319b2-79e6-4ca1-a1df-58c1a7c444a4"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_07] on In2.Cu, length 1.2445 mm",
-                    "pos": {
-                        "x": 141.56,
-                        "y": 16.56
-                    },
-                    "uuid": "f9720484-a534-4498-8f2a-3fee36a8e69f"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_04] on In1.Cu, length 0.4455 mm",
-                    "pos": {
-                        "x": 132.009999,
-                        "y": 19.95
-                    },
-                    "uuid": "2bee7247-e06b-4e10-a350-9ad2a9dda699"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [SWDIO] on F.Cu, length 10.6349 mm",
-                    "pos": {
-                        "x": 112.9986,
-                        "y": 35.8686
-                    },
-                    "uuid": "660bc6ac-6300-4b92-8bc4-c58aced9bf22"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [SWDIO] on F.Cu, length 0.8000 mm",
-                    "pos": {
-                        "x": 124.6,
-                        "y": 21.68
-                    },
-                    "uuid": "bfe742c1-a61d-46a6-aac0-8832b6bbd532"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_44] on B.Cu, length 1.4142 mm",
-                    "pos": {
-                        "x": 130.699999,
-                        "y": 24.4
-                    },
-                    "uuid": "a8b1a35b-0f48-4ade-ac2e-da37a229ce6b"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_03] on B.Cu, length 3.5072 mm",
-                    "pos": {
-                        "x": 147.44,
-                        "y": 23.04
-                    },
-                    "uuid": "844db706-d6d8-435e-becd-fca095bd8707"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
         }
     ]
 }
