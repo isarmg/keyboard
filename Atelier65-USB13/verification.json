@@ -6,8 +6,8 @@
     "MECHANICAL/case-check.json": "91f86ee867584fd79c97633ea59f4277540c0a1f94151c513f44e5c116646748",
     "MECHANICAL/revision-check.json": "313080223c6acc4d4a656d8dbc362856db63c48cad66f2cb1e15452c53cae74d",
     "PCB/verification.json": "c5c56259564f225cbaa6b0c4f3acca228c7c92003aed34fe5274272b4be427ab",
-    "Windows/ui-check.json": "6e6486f6dc1ada4c39f73ad57bb36bd66a86d8eb7d99adb7aef2f80b63102fcd",
-    "Windows/verification.json": "21e1e7bf9dcd87b00b6322c31e3b9d6a1c6d3052705a8078ebd8173dee21ba78",
+    "Windows/ui-check.json": "59b8496323c316262aad07e3ad7f7e1d12162479c1551d0ac2a9454cb6fd5616",
+    "Windows/verification.json": "374ce7a005e79105c81277e2b68b23268ea80f86abb47c08d9ab2b54cf9cf625",
     "PCB/routing-refinement.json": "310c24d4b7e60a99e4914f64e7b2a4c297a6f4e3a349321958f183dbe2f89319"
   },
   "representations": {

@@ -45,24 +45,10 @@ export async function saveBinding(board, keys, prefix, target, output) {
   const state = await board.read();
   const plan = planPrefix(state.map, keys, prefix);
   if (plan.fresh && output === inheritance) return state;
-  const before = state.map[mapIndex(plan.layer, target)];
+  // Activate an empty, transparent layer first. If either write is interrupted,
+  // reconnecting will reuse the same prefix/layer instead of orphaning a chord.
+  if (plan.fresh) await board.setKey(0, prefix.row, prefix.col, plan.binding);
   await board.setKey(plan.layer, target.row, target.col, output);
-  if (plan.fresh) {
-    try {
-      await board.setKey(0, prefix.row, prefix.col, plan.binding);
-    } catch (error) {
-      // A response can be lost after the firmware completed the write.
-      const now = await board.read().catch(() => null);
-      if (
-        now &&
-        now.map[mapIndex(0, prefix)] !== plan.binding &&
-        now.map[mapIndex(plan.layer, target)] === output
-      ) {
-        await board.setKey(plan.layer, target.row, target.col, before);
-      }
-      throw error;
-    }
-  }
   return board.read();
 }
 

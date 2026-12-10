@@ -17,4 +17,6 @@
 
 数字核验不代替首件实测。旧样板烧录文件、生产包与本版不通用。绝缘膜由装配方自行处理，不纳入 CAD。
 
-完整 ZIP 用 `python3 package_prototype.py --ywf --compact` 从同一组已核验文件复打包；裸板和贴装板独立预览仍在 `MECHANICAL/`，ZIP 内保留彩色整机与零件树。
+在试样目录运行 `python3 package_prototype.py --ywf --compact` 即可从干净克隆复打包。两个整机 STEP 若不在 `MECHANICAL/`，脚本只从仓库已有的打样 ZIP 读取它们，并按当前 CAD 报告校验 SHA‑256。若模型已改，请把重新生成和核验的整机 STEP 放进 `MECHANICAL/`，同时更新对应报告；脚本会拒绝旧版或损坏的模型。
+
+裸板和贴装板预览仍在 `MECHANICAL/`；压缩包保留彩色整机与零件树。

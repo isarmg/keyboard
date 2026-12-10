@@ -25,7 +25,7 @@
     "configured_residual_allocation_ma": 25.611,
     "configured_descriptor_ma": 250,
     "scope": "Static budget. Regulator, analog/USB PHY, oscillator, leakage and transient loads require whole-board measurement.",
-    "purchasing_sha256": "83a788e2a0df433bcda98a19283a6370f24bf3cc79c6b28f28b887465834b752"
+    "purchasing_sha256": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
   "pin_map_sha256": "79c168e6040d8ce0887dc1d558521df742fe93f0fbd048165ca558813c5964a2",
   "binary_sha256": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",

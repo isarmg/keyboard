@@ -146,3 +146,45 @@ test("removing a tap/hold prefix preserves a layer reachable through another lay
   assert.equal(map[mapIndex(0, space)], 0x2c);
   assert.equal(map[mapIndex(2, j)], 0x50);
 });
+
+test("new prefix survives disconnect before or after either write without stranding a layer", async () => {
+  const { saveBinding } = await import("./web/layers.mjs");
+  const keys = JSON.parse(fs.readFileSync(new URL("./web/layout.json", import.meta.url), "utf8"));
+  const prefix = keys.find((key) => key.legend === "Space");
+  const target = keys.find((key) => key.legend === "C");
+  const fn = keys.find((key) => key.legend === "Fn");
+  const value = 0x50; // Left.
+  for (const interruption of [1, 2]) {
+    for (const committed of [false, true]) {
+      const device = new Device();
+      device.map.fill(1);
+      device.map[mapIndex(0, prefix)] = 0x2c;
+      device.map[mapIndex(0, fn)] = 0x5221;
+      device.map[mapIndex(1, target)] = 0x3a;
+      const initial = [...device.map];
+      let writes = 0, disconnected = false;
+      const keyboard = new Keyboard({
+        async exchange(request) {
+          if (disconnected) throw Error("USB unplugged");
+          if (request[0] !== 5 || ++writes !== interruption) return device.exchange(request);
+          if (committed) await device.exchange(request);
+          disconnected = true;
+          throw Error("USB unplugged");
+        },
+      });
+      await keyboard.connect();
+      await assert.rejects(saveBinding(keyboard, keys, prefix, target, value), /USB unplugged/);
+      const prefixOnDevice = interruption === 2 || committed;
+      const expected = [...initial];
+      if (prefixOnDevice) expected[mapIndex(0, prefix)] = 0x422c;
+      if (interruption === 2 && committed) expected[mapIndex(2, target)] = value;
+      assert.deepEqual([...device.map], expected);
+
+      const reconnect = new Keyboard(device);
+      await reconnect.connect();
+      expected[mapIndex(0, prefix)] = 0x422c;
+      expected[mapIndex(2, target)] = value;
+      assert.deepEqual((await saveBinding(reconnect, keys, prefix, target, value)).map, expected);
+    }
+  }
+});

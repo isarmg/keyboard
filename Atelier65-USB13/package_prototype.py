@@ -4,14 +4,36 @@ from argparse import ArgumentParser
 from hashlib import sha256
 import json
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parent
 ARCHIVE = "Atelier65-USB13-Prototype.zip"
 REFERENCE_VIEWS = frozenset({"MECHANICAL/Atelier65-USB13-Bare-PCB.stp",
                              "MECHANICAL/Atelier65-USB13-PCBA.stp"})
+ASSEMBLY = "MECHANICAL/Atelier65-USB13-Assembly.stp"
+ASSEMBLY_FLAT = "MECHANICAL/Atelier65-USB13-Assembly-flat.stp"
 PARTS = ("FAB", "FIRMWARE", "LAYOUT", "MECHANICAL", "PCB", "VIEWS", "Windows")
+
+
+def restore_assembly_views(snapshot, source):
+    """Recover only omitted STEP views from the previous package, never extract it."""
+    missing = [name for name in (ASSEMBLY, ASSEMBLY_FLAT) if name not in snapshot]
+    if not missing:
+        return
+    cad = json.loads(snapshot["MECHANICAL/revision-check.json"])
+    try:
+        with ZipFile(source) as archive:
+            entries = archive.namelist()
+            for name in missing:
+                if entries.count(name) != 1:
+                    raise ValueError(f"Expected one {name} in {source.name}; regenerate the STEP views")
+                data = archive.read(name)
+                if sha256(data).hexdigest() != cad["sha256"][Path(name).name]:
+                    raise ValueError(f"STEP differs from current CAD report: {name}; regenerate the STEP views")
+                snapshot[name] = data
+    except (FileNotFoundError, BadZipFile) as exc:
+        raise ValueError(f"Cannot recover STEP views from {source.name}; regenerate them in MECHANICAL/") from exc
 
 
 def verify_ywf(snapshot):
@@ -23,7 +45,6 @@ def verify_ywf(snapshot):
             raise ValueError(f"Mixed revision in YWF package: {name}")
 
     board = "PCB/Atelier65-USB13.kicad_pcb"
-    assembly = "MECHANICAL/Atelier65-USB13-Assembly.stp"
     cad = report("MECHANICAL/revision-check.json")
     fab = report("FAB/verification.json")
     display = cad["independent_import_freecad"]
@@ -31,8 +52,7 @@ def verify_ywf(snapshot):
         raise ValueError("Mechanical validation did not pass")
     if display["visible_direct_parts"] != cad["assembly"]["component_occurrences"]:
         raise ValueError("FreeCAD did not display the entire assembly")
-    flat = "MECHANICAL/Atelier65-USB13-Assembly-flat.stp"
-    match(flat, cad["flat"]["step_sha256"])
+    match(ASSEMBLY_FLAT, cad["flat"]["step_sha256"])
     for name, checksum in cad["sha256"].items():
         path = "MECHANICAL/" + name
         if path in snapshot or path not in REFERENCE_VIEWS:
@@ -43,7 +63,7 @@ def verify_ywf(snapshot):
         raise ValueError("Flat colour product differs from named assembly")
     match(board, cad["board_sha256"])
     match(board, fab["board_sha256"])
-    match(assembly, display["assembly_sha256"])
+    match(ASSEMBLY, display["assembly_sha256"])
     match("FAB/Atelier65-USB13-Fabrication.zip", fab["fabrication_zip_sha256"])
     match("FAB/Atelier65-USB13-Assembly.zip", fab["assembly_zip_sha256"])
     match("FIRMWARE/Atelier65-USB13.bin", fab["binary_sha256"])
@@ -58,6 +78,7 @@ def package(root, output, *, ywf=False, compact=False):
                                  for part in path.relative_to(root).parts))
     snapshot = {path.relative_to(root).as_posix(): path.read_bytes() for path in sorted(files)}
     if ywf:
+        restore_assembly_views(snapshot, root / ARCHIVE)
         verify_ywf(snapshot)
     if compact:
         snapshot = {name: data for name, data in snapshot.items() if name not in REFERENCE_VIEWS}

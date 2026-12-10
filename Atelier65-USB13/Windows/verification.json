@@ -1,6 +1,6 @@
 {
   "artifact": "Atelier65-USB13-Configurator.exe",
-  "exe_sha256": "086348d63cf39a3ce5b13488ab5910cf0d966d0d41e7ca167ec697339f9273de",
+  "exe_sha256": "94bfee4eb025a43b04bcd036a641f4164bc7990a927deffcbb9576d9d9024a5b",
   "size_bytes": 6125568,
   "source_sha256": {
     "browser_windows.go": "63441b410c4086e686e8351102c0fcde3368aa54a87886126748817cef280a7b",
@@ -12,7 +12,7 @@
     "web/app.js": "c7cc0cc2967081a68ffda8b15e3b56b71c7ab666421dfdff184c3607a0e40fdb",
     "web/index.html": "6883897b6e77ab045e5fc5eb22a1dac1326e6688056cd929ff57cb7b6bcc5005",
     "web/keycodes.mjs": "981e00bb457a482637de3e44f247c0eed9e2e86c9d4c31e977ce14916e9a1570",
-    "web/layers.mjs": "01ecced58c3354f5de95381ca5108081e1913d2e5ae85dbf90c6adf2c1253b33",
+    "web/layers.mjs": "cee8aff3178aa500d66c0e2480cf1a3fc59458f3482a9d9f61fb857fc18c674d",
     "web/layout.json": "81818f971fa529261693958717d468daf55ad3c95cfadb30de8806ee18b6e5a5",
     "web/protocol.mjs": "a1f43f9bc44c3bdf0859a689afcc1f3190c563e584897e2b4d9d94cdae5b6b2d",
     "web/style.css": "931946973e792a40e65d7bb53dcd6d420dd8455bfbeca9c5ecbc9df32a9b831b"
