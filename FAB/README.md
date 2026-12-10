@@ -44,6 +44,9 @@ python3 progress/tools/board_views.py
 
 ## 首件交付复核
 
+当前可从仓库直接生成 **数字审阅包**，其中包含同版裸板、整机和贴装模型，不是下单批准。
+不带 `--review-only` 的首件入口仍会拒绝出包，直到实物 M2、USB 插拔和装配验收记录齐全且与当前文件绑定。
+
 使用可导入 KiCad 10 `pcbnew`、Gerbonara 1.5 和 Shapely 2 的 Python。验货脚本逐层重绘四层铜、双面阻焊与丝印、板框和正面钢网。随后直接从 ZIP 的铜图形重建导电区域，扣除实际钻孔，只在指定层间的镀孔孔壁接通，还原 IPC-D-356 表中的长网名，再逐脚核对原理图逐脚定义的空接焊盘、功能网络和两面焊点的阻焊开口。轴号、信号脚和地脚以当前按键引脚表为准。数字验货在独立的实际铜图像中定位两个空脚号的镀圆孔，并分别检查它们对功能网络和彼此的隔离。负例覆盖走线断开、无网名铜桥、定位孔碰地及漏开阻焊窗。[CAM 电气提取](cam_connectivity.py) · [电气负例](test_cam_connectivity.py)
 
 贴装验货逐个核对回流铜盘与钢网开口。工单指定 0.100 ±0.005 mm 钢网，按最厚箔核算面积比，并与正面实际裸铜和阻焊开窗叠合。钢网开口总数、最大箔厚时的最低面积比、最窄钢桥及其位置见实测报告。九孔夹持区还逐层测四层铜及两面开窗、裸铜、丝印，按上环最大 Ø3.63 和下环最大 Ø3.73 记录各孔径向余量。加工和注册偏差由工厂纳入首件数据。[完整 CAM 测量记录](release-check.json)
@@ -52,7 +55,7 @@ python3 progress/tools/board_views.py
 python3 FAB/check_release.py
 python3 FAB/test_cam_connectivity.py
 python3 FAB/test_pcba_process.py
-python3 FAB/first_article.py --output build/Atelier65-first-article.zip
+python3 FAB/first_article.py --review-only --output build/Atelier65-digital-review.zip
 ```
 
 本版按参数选型的电阻和电容已选定 YAGEO RC 与村田 GRM 的具体料号。180 个常规贴装器件在采购表列出对应料号、厂家规格书和本体最大尺寸。第 181 个位置 J1 另按采购实料图、原件 STEP 和成品量规核验。装配模型在最大体高之外计入 0.05 mm 焊接高度。更换供应料时应重核机械净距。制板包的受控叠层采用 0.10 / 0.48 / 0.10 mm 名义介质厚度，USB 成品铜宽 0.15 mm。此版 USB 为全速 12 Mb/s，首件分别记录两种插入方向的实测结果。[带原厂规格书的采购表](sources/purchasing.csv) · [实物首件工单](first-article.md)

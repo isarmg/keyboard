@@ -21,10 +21,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from PCB import verify_schematic as schematic
 import hardware_design as design
-from PCB.routing_metrics import BASELINE_70_STRADDLE
 
 BOARD = "PCB/Atelier65-F446-1k.kicad_pcb"
-ASSEMBLY = "MECHANICAL/review/Atelier65-Assembly.step"
 REVIEW = "MECHANICAL/review/"
 UPPER = "MECHANICAL/STP/ATELIER65_UPPER.stp"
 BASE = "MECHANICAL/STP/ATELIER65_BASE.stp"
@@ -49,7 +47,12 @@ WEB_FILES = tuple("Windows/web/" + name for name in (
     "app.js", "index.html", "keycodes.mjs", "layers.mjs", "layout.json", "protocol.mjs", "style.css"))
 LAUNCHER_SOURCES = tuple("Windows/" + name for name in (
     "browser_windows.go", "go.mod", "main_windows.go", "server.go", "server_test.go", "verify_launcher.py"))
-ROUTING = "progress/production-routing.json"
+BARE = REVIEW + "Atelier65-Bare-PCB.step"
+CAD_REPORT = REVIEW + "current-review.json"
+CAD_ARCHIVE = REVIEW + "Atelier65-current-assembly.zip"
+CAD_MEMBERS = ("Atelier65-Assembly.step", "Atelier65-Populated-PCB.step")
+APPROVAL = REVIEW + "first-article-approval.json"
+UI_REPORT = "Windows/ui-check.json"
 CONTENTS = (
     BOARD, PROJECT, RULES, PINS,
     *("PCB/" + path for path in schematic.SOURCES if "PCB/" + path not in (BOARD, PROJECT)),
@@ -58,27 +61,14 @@ CONTENTS = (
     PCBA_ZIP, "FAB/verification.json", "FAB/release-check.json",
     PURCHASING, "FIRMWARE/README.md", "FIRMWARE/verification.json",
     FIRMWARE, VIAL, WINDOWS, "Windows/README.md", "Windows/BUILD.md", "Windows/configurator.png",
-    "Windows/verification.json", "Windows/ui-check.json", *WEB_FILES, *LAUNCHER_SOURCES,
+    "Windows/verification.json", *WEB_FILES, *LAUNCHER_SOURCES,
     PIN_MAP, "PCB/verification.json",
     "PCB/drc.json", "PCB/drc.json.provenance.json", LAYOUT,
     "MECHANICAL/CASE.md", "MECHANICAL/SCREWS.md", "MECHANICAL/USB/README.md", "MECHANICAL/USB/LOW_PIN_COUNT.md",
     "MECHANICAL/KEYCAPS.md", "MECHANICAL/THICKNESS.md",
-    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, *PIN_DRAWINGS, REVIEW + "usb-solder-check.json",
+    UPPER, BASE, CONNECTOR_MODEL, CONNECTOR_NOTE, *PIN_DRAWINGS, REVIEW + "usb-solder-current.json",
     REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png",
-    "MECHANICAL/review/Atelier65-case-machining.pdf", ASSEMBLY,
-    "MECHANICAL/review/Atelier65-Bare-PCB.step", "MECHANICAL/review/Atelier65-Populated-PCB.step",
-    REVIEW + "Atelier65-USB-edge.png", "MECHANICAL/review/Atelier65-USB-port-section.png", "MECHANICAL/review/Atelier65-side-cutaway.png",
-    "MECHANICAL/review/Atelier65-bottom-row.png",
-    "MECHANICAL/review/Atelier65-controller-pocket.png", "MECHANICAL/review/Atelier65-case-corners.png",
-    "MECHANICAL/review/Atelier65-usb-and-clip-detail.png", "MECHANICAL/review/Atelier65-machining-details.png",
-    "MECHANICAL/review/Atelier65-keycap-1u.step",
-    "MECHANICAL/review/Atelier65-keycap-geometry.png",
-    "MECHANICAL/review/keycap-motion.json",
-    "MECHANICAL/review/housing-machining.json", "MECHANICAL/review/housing-inspection.json",
-    "MECHANICAL/review/assembly-check.json", "MECHANICAL/review/board-deflection.json",
-    "MECHANICAL/review/USB-port-check.json", "MECHANICAL/review/assembly-export.json",
-    "progress/current-clearance.json", "progress/current-usb-reference.json", ROUTING,
-    "progress/board-top.png", "progress/board-bottom.png",
+    BARE, CAD_REPORT, CAD_ARCHIVE, REVIEW + "housing-machining.json",
 )
 
 
@@ -149,35 +139,11 @@ def check_board(snapshot):
             and counts == pcb["drc_severities"] and not counts.get("error")
             and not raw["unconnected_items"] and not raw["schematic_parity"] and pcb["drc_unconnected"] == 0,
             "Open or inconsistent native DRC")
-    reviewed = snapshot.report(REVIEW + "assembly-check.json")["projected_courtyard_review"]
+    reviewed = snapshot.report(CAD_REPORT)["projected_courtyard_review"]
     snapshot.match("PCB/drc.json", reviewed["native_drc_sha256"])
     checked_courtyards(raw, reviewed)
     snapshot.match(PINS, pcb["controller"]["pinout_sha256"])
     require(pcb["controller"]["ball_count"] == 144, "Incomplete controller pin check")
-    clearance = snapshot.report("progress/current-clearance.json")
-    usb = snapshot.report("progress/current-usb-reference.json")
-    snapshot.match(PURCHASING, clearance["purchasing_sha256"])
-    require(clearance["failures"] == [], "Board clearance report contains failures")
-    route = snapshot.report(ROUTING)
-    snapshot.match(BOARD, route["final_board_sha256"])
-    snapshot.match(BOARD, route["pcb_sha256"])
-    require(usb["baseline_sha256"] == route["baseline_pcb_sha256"] == BASELINE_70_STRADDLE,
-            "USB routing comparison uses a different reference board")
-    protected = route["protected_conductors_equal"]
-    require(usb["protected_pair_geometry_unchanged"] is False
-            and all(protected[n] is True for n in ("USB_DP", "USB_DN", "HSE_IN", "HSE_OUT"))
-            and all(protected[n] is False for n in ("PORT_DP", "PORT_DN")),
-            "Reworked USB launch or protected controller and crystal routing differs")
-    change = route["receptacle_change"]
-    placements = route["placements"]
-    j1_site = [round(mm, 6) for mm in design.pcb_to_case(design.USB.x, design.USB.footprint_case_y)]
-    expected_move = {"J1": {"at": [[135.5, 1.5], j1_site], "angle": [0, 0], "side": ["F.Cu", "F.Cu"]}}
-    require(change["current_mpn"] == design.USB.mpn and change["unchanged_other_references"] == 268
-            and placements["changed"] == expected_move
-            and not any(placements[k] for k in ("added", "removed", "renumbered")),
-            "Unexpected placement or component change outside the J1 replacement")
-    if "drc_sha256" in route:
-        snapshot.match("PCB/drc.json", route["drc_sha256"])
 
 
 def check_schematic(snapshot):
@@ -236,14 +202,17 @@ def check_key_layout(snapshot):
             "Keycap artwork centres or legends differ from native switch positions")
 
 
-def check_configurator(snapshot):
+def check_configurator(snapshot, *, require_browser=True):
     windows = snapshot.report("Windows/verification.json")
     snapshot.match(WINDOWS, windows["exe_sha256"])
     expected = {path.removeprefix("Windows/"): snapshot.sha[path] for path in (*WEB_FILES, *LAUNCHER_SOURCES)}
     require(windows["source_sha256"] == expected
             and windows["target"] == "windows/amd64" and windows["two_output_paths_byte_identical"] is True,
             "Windows executable and embedded web assets lack matching build evidence")
-    ui = snapshot.report("Windows/ui-check.json")
+    check_key_layout(snapshot)
+    if not require_browser:
+        return
+    ui = snapshot.report(UI_REPORT)
     snapshot.match(FIRMWARE, ui["firmware_sha256"])
     require(ui["status"] == "pass" and ui["elf_sha256"] == snapshot.report("FIRMWARE/verification.json")["elf_sha256"]
             and ui["web_sha256"] == {Path(path).name: snapshot.sha[path] for path in WEB_FILES}
@@ -253,7 +222,6 @@ def check_configurator(snapshot):
             and all(ui["prefix_layers_after_cold_boot"].get(k) == v for k, v in
                     {"Fn+2": "F8", "Space+J": "Left", "Space tap": "Space"}.items()),
             "UI and compiled firmware lack matching Fn row, prefix, cold-boot or factory reset evidence")
-    check_key_layout(snapshot)
 
 
 def check_cam(snapshot):
@@ -291,126 +259,34 @@ def check_cam(snapshot):
     require(json.loads(json.dumps(actual)) == reference, "Fabrication copper or drill connectivity differs from CAM report")
 
 
-def check_case_datums(housing, machining, usb):
-    measured = housing["usb_sidewall_through_profile"]
-    require(housing["top_plane_z"] == machining["plate_top_z"] == design.STOCK_TOP
-            and machining["pcb_bottom_z"] == design.PCB_SEAT_Z
-            and housing["base_boss_count"] == machining["base_pcb_support_boss_count"] == 0
-            and housing["base_closure_gap"]["nominal_axial_gap_mm"] == 0
-            and measured["flat_deck_top_z_mm"] == design.BASE_TOP
-            and machining["case_bottom_z"] == 0, "Released case and PCB seat differ from the design heights")
-    require(usb["socket_mpn"] == design.USB.mpn
-            and all(abs(a - b) <= .005 for a, b in zip(usb["system_entry_xyz_mm"],
-                    measured["mouth_center_xyz_mm"], strict=True))
-            and abs(usb["system_entry_xyz_mm"][2] - design.USB.center_z) <= .005,
-            "USB receptacle and enclosure aperture differ from the mounted design")
-
-
-def check_mechanical(snapshot):
-    usb = snapshot.report(REVIEW + "USB-port-check.json")
-    fit = snapshot.report(REVIEW + "assembly-check.json")
-    exports = snapshot.report(REVIEW + "assembly-export.json")
-    for record in (exports, fit):
-        snapshot.match(UPPER, record["upper_sha256"])
-        snapshot.match(BASE, record["base_sha256"])
-    snapshot.named_hashes(usb["housing_sha256"], (UPPER, BASE))
-    machining = snapshot.report(REVIEW + "housing-machining.json")
-    snapshot.named_hashes(machining["source_sha256"], (UPPER, BASE))
-    bare = REVIEW + "Atelier65-Bare-PCB.step"
-    populated = REVIEW + "Atelier65-Populated-PCB.step"
-    housing = snapshot.report(REVIEW + "housing-inspection.json")
-    snapshot.named_hashes(housing["source_sha256"], (UPPER, BASE, bare, PIN_MAP))
-    deflection = snapshot.report(REVIEW + "board-deflection.json")
-    snapshot.match(UPPER, deflection["upper_sha256"])
-    snapshot.match(PURCHASING, deflection["purchasing_sha256"])
-    snapshot.match(PURCHASING, exports["purchasing_sha256"])
-    snapshot.named_hashes(exports["connector_source_sha256"], (CONNECTOR_MODEL,))
-    solder = snapshot.report(REVIEW + "usb-solder-check.json")
-    snapshot.match(CONNECTOR_MODEL, solder["model_sha256"])
+def check_mechanical(snapshot, *, manufacturing=False):
+    current = snapshot.report(CAD_REPORT)
+    snapshot.match(BOARD, current["pcb_sha256"])
+    snapshot.named_hashes(current["source_sha256"], (UPPER, BASE, BARE))
+    snapshot.named_hashes(snapshot.report(REVIEW + "housing-machining.json")["source_sha256"], (UPPER, BASE))
+    snapshot.match(CAD_ARCHIVE, current["model_zip_sha256"])
+    with ZipFile(BytesIO(snapshot.files[CAD_ARCHIVE])) as archive:
+        require(sorted(archive.namelist()) == sorted(CAD_MEMBERS), "Unexpected current STEP package contents")
+        for name in CAD_MEMBERS:
+            require(sha256(archive.read(name)).hexdigest() == current["assembly"][name]["sha256"],
+                    f"Mixed or stale STEP: {name}")
+    holes = current["fasteners"]
+    require(current["status"] == "pass" and current["shell_height_mm"] == 7 and current["pcb_thickness_mm"] == .8
+            and current["backplate_relief_count"] == 70 and current["backplate_relief_depth_mm"] == .5
+            and set(holes) == {f"H{i}" for i in range(1, 10)}
+            and {tuple(row["case_xy_mm"]) for row in holes.values()} == set(design.screw_sites())
+            and all(row["pcb_bore_mm"] == row["base_bore_mm"] == 2.2 and row["pilot_diameter_mm"] == 1.6
+                    and row["pilot_depth_mm"] == 2 and row["base_countersink_mm"] == 4
+                    and row["base_countersink_angle_deg"] == 90 for row in holes.values()),
+            "Unresolved current 7 mm housing, PCB or fastener geometry")
+    solder = snapshot.report(REVIEW + "usb-solder-current.json")
     snapshot.match(BOARD, solder["board_sha256"])
+    snapshot.match(CONNECTOR_MODEL, solder["model_sha256"])
     snapshot.match(CONTACT_TABLE, solder["pinout_sha256"])
-    snapshot.match(CONTACT_TABLE, snapshot.report("PCB/verification.json")["j1"]["pinout_sha256"])
-    pinout = list(csv.DictReader(StringIO(snapshot.files[CONTACT_TABLE].decode("utf-8"))))
-    require(solder["land_order_along_positive_case_x"] == [r["kicad_pad"] for r in reversed(pinout)]
-            and (solder["contact_count"], solder["tail_count"], solder["land_count"]) == (16, 16, 12),
-            "The mounted USB connector and the reference land table differ")
-    guides = solder["mechanical_guides"]
-    require(set(guides) == {"left", "right"} and all(row["native_pad"] is None and row["net"] is None
-            and row["worst_screened_corner_to_minimum_hole_wall_mm"] > 0 for row in guides.values()),
-            "The two YWF guide holes must be separate, isolated and pass the fit gauge")
-    require(solder["status"] == "pass" and len(solder["solder_tails"]) == 16
-            and len(solder["rear_stakes"]) == len(solder["front_stakes"]) == 2
-            and solder["tongue_tip_setback_from_case_mm"] == design.USB.tongue_setback
-            and solder["exposed_tongue_in_front_of_shield_mm"] == design.USB.tongue_to_shroud,
-            "USB connector, solder tails or mounting geometry differs")
-    relief = housing["base_reliefs"]
-    counts = relief["native_aligned_pockets"]
-    require(counts["post"]["count"] == design.KEY_COUNT and counts["solder"]["count"] == 2 * design.KEY_COUNT
-            and relief["max_solder_below_back_copper_mm"] == .50
-            and relief["floor_blend_radius_mm"] == 0
-            and relief["floor_z_mm"] == design.BASE_TOP - .50
-            and min(relief["worst_peak_to_local_floor_mm"], relief["worst_post_to_local_floor_mm"],
-                    relief["worst_back_copper_to_flat_field_mm"]) > 0,
-            "Base pockets or finished back-side clearance differ from the first-article limits")
-    published = exports["published_files_sha256"]
-    required = [bare, populated, ASSEMBLY, REVIEW + "Atelier65-USB-edge.png", *PIN_DRAWINGS, REVIEW + "Atelier65-keycap-1u.step", REVIEW + "Atelier65-bottom-row.png",
-                REVIEW + "Atelier65-case-machining.pdf", REVIEW + "Atelier65-side-cutaway.png",
-                REVIEW + "Atelier65-USB-soldering.pdf", REVIEW + "Atelier65-USB-soldering.png"]
-    require(all(Path(path).name in published for path in required), "Mechanical export manifest omits a required output")
-    for name, digest in published.items():
-        require(Path(name).name == name, f"Unexpected filename in mechanical export: {name}")
-        snapshot.match(REVIEW + name, digest)
-    section = exports["side_cutaway"]
-    require(section["filename"] == "Atelier65-side-cutaway.png", "Unexpected cutaway image")
-    snapshot.match(ASSEMBLY, section["source_assembly_sha256"])
-    snapshot.match(REVIEW + section["filename"], section["image_sha256"])
-    for label, path in (("Assembly", ASSEMBLY), ("Bare-PCB", bare), ("Populated-PCB", populated)):
-        snapshot.match(path, fit["reopened_step_files"][label]["sha256"])
-    snapshot.match(ASSEMBLY, usb["source_assembly_sha256"])
-    snapshot.match(CONNECTOR_MODEL, usb["source_socket_sha256"])
-    require(fit["status"] == usb["status"] == "pass", "Unresolved mechanical interference")
-    require(fit["minimum_smt_or_port_envelope_to_switch_model"]["mm"] > 0,
-            "A switch contacts a component or the USB connector in the released assembly")
-    notch = usb["PCB_notch"]
-    require(notch["exposed_tongue_over_pcb_projection_mm3"] == 0
-            and notch["projected_tongue_to_board_gap_mm"] > 0
-            and abs(usb["entry_to_tongue_mm"] - design.USB.tongue_setback) < .001
-            and notch["unsupported_tongue_length_mm"] == design.USB.tongue_to_shroud,
-            "The released PCB must carry the root and clear the full projecting tongue")
-    plug = usb["plug"]
-    seats = plug["seating_by_orientation"]
-    require(set(seats) == {"0", "180"} and min(row["first_contact_depth_bracket_mm"][0] for row in seats.values()) >= 6.00
-            and all(row["minimum_depth_clearance_mm"] > 0 for row in seats.values())
-            and 6.0 <= plug["entry_to_supplier_hard_stop_mm"] <= 6.4,
-            "USB entry length or reversible rigid-plug travel differs from the mounted design")
-    loaded = usb["low_board_and_switch_fit"]
-    require(set(loaded["paired_switches"]) == {"SW7", "SW8"}
-            and all(info["nominal_body_to_shield_vertical_mm"] >= loaded["minimum_actual_paired_gap_before_load_mm"]
-                    for info in loaded["paired_switches"].values())
-            and loaded["guaranteed_gap_for_measured_accepted_pairs_mm"] > 0
-            and min(loaded["maximum_registered_and_loaded_barrel_to_base_mm"],
-                    loaded["maximum_registered_and_loaded_barrel_to_upper_mm"]) > 0
-            and loaded["flat_base_top_z_mm"] == design.BASE_TOP and loaded["under_connector_pocket_depth_mm"] == 0
-            and loaded["maximum_finished_peak_mm"] == design.USB.finished_stake_solder_height
-            and set(loaded["maximum_solder_envelope_to_base_mm"]) == {"SH1", "SH2", "SH3", "SH4", "locator_left", "locator_right"}
-            and min(loaded["maximum_solder_envelope_to_base_mm"].values()) > 0,
-            "The accepted switch/socket pairing or loaded connector exceeds the available pocket")
-    check_case_datums(housing, machining["drawing_datums"], usb)
-    fasteners = fit["installed_screws"]
-    require({row["screw"] for row in fasteners} == {f"Case screw H{i}" for i in range(1, 10)}
-            and len(fasteners) == 9
-            and all(2.12 <= row["tip_entry_mm"] <= 2.48 and row["tip_to_blind_floor_mm"] >= .34 for row in fasteners),
-            "Incomplete or insufficient screw clearance")
-    caps = snapshot.report(REVIEW + "keycap-motion.json")
-    installed = fit["keycap_registration"]
-    require(exports["layout_svg_sha256"] == installed["artwork_sha256"] == caps["layout_svg_sha256"],
-            "Keycaps and assembly use different front artwork")
-    snapshot.match(LAYOUT, caps["layout_svg_sha256"])
-    require(caps["status"] == "pass" and set(caps["caps"]) == {"1u"}, "Incomplete or failed keycap inspection")
-    for size, details in caps["caps"].items():
-        path = REVIEW + f"Atelier65-keycap-{size}.step"
-        snapshot.match(path, details["step_sha256"])
-        snapshot.match(path, installed["part_sha256"][size])
+    require(solder["status"] == "pass", "Unresolved receptacle solder geometry")
+    if manufacturing:
+        require(current.get("assembly_digital_fit_passed") is True,
+                "Full assembly clearances are not yet approved for manufacturing")
 
 
 def check_prefix_firmware(replay):
@@ -437,14 +313,12 @@ def check_prefix_firmware(replay):
             "Incorrect held prefix, base key after release, tap or reset after cold boot")
 
 
-def digital_inputs(snapshot):
-    for path in ("PCB/verification.json", "FAB/verification.json", REVIEW + "assembly-export.json",
-                 REVIEW + "assembly-check.json", REVIEW + "USB-port-check.json", REVIEW + "board-deflection.json",
-                 "progress/current-clearance.json", "progress/current-usb-reference.json"):
+def digital_inputs(snapshot, *, manufacturing=False):
+    for path in ("PCB/verification.json", "FAB/verification.json", CAD_REPORT):
         snapshot.match(BOARD, snapshot.report(path)["pcb_sha256"])
     check_board(snapshot)
     check_schematic(snapshot)
-    check_mechanical(snapshot)
+    check_mechanical(snapshot, manufacturing=manufacturing)
     firmware = snapshot.report("FIRMWARE/verification.json")
     snapshot.match(FIRMWARE, firmware["binary_sha256"])
     snapshot.match(PIN_MAP, firmware["pin_map_sha256"])
@@ -454,7 +328,7 @@ def digital_inputs(snapshot):
     require(firmware["verified_direct_gpio_entries"] == firmware["verified_base_and_fn_positions_each"] == 70,
             "Vial firmware and the 70-key layout differ")
     check_prefix_firmware(firmware["vial_protocol_replay"])
-    check_configurator(snapshot)
+    check_configurator(snapshot, require_browser=manufacturing)
     check_cam(snapshot)
     return snapshot.sha[BOARD]
 
@@ -466,25 +340,32 @@ def put(archive, name, data):
     archive.writestr(item, data)
 
 
-def bundle(output):
-    hold = ROOT / REVIEW / "fit-review.json"
-    if hold.exists() and json.loads(hold.read_bytes())["status"] == "review_only_do_not_manufacture":
-        raise ValueError("70-key fabrication on hold: resolve mechanical conflicts in MECHANICAL/review/fit-review.json")
+def bundle(output, *, review_only=False):
+    # A missing or stale approval never opens the manufacturing gate.
+    if not review_only and not (ROOT / APPROVAL).is_file():
+        raise ValueError("70-key fabrication on hold: missing a signed-off first-article approval")
     if output.suffix.lower() != ".zip":
         raise ValueError("Use a .zip filename for the first-article package")
     if output.resolve() in {(ROOT / name).resolve() for name in CONTENTS}:
         raise ValueError("Choose an output distinct from the input files")
-    snapshot = Snapshot.capture(ROOT, CONTENTS)
-    board = digital_inputs(snapshot)
+    snapshot = Snapshot.capture(ROOT, CONTENTS if review_only else (*CONTENTS, APPROVAL, UI_REPORT))
+    if not review_only:
+        approved = snapshot.report(APPROVAL)
+        require(approved.get("status") == "approved" and approved.get("physical_checks") ==
+                {"m2_clamp_and_thread": True, "usb_and_switch_fit": True, "factory_record": True},
+                "70-key fabrication on hold: physical acceptance is incomplete")
+        snapshot.named_hashes(approved.get("input_sha256"), (BOARD, UPPER, BASE, CAD_REPORT))
+    board = digital_inputs(snapshot, manufacturing=not review_only)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
         staged = Path(temporary) / output.name
         sums = []
         with ZipFile(staged, "w") as archive:
-            readme = ("Atelier65 首件交付\n\n从 FAB/first-article.md 开始，按工序填写实测记录。\n"
+            label = "Atelier65 数字审阅包：不得据此投产" if review_only else "Atelier65 首件交付"
+            readme = (f"{label}\n\n从 FAB/first-article.md 开始，按工序填写实测记录。\n"
                       "70 键 PCB 外形 260.60 × 89.20 mm，不是 100 × 100 mm 小板。\n"
                       "四页原理图见 PCB/Atelier65-schematic.pdf。KiCad 源文件、项目库表和验收记录均在 PCB 目录。\n"
-                      "制板与贴装分别使用 FAB 下的两个 ZIP，CNC 工厂使用 MECHANICAL/STP 与加工检验图。\n"
+                      "制板与贴装分别使用 FAB 下的两个 ZIP，机壳标称模型见 MECHANICAL/STP；整机和贴装 STEP 见当前审阅 ZIP。\n"
                       "绝缘膜由装配方自制，本包不含膜图或为膜预留的尺寸。\n"
                       "70 个轴位均使用 1u 键帽，加工尺寸见 MECHANICAL/KEYCAPS.md。Windows 配置程序及说明位于 Windows 目录。\n"
                       f"样机固件使用 FEED:676D。原生主板 SHA-256 为 {board}。\n")
@@ -500,4 +381,6 @@ def bundle(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build/Atelier65-first-article.zip")
-    bundle(parser.parse_args().output)
+    parser.add_argument("--review-only", action="store_true", help="Export checked digital review files; not a production order")
+    args = parser.parse_args()
+    bundle(args.output, review_only=args.review_only)

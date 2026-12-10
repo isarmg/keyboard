@@ -11,6 +11,11 @@
 
 [上壳 STEP](../STP/ATELIER65_UPPER.stp) · [背板 STEP](../STP/ATELIER65_BASE.stp) · [几何复验](geometry-check.json) · [固定孔和首件门槛](../SCREWS.md)
 
+## 当前数字审阅
+
+[裸板 STEP（9 个 Ø2.20 mm）](Atelier65-Bare-PCB.step) · [当前整机和贴装 STEP](Atelier65-current-assembly.zip) · [回读报告](current-review.json)。
+当前整机不放入未定型的 M2 螺钉。整机打样及批量生产仍待实物验证。
+
 ## 历史审阅件
 
 以下文件记录较早的装配，方便追溯。它们包含旧背板和旧螺钉方案，不得与当前单件 STEP 混用加工。

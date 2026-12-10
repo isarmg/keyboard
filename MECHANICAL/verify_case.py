@@ -1,76 +1,124 @@
-"""Measure housing and PCB mating geometry from released STEP files."""
+"""Read back the current 7 mm shell and matching PCB. No screw is approved here."""
 import argparse
-import hashlib
+from hashlib import sha256
 import json
-import sys
+from math import degrees
 from pathlib import Path
+import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
-from hardware_design import CLIP_SEAT_Z, PCB_SEAT_Z, PIN_MAP, STOCK_TOP, pcb_to_case
-from MECHANICAL.inspection.base_reliefs import pocket_floors
-from MECHANICAL.inspection import enclosure, keybed
-from MECHANICAL.inspection.fasteners import screw_stack_measurements
-from MECHANICAL.model import base as base_spec
-from MECHANICAL.model import upper as upper_spec
-from MECHANICAL.inspection.geometry import circular_edges, near, require, solid
+import pcbnew
+from OCP.BRepAdaptor import BRepAdaptor_Surface
+
+import hardware_design as design
+from MECHANICAL.inspection.geometry import circular_edges, contains, near, require, solid, vertical_cylinder
+from MECHANICAL.model import base as base_spec, case7, upper as upper_spec
+
+PCB = design.ROOT / 'PCB/Atelier65-F446-1k.kicad_pcb'
 
 
-def inspect(stp, bare_board, key_map):
-    upper_path = stp / 'ATELIER65_UPPER.stp'
-    base_path = stp / 'ATELIER65_BASE.stp'
-    paths = (upper_path, base_path, bare_board)
-    upper, base, board = (solid(p) for p in paths)
-    shell_bottom = min(upper.BoundingBox().zmin, base.BoundingBox().zmin)
-    shell_top = max(upper.BoundingBox().zmax, base.BoundingBox().zmax)
-    require(near(shell_bottom, 0.) and near(shell_top, STOCK_TOP), 'Enclosure exterior Z limits')
-    upper_faces = upper.Faces()
-    board_rings = circular_edges(board)
-    installed = board.translate((*pcb_to_case(0, 0), PCB_SEAT_Z))
-    apertures, shoulders, profiles = keybed.switch_apertures(upper, upper_faces, board_rings, key_map)
-    lower_corners, controller = keybed.controller_pocket(upper, apertures, profiles)
-    screws = enclosure.screw_axes(upper, base, board_rings)
-    indicator = keybed.indicator_pocket(upper_faces, upper)
-    result = {
-        'record_type': 'CAD dimensional inspection of released STEP solids',
-        'units': 'mm', 'source_sha256': {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (*paths, key_map)},
-        'exterior_z_interval_mm': [round(shell_bottom, 6), round(shell_top, 6)],
-        'finished_case_thickness_mm': round(shell_top - shell_bottom, 6),
-        'top_plane_z': round(shell_top, 6), 'switch_clip_ledge_z': CLIP_SEAT_Z,
-        'plate_at_switch_clips': round(STOCK_TOP - CLIP_SEAT_Z, 5),
-        'switch_apertures': apertures, 'quarter_arcs_measured': sum(len(a['four_corner_radii_mm']) for a in apertures),
-        'clip_shoulder_pairs': shoulders,
-        'controller_lower_switch_rounds': lower_corners, 'controller_pocket': controller,
-        **enclosure.walls(upper, base, installed, upper_faces),
-        'fastener_stack': screw_stack_measurements(upper, base),
-        'base_reliefs': pocket_floors(base, board_rings),
-        'base_closure_gap': enclosure.base_closure_gap(upper, base),
-        'screw_positions_aligned_to_pcb': screws, 'base_boss_count': 0,
-        'base_through_bore': base_spec.BORE_DIAMETER, 'base_countersink_major_diameter': base_spec.COUNTERSINK_DIAMETER, 'base_countersink_angle_deg': 90,
-        'upper_tap': 'M1.6 x 0.35', 'upper_pilot_diameter': upper_spec.PILOT_DIAMETER, 'upper_pilot_floor_z': upper_spec.PILOT_FLOOR_Z,
-        'bottom_row_interfaces': keybed.bottom_row_interfaces(upper, base, installed, apertures),
-        'indicator_pocket': indicator,
-        'indicator_aperture_diameter': indicator['light_bore_diameter_mm'],
-        'indicator_pocket_ceiling_z': indicator['ceiling_z_mm'],
-        'usb_main_board_clearances': enclosure.pcb_slot(board),
-        'usb_sidewall_through_profile': enclosure.rear_profile(upper, base, upper_faces),
-    }
-    return result
+def check_pcb(board_path, bare):
+    b = pcbnew.LoadBoard(str(board_path))
+    rings = circular_edges(bare)
+    holes = {}
+    for n in range(1, 10):
+        ref = f'H{n}'
+        pad, = b.FindFootprintByReference(ref).Pads()
+        point = pad.GetPosition()
+        x, y = (pcbnew.ToMM(v) for v in (point.x, point.y))
+        dx, dy = (pcbnew.ToMM(v) for v in (pad.GetDrillSize().x, pad.GetDrillSize().y))
+        expected = base_spec.BORE_DIAMETER
+        require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and near(dx, expected) and near(dy, expected),
+                f'{ref}: expected a non-plated Ø{expected:.2f} PCB bore')
+        dims = sorted((z, r) for px, py, z, r in rings if near(px, x) and near(py, -y))
+        require(len(dims) >= 2 and all(near(d[1] * 2, dx) for d in dims)
+                and near(dims[-1][0] - dims[0][0], design.BOARD_THICKNESS),
+                f'{ref}: PCB STEP bore or body span differs from KiCad: {dims}')
+        holes[ref] = {'case_xy_mm': design.pcb_to_case(x, y), 'pcb_bore_mm': dx}
+    require({tuple(row['case_xy_mm']) for row in holes.values()} == set(design.screw_sites()), 'PCB and shell screw axes differ')
+    return holes
+
+
+def check_seats(upper, base, holes):
+    def rings_of_cylinders(body, xy):
+        for face in body.Faces():
+            cylinder = vertical_cylinder(face)
+            if cylinder is not None:
+                c = cylinder.Location()
+                if near(c.X(), xy[0]) and near(c.Y(), xy[1]):
+                    b = face.BoundingBox()
+                    yield (2 * cylinder.Radius(), b.zmin, b.zmax)
+
+    upper_inside, base_inside = contains(upper), contains(base)
+    for ref, hole in holes.items():
+        x, y = hole['case_xy_mm']
+        # Imported cylinders can be split into two faces; require the full axial span.
+        def match(values, expected):
+            return any(all(near(a, b) for a, b in zip(row, expected, strict=True)) for row in values)
+        require(match(rings_of_cylinders(upper, (x, y)),
+                      (upper_spec.PILOT_DIAMETER, design.PCB_POCKET_Z, upper_spec.PILOT_FLOOR_Z)),
+                f'{ref}: upper pilot diameter, mouth or floor differs')
+        require(not upper_inside(x, y, upper_spec.PILOT_FLOOR_Z - .01)
+                and upper_inside(x, y, upper_spec.PILOT_FLOOR_Z + .01), f'{ref}: pilot is not blind')
+        shoulder = case7.BOTTOM_Z + base_spec.COUNTERSINK_DEPTH
+        require(match(rings_of_cylinders(base, (x, y)),
+                      (base_spec.BORE_DIAMETER, shoulder, case7.MATING_Z)), f'{ref}: backplate bore differs')
+        angles = []
+        for face in base.Faces():
+            if face.geomType() == 'CONE':
+                cone = BRepAdaptor_Surface(face.wrapped).Cone()
+                c = cone.Location()
+                if near(c.X(), x) and near(c.Y(), y):
+                    angles.append(degrees(2 * abs(cone.SemiAngle())))
+        require(any(near(a, 90) for a in angles), f'{ref}: no 90° countersink')
+        require(not base_inside(x + base_spec.COUNTERSINK_DIAMETER / 2 - .02, y, case7.BOTTOM_Z + .01)
+                and base_inside(x + base_spec.COUNTERSINK_DIAMETER / 2 + .02, y, case7.BOTTOM_Z + .01),
+                f'{ref}: countersink major diameter differs')
+        hole.update(pilot_diameter_mm=upper_spec.PILOT_DIAMETER, pilot_depth_mm=upper_spec.PILOT_DEPTH,
+                    base_bore_mm=base_spec.BORE_DIAMETER, base_countersink_mm=base_spec.COUNTERSINK_DIAMETER,
+                    base_countersink_angle_deg=90)
+
+
+def inspect(stp, bare_board, board_path=PCB):
+    paths = [stp / 'ATELIER65_UPPER.stp', stp / 'ATELIER65_BASE.stp', bare_board]
+    upper, base, bare = (solid(p) for p in paths)
+    limits = upper.BoundingBox()
+    require(all(near(x, y) for x, y in zip(
+        (limits.xlen, limits.ylen, limits.zmin, limits.zmax),
+        (268., 97., case7.BOTTOM_Z, design.STOCK_TOP), strict=True)), 'Upper envelope differs')
+    bounds = base.BoundingBox()
+    require(near(bounds.zmin, case7.BOTTOM_Z) and near(bounds.zmax, case7.MATING_Z), 'Backplate Z limits differ')
+    require(near(bare.BoundingBox().zlen, design.BOARD_THICKNESS), 'PCB finished thickness differs')
+    holes = check_pcb(board_path, bare)
+    check_seats(upper, base, holes)
+    deck = contains(base)
+    floor = case7.MATING_Z - case7.BASE_POCKET_DEPTH
+    centres = list(case7.pocket_centres())
+    for x, y in centres:
+        require(deck(x, y, floor - .01) and not deck(x, y, floor + .01),
+                f'Backplate relief floor differs at {(x, y)}')
+    return {'status': 'pass', 'record_type': '7 mm nominal STEP inspection; not physical approval',
+            'pcb_sha256': sha256(board_path.read_bytes()).hexdigest(),
+            'source_sha256': {p.name: sha256(p.read_bytes()).hexdigest() for p in paths},
+            'shell_height_mm': round(limits.zlen, 6), 'pcb_thickness_mm': design.BOARD_THICKNESS,
+            'pcb_back_to_base_deck_mm': round(design.PCB_SEAT_Z - case7.MATING_Z, 6),
+            'backplate_relief_count': len(centres), 'backplate_relief_depth_mm': case7.BASE_POCKET_DEPTH,
+            'fasteners': holes, 'm2_thread_and_physical_fit_verified': False}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stp', type=Path, default=HERE / 'STP')
     parser.add_argument('--bare-board', type=Path, default=HERE / 'review/Atelier65-Bare-PCB.step')
-    parser.add_argument('--key-map', type=Path, default=PIN_MAP)
+    parser.add_argument('--board', type=Path, default=PCB)
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    result = inspect(args.stp, args.bare_board, args.key_map)
+    result = inspect(args.stp, args.bare_board, args.board)
     if args.output:
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print(f"{len(result['switch_apertures'])} apertures, {result['quarter_arcs_measured']} quarter circles, "
-          f"{len(result['screw_positions_aligned_to_pcb'])} screws, sidewall profile verified")
+    print(f"{len(result['fasteners'])} Ø2.20 mm PCB bores and {result['backplate_relief_count']} backplate pockets verified")
 
 
 if __name__ == '__main__':

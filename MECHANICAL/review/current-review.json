@@ -1,0 +1,2060 @@
+{
+  "status": "pass",
+  "record_type": "7 mm nominal STEP inspection; not physical approval",
+  "pcb_sha256": "225520b8112042e10cf5d8c204ca1e1b2f1c1eeccdb54e0e212b7c64b49bd0db",
+  "source_sha256": {
+    "ATELIER65_UPPER.stp": "0a9644ec154d7852c4bce5e399b408b58944945b314c76615ff4d623ff410edf",
+    "ATELIER65_BASE.stp": "255c94a5f7dd49ea5269965e2649df028f77ab1025fbb619e2ddc43bb713176f",
+    "Atelier65-Bare-PCB.step": "998e849ce44d1be1b26996eb03caadabfb0aafb751f8151b902bb99e4bffc33f"
+  },
+  "shell_height_mm": 7.0,
+  "pcb_thickness_mm": 0.8,
+  "pcb_back_to_base_deck_mm": 0.3,
+  "backplate_relief_count": 70,
+  "backplate_relief_depth_mm": 0.5,
+  "fasteners": {
+    "H1": {
+      "case_xy_mm": [
+        21.5,
+        78.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H2": {
+      "case_xy_mm": [
+        78.5,
+        78.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H3": {
+      "case_xy_mm": [
+        192.5,
+        78.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H4": {
+      "case_xy_mm": [
+        249.5,
+        78.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H5": {
+      "case_xy_mm": [
+        21.5,
+        21.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H6": {
+      "case_xy_mm": [
+        78.5,
+        21.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H7": {
+      "case_xy_mm": [
+        135.5,
+        21.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H8": {
+      "case_xy_mm": [
+        192.5,
+        21.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    },
+    "H9": {
+      "case_xy_mm": [
+        249.5,
+        21.5
+      ],
+      "pcb_bore_mm": 2.2,
+      "pilot_diameter_mm": 1.6,
+      "pilot_depth_mm": 2.0,
+      "base_bore_mm": 2.2,
+      "base_countersink_mm": 4.0,
+      "base_countersink_angle_deg": 90
+    }
+  },
+  "m2_thread_and_physical_fit_verified": false,
+  "projected_courtyard_review": {
+    "native_drc_sha256": "2d4743634628f702eac997d7bf239b25e9b0aabb3903dffc70055fb0bc9ba311",
+    "procedure": "Minimum Euclidean boundary distance of installed STEP geometry for every reported pair. A test point is an exposed front-copper disk at the actual PCB position with no populated body. Switch electrical blades are measured separately from the plastic housing, center guide and stem.",
+    "pairs": 192,
+    "counts": {
+      "switch / package": 176,
+      "package / package": 11,
+      "switch / exposed probe land": 5
+    },
+    "minimum_mm": 0.475,
+    "details": [
+      {
+        "components": [
+          "LED168",
+          "SW68"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED151",
+          "SW51"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW21",
+          "Y1"
+        ],
+        "minimum_mm": 1.35,
+        "switch_plastic_to_other_mm": 1.35,
+        "switch_electrical_blades_to_other_mm": 7.877112,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C28",
+          "Y1"
+        ],
+        "minimum_mm": 0.725,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "U1",
+          "Y1"
+        ],
+        "minimum_mm": 0.475,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "R124",
+          "SW24"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.139402,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED124",
+          "SW24"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED147",
+          "SW47"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C4",
+          "SW22"
+        ],
+        "minimum_mm": 1.25,
+        "switch_plastic_to_other_mm": 1.25,
+        "switch_electrical_blades_to_other_mm": 9.981232,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED149",
+          "SW49"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R149",
+          "SW49"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED108",
+          "SW8"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.347628,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R132",
+          "SW32"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.534259,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED114",
+          "SW14"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R161",
+          "SW61"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.734653,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED112",
+          "SW12"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED153",
+          "SW53"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED135",
+          "SW35"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R135",
+          "SW35"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C8",
+          "U1"
+        ],
+        "minimum_mm": 0.55,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "C8",
+          "SW22"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 5.205,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R138",
+          "SW38"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R167",
+          "SW67"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED167",
+          "SW67"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R122",
+          "SW22"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.380211,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R151",
+          "SW51"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED130",
+          "SW30"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R130",
+          "SW30"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R141",
+          "SW41"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.308163,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R1",
+          "SW7"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.24102,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R109",
+          "SW9"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED109",
+          "SW9"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED143",
+          "SW43"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R129",
+          "SW43"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 10.644306,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED161",
+          "SW61"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R153",
+          "SW53"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R6",
+          "SW8"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 9.776075,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED152",
+          "SW52"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C2",
+          "SW21"
+        ],
+        "minimum_mm": 1.2,
+        "switch_plastic_to_other_mm": 1.2,
+        "switch_electrical_blades_to_other_mm": 9.635749,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R113",
+          "SW13"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R162",
+          "SW62"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R128",
+          "SW28"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.795311,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED115",
+          "SW15"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C22",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 10.237492,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C22",
+          "U1"
+        ],
+        "minimum_mm": 0.75,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "R108",
+          "SW8"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.983096,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R158",
+          "SW58"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.268659,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R137",
+          "SW37"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.315986,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED113",
+          "SW13"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED158",
+          "SW58"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R126",
+          "SW26"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED126",
+          "SW26"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED140",
+          "SW40"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED106",
+          "SW6"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R156",
+          "SW56"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.337194,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED157",
+          "SW57"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW33",
+          "TP6"
+        ],
+        "minimum_mm": 2.2,
+        "switch_plastic_to_other_mm": 2.2,
+        "switch_electrical_blades_to_other_mm": 6.148308,
+        "kind": "switch / exposed probe land"
+      },
+      {
+        "components": [
+          "R159",
+          "SW59"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED159",
+          "SW59"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED136",
+          "SW36"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED132",
+          "SW32"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R147",
+          "SW47"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.308163,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED141",
+          "SW41"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R134",
+          "SW34"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.136357,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R106",
+          "SW6"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED154",
+          "SW54"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED133",
+          "SW33"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED148",
+          "SW48"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R148",
+          "SW48"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED150",
+          "SW50"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED111",
+          "SW11"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED101",
+          "SW1"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW33",
+          "TP9"
+        ],
+        "minimum_mm": 2.2,
+        "switch_plastic_to_other_mm": 2.2,
+        "switch_electrical_blades_to_other_mm": 3.010698,
+        "kind": "switch / exposed probe land"
+      },
+      {
+        "components": [
+          "R101",
+          "SW1"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.17208,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED163",
+          "SW63"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C10",
+          "SW21"
+        ],
+        "minimum_mm": 1.442221,
+        "switch_plastic_to_other_mm": 1.442221,
+        "switch_electrical_blades_to_other_mm": 8.049301,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED118",
+          "SW18"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R9",
+          "SW16"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 5.418718,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED116",
+          "SW16"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R116",
+          "SW16"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.049525,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R114",
+          "SW14"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.795311,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C20",
+          "SW22"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 3.025,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED120",
+          "SW20"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 9.035425,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C9",
+          "SW22"
+        ],
+        "minimum_mm": 1.653217,
+        "switch_plastic_to_other_mm": 1.653217,
+        "switch_electrical_blades_to_other_mm": 2.902585,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED128",
+          "SW28"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R142",
+          "SW28"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 9.944639,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C12",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 7.626706,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C1",
+          "SW21"
+        ],
+        "minimum_mm": 1.25,
+        "switch_plastic_to_other_mm": 1.25,
+        "switch_electrical_blades_to_other_mm": 6.15,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C21",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 7.359093,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C26",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 6.440206,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C27",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 6.193646,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C13",
+          "SW21"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 11.836649,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW21",
+          "U1"
+        ],
+        "minimum_mm": 1.55,
+        "switch_plastic_to_other_mm": 1.55,
+        "switch_electrical_blades_to_other_mm": 9.150172,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R121",
+          "SW21"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 3.525,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C7",
+          "SW21"
+        ],
+        "minimum_mm": 1.711176,
+        "switch_plastic_to_other_mm": 1.711176,
+        "switch_electrical_blades_to_other_mm": 12.701575,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED121",
+          "SW21"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.853412,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C101",
+          "SW20"
+        ],
+        "minimum_mm": 1.55,
+        "switch_plastic_to_other_mm": 1.55,
+        "switch_electrical_blades_to_other_mm": 5.1,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R102",
+          "SW2"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED102",
+          "SW2"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C28",
+          "SW22"
+        ],
+        "minimum_mm": 1.726992,
+        "switch_plastic_to_other_mm": 1.726992,
+        "switch_electrical_blades_to_other_mm": 4.863769,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED170",
+          "SW70"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED125",
+          "SW25"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED137",
+          "SW37"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 9.400048,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R105",
+          "SW5"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED155",
+          "SW55"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R145",
+          "SW45"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.346256,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED145",
+          "SW45"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED110",
+          "SW10"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R110",
+          "SW10"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C18",
+          "SW22"
+        ],
+        "minimum_mm": 1.667603,
+        "switch_plastic_to_other_mm": 1.667603,
+        "switch_electrical_blades_to_other_mm": 11.076518,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED117",
+          "SW17"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R117",
+          "SW17"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.169706,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED122",
+          "SW22"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.998605,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R165",
+          "SW65"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.268659,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R111",
+          "SW11"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED105",
+          "SW5"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R154",
+          "SW54"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R118",
+          "SW18"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.169706,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW7",
+          "U1"
+        ],
+        "minimum_mm": 1.55,
+        "switch_plastic_to_other_mm": 1.55,
+        "switch_electrical_blades_to_other_mm": 3.383881,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R2",
+          "SW7"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.259396,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R107",
+          "SW7"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.049578,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C6",
+          "SW7"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 6.483151,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED107",
+          "SW7"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED104",
+          "SW4"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.907801,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R104",
+          "SW4"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R140",
+          "SW40"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.308163,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED131",
+          "SW31"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R150",
+          "SW50"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.734653,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED164",
+          "SW64"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R164",
+          "SW64"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C15",
+          "U1"
+        ],
+        "minimum_mm": 0.57,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "C15",
+          "SW8"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 8.155,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED119",
+          "SW19"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C21",
+          "U1"
+        ],
+        "minimum_mm": 1.23,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "LED162",
+          "SW62"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED127",
+          "SW27"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R127",
+          "SW27"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW34",
+          "TP1"
+        ],
+        "minimum_mm": 2.2,
+        "switch_plastic_to_other_mm": 2.2,
+        "switch_electrical_blades_to_other_mm": 3.187818,
+        "kind": "switch / exposed probe land"
+      },
+      {
+        "components": [
+          "C13",
+          "U1"
+        ],
+        "minimum_mm": 0.65,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "LED123",
+          "SW23"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED138",
+          "SW38"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R152",
+          "SW52"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R166",
+          "SW66"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.081221,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R115",
+          "SW15"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.17208,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R133",
+          "SW33"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.346256,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW33",
+          "TP5"
+        ],
+        "minimum_mm": 2.2,
+        "switch_plastic_to_other_mm": 2.2,
+        "switch_electrical_blades_to_other_mm": 9.332599,
+        "kind": "switch / exposed probe land"
+      },
+      {
+        "components": [
+          "R119",
+          "SW19"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.308163,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED103",
+          "SW3"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R112",
+          "SW12"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R170",
+          "SW70"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C19",
+          "U1"
+        ],
+        "minimum_mm": 0.85,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "SW8",
+          "U1"
+        ],
+        "minimum_mm": 1.55,
+        "switch_plastic_to_other_mm": 1.55,
+        "switch_electrical_blades_to_other_mm": 8.815591,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C14",
+          "U1"
+        ],
+        "minimum_mm": 0.61,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "SW22",
+          "U1"
+        ],
+        "minimum_mm": 1.55,
+        "switch_plastic_to_other_mm": 1.55,
+        "switch_electrical_blades_to_other_mm": 6.305,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C16",
+          "U1"
+        ],
+        "minimum_mm": 0.81,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "C11",
+          "U1"
+        ],
+        "minimum_mm": 0.8,
+        "kind": "package / package"
+      },
+      {
+        "components": [
+          "R131",
+          "SW31"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.855333,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R10",
+          "SW20"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 11.052206,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C102",
+          "SW20"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 9.851713,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R120",
+          "SW20"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.385205,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW20",
+          "U5"
+        ],
+        "minimum_mm": 1.05,
+        "switch_plastic_to_other_mm": 1.05,
+        "switch_electrical_blades_to_other_mm": 7.8,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "FB1",
+          "SW22"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 11.690006,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED142",
+          "SW42"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED144",
+          "SW44"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED146",
+          "SW46"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R146",
+          "SW46"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.346256,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R123",
+          "SW23"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.118755,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED129",
+          "SW29"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R136",
+          "SW36"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R169",
+          "SW69"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED169",
+          "SW69"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R155",
+          "SW55"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C14",
+          "SW8"
+        ],
+        "minimum_mm": 1.758664,
+        "switch_plastic_to_other_mm": 1.758664,
+        "switch_electrical_blades_to_other_mm": 11.305,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C5",
+          "SW8"
+        ],
+        "minimum_mm": 1.25,
+        "switch_plastic_to_other_mm": 1.25,
+        "switch_electrical_blades_to_other_mm": 6.65,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R5",
+          "SW8"
+        ],
+        "minimum_mm": 1.758238,
+        "switch_plastic_to_other_mm": 1.758238,
+        "switch_electrical_blades_to_other_mm": 10.841727,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED165",
+          "SW65"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R157",
+          "SW57"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.859141,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED139",
+          "SW39"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED166",
+          "SW66"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R160",
+          "SW60"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.231129,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R163",
+          "SW63"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R103",
+          "SW3"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.156902,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED160",
+          "SW60"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R125",
+          "SW25"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.235499,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "C17",
+          "SW22"
+        ],
+        "minimum_mm": 1.6,
+        "switch_plastic_to_other_mm": 1.6,
+        "switch_electrical_blades_to_other_mm": 7.245043,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R168",
+          "SW68"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 6.465002,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED156",
+          "SW56"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "LED134",
+          "SW34"
+        ],
+        "minimum_mm": 1.5,
+        "switch_plastic_to_other_mm": 1.5,
+        "switch_electrical_blades_to_other_mm": 8.9078,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "SW34",
+          "TP3"
+        ],
+        "minimum_mm": 2.200009,
+        "switch_plastic_to_other_mm": 2.200009,
+        "switch_electrical_blades_to_other_mm": 3.010698,
+        "kind": "switch / exposed probe land"
+      },
+      {
+        "components": [
+          "R144",
+          "SW44"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 4.169706,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R143",
+          "SW43"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 5.635712,
+        "kind": "switch / package"
+      },
+      {
+        "components": [
+          "R139",
+          "SW39"
+        ],
+        "minimum_mm": 1.75,
+        "switch_plastic_to_other_mm": 1.75,
+        "switch_electrical_blades_to_other_mm": 7.491719,
+        "kind": "switch / package"
+      }
+    ]
+  },
+  "assembly": {
+    "Atelier65-Assembly.step": {
+      "sha256": "570be743a68bf40fcd42748b1775c0c72334b1def0870809d92252d453d60bd7",
+      "solids": 647,
+      "extents_mm": [
+        268.0,
+        97.0,
+        15.3
+      ]
+    },
+    "Atelier65-Populated-PCB.step": {
+      "sha256": "b44ccf27d2e8a088cb99bf871e72cad618cf010417ae1f25394694e38c23ce4f",
+      "solids": 225,
+      "extents_mm": [
+        260.6,
+        91.25,
+        2.3
+      ]
+    }
+  },
+  "assembly_leaf_count": 335,
+  "m2_hardware_modeled": false,
+  "model_zip_sha256": "2e96e37f12c2e72a1f49ebeb076ddc9e50e22cfa838004fd0a9eeec3f493c848"
+}

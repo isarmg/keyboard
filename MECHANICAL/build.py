@@ -147,18 +147,11 @@ def generate_assembly(args, stage, upper, base):
 def inspect_build(stage, board):
     """Reopen every manufactured STEP from this build before publishing its results."""
     review = stage / "review"
-    jobs = (
-        ("MECHANICAL.verify_case", "--stp", stage / "STP", "--bare-board", review / "Atelier65-Bare-PCB.step",
-         "--output", review / "housing-inspection.json"),
-        ("MECHANICAL.keycaps", "--measure-only", "--output", review),
-        ("MECHANICAL.verify_assembly", "--mechanical", stage, "--board", board),
-        ("MECHANICAL.verify_usb", "--mechanical", stage, "--board", board),
-        ("MECHANICAL.inspection.usb_solder", "--board", board, "--output", review / "usb-solder-check.json"),
-        ("MECHANICAL.inspection.board_deflection", "--board", board, "--upper", stage / "STP/ATELIER65_UPPER.stp",
-         "--output", review / "board-deflection.json"),
-    )
-    for module, *options in jobs:
-        subprocess.run([sys.executable, "-m", module, *map(str, options)], check=True)
+    from .current_review import review as inspect_current
+    inspect_current(review, stage / "STP", board, review)
+    subprocess.run([sys.executable, "-m", "MECHANICAL.inspection.usb_solder",
+                    "--board", str(board), "--output", str(review / "usb-solder-current.json")], check=True)
+
 
 
 def main():
@@ -169,7 +162,7 @@ def main():
     parser.add_argument("--drawings", action="store_true", help="Include machining drawing and detail images.")
     parser.add_argument("--font", type=Path, help="Chinese font for machining drawings.")
     parser.add_argument("--section", action="store_true", help="Include the rendered full assembly section.")
-    parser.add_argument("--inspect", action="store_true", help="Reopen the generated solids and check fit, travel, board registration and installation.")
+    parser.add_argument("--inspect", action="store_true", help="Reopen the generated STEP, verify board/fastener geometry and review projected courtyards.")
     parser.add_argument("--kicad-cli", default="kicad-cli")
     parser.add_argument("--blender", default="blender")
     parser.add_argument("--inkscape", default="inkscape")

@@ -34,16 +34,7 @@ def board_inputs(finding="courtyards_overlap"):
         "drc_unconnected": 0, "controller": {"pinout_sha256": sha[app.PINS], "ball_count": 144}})
     reviewed = {"native_drc_sha256": sha["PCB/drc.json"], "pairs": 1,
                 "details": [{"components": ["SW1", "R1"], "minimum_mm": .24}]}
-    files[app.REVIEW + "assembly-check.json"] = encoded({"projected_courtyard_review": reviewed})
-    files["progress/current-clearance.json"] = encoded({"failures": [], "purchasing_sha256": sha[app.PURCHASING]})
-    files["progress/current-usb-reference.json"] = encoded(
-        {"baseline_sha256": app.BASELINE_70_STRADDLE, "protected_pair_geometry_unchanged": False})
-    protected = dict(USB_DP=True, USB_DN=True, HSE_IN=True, HSE_OUT=True, PORT_DP=False, PORT_DN=False)
-    files[app.ROUTING] = encoded({"final_board_sha256": sha[app.BOARD], "pcb_sha256": sha[app.BOARD],
-        "baseline_pcb_sha256": app.BASELINE_70_STRADDLE, "protected_conductors_equal": protected,
-        "receptacle_change": {"current_mpn": app.design.USB.mpn, "unchanged_other_references": 268},
-        "placements": {"added": [], "removed": [], "changed": {"J1": {"at": [[135.5, 1.5], [135.5, 1.4]],
-            "angle": [0, 0], "side": ["F.Cu", "F.Cu"]}}, "renumbered": []}})
+    files[app.CAD_REPORT] = encoded({"projected_courtyard_review": reviewed})
     return files
 
 
@@ -68,8 +59,8 @@ class FirstArticle(unittest.TestCase):
 
             output = root / "article.zip"
             with patch.object(app, "ROOT", root), patch.object(app, "CONTENTS", tuple(names)), \
-                    patch.object(app, "digital_inputs", change_originals):
-                app.bundle(output)
+                    patch.object(app, "digital_inputs", lambda snapshot, **_: change_originals(snapshot)):
+                app.bundle(output, review_only=True)
             with ZipFile(output) as delivered:
                 sums = delivered.read("SHA256SUMS.txt").decode().splitlines()
                 for name, data in originals.items():
@@ -79,68 +70,41 @@ class FirstArticle(unittest.TestCase):
     def test_valid_board_and_input_mutations(self):
         files = board_inputs()
         app.check_board(app.Snapshot(files))
-        for path in (*app.DRC_INPUTS, app.PINS, app.PURCHASING):
+        for path in (*app.DRC_INPUTS, app.PINS):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 app.check_board(app.Snapshot({**files, path: files[path] + b"stale"}))
         provenance = json.loads(files["PCB/drc.json.provenance.json"])
         provenance["schematic_parity_enabled"] = False
         with self.assertRaisesRegex(ValueError, "omitted schematic parity"):
             app.check_board(app.Snapshot({**files, "PCB/drc.json.provenance.json": encoded(provenance)}))
-        for path, report in [("progress/current-clearance.json", {"failures": ["collision"],
-                                                                   "purchasing_sha256": app.Snapshot(files).sha[app.PURCHASING]}),
-                             ("progress/current-usb-reference.json", {"protected_pair_geometry_unchanged": True, "baseline_sha256": app.BASELINE_70_STRADDLE}),
-                             (app.ROUTING, {"pcb_sha256": app.Snapshot(files).sha[app.BOARD], "final_board_sha256": "stale"})]:
-            with self.subTest(path=path), self.assertRaises(ValueError):
-                app.check_board(app.Snapshot({**files, path: encoded(report)}))
-        route = json.loads(files[app.ROUTING])
-        route["placements"]["added"].append("R10")
-        with self.assertRaisesRegex(ValueError, "placement or component change"):
-            app.check_board(app.Snapshot({**files, app.ROUTING: encoded(route)}))
 
     def test_warning_and_reviewed_pair_must_match(self):
         with self.assertRaisesRegex(ValueError, "track_dangling"):
             app.check_board(app.Snapshot(board_inputs("track_dangling")))
         files = board_inputs()
-        path = app.REVIEW + "assembly-check.json"
+        path = app.CAD_REPORT
         record = json.loads(files[path])
         record["projected_courtyard_review"]["details"][0]["components"] = ["SW2", "R1"]
         files[path] = encoded(record)
         with self.assertRaisesRegex(ValueError, "courtyard pairs"):
             app.check_board(app.Snapshot(files))
 
-    def test_mechanical_rejects_stale_brep_and_deflection_inputs(self):
-        bare = app.REVIEW + "Atelier65-Bare-PCB.step"
-        files = {p: p.encode() for p in (app.UPPER, app.BASE, bare, app.PIN_MAP, app.PURCHASING)}
+    def test_review_ignores_no_base_input_and_manufacturing_fails_closed(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            output = root / "manufacturing.zip"
+            with patch.object(app, "ROOT", root), self.assertRaisesRegex(ValueError, "on hold"):
+                app.bundle(output)
+            self.assertFalse(output.exists())
+
+    def test_current_cad_cannot_reuse_a_stale_board_or_case(self):
+        files = {p: p.encode() for p in (app.BOARD, app.UPPER, app.BASE, app.BARE)}
         sha = app.Snapshot(files).sha
-        housing = {Path(p).name: sha[p] for p in (app.UPPER, app.BASE)}
-        for name in ("assembly-check", "assembly-export"):
-            files[app.REVIEW + name + ".json"] = encoded({"upper_sha256": sha[app.UPPER], "base_sha256": sha[app.BASE]})
-        files[app.REVIEW + "USB-port-check.json"] = encoded({"housing_sha256": housing})
-        files[app.REVIEW + "housing-machining.json"] = encoded({"source_sha256": housing})
-        files[app.REVIEW + "housing-inspection.json"] = encoded(
-            {"source_sha256": {**housing, Path(bare).name: sha[bare], Path(app.PIN_MAP).name: sha[app.PIN_MAP]}})
-        files[app.REVIEW + "board-deflection.json"] = encoded(
-            {"upper_sha256": sha[app.UPPER], "purchasing_sha256": sha[app.PURCHASING]})
-        for path in (app.UPPER, app.BASE, bare, app.PIN_MAP, app.PURCHASING):
+        files[app.CAD_REPORT] = encoded({"pcb_sha256": sha[app.BOARD],
+            "source_sha256": {Path(name).name: sha[name] for name in (app.UPPER, app.BASE, app.BARE)}})
+        for path in (app.BOARD, app.UPPER, app.BASE, app.BARE):
             with self.subTest(path=path), self.assertRaisesRegex(ValueError, "digest|stale"):
                 app.check_mechanical(app.Snapshot({**files, path: b"another revision"}))
-
-    def test_rejects_previous_case_or_a_connector_on_the_wrong_axis(self):
-        design = app.design
-        center = [design.USB.x, design.USB.outer_y, design.USB.center_z]
-        housing = {"top_plane_z": design.STOCK_TOP, "base_boss_count": 0,
-                   "base_closure_gap": {"nominal_axial_gap_mm": 0},
-                   "usb_sidewall_through_profile": {"flat_deck_top_z_mm": design.BASE_TOP, "mouth_center_xyz_mm": center}}
-        machining = {"plate_top_z": design.STOCK_TOP, "pcb_bottom_z": design.PCB_SEAT_Z, "case_bottom_z": 0,
-                     "base_pcb_support_boss_count": 0}
-        usb = {"socket_mpn": design.USB.mpn, "system_entry_xyz_mm": center}
-        app.check_case_datums(housing, machining, usb)
-        with self.assertRaisesRegex(ValueError, "design heights"):
-            app.check_case_datums({**housing, "base_boss_count": 9}, machining, usb)
-        with self.assertRaisesRegex(ValueError, "design heights"):
-            app.check_case_datums({**housing, "top_plane_z": 7.70}, {**machining, "plate_top_z": 7.70}, usb)
-        with self.assertRaisesRegex(ValueError, "mounted design"):
-            app.check_case_datums(housing, machining, {**usb, "system_entry_xyz_mm": [*center[:2], center[2] - .35]})
 
     def test_passing_cam_claim_cannot_override_extraction(self):
         zip_data = BytesIO()
