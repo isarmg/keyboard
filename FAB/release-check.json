@@ -1,8 +1,8 @@
 {
   "inputs_sha256": {
-    "Atelier65-F446-1k.kicad_pcb": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
-    "Atelier65-PCB-fabrication.zip": "feefc88521d56684c5bf95d4b0012657a20b1a1076056f22d1659b1c01a2f4f3",
-    "Atelier65-PCB-assembly.zip": "c4380250e2fe430f8f311e6720e70551b6be0b909d945ae76e49bb9981ab3e60",
+    "Atelier65-F446-1k.kicad_pcb": "225520b8112042e10cf5d8c204ca1e1b2f1c1eeccdb54e0e212b7c64b49bd0db",
+    "Atelier65-PCB-fabrication.zip": "aa223c4c9ef9f7bdc4068258935425fcb0d4bcf78228f2cd87d9224cd71c26fa",
+    "Atelier65-PCB-assembly.zip": "ea9372a14b71817c91753dd7e28fff1f848f08115485112c3a4b5a7c16640701",
     "Atelier65-F446-1k-Backlight.bin": "bfff2471a7dfea55d0d9b3a6fd768842476a716a5616424a7679e68a8a1c8506",
     "purchasing.csv": "9d8ed3d577b9400f337cf409d1676c9704b72b3e86156eb506212aca2d938cff"
   },
@@ -92,8 +92,8 @@
       "compared_gerber_lines": {
         "Copper,L1,Top": 7672,
         "Copper,L2,Inr": 37362,
-        "Copper,L3,Inr": 56892,
-        "Copper,L4,Bot": 51943,
+        "Copper,L3,Inr": 56891,
+        "Copper,L4,Bot": 51984,
         "Legend,Bot": 13,
         "Legend,Top": 2043,
         "Paste,Top": 1110,

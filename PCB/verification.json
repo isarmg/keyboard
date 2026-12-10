@@ -1,5 +1,5 @@
 {
-  "pcb_sha256": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
+  "pcb_sha256": "225520b8112042e10cf5d8c204ca1e1b2f1c1eeccdb54e0e212b7c64b49bd0db",
   "board_thickness_mm": 0.8,
   "copper_layers": 4,
   "routing_items": 4150,
@@ -136,7 +136,7 @@
   "drc_source": {
     "schematic_parity_enabled": true,
     "input_sha256": {
-      "Atelier65-F446-1k.kicad_pcb": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
+      "Atelier65-F446-1k.kicad_pcb": "225520b8112042e10cf5d8c204ca1e1b2f1c1eeccdb54e0e212b7c64b49bd0db",
       "Atelier65-F446-1k.kicad_pro": "b6bfb9d5dc3dc858b2574b9076ce144586191e508e44c34ef1b01eff02db81d3",
       "Atelier65-F446-1k.kicad_dru": "b8f2de1aa9f5253728182b00954320347ab9a6beea20f23b3ce029ec5cd04a96",
       "Atelier65-F446-1k.kicad_sch": "32571f19ef5ce6ab2347c282b5b2592578b1d6c6b820614c535d9e77d19aa4e2",
@@ -147,7 +147,7 @@
       "sym-lib-table": "92c1fa855540e1d7829dddaa1d7cc312fab5cf6ee50ef391dd99e92127e32315",
       "fp-lib-table": "80f52b0146402dfe03e31aac522f274f11209182dc6a515bf30a28e37d28d840"
     },
-    "report_sha256": "8cff82984cc7f7537f4f0991b8e52f2040bb2e8a0cb842943aa901831b5d1f80"
+    "report_sha256": "2d4743634628f702eac997d7bf239b25e9b0aabb3903dffc70055fb0bc9ba311"
   },
   "drc_kicad_version": "10.0.8"
 }

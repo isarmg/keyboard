@@ -1,0 +1,69 @@
+{
+  "before_sha256": "c3466f40157c1eccda45fed4d7f716ac8b6b93927631939f6fdf2c771bc052c8",
+  "after_sha256": "225520b8112042e10cf5d8c204ca1e1b2f1c1eeccdb54e0e212b7c64b49bd0db",
+  "cam_sha256": "aa223c4c9ef9f7bdc4068258935425fcb0d4bcf78228f2cd87d9224cd71c26fa",
+  "moved_via": {
+    "30e7d62b-7ccc-4b49-bea7-a6382d1d01b5": [
+      [
+        "KEY_69",
+        [
+          141.54,
+          60.48
+        ],
+        0.2
+      ],
+      [
+        "KEY_69",
+        [
+          143.34,
+          58.68
+        ],
+        0.2
+      ]
+    ],
+    "e896de66-f1be-49aa-ac65-386fd21a6c87": [
+      [
+        "KEY_69",
+        [
+          140.1,
+          60.48
+        ],
+        0.2
+      ],
+      [
+        "KEY_69",
+        [
+          141.9,
+          58.68
+        ],
+        0.2
+      ]
+    ]
+  },
+  "nearest_via_bore_changes_mm": {
+    "SW50.1": [
+      2.83638,
+      4.66586
+    ]
+  },
+  "outside_pads_unchanged": true,
+  "usb_corridor_delta_mm2": {
+    ".gtl": 1.0478459434636638e-14,
+    ".g1": 2.582328174048777e-15,
+    ".g2": 0.0,
+    ".gbl": 3.700251855813048e-14
+  },
+  "drill_count": 723,
+  "board_outline_unchanged": true,
+  "assembly_members_unchanged": true,
+  "mask": {
+    ".gts": {
+      "mask_delta_mm2": 0.0,
+      "exposed_copper_delta_mm2": 3.754981696894935e-16
+    },
+    ".gbs": {
+      "mask_delta_mm2": 0.0,
+      "exposed_copper_delta_mm2": 0.0
+    }
+  }
+}
