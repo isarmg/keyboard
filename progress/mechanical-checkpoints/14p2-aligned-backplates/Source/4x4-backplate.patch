@@ -1,0 +1,55 @@
+--- a/Atelier65-USB13/MECHANICAL/case_parts.py
++++ b/Atelier65-USB13/MECHANICAL/case_parts.py
+@@ -7,7 +7,6 @@
+ from __future__ import annotations
+ 
+ import argparse
+-import csv
+ from pathlib import Path
+ import sys
+ 
+@@ -37,6 +36,7 @@
+ BASE_FIELD_Z = MATING_Z = case7.MATING_Z
+ USB_WALL = case7.USB_WALL
+ RELIEF_DEPTH = case7.BASE_POCKET_DEPTH
++RELIEF_WIDTH = main.SWITCH.opening
+ SQUARE_FLOOR = round(BASE_FIELD_Z - RELIEF_DEPTH, 2)
+ SCREW_D = 1.60
+ # Nominal 4 mm review model, not a tapped-thread or supplier tolerance approval.
+@@ -99,21 +99,9 @@
+     return stock
+ 
+ 
+-def full_pocket_sites(sites):
+-    # Transfer each published 70-key pocket by the physical center, not by the
+-    # sample's retained electrical switch reference.
+-    at_xy = {(x,y):ref for ref,x,y,_ in main.key_sites()}
+-    model = ROOT / 'MECHANICAL/model/base-pockets-7mm.csv'
+-    with model.open(encoding='utf-8-sig',newline='') as f:
+-        centers = {r['switch']: (float(r['x_mm']),float(r['y_mm'])) for r in csv.DictReader(f)}
+-    result = {ref:centers[at_xy[x,y]] for ref,x,y,_ in sites}
+-    # These sample edge switches rotate -90° in the case plane. Carry their
+-    # original pocket offsets with the switch; the standard cutter is unchanged.
+-    for ref,x,y,_ in sites:
+-        if ref in ('SW5','SW18','SW48'):
+-            px,py = result[ref]
+-            result[ref] = (x+(py-y), y-(px-x))
+-    return result
++def relief_sites(sites):
++    """Use the same 1:1 centres as the top switch openings, without offsets."""
++    return {ref: (x, y) for ref, x, y, _ in sites}
+ 
+ 
+ def screw_model():
+@@ -151,9 +139,9 @@
+     shape = extrude(base_outline(),CASE_BOTTOM,BASE_FIELD_Z)
+     holes=[cq.Solid.makeCone(BASE_SEAT_D/2,BASE_BORE_D/2,BASE_SEAT_TOP-CASE_BOTTOM,(x,y,CASE_BOTTOM))
+            .fuse(cyl(BASE_BORE_D,BASE_SEAT_TOP,BASE_FIELD_Z+.05,x,y)) for x,y in SEATS]
+-    half=main.SWITCH.opening/2
++    half=RELIEF_WIDTH/2
+     cutter=rounded_block((-half,half,-half,half),main.SWITCH.corner_radius,SQUARE_FLOOR,BASE_FIELD_Z+.05)
+-    pockets=[cutter.translate((x,y,0)) for x,y in full_pocket_sites(sites).values()]
++    pockets=[cutter.translate((x,y,0)) for x,y in relief_sites(sites).values()]
+     return shape.cut(*pockets,*holes).clean()
+ 
+ 
