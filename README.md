@@ -12,3 +12,7 @@
 - [外壳与 14.2 mm 背板](MECHANICAL/README.md)
 - [打样状态与验证边界](FAB/README.md)
 - [Windows 旧工具说明](Windows/README.md)
+
+## 70 键重布线工程
+
+独立的 [5×14 四层重布线草稿](progress/70key-reroute/README.md) 正在开发。草稿未收线，不可打样；现行 KiCad 工程不受影响。
