@@ -5,7 +5,7 @@
 | 70 键完整版 | [Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip](Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip) | 顶面 244 个常规贴装位号＋需要专项审核的 J1 |
 | 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 82 个常规贴装位号＋需要专项审核的 J1 |
 
-两版均为四层普通 FR‑4、0.80 mm、ENIG。每一包独立包含 PCB Gerber/钻孔、BOM、CPL、锡膏、KiCad 工程、固件源码、核验记录和装配参考 STEP。**不能将两版混用，也不能把外层总包直接当成 Gerber 上传。** 用内层单独的 Gerber/钻孔 ZIP 做制板审核。凯华轴用户自购，不是代贴件；不含已验证可刷的固件二进制。
+两版均为四层普通 FR‑4、0.80 mm、ENIG。每一包独立包含 PCB Gerber/钻孔、BOM、CPL、锡膏、KiCad 工程、固件源码、核验记录和装配参考 STEP。**不能将两版混用，也不能把外层总包直接当成 Gerber 上传。** 用内层单独的 Gerber/钻孔 ZIP 做制板审核。凯华轴用户自购，不是代贴件；`.bin` 已单独构建并放在 [刷写固件与说明](Firmware/README.md)，两个外层 ZIP 仍保留源码。
 
 ## 厂家确认后才开工
 

@@ -1,0 +1,34 @@
+{
+  "flash_at": "0x08000000",
+  "bin_bytes": 31800,
+  "bin_sha256": "4db02f004b4ab12753cd8027a419be91593a506fe811e4d5e2a40f6ede375373",
+  "settings_reserved": [
+    "0x0801c000",
+    "0x08020000"
+  ],
+  "matrix": "5x14 COL2ROW (70 distinct keys)",
+  "usb": "FEED:676D bcdDevice 0x0060, declared 250 mA",
+  "endpoints": {
+    "0x81": {
+      "interface": 0,
+      "bytes": 8,
+      "interval_ms": 1
+    },
+    "0x82": {
+      "interface": 1,
+      "bytes": 32,
+      "interval_ms": 1
+    },
+    "0x03": {
+      "interface": 1,
+      "bytes": 32,
+      "interval_ms": 1
+    },
+    "0x84": {
+      "interface": 2,
+      "bytes": 32,
+      "interval_ms": 1
+    }
+  },
+  "physical_test": false
+}
