@@ -25,7 +25,7 @@ python3 "$STAGE/simulate_scan.py" .build/atelier65_g0b1_default.elf atelier65_g0
 
 不要刷旧 F446 镜像。首块板用 SWD 调试，未确认芯片型号、选项字节和实测供电前不可直接投产。USB VID/PID 是项目调试配置，量产需合法 VID/PID。
 
-[源码和核验脚本](Atelier65-70key-G0B1-firmware-preflight-source.zip)
+[源码和核验脚本（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-firmware-preflight-source.zip)
 
 ZIP SHA-256: `c0d962a6c1d8c7c2a329646d958f85e777874abfa92fffddc2cd9a635747374d`
 

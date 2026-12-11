@@ -1,9 +1,11 @@
 # 当前 G0B1 工程复核
 
+当前 CAM、验证与源码合并至[两套首件完整包](../../../FAB/First-Article/README.md)。旧的单独审核 ZIP 只通过下表历史链接追溯，不作当前订单资料。
+
 | 设计 | 源文件 | 工程 CAM / 复核 |
 |---|---|---|
-| 70 键完整版 | [KiCad](../../../PCB/Atelier65-G0B1-70key.kicad_pro) | [四层 CAM、阻容位置与独立回读](70-key-engineering-review.zip) · [供电、矩阵 RC 与 USB 几何](70-key-electrical.md) |
-| 4×4 试样 | [KiCad](../../../Atelier65-4x4/KiCad/Atelier65-4x4.kicad_pro) | [试样复核](../../../Atelier65-4x4/Verification/Engineering-review.md) · [工程 CAM](../../../Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip) |
+| 70 键完整版 | [KiCad](../../../PCB/Atelier65-G0B1-70key.kicad_pro) | [四层 CAM、阻容位置与独立回读（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/verification/g0b1-current/70-key-engineering-review.zip) · [供电、矩阵 RC 与 USB 几何](70-key-electrical.md) |
+| 4×4 试样 | [KiCad](../../../Atelier65-4x4/KiCad/Atelier65-4x4.kicad_pro) | [试样复核](../../../Atelier65-4x4/Verification/Engineering-review.md) · [工程 CAM（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip) |
 
 70 键 PCB SHA-256：`4138299cead582f701a423fa147ae03d594e822eb638acb24a4baba7d4aa1be8`。4×4 PCB SHA-256：`7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0`。
 

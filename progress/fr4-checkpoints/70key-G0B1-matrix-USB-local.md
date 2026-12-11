@@ -9,6 +9,6 @@
 
 当前 PCB SHA-256: `82d20289eb6b9cc143feac86c2706755f450fe4027730d4a14276cf7ff8b08c6`
 
-[PCB 源码 ZIP](Atelier65-70key-G0B1-matrix-USB-local-source.zip)
+[PCB 源码 ZIP（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-USB-local-source.zip)
 
 ZIP SHA-256: `7ade85094ee41c60d916299980f41d43677a190a1290450eacccba2658ec4901`.

@@ -10,7 +10,7 @@
 
 ## 复现源码
 
-解压 [矩阵闭合源码](Atelier65-70key-G0B1-matrix-clean-source.zip)，进入其中的 `Atelier65-G0B1-matrix/`。旧工程文件名保留是为了 KiCad 项目关联，其中的硬件实际为 G0B1，不是 F446。
+解压 [矩阵闭合源码（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-clean-source.zip)，进入其中的 `Atelier65-G0B1-matrix/`。旧工程文件名保留是为了 KiCad 项目关联，其中的硬件实际为 G0B1，不是 F446。
 
 ```sh
 # 在解压后的 Atelier65-G0B1-matrix/ 目录执行
@@ -20,4 +20,4 @@ sha256sum Atelier65-F446-1k.kicad_pcb
 
 - 基线 PCB SHA-256：`3c1d0ff918c77f858dd11918442e91ef64e85db4c21a2ab36bbbffc49024c662`
 - 应用后 PCB SHA-256：`adb35d8f5782b22e2220e416f35d89d9c7d5274f90afa58bf5840093faa31501`
-- [布线源码补丁](70key-G0B1-routing-polish.patch.gz)
+- [布线源码补丁（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/70key-G0B1-routing-polish.patch.gz)

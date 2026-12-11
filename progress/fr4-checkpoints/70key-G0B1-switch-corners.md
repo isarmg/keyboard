@@ -10,7 +10,7 @@
 
 ## 复现
 
-在 [上一轮对应的 KiCad PCB](70key-G0B1-visible-routing.md) 所在目录应用 [本轮源码补丁](70key-G0B1-switch-corners.patch.gz)：
+在 [上一轮对应的 KiCad PCB](70key-G0B1-visible-routing.md) 所在目录应用 [本轮源码补丁（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/70key-G0B1-switch-corners.patch.gz)：
 
 ```sh
 gzip -dc /path/to/70key-G0B1-switch-corners.patch.gz | patch -p1

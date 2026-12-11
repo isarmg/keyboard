@@ -1,0 +1,20 @@
+# PCB＋贴装 · 两套首件审核完整包
+
+| 版本 | 当前完整包 | 每板贴装 |
+| --- | --- | --- |
+| 70 键完整版 | [Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip](Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip) | 顶面 244 个常规贴装位号＋需要专项审核的 J1 |
+| 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 82 个常规贴装位号＋需要专项审核的 J1 |
+
+两版均为四层普通 FR‑4、0.80 mm、ENIG。每一包独立包含 PCB Gerber/钻孔、BOM、CPL、锡膏、KiCad 工程、固件源码、核验记录和装配参考 STEP。**不能将两版混用，也不能把外层总包直接当成 Gerber 上传。** 用内层单独的 Gerber/钻孔 ZIP 做制板审核。凯华轴用户自购，不是代贴件；不含已验证可刷的固件二进制。
+
+## 厂家确认后才开工
+
+本包不是生产放行。两版 J1 的报审项目包括两个 Ø0.52±0.02 mm 成品定位 PTH、0.12 mm 铜环、局部板厚 0.80±0.05 mm、四个成品镀槽目标 ±0.05 mm；这些条件不能用嘉立创的默认公差直接替代。J1 料号为宇文发 PTCFW‑H22A‑132（立创 C55338454），半沉板座与穿孔钢脚需独立核查模板、夹持和贴装角度。BOM 严禁默认换料，工厂要核对料号和库存；CPL 是 KiCad 原坐标，厂方须确认角度。14.2 mm 背板槽只用来试配，实际焊点侧壁净空尚未量测。
+
+电子设计与验证来源提交：`bfe96be34ecd8341a91221527664bc1074dc2831`。完整包内有逐项校验清单。复核包与 Git 中现行 KiCad、固件源码是否一致：
+
+```sh
+python3 FAB/first_articles.py verify
+```
+
+源文件几何/模型核对见 [联合验证报告](../../progress/verification/g0b1-current/README.md)。旧测试和工程归档只留在[历史提交](https://github.com/isarmg/keyboard/tree/bfe96be34ecd8341a91221527664bc1074dc2831/progress)，不得用于当前制板或贴装。

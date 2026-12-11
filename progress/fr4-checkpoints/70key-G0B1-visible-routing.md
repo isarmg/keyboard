@@ -16,7 +16,7 @@
 
 ## 应用补丁
 
-先解压 [矩阵闭合源码](Atelier65-70key-G0B1-matrix-clean-source.zip)，在其中的 `Atelier65-G0B1-matrix/` 目录应用 [第一轮补丁](70key-G0B1-routing-polish.patch.gz)，再应用 [本轮补丁](70key-G0B1-visible-routing.patch.gz)：
+先解压 [矩阵闭合源码（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-clean-source.zip)，在其中的 `Atelier65-G0B1-matrix/` 目录应用 [第一轮补丁（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/70key-G0B1-routing-polish.patch.gz)，再应用 [本轮补丁（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/70key-G0B1-visible-routing.patch.gz)：
 
 ```sh
 gzip -dc /path/to/70key-G0B1-visible-routing.patch.gz | patch -p1

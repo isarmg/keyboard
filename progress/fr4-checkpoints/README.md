@@ -1,3 +1,7 @@
+# 早期工程检查点（仅历史）
+
+本目录不再单独挂载旧制板 ZIP 和补丁。它们可以从[归档前 Git 历史](https://github.com/isarmg/keyboard/tree/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints)下载。实际工程使用[两版当前首件完整包](../../FAB/First-Article/README.md)。
+
 # 普通四层 FR-4 布线备份
 
 两版为当前工作快照，不替代仓库原有 PCB 或生产资料。

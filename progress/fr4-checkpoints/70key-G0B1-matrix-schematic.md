@@ -9,6 +9,6 @@
 
 [ST 芯片手册](https://www.st.com/resource/en/datasheet/stm32g0b1ce.pdf) · [ST 硬件指南](https://www.st.com/resource/en/application_note/an5096-getting-started-with-stm32g0-mcus-hardware-development-stmicroelectronics.pdf)
 
-[原理图 ZIP](Atelier65-70key-G0B1-matrix-schematic-source.zip)
+[原理图 ZIP（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-schematic-source.zip)
 
 ZIP SHA-256: `0d77dbe802cedfd2971b059c7aef065266dd4a8acb35b0ec0d72967f53c3965f`.

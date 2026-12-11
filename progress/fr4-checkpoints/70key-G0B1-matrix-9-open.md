@@ -14,6 +14,6 @@
 
 PCB SHA-256: `e91314cb2998245ee67f9189af274e29e6cd6784979ca86ac970172f1bca535f`
 
-[KiCad 源码 ZIP](Atelier65-70key-G0B1-matrix-9-open-source.zip)
+[KiCad 源码 ZIP（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-9-open-source.zip)
 
 ZIP SHA-256: `31cad6f40b025f6675b23a2f170eba92930a1327696b84f3e7ce8c4a41760275`

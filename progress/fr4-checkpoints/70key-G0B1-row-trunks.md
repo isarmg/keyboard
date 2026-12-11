@@ -16,7 +16,7 @@
 
 ## 复现
 
-先按 [上一轮 PCB](70key-G0B1-switch-corners.md) 复原基线。进入 KiCad 工程目录应用 [本轮补丁](70key-G0B1-row-trunks.patch.gz)：
+先按 [上一轮 PCB](70key-G0B1-switch-corners.md) 复原基线。进入 KiCad 工程目录应用 [本轮补丁（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/70key-G0B1-row-trunks.patch.gz)：
 
 ```sh
 gzip -dc /path/to/70key-G0B1-row-trunks.patch.gz | patch -p1

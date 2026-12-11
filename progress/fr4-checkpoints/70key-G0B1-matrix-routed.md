@@ -11,6 +11,6 @@
 
 PCB SHA-256: `9aea4357197bb8080454a0c9858feea14a8387ac05637f9d2d5950128e0cb948`
 
-[KiCad 源码 ZIP](Atelier65-70key-G0B1-matrix-routed-source.zip)
+[KiCad 源码 ZIP（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/progress/fr4-checkpoints/Atelier65-70key-G0B1-matrix-routed-source.zip)
 
 ZIP SHA-256: `568fb73b674a09469246dfafb519240f49d6976aa86e68d1ae824fca1e76f5e3`
