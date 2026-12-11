@@ -1,0 +1,180 @@
+{
+  "keyboard_name": "Atelier65 4x4 G0B1 sample",
+  "manufacturer": "Private Prototype",
+  "maintainer": "atelier65",
+  "processor": "STM32G0B1",
+  "bootloader": "stm32-dfu",
+  "board": "ATELIER65_G0B1CE",
+  "usb": {
+    "vid": "0xFEED",
+    "pid": "0x676E",
+    "device_version": "0.1.0",
+    "max_power": 250,
+    "polling_interval": 1
+  },
+  "indicators": {
+    "caps_lock": "A6"
+  },
+  "features": {
+    "bootmagic": true,
+    "nkro": true
+  },
+  "host": {
+    "default": {
+      "nkro": true
+    }
+  },
+  "matrix_pins": {
+    "rows": [
+      "A0",
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "cols": [
+      "B9",
+      "B0",
+      "B1",
+      "B2"
+    ],
+    "io_delay": 30
+  },
+  "build": {
+    "debounce_type": "sym_defer_pk"
+  },
+  "layouts": {
+    "LAYOUT_ortho_4x4": {
+      "layout": [
+        {
+          "matrix": [
+            0,
+            0
+          ],
+          "x": 0,
+          "y": 0
+        },
+        {
+          "matrix": [
+            0,
+            1
+          ],
+          "x": 1,
+          "y": 0
+        },
+        {
+          "matrix": [
+            0,
+            2
+          ],
+          "x": 2,
+          "y": 0
+        },
+        {
+          "matrix": [
+            0,
+            3
+          ],
+          "x": 3,
+          "y": 0
+        },
+        {
+          "matrix": [
+            1,
+            0
+          ],
+          "x": 0,
+          "y": 1
+        },
+        {
+          "matrix": [
+            1,
+            1
+          ],
+          "x": 1,
+          "y": 1
+        },
+        {
+          "matrix": [
+            1,
+            2
+          ],
+          "x": 2,
+          "y": 1
+        },
+        {
+          "matrix": [
+            1,
+            3
+          ],
+          "x": 3,
+          "y": 1
+        },
+        {
+          "matrix": [
+            2,
+            0
+          ],
+          "x": 0,
+          "y": 2
+        },
+        {
+          "matrix": [
+            2,
+            1
+          ],
+          "x": 1,
+          "y": 2
+        },
+        {
+          "matrix": [
+            2,
+            2
+          ],
+          "x": 2,
+          "y": 2
+        },
+        {
+          "matrix": [
+            2,
+            3
+          ],
+          "x": 3,
+          "y": 2
+        },
+        {
+          "matrix": [
+            3,
+            0
+          ],
+          "x": 0,
+          "y": 3
+        },
+        {
+          "matrix": [
+            3,
+            1
+          ],
+          "x": 1,
+          "y": 3
+        },
+        {
+          "matrix": [
+            3,
+            2
+          ],
+          "x": 2,
+          "y": 3
+        },
+        {
+          "matrix": [
+            3,
+            3
+          ],
+          "x": 3,
+          "y": 3
+        }
+      ]
+    }
+  },
+  "diode_direction": "COL2ROW"
+}

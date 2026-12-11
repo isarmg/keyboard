@@ -1,0 +1,38 @@
+{
+  "flash_at": "0x08000000",
+  "bin_bytes": 31332,
+  "bin_sha256": "3eb2fd6ffb520e2bcade115a16bff5ee8a41a8d2542709d3f9394a0e3298965a",
+  "settings_reserved": [
+    "0x0801c000",
+    "0x08020000"
+  ],
+  "matrix": "4x4 COL2ROW (16 distinct keys)",
+  "usb": "FEED:676E bcdDevice 0x0010, declared 250 mA",
+  "endpoints": {
+    "0x81": {
+      "interface": 0,
+      "bytes": 8,
+      "interval_ms": 1
+    },
+    "0x82": {
+      "interface": 1,
+      "bytes": 32,
+      "interval_ms": 1
+    },
+    "0x03": {
+      "interface": 1,
+      "bytes": 32,
+      "interval_ms": 1
+    },
+    "0x84": {
+      "interface": 2,
+      "bytes": 32,
+      "interval_ms": 1
+    }
+  },
+  "physical_test": false,
+  "toolchain": "xPack ARM GNU 15.2.1-1.1",
+  "strict_lint": "passed",
+  "repeated_clean_build_sha256": "3eb2fd6ffb520e2bcade115a16bff5ee8a41a8d2542709d3f9394a0e3298965a",
+  "instruction_level_scan_simulation": "empty, 16 single keys, three sample chords, all 16"
+}

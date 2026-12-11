@@ -11,3 +11,4 @@ reference_pad,contacts,usb_signal,kicad_pad,board_connection
 10,A8,SBU1,A8,NC
 11,B4/A9,VBUS,A9_B4,VBUS
 12,A12/B1,GND,A12_B1,GND
+

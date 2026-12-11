@@ -1,0 +1,3361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/tmp/sample-main-promotion/Atelier65-4x4/KiCad/Atelier65-4x4.kicad_sch</source>
+    <date>2026-12-10T21:15:41</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>USB interface, power and service</title>
+        <company>Atelier65</company>
+        <rev/>
+        <date/>
+        <source>Atelier65-4x4.kicad_sch</source>
+        <comment number="1" value="70-key direct-solder version — first article"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/Controller/" tstamps="/36fe27e8-904a-5d43-bb04-073110725fd2/">
+      <title_block>
+        <title>STM32F446ZEJ6 / ball assignment</title>
+        <company>Atelier65</company>
+        <rev/>
+        <date/>
+        <source>controller.kicad_sch</source>
+        <comment number="1" value="70-key direct-solder version — first article"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/">
+      <title_block>
+        <title>Matrix inputs and backlights / keys 01 to 34</title>
+        <company>Atelier65</company>
+        <rev/>
+        <date/>
+        <source>keys-01-34.kicad_sch</source>
+        <comment number="1" value="70-key matrix validation — not for fabrication"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/">
+      <title_block>
+        <title>Matrix inputs and backlights / keys 35 to 70</title>
+        <company>Atelier65</company>
+        <rev/>
+        <date/>
+        <source>keys-35-70.kicad_sch</source>
+        <comment number="1" value="70-key matrix validation — not for fabrication"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>2.2 µF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>010cc92c-57e1-50cb-8cea-f179a9d68aaf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>4.7 µF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://ds.murata.com/simsurfing/mlcc.html?partnumbers=GRM188Z71A475KE15D</datasheet>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://ds.murata.com/simsurfing/mlcc.html?partnumbers=GRM188Z71A475KE15D</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bc51d1a0-0b39-593e-8139-c07ffac8ff5c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b40a8806-ee19-5b2e-aa5a-affb0dec33e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>1uF</value>
+      <footprint>Atelier:C_0402_1005Metric_CompactSilk</footprint>
+      <fields>
+        <field name="Footprint">Atelier:C_0402_1005Metric_CompactSilk</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce4721e1-11cc-5107-bb29-29579e849218</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4a648f01-47b4-5eb2-8178-4d1f1e31e92a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>608f73e8-b7ab-503d-8cb1-0e1204060922</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>4.7uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7073392f-08ca-5b94-8aa5-e6797a397e69</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8c5a3ba-e41f-57f3-bcc4-14e111eb414f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF</value>
+      <footprint>Atelier:C_0402_1005Metric_CompactSilk</footprint>
+      <fields>
+        <field name="Footprint">Atelier:C_0402_1005Metric_CompactSilk</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0162573-5a25-52f4-a3fb-7d3267062908</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4702b4db-dea5-52f0-a028-1ebf4bfa61d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9a64e88-4db2-5688-bae6-6dbc98480664</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e642ebe1-b9b3-57c7-a532-29dada1fb0ac</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3177f6d8-e2ca-54ea-86c0-9a2f2b0b26f6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04072287-f3c5-52a3-b1bd-f7aff88072ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c8f6280f-b126-5d8a-ab8a-5f48bf81c1c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed0b7701-5e6c-5494-a2bf-6ca14168ca06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4925ec7-6c1e-553d-bfb9-2ec6fc3a21cc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>99bac6fe-b799-5583-99a0-d0a092e5f2ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C22">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C_Bypass" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8dc94fd3-28bd-5723-abab-37ec57e4d32d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C26">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>74f134eb-c4f7-5749-b9bb-f8548d0e17da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C101">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>50e3667f-11c7-550f-b7a9-8602a8d60cc5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="C" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e2f2455b-b504-5326-b8ed-b36125c2c902</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>BLM15AG601SN1D</value>
+      <footprint>Inductor_SMD:L_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Inductor_SMD:L_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Ferrite" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>40c80160-bcae-5ff0-914c-5e4e195c692d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H1">
+      <value>MountingHole_2.20mm_4mm_Seat</value>
+      <footprint>Atelier:MountingHole_2.20mm_4mm_Seat</footprint>
+      <fields>
+        <field name="Footprint">Atelier:MountingHole_2.20mm_4mm_Seat</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Mount" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04cfcabb-0162-5b89-ab62-74c8c10588e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H2">
+      <value>MountingHole_2.20mm_4mm_Seat</value>
+      <footprint>Atelier:MountingHole_2.20mm_4mm_Seat</footprint>
+      <fields>
+        <field name="Footprint">Atelier:MountingHole_2.20mm_4mm_Seat</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Mount" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89c0fb8f-00f6-5c2e-a8ac-295e8b9f7e94</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H3">
+      <value>MountingHole_2.20mm_4mm_Seat</value>
+      <footprint>Atelier:MountingHole_2.20mm_4mm_Seat</footprint>
+      <fields>
+        <field name="Footprint">Atelier:MountingHole_2.20mm_4mm_Seat</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Mount" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>58d4556a-6fe3-551e-ae93-f43283bd759f</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="H4">
+      <value>MountingHole_2.20mm_4mm_Seat</value>
+      <footprint>Atelier:MountingHole_2.20mm_4mm_Seat</footprint>
+      <fields>
+        <field name="Footprint">Atelier:MountingHole_2.20mm_4mm_Seat</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Mount" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5c0595d-0171-5219-a728-ede71b052683</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>PTCFW-H22A-132</value>
+      <footprint>Atelier:USB_C_YWF_PTCFW_H22A_132</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C55338454.html</datasheet>
+      <fields>
+        <field name="MPN">PTCFW-H22A-132</field>
+        <field name="LCSC">C55338454</field>
+        <field name="Footprint">Atelier:USB_C_YWF_PTCFW_H22A_132</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C55338454.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="YWF_PTCFW_H22A_132" description=""/>
+      <property name="MPN" value="PTCFW-H22A-132"/>
+      <property name="LCSC" value="C55338454"/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39d29bc5-2306-546f-8ef0-9c8560321748</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="A4_B9"/>
+            <pin num="A9_B4"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A1_B12"/>
+            <pin num="A12_B1"/>
+            <pin num="A6"/>
+            <pin num="B6"/>
+            <pin num="A7"/>
+            <pin num="B7"/>
+            <pin num="A8"/>
+            <pin num="B8"/>
+            <pin num="SH1"/>
+            <pin num="SH2"/>
+            <pin num="SH3"/>
+            <pin num="SH4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED1">
+      <value>LTST-C190KFKT</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c439e5f5-d51c-5396-9069-0f77f85f5750</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>5.1 kΩ</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93546d2b-6b40-5f80-a68e-47d8820e4088</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>5.1 kΩ</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c9a2f91-f963-5460-9cfe-6fb439ef2576</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>6.8k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>165d7b8e-e717-51bc-99c3-df14cdc93fd2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1977a210-c379-56e6-9af6-9013d4bf3cdf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R9">
+      <value>1 kΩ</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84b5ecc4-ecdc-58ad-9e04-5a9f9147a31f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R10">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>746691d7-5200-579b-a4e0-c2d5d9f35103</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>3V3</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>820d94c0-9761-5f5e-a0ac-bb7e9efbc0a9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed43c5fc-b22f-5891-8406-64913d5c24d9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>SWDIO</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9bbf1471-ab10-53b3-a244-5ba5847cc9ef</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP4">
+      <value>SWCLK</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ac889c8-26ff-577e-b773-54c78108a8d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP5">
+      <value>NRST</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd908710-7d6c-51da-a164-8c0830a4c33b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP7">
+      <value>VBUS</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad8ac6e0-b4df-5c0f-9ea4-7d8f61358a88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP8">
+      <value>3V3</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>460696dd-e59b-55e3-a73a-54df07de2ca2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP9">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Test" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fe30b6cf-91d1-5d72-af46-a40c4455dbc1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>TLV75533PDBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="TLV75533" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>791fd3d5-864b-5893-936d-ebad1cdf3f51</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>USBLC6-2P6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-666</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-666</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="USBLC6_2P6" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a2fc7e3d-1006-53c0-8fc4-9b7fdafb110a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>TPS22919DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-363_SC-70-6</footprint>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-363_SC-70-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="TPS22919" description=""/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>61018c42-ec88-5c6c-995a-cf90b7bfd188</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>STM32G0B1CEU6</value>
+      <footprint>Atelier:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</footprint>
+      <fields>
+        <field name="Footprint">Atelier:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="STM32G0B1CEU6" description="STMicroelectronics Arm Cortex-M0+ MCU, 128-512KB flash, 144KB RAM, 64 MHz, 1.7-3.6V, 44 GPIO, UFQFPN48"/>
+      <property name="Sheetname" value="Controller"/>
+      <property name="Sheetfile" value="controller.kicad_sch"/>
+      <property name="ki_keywords" value="Arm Cortex-M0+ STM32G0 STM32G0x1"/>
+      <property name="ki_fp_filters" value="QFN*1EP*7x7mm*P0.5mm*"/>
+      <sheetpath names="/Controller/" tstamps="/36fe27e8-904a-5d43-bb04-073110725fd2/"/>
+      <tstamps>8f3b99e8-02f0-5213-a557-140a39e08e55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="49"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="28"/>
+            <pin num="33"/>
+            <pin num="29"/>
+            <pin num="34"/>
+            <pin num="32"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D206">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>399d8794-310c-5800-ae4f-af06b73018a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D207">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>96a74a0b-3fad-5f27-abbf-dbaa35cfefc6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D208">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>bcfe94d5-28c7-593d-b4e8-23a40d373f5c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D209">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>8a172bfa-ac15-50b8-9181-cf59116005d6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D220">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>9fa50a84-c98a-5a3e-ae31-89892b4e607f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D221">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>96c2984e-9e4a-5804-9d8a-a6dd38e41780</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D222">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>9d34dd42-7fc3-5147-839f-36b20d041390</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D223">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>dc95c4fe-70da-511a-a135-f8afb944b33d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D234">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>78c94ec9-7fd3-55c6-8b58-ddce2a281834</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED106">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>7a5dbdad-da80-5311-b321-19b85ac8dc18</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED107">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>afe6c22c-0903-5009-bcce-1fa469ba1167</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED108">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>81813fd8-2e21-59a9-a3f8-5071296d0ba5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED109">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>67b0e485-368e-5052-a0d2-db5ab9b3c5d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED120">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>72e03cc5-c877-5f0a-b9db-c583abe0ebfd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED121">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>8d582f32-c86a-5ce3-a1f1-85c332a68eb6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED122">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>dea3ec2f-6d45-50f5-b3f3-94c453956490</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED123">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>4eae5c23-6bfb-5a5a-9220-7a64d11f0e4e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED134">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>2bf56876-faf3-54df-8b5e-5ae2b2b61578</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R106">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>2a6f50e8-6ab7-59ed-86c7-3e64d97cf9da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R107">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>5a2c8d78-49b5-52a3-b439-eaa7614ec7ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R108">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>0db392ca-4648-585c-8a60-bf986c860c80</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R109">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>a720943c-9a10-50e8-b1a2-8a3700307563</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R120">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>dc118ea6-003b-5489-92b1-f4fa804ac15c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R121">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>a2d784f7-24d7-5224-aaf2-89d9e80bf876</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R122">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>79a07787-3095-5699-b61f-7dd78d3b3a9f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R123">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>41c7f451-7f21-5ce1-9b27-cc8a950216cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R134">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>3ae4d685-a48d-5fcb-8765-c63e97cb620f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW6">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>e5ebef33-1196-5f89-80f8-107cbe4b247e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW7">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>36712e50-2dd9-5904-babf-0546fa0bf997</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW8">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>10dd3330-347d-5f4a-924d-4aaa8109fe36</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW9">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>f3ee7bb9-c709-5478-be52-1536e3bc9268</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW20">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>bb09b686-0447-5fef-9b8f-edd22fd6486b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW21">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>d87b9693-bc11-510b-bf4a-3878b1c2e761</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW22">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>06b5f512-528a-5f5c-8dac-f2ef31b173f5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW23">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>7573c0df-9e19-58ca-a1fe-244c33b80d02</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW34">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 01-34"/>
+      <property name="Sheetfile" value="keys-01-34.kicad_sch"/>
+      <sheetpath names="/Keys 01-34/" tstamps="/9f1aec8f-2a6d-5f77-bfd8-d2f84b9eda7c/"/>
+      <tstamps>9f7eeba5-a628-5ea1-9fb0-98ec4efa6e8c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D235">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>49937d77-2193-5d42-aa37-2e577c2fbb06</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D236">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>56df5ab7-81e8-5e15-a10c-8955bcfb57cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D237">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>28c653d8-e3bc-5103-9860-8859e3c3fa32</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D248">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>70270cf3-bafb-5dbb-9bbf-b220c91cf6a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D249">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>4219af16-aa50-5080-bb01-ed96fd5e34c1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D250">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>0c60545f-5988-52e2-9cba-a98b93a353dd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D251">
+      <value>1PS79SB30-Q</value>
+      <footprint>Atelier:D_SOD523_1PS79SB30</footprint>
+      <fields>
+        <field name="Footprint">Atelier:D_SOD523_1PS79SB30</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Matrix_Diode" description="Diode"/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>c027349a-1913-5c3b-9c91-711de30618d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED135">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>439e562b-8705-56f8-a8e2-ab2a5d0869a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED136">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>e0554c16-a885-5cbd-92f9-f0919d8bb422</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED137">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>dbba19d8-9c7a-5282-a881-18d7850838c4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED148">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>39f2cce2-79fa-5679-bb71-b341835c2e16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED149">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>56f63f14-bd57-5c9d-a844-a549a0418db2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED150">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>69dcac48-2149-50bc-a6a5-404ed7e04e73</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED151">
+      <value>LTW-C191DS5</value>
+      <footprint>LED_SMD:LED_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">LED_SMD:LED_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="LED" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>b46366ea-b615-53de-a1b2-06803f6ae576</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R135">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>cb53d0c7-700f-5d0b-904d-80a4a81884e8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R136">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>ccdce6b6-a957-5c8e-a42f-fc7d43741461</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R137">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>feb093c4-0cf3-5421-852e-0169a72e8ced</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R148">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>8a649e3d-d5ab-5cfc-b2ca-7ab60274fc61</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R149">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>e558a075-693a-57e1-8bc8-8c3709c48a82</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R150">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>6182382b-755d-583f-8051-80c6074219b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R151">
+      <value>2.7k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>2339db6e-b5ae-5fe1-95b4-23d929e028ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW35">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>d2c6d2db-f6eb-59df-86d4-bb0f883013db</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW36">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>b1235266-7f79-5aa6-9423-c0477e487a53</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW37">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>cf5b50a3-633e-54ef-a16a-6203e32ee2a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW48">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>07e0e8f7-c1e4-59c2-a60b-9a910ba42b58</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW49">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>038adedd-250f-54f7-81e6-305c2c06718d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW50">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>8e861d40-a7e0-57b6-87a1-faa833d387aa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW51">
+      <value>CPG1353S01D01-07</value>
+      <footprint>Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</footprint>
+      <fields>
+        <field name="Footprint">Atelier:SW_Kailh_PG1353_DeepSea_Mini_Islet_Soldered</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="Switch" description=""/>
+      <property name="Sheetname" value="Keys 35-70"/>
+      <property name="Sheetfile" value="keys-35-70.kicad_sch"/>
+      <sheetpath names="/Keys 35-70/" tstamps="/dda605b3-62e2-59cf-a149-319fa573ff12/"/>
+      <tstamps>0431690e-731d-5537-b653-b658aa70da01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Atelier" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="C_Bypass">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Bypass</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="Ferrite">
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">Ferrite</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="LED">
+      <fields>
+        <field name="Reference">LED</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="Matrix_Diode">
+      <description>Diode</description>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Diode</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="Mount">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">Mount</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="Atelier" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="STM32G0B1CEU6">
+      <description>STMicroelectronics Arm Cortex-M0+ MCU, 128-512KB flash, 144KB RAM, 64 MHz, 1.7-3.6V, 44 GPIO, UFQFPN48</description>
+      <docs>https://www.st.com/resource/en/datasheet/stm32g0b1cb.pdf</docs>
+      <footprints>
+        <fp>QFN*1EP*7x7mm*P0.5mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">STM32G0B1C_B-C-E_Ux</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/stm32g0b1cb.pdf</field>
+        <field name="Description">STMicroelectronics Arm Cortex-M0+ MCU, 128-512KB flash, 144KB RAM, 64 MHz, 1.7-3.6V, 44 GPIO, UFQFPN48</field>
+      </fields>
+      <pins>
+        <pin num="1" name="PC13" type="bidirectional"/>
+        <pin num="2" name="PC14" type="bidirectional"/>
+        <pin num="3" name="PC15" type="bidirectional"/>
+        <pin num="4" name="VBAT" type="power_in"/>
+        <pin num="5" name="VREF+" type="input"/>
+        <pin num="6" name="VDD" type="power_in"/>
+        <pin num="7" name="VSS" type="power_in"/>
+        <pin num="8" name="PF0" type="bidirectional"/>
+        <pin num="9" name="PF1" type="bidirectional"/>
+        <pin num="10" name="PF2" type="bidirectional"/>
+        <pin num="11" name="PA0" type="bidirectional"/>
+        <pin num="12" name="PA1" type="bidirectional"/>
+        <pin num="13" name="PA2" type="bidirectional"/>
+        <pin num="14" name="PA3" type="bidirectional"/>
+        <pin num="15" name="PA4" type="bidirectional"/>
+        <pin num="16" name="PA5" type="bidirectional"/>
+        <pin num="17" name="PA6" type="bidirectional"/>
+        <pin num="18" name="PA7" type="bidirectional"/>
+        <pin num="19" name="PB0" type="bidirectional"/>
+        <pin num="20" name="PB1" type="bidirectional"/>
+        <pin num="21" name="PB2" type="bidirectional"/>
+        <pin num="22" name="PB10" type="bidirectional"/>
+        <pin num="23" name="PB11" type="bidirectional"/>
+        <pin num="24" name="PB12" type="bidirectional"/>
+        <pin num="25" name="PB13" type="bidirectional"/>
+        <pin num="26" name="PB14" type="bidirectional"/>
+        <pin num="27" name="PB15" type="bidirectional"/>
+        <pin num="28" name="PA8" type="bidirectional"/>
+        <pin num="29" name="PA9/UCPD1_DBCC1" type="bidirectional"/>
+        <pin num="30" name="PC6" type="bidirectional"/>
+        <pin num="31" name="PC7" type="bidirectional"/>
+        <pin num="32" name="PA10/UCPD1_DBCC2" type="bidirectional"/>
+        <pin num="33" name="PA9/PA11" type="bidirectional"/>
+        <pin num="34" name="PA10/PA12" type="bidirectional"/>
+        <pin num="35" name="PA13" type="bidirectional"/>
+        <pin num="36" name="PA14" type="bidirectional"/>
+        <pin num="37" name="PA15" type="bidirectional"/>
+        <pin num="38" name="PD0" type="bidirectional"/>
+        <pin num="39" name="PD1" type="bidirectional"/>
+        <pin num="40" name="PD2" type="bidirectional"/>
+        <pin num="41" name="PD3" type="bidirectional"/>
+        <pin num="42" name="PB3" type="bidirectional"/>
+        <pin num="43" name="PB4" type="bidirectional"/>
+        <pin num="44" name="PB5" type="bidirectional"/>
+        <pin num="45" name="PB6" type="bidirectional"/>
+        <pin num="46" name="PB7" type="bidirectional"/>
+        <pin num="47" name="PB8" type="bidirectional"/>
+        <pin num="48" name="PB9" type="bidirectional"/>
+        <pin num="49" name="VSS" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="Switch">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">Switch</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="TLV75533">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV75533</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="TPS22919">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS22919</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="ON" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="QOD" type="passive"/>
+        <pin num="6" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="Test">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">Test</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="USBLC6_2P6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6_2P6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="I/O_1" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="I/O_2" type="passive"/>
+        <pin num="4" name="I/O_2" type="passive"/>
+        <pin num="5" name="VBUS" type="power_in"/>
+        <pin num="6" name="I/O_1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Atelier" part="YWF_PTCFW_H22A_132">
+      <docs>https://www.lcsc.com/product-detail/C55338454.html</docs>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">YWF_PTCFW_H22A_132</field>
+        <field name="Footprint">Atelier:USB_C_YWF_PTCFW_H22A_132</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C55338454.html</field>
+        <field name="Description"/>
+        <field name="MPN">PTCFW-H22A-132</field>
+        <field name="LCSC">C55338454</field>
+      </fields>
+      <pins>
+        <pin num="A1_B12" name="GND" type="passive"/>
+        <pin num="A4_B9" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC1" type="passive"/>
+        <pin num="A6" name="Dp1" type="passive"/>
+        <pin num="A7" name="Dn1" type="passive"/>
+        <pin num="A8" name="SBU1" type="passive"/>
+        <pin num="A9_B4" name="VBUS" type="passive"/>
+        <pin num="A12_B1" name="GND" type="passive"/>
+        <pin num="B5" name="CC2" type="passive"/>
+        <pin num="B6" name="Dp2" type="passive"/>
+        <pin num="B7" name="Dn2" type="passive"/>
+        <pin num="B8" name="SBU2" type="passive"/>
+        <pin num="SH1" name="Rear-L" type="passive"/>
+        <pin num="SH2" name="Rear-R" type="passive"/>
+        <pin num="SH3" name="Front-L" type="passive"/>
+        <pin num="SH4" name="Front-R" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Atelier">
+      <uri>${KIPRJMOD}/Atelier.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="3V3" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pintype="passive"/>
+      <node ref="TP8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="VBAT_4" pintype="power_in"/>
+      <node ref="U1" pin="6" pinfunction="VDD_6" pintype="power_in"/>
+      <node ref="U3" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+    </net>
+    <net code="2" name="3V3_A" class="Default">
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VREF+_5" pintype="input"/>
+    </net>
+    <net code="3" name="BL_EN" class="Default">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="U1" pin="16" pinfunction="PA5_16" pintype="bidirectional"/>
+      <node ref="U5" pin="3" pinfunction="ON_3" pintype="input"/>
+    </net>
+    <net code="4" name="CAPS_LED" class="Default">
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="17" pinfunction="PA6_17" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="CC1_A5" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="6" name="CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="CC2_B5" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="7" name="GND" class="Plane">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="C22" pin="2" pintype="passive"/>
+      <node ref="C26" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="A12_B1" pinfunction="GND_A12_B1" pintype="passive"/>
+      <node ref="J1" pin="A1_B12" pinfunction="GND_A1_B12" pintype="passive"/>
+      <node ref="J1" pin="SH1" pinfunction="Rear-L_SH1" pintype="passive"/>
+      <node ref="J1" pin="SH2" pinfunction="Rear-R_SH2" pintype="passive"/>
+      <node ref="J1" pin="SH3" pinfunction="Front-L_SH3" pintype="passive"/>
+      <node ref="J1" pin="SH4" pinfunction="Front-R_SH4" pintype="passive"/>
+      <node ref="LED1" pin="1" pintype="passive"/>
+      <node ref="LED106" pin="1" pintype="passive"/>
+      <node ref="LED107" pin="1" pintype="passive"/>
+      <node ref="LED108" pin="1" pintype="passive"/>
+      <node ref="LED109" pin="1" pintype="passive"/>
+      <node ref="LED120" pin="1" pintype="passive"/>
+      <node ref="LED121" pin="1" pintype="passive"/>
+      <node ref="LED122" pin="1" pintype="passive"/>
+      <node ref="LED123" pin="1" pintype="passive"/>
+      <node ref="LED134" pin="1" pintype="passive"/>
+      <node ref="LED135" pin="1" pintype="passive"/>
+      <node ref="LED136" pin="1" pintype="passive"/>
+      <node ref="LED137" pin="1" pintype="passive"/>
+      <node ref="LED148" pin="1" pintype="passive"/>
+      <node ref="LED149" pin="1" pintype="passive"/>
+      <node ref="LED150" pin="1" pintype="passive"/>
+      <node ref="LED151" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="TP2" pin="1" pintype="passive"/>
+      <node ref="TP9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="49" pinfunction="VSS_49" pintype="passive"/>
+      <node ref="U1" pin="7" pinfunction="VSS_7" pintype="power_in"/>
+      <node ref="U3" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U4" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND_2" pintype="power_in"/>
+    </net>
+    <net code="8" name="KCOL6" class="Default">
+      <node ref="SW20" pin="1" pintype="passive"/>
+      <node ref="SW34" pin="1" pintype="passive"/>
+      <node ref="SW48" pin="1" pintype="passive"/>
+      <node ref="SW6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="48" pinfunction="PB9_48" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="KCOL7" class="Default">
+      <node ref="SW21" pin="1" pintype="passive"/>
+      <node ref="SW35" pin="1" pintype="passive"/>
+      <node ref="SW49" pin="1" pintype="passive"/>
+      <node ref="SW7" pin="1" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="PB0_19" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="KCOL8" class="Default">
+      <node ref="SW22" pin="1" pintype="passive"/>
+      <node ref="SW36" pin="1" pintype="passive"/>
+      <node ref="SW50" pin="1" pintype="passive"/>
+      <node ref="SW8" pin="1" pintype="passive"/>
+      <node ref="U1" pin="20" pinfunction="PB1_20" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="KCOL9" class="Default">
+      <node ref="SW23" pin="1" pintype="passive"/>
+      <node ref="SW37" pin="1" pintype="passive"/>
+      <node ref="SW51" pin="1" pintype="passive"/>
+      <node ref="SW9" pin="1" pintype="passive"/>
+      <node ref="U1" pin="21" pinfunction="PB2_21" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="KEY_LED_A_06" class="Default">
+      <node ref="LED106" pin="2" pintype="passive"/>
+      <node ref="R106" pin="1" pintype="passive"/>
+    </net>
+    <net code="13" name="KEY_LED_A_07" class="Default">
+      <node ref="LED107" pin="2" pintype="passive"/>
+      <node ref="R107" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="KEY_LED_A_08" class="Default">
+      <node ref="LED108" pin="2" pintype="passive"/>
+      <node ref="R108" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="KEY_LED_A_09" class="Default">
+      <node ref="LED109" pin="2" pintype="passive"/>
+      <node ref="R109" pin="1" pintype="passive"/>
+    </net>
+    <net code="16" name="KEY_LED_A_20" class="Default">
+      <node ref="LED120" pin="2" pintype="passive"/>
+      <node ref="R120" pin="1" pintype="passive"/>
+    </net>
+    <net code="17" name="KEY_LED_A_21" class="Default">
+      <node ref="LED121" pin="2" pintype="passive"/>
+      <node ref="R121" pin="1" pintype="passive"/>
+    </net>
+    <net code="18" name="KEY_LED_A_22" class="Default">
+      <node ref="LED122" pin="2" pintype="passive"/>
+      <node ref="R122" pin="1" pintype="passive"/>
+    </net>
+    <net code="19" name="KEY_LED_A_23" class="Default">
+      <node ref="LED123" pin="2" pintype="passive"/>
+      <node ref="R123" pin="1" pintype="passive"/>
+    </net>
+    <net code="20" name="KEY_LED_A_34" class="Default">
+      <node ref="LED134" pin="2" pintype="passive"/>
+      <node ref="R134" pin="1" pintype="passive"/>
+    </net>
+    <net code="21" name="KEY_LED_A_35" class="Default">
+      <node ref="LED135" pin="2" pintype="passive"/>
+      <node ref="R135" pin="1" pintype="passive"/>
+    </net>
+    <net code="22" name="KEY_LED_A_36" class="Default">
+      <node ref="LED136" pin="2" pintype="passive"/>
+      <node ref="R136" pin="1" pintype="passive"/>
+    </net>
+    <net code="23" name="KEY_LED_A_37" class="Default">
+      <node ref="LED137" pin="2" pintype="passive"/>
+      <node ref="R137" pin="1" pintype="passive"/>
+    </net>
+    <net code="24" name="KEY_LED_A_48" class="Default">
+      <node ref="LED148" pin="2" pintype="passive"/>
+      <node ref="R148" pin="1" pintype="passive"/>
+    </net>
+    <net code="25" name="KEY_LED_A_49" class="Default">
+      <node ref="LED149" pin="2" pintype="passive"/>
+      <node ref="R149" pin="1" pintype="passive"/>
+    </net>
+    <net code="26" name="KEY_LED_A_50" class="Default">
+      <node ref="LED150" pin="2" pintype="passive"/>
+      <node ref="R150" pin="1" pintype="passive"/>
+    </net>
+    <net code="27" name="KEY_LED_A_51" class="Default">
+      <node ref="LED151" pin="2" pintype="passive"/>
+      <node ref="R151" pin="1" pintype="passive"/>
+    </net>
+    <net code="28" name="KROW0" class="Default">
+      <node ref="D206" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D207" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D208" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D209" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="11" pinfunction="PA0_11" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="KROW1" class="Default">
+      <node ref="D220" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D221" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D222" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D223" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="12" pinfunction="PA1_12" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="KROW2" class="Default">
+      <node ref="D234" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D235" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D236" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D237" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="13" pinfunction="PA2_13" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="KROW3" class="Default">
+      <node ref="D248" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D249" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D250" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D251" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="PA3_14" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="LED_5V_SW" class="Default">
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="R106" pin="2" pintype="passive"/>
+      <node ref="R107" pin="2" pintype="passive"/>
+      <node ref="R108" pin="2" pintype="passive"/>
+      <node ref="R109" pin="2" pintype="passive"/>
+      <node ref="R120" pin="2" pintype="passive"/>
+      <node ref="R121" pin="2" pintype="passive"/>
+      <node ref="R122" pin="2" pintype="passive"/>
+      <node ref="R123" pin="2" pintype="passive"/>
+      <node ref="R134" pin="2" pintype="passive"/>
+      <node ref="R135" pin="2" pintype="passive"/>
+      <node ref="R136" pin="2" pintype="passive"/>
+      <node ref="R137" pin="2" pintype="passive"/>
+      <node ref="R148" pin="2" pintype="passive"/>
+      <node ref="R149" pin="2" pintype="passive"/>
+      <node ref="R150" pin="2" pintype="passive"/>
+      <node ref="R151" pin="2" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="QOD_5" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="VOUT_6" pintype="power_out"/>
+    </net>
+    <net code="33" name="LED_A" class="Default">
+      <node ref="LED1" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+    </net>
+    <net code="34" name="NRST" class="Default">
+      <node ref="C26" pin="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pintype="passive"/>
+      <node ref="U1" pin="10" pinfunction="PF2_10" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="Net-(D206-A)" class="Default">
+      <node ref="D206" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW6" pin="2" pintype="passive"/>
+    </net>
+    <net code="36" name="Net-(D207-A)" class="Default">
+      <node ref="D207" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW7" pin="2" pintype="passive"/>
+    </net>
+    <net code="37" name="Net-(D208-A)" class="Default">
+      <node ref="D208" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW8" pin="2" pintype="passive"/>
+    </net>
+    <net code="38" name="Net-(D209-A)" class="Default">
+      <node ref="D209" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW9" pin="2" pintype="passive"/>
+    </net>
+    <net code="39" name="Net-(D220-A)" class="Default">
+      <node ref="D220" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW20" pin="2" pintype="passive"/>
+    </net>
+    <net code="40" name="Net-(D221-A)" class="Default">
+      <node ref="D221" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW21" pin="2" pintype="passive"/>
+    </net>
+    <net code="41" name="Net-(D222-A)" class="Default">
+      <node ref="D222" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW22" pin="2" pintype="passive"/>
+    </net>
+    <net code="42" name="Net-(D223-A)" class="Default">
+      <node ref="D223" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW23" pin="2" pintype="passive"/>
+    </net>
+    <net code="43" name="Net-(D234-A)" class="Default">
+      <node ref="D234" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW34" pin="2" pintype="passive"/>
+    </net>
+    <net code="44" name="Net-(D235-A)" class="Default">
+      <node ref="D235" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW35" pin="2" pintype="passive"/>
+    </net>
+    <net code="45" name="Net-(D236-A)" class="Default">
+      <node ref="D236" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW36" pin="2" pintype="passive"/>
+    </net>
+    <net code="46" name="Net-(D237-A)" class="Default">
+      <node ref="D237" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW37" pin="2" pintype="passive"/>
+    </net>
+    <net code="47" name="Net-(D248-A)" class="Default">
+      <node ref="D248" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW48" pin="2" pintype="passive"/>
+    </net>
+    <net code="48" name="Net-(D249-A)" class="Default">
+      <node ref="D249" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW49" pin="2" pintype="passive"/>
+    </net>
+    <net code="49" name="Net-(D250-A)" class="Default">
+      <node ref="D250" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW50" pin="2" pintype="passive"/>
+    </net>
+    <net code="50" name="Net-(D251-A)" class="Default">
+      <node ref="D251" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="SW51" pin="2" pintype="passive"/>
+    </net>
+    <net code="51" name="PORT_DN" class="Default">
+      <node ref="J1" pin="A7" pinfunction="Dn1_A7" pintype="passive"/>
+      <node ref="J1" pin="B7" pinfunction="Dn2_B7" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="I/O_2_4" pintype="passive"/>
+    </net>
+    <net code="52" name="PORT_DP" class="Default">
+      <node ref="J1" pin="A6" pinfunction="Dp1_A6" pintype="passive"/>
+      <node ref="J1" pin="B6" pinfunction="Dp2_B6" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="I/O_1_6" pintype="passive"/>
+    </net>
+    <net code="53" name="SWCLK" class="Default">
+      <node ref="TP4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="36" pinfunction="PA14_36" pintype="bidirectional"/>
+    </net>
+    <net code="54" name="SWDIO" class="Default">
+      <node ref="TP3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="35" pinfunction="PA13_35" pintype="bidirectional"/>
+    </net>
+    <net code="55" name="USB_DN" class="Default">
+      <node ref="U1" pin="33" pinfunction="PA9/PA11_33" pintype="bidirectional"/>
+      <node ref="U4" pin="3" pinfunction="I/O_2_3" pintype="passive"/>
+    </net>
+    <net code="56" name="USB_DP" class="Default">
+      <node ref="U1" pin="34" pinfunction="PA10/PA12_34" pintype="bidirectional"/>
+      <node ref="U4" pin="1" pinfunction="I/O_1_1" pintype="passive"/>
+    </net>
+    <net code="57" name="USB_VBUS_SENSE" class="Default">
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U1" pin="28" pinfunction="PA8_28" pintype="bidirectional"/>
+    </net>
+    <net code="58" name="VBUS" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="J1" pin="A4_B9" pinfunction="VBUS_A4_B9" pintype="passive"/>
+      <node ref="J1" pin="A9_B4" pinfunction="VBUS_A9_B4" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="TP7" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="IN_1" pintype="power_in"/>
+      <node ref="U3" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U4" pin="5" pinfunction="VBUS_5" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+    </net>
+    <net code="59" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+      <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="passive+no_connect"/>
+    </net>
+    <net code="60" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+      <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="passive+no_connect"/>
+    </net>
+    <net code="61" name="unconnected-(U1-PA4-Pad15)" class="Default">
+      <node ref="U1" pin="15" pinfunction="PA4_15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="62" name="unconnected-(U1-PA7-Pad18)" class="Default">
+      <node ref="U1" pin="18" pinfunction="PA7_18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="63" name="unconnected-(U1-PA9/UCPD1_DBCC1-Pad29)" class="Default">
+      <node ref="U1" pin="29" pinfunction="PA9/UCPD1_DBCC1_29" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="64" name="unconnected-(U1-PA10/UCPD1_DBCC2-Pad32)" class="Default">
+      <node ref="U1" pin="32" pinfunction="PA10/UCPD1_DBCC2_32" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="65" name="unconnected-(U1-PA15-Pad37)" class="Default">
+      <node ref="U1" pin="37" pinfunction="PA15_37" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="66" name="unconnected-(U1-PB3-Pad42)" class="Default">
+      <node ref="U1" pin="42" pinfunction="PB3_42" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="67" name="unconnected-(U1-PB4-Pad43)" class="Default">
+      <node ref="U1" pin="43" pinfunction="PB4_43" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="68" name="unconnected-(U1-PB5-Pad44)" class="Default">
+      <node ref="U1" pin="44" pinfunction="PB5_44" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="69" name="unconnected-(U1-PB6-Pad45)" class="Default">
+      <node ref="U1" pin="45" pinfunction="PB6_45" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="70" name="unconnected-(U1-PB7-Pad46)" class="Default">
+      <node ref="U1" pin="46" pinfunction="PB7_46" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="71" name="unconnected-(U1-PB8-Pad47)" class="Default">
+      <node ref="U1" pin="47" pinfunction="PB8_47" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="72" name="unconnected-(U1-PB10-Pad22)" class="Default">
+      <node ref="U1" pin="22" pinfunction="PB10_22" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="73" name="unconnected-(U1-PB11-Pad23)" class="Default">
+      <node ref="U1" pin="23" pinfunction="PB11_23" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="74" name="unconnected-(U1-PB12-Pad24)" class="Default">
+      <node ref="U1" pin="24" pinfunction="PB12_24" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="75" name="unconnected-(U1-PB13-Pad25)" class="Default">
+      <node ref="U1" pin="25" pinfunction="PB13_25" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="76" name="unconnected-(U1-PB14-Pad26)" class="Default">
+      <node ref="U1" pin="26" pinfunction="PB14_26" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="77" name="unconnected-(U1-PB15-Pad27)" class="Default">
+      <node ref="U1" pin="27" pinfunction="PB15_27" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="78" name="unconnected-(U1-PC6-Pad30)" class="Default">
+      <node ref="U1" pin="30" pinfunction="PC6_30" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="79" name="unconnected-(U1-PC7-Pad31)" class="Default">
+      <node ref="U1" pin="31" pinfunction="PC7_31" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="80" name="unconnected-(U1-PC13-Pad1)" class="Default">
+      <node ref="U1" pin="1" pinfunction="PC13_1" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="81" name="unconnected-(U1-PC14-Pad2)" class="Default">
+      <node ref="U1" pin="2" pinfunction="PC14_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="82" name="unconnected-(U1-PC15-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="PC15_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="83" name="unconnected-(U1-PD0-Pad38)" class="Default">
+      <node ref="U1" pin="38" pinfunction="PD0_38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="84" name="unconnected-(U1-PD1-Pad39)" class="Default">
+      <node ref="U1" pin="39" pinfunction="PD1_39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="85" name="unconnected-(U1-PD2-Pad40)" class="Default">
+      <node ref="U1" pin="40" pinfunction="PD2_40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="86" name="unconnected-(U1-PD3-Pad41)" class="Default">
+      <node ref="U1" pin="41" pinfunction="PD3_41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="87" name="unconnected-(U1-PF0-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="PF0_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="88" name="unconnected-(U1-PF1-Pad9)" class="Default">
+      <node ref="U1" pin="9" pinfunction="PF1_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(U3-NC-Pad4)" class="Default">
+      <node ref="U3" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(U5-NC-Pad4)" class="Default">
+      <node ref="U5" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

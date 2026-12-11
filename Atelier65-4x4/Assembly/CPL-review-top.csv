@@ -1,0 +1,84 @@
+Designator,Mid X mm,Mid Y mm,Layer,KiCad geometric rotation °,Current schematic value,Footprint,Assembly note
+C1,120.800000,-27.600000,top,90.0,2.2 µF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+C2,122.730000,-24.500000,top,0.0,4.7 µF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+C6,132.800000,-15.150000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C7,127.750000,-23.000000,top,0.0,1uF,Atelier:C_0402_1005Metric_CompactSilk,KiCad footprint rotation; verify assembler library rules
+C8,139.700000,-29.120000,top,180.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C9,137.150000,-32.100000,top,270.0,1uF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C10,134.650000,-33.100000,top,0.0,4.7uF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+C11,128.700000,-20.750000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C12,122.500000,-26.720000,top,180.0,100nF,Atelier:C_0402_1005Metric_CompactSilk,KiCad footprint rotation; verify assembler library rules
+C13,128.600000,-24.550000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C14,136.770000,-17.360000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C15,139.920000,-17.400000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C16,141.160000,-20.100000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C17,141.680000,-26.900000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C18,141.760000,-23.280000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C19,141.200000,-21.650000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C20,139.800000,-31.300000,top,0.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C21,130.600000,-30.050000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C22,128.750000,-26.250000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C26,132.700000,-34.000000,top,270.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C101,108.800000,-25.400000,top,270.0,1uF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C102,113.400000,-28.500000,top,270.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+D206,113.000000,-9.500000,top,270.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D207,128.500000,-18.000000,top,180.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D208,150.000000,-9.500000,top,270.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D209,166.800000,-24.100000,top,0.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D220,102.500000,-28.000000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D221,128.449999,-35.600000,top,180.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D222,147.500000,-37.000000,top,180.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D223,158.000000,-33.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D234,102.350000,-44.800000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D235,120.000000,-52.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D236,139.000000,-52.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D237,158.000000,-52.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D248,102.000000,-66.000000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D249,120.000000,-71.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D250,139.000000,-71.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D251,158.000000,-71.500000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+FB1,146.250000,-23.800000,top,90.0,BLM15AG601SN1D,Inductor_SMD:L_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+J1,135.500000,-1.400000,top,0.0,PTCFW-H22A-132,Atelier:USB_C_YWF_PTCFW_H22A_132,Manual placement or qualified custom nozzle/rotation
+LED1,116.500000,-40.500000,top,0.0,LTST-C190KFKT,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED106,102.070000,-12.000000,top,270.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED107,126.000000,-7.070000,top,180.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED108,139.770000,-13.700000,top,0.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED109,164.000000,-7.070000,top,180.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED120,106.800000,-25.400000,top,270.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED121,126.000000,-26.130000,top,180.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED122,145.000000,-25.970000,top,180.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED123,168.930000,-31.000000,top,270.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED134,107.000000,-54.930000,top,0.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED135,130.930000,-50.000000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED136,149.930000,-50.000000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED137,169.130000,-50.700000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED148,107.000000,-73.930000,top,0.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED149,130.930000,-69.000000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED150,149.930000,-69.000000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+LED151,168.930000,-69.000000,top,90.0,LTW-C191DS5,LED_SMD:LED_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+R1,131.000000,-16.350000,top,180.0,5.1 kΩ,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R2,131.000000,-14.200000,top,180.0,5.1 kΩ,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R5,137.580000,-14.630000,top,90.0,6.8k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R6,138.300000,-16.180000,top,0.0,10k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R9,127.000000,-44.250000,top,0.0,1 kΩ,Resistor_SMD:R_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
+R10,112.200000,-35.200000,top,0.0,2.2k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R106,106.900000,-6.650000,top,90.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R107,119.882500,-11.280000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R108,144.700000,-20.300000,top,0.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R109,167.000000,-7.150000,top,0.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R120,105.300000,-25.300000,top,0.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R121,130.200000,-37.000000,top,270.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R122,150.100000,-35.200000,top,0.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R123,160.120000,-36.600000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R134,103.160000,-54.590000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R135,126.264286,-55.680000,top,270.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R136,145.264286,-55.680000,top,270.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R137,164.200000,-55.480000,top,270.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R148,103.160000,-73.590000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R149,129.300000,-62.250000,top,0.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R150,147.350000,-62.250000,top,90.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R151,161.740000,-74.090000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+U1,134.800000,-23.270000,top,90.0,STM32G0B1CEU6,Atelier:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,KiCad footprint rotation; verify assembler library rules
+U3,121.150000,-21.350000,top,0.0,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,KiCad footprint rotation; verify assembler library rules
+U4,135.500000,-15.270000,top,90.0,USBLC6-2P6,Package_TO_SOT_SMD:SOT-666,KiCad footprint rotation; verify assembler library rules
+U5,112.400000,-25.600000,top,0.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules

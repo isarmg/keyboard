@@ -1,0 +1,146 @@
+{
+  "J1": [
+    {
+      "ref": "locator",
+      "center": [
+        131.4,
+        10.3
+      ],
+      "land_mm": [
+        0.76,
+        0.76
+      ],
+      "hole_mm": [
+        0.52,
+        0.52
+      ],
+      "minimum_nominal_ring_mm": 0.12
+    },
+    {
+      "ref": "locator",
+      "center": [
+        139.6,
+        10.3
+      ],
+      "land_mm": [
+        0.76,
+        0.76
+      ],
+      "hole_mm": [
+        0.52,
+        0.52
+      ],
+      "minimum_nominal_ring_mm": 0.12
+    },
+    {
+      "ref": "SH1",
+      "center": [
+        129.85,
+        10.0
+      ],
+      "land_mm": [
+        0.9,
+        2.25
+      ],
+      "hole_mm": [
+        0.55,
+        1.9
+      ],
+      "minimum_nominal_ring_mm": 0.175
+    },
+    {
+      "ref": "SH2",
+      "center": [
+        141.15,
+        10.0
+      ],
+      "land_mm": [
+        0.9,
+        2.25
+      ],
+      "hole_mm": [
+        0.55,
+        1.9
+      ],
+      "minimum_nominal_ring_mm": 0.175
+    },
+    {
+      "ref": "SH3",
+      "center": [
+        130.15,
+        8.075
+      ],
+      "land_mm": [
+        0.9,
+        1.91
+      ],
+      "hole_mm": [
+        0.5,
+        1.55
+      ],
+      "minimum_nominal_ring_mm": 0.18
+    },
+    {
+      "ref": "SH4",
+      "center": [
+        140.85,
+        8.075
+      ],
+      "land_mm": [
+        0.9,
+        1.91
+      ],
+      "hole_mm": [
+        0.5,
+        1.55
+      ],
+      "minimum_nominal_ring_mm": 0.18
+    }
+  ],
+  "U1_ep_mm": [
+    5.6,
+    5.6
+  ],
+  "U1_Paste_apertures": 16,
+  "U1_Paste_total_area_mm2": 19.56435,
+  "U1_Paste_AreaPercent": 62.386,
+  "diode_land_mm": [
+    [
+      0.6,
+      0.7
+    ]
+  ],
+  "track_minimum_width_mm": 0.105,
+  "drill_paste_mask_overlaps": [
+    {
+      "x": 119.638,
+      "y": 21.3439,
+      "net": "GND",
+      "area_mm2": 0.07039551
+    },
+    {
+      "x": 128.72,
+      "y": 26.45,
+      "net": "3V3",
+      "area_mm2": 0.02849658
+    }
+  ],
+  "minimum_all_via_bore_to_exposed_paste_mm": 0.0,
+  "vias": [
+    {
+      "drill": 0.3,
+      "pad": 0.45,
+      "count": 10
+    },
+    {
+      "drill": 0.3,
+      "pad": 0.5,
+      "count": 149
+    },
+    {
+      "drill": 0.3,
+      "pad": 0.55,
+      "count": 42
+    }
+  ]
+}

@@ -1,7 +1,5 @@
 """Native 7.00 mm review housing, in the common PCB coordinate system."""
-import csv
 import math
-from pathlib import Path
 
 import cadquery as cq
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
@@ -16,9 +14,9 @@ from . import upper_corners as corners
 
 BOTTOM_Z = .30
 MATING_Z = 1.80
-BASE_POCKET_SIDE = 14.20
-BASE_POCKET_RADIUS = 1.
-BASE_POCKET_DEPTH = .50
+BASE_POCKET_SIDE = design.SWITCH.opening
+BASE_POCKET_RADIUS = design.SWITCH.corner_radius
+BASE_POCKET_DEPTH = design.BASE_RELIEFS.depth
 USB_RELIEF_RADIUS = .50
 USB_WALL = 2.
 
@@ -88,11 +86,11 @@ def build_review_upper():
 
 
 def pocket_centres():
-    with Path(__file__).with_name("base-pockets-7mm.csv").open(encoding="utf-8", newline="") as src:
-        centres = {row["switch"]: (float(row["x_mm"]), float(row["y_mm"])) for row in csv.DictReader(src)}
-    if set(centres) != {ref for ref, _, _, _ in design.key_sites()}:
+    """Use the actual positioning plate grid; all reliefs are identical."""
+    centres = {(x, y) for _, x, y, _ in design.key_sites()}
+    if len(centres) != design.KEY_COUNT:
         raise ValueError("Backplate pockets must match the switch schedule")
-    return centres.values()
+    return sorted(centres)
 
 
 def build_review_base():
@@ -104,3 +102,4 @@ def build_review_base():
     cuts = [pocket.translate((x, y, 0)) for x, y in pocket_centres()]
     solid, = stock.cut(*mounting_tools(BOTTOM_Z, MATING_Z), *cuts).clean().Solids()
     return solid
+

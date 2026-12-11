@@ -157,7 +157,7 @@ def inspect_build(stage, board):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=design.ROOT / "build/mechanical")
-    parser.add_argument("--board", type=Path, default=design.ROOT / "PCB/Atelier65-F446-1k.kicad_pcb")
+    parser.add_argument("--board", type=Path, default=design.ROOT / "PCB/Atelier65-G0B1-70key.kicad_pcb")
     parser.add_argument("--housing-only", action="store_true", help="Generate just the housing and its dimension record.")
     parser.add_argument("--drawings", action="store_true", help="Include machining drawing and detail images.")
     parser.add_argument("--font", type=Path, help="Chinese font for machining drawings.")
@@ -168,6 +168,8 @@ def main():
     parser.add_argument("--inkscape", default="inkscape")
     parser.add_argument("--threads", type=int, default=4, help="Threads for rendering the full section.")
     args = parser.parse_args()
+    if not args.housing_only:
+        parser.error("G0B1 assembly build is not yet qualified; use --housing-only for the referenced machining geometry.")
     if args.housing_only and (args.drawings or args.section or args.inspect):
         parser.error("--drawings, --section and --inspect require the assembly")
     args.output.mkdir(parents=True, exist_ok=True)

@@ -1,18 +1,14 @@
-# Atelier65 70 键 · 当前源码
+# Atelier65 · STM32G0B1 工程主线
 
-| 目录 | 内容 |
-|---|---|
-| `MECHANICAL` | 7.00 mm 上壳、背板、整机建模和校验源码 |
-| `PCB` | 完整 KiCad 工程、封装库、器件模型和 PCB 校验 |
-| `FIRMWARE` | 70 键固件源文件、布局生成和构建验证 |
-| `LAYOUT` | 绘制布局所需的原始 SVG 和键帽定义 |
-| `FAB` | PCB 制造、采购、贴装和 USB-C 钢网工具 |
-| `Windows` | Windows 配置器的 Go、HTML、JS 和测试源码 |
+| 版本 | PCB / 原理图 | 固件 |
+| --- | --- | --- |
+| 70 键完整版，5×15 COL2ROW | [PCB](PCB/README.md) | [70 键固件](FIRMWARE/README.md) |
+| 16 键试样，4×4 COL2ROW | [4×4 试样](Atelier65-4x4/README.md) | [试样固件](Atelier65-4x4/Firmware/README.md) |
 
-从此目录运行 `python -m MECHANICAL.build --housing-only --output build/mechanical` 可重建两个 STP。
-这一套保留两侧卡扣槽、7.00 mm 外形、USB-C 单槽和单平面背板。
-制造流程和固件、配置器依赖见各目录说明。历史试验、可执行程序和旧 STP 不放入此源码包。
+两套均为 0.80 mm 普通四层 FR-4、STM32G0B1CEU6、USB Full-Speed（12 Mb/s），配置为 1 ms HID 端点间隔。保持此前构建验证的扫描和去抖设置。两版固件不互换。
 
-[12 键样板](Atelier65-USB13/README.md)独立出包：三行四列，全 1U。两个版本分别交付源文件，不以数字验证替代工厂首件验收。
+**这是当前开发基线，不是走线验收版或投产版。** 走线仍在优化；DRC、ERC 与制造图回读是电子设计检查，不代表观感、工厂能力或首件实测。旧 F446 制造包、量产 BIN 和 12 键试样不再作为默认资料。需要旧版本时，使用[迁移前的 Git 历史](https://github.com/isarmg/keyboard/tree/ff1e2949a487a91780be8407a904bd43e2257fa8)，不要与 G0B1 混用。
 
-保留当前 PCB 对应的制板/贴装压缩包和固件 BIN，用于制造和回归测试；没有重新编译固件。配套工具的版本与构建方法见 `FIRMWARE/README.md` 与 `Windows/BUILD.md`。
+- [外壳与 14.2 mm 背板](MECHANICAL/README.md)
+- [打样状态与验证边界](FAB/README.md)
+- [Windows 旧工具说明](Windows/README.md)

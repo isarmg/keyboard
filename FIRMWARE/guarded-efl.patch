@@ -1,0 +1,74 @@
+--- a/lib/chibios/os/hal/ports/STM32/STM32G0xx/hal_efl_lld.c
++++ b/lib/chibios/os/hal/ports/STM32/STM32G0xx/hal_efl_lld.c
+@@ -89,6 +89,26 @@
+       }
+ };
+ 
++#if defined(ATELIER65_G0B1CE_EFL)
++#if !defined(STM32G0B1xx)
++#error "Atelier65 EFL geometry is for STM32G0B1CE only"
++#endif
++#define ATELIER_EE_FIRST_PAGE 56U
++#define ATELIER_EE_LAST_PAGE  63U
++#define ATELIER_EE_START      (ATELIER_EE_FIRST_PAGE * 2048U)
++#define ATELIER_EE_END        ((ATELIER_EE_LAST_PAGE + 1U) * 2048U)
++static const flash_descriptor_t atelier_ce_flash = {
++  .attributes = FLASH_ATTR_ERASED_IS_ONE | FLASH_ATTR_MEMORY_MAPPED |
++                FLASH_ATTR_ECC_CAPABLE | FLASH_ATTR_ECC_ZERO_LINE_CAPABLE,
++  .page_size = STM32_FLASH_LINE_SIZE,
++  .sectors_count = 256,
++  .sectors = NULL,
++  .sectors_size = 2048,
++  .address = (uint8_t *)FLASH_BASE,
++  .size = 512U * 1024U
++};
++#endif
++
+ /* Table describing possible flash sizes and descriptors for this device. */
+ static const efl_lld_size_t efl_lld_flash_sizes[] = {
+       {
+@@ -190,6 +210,16 @@
+   /* Driver initialization.*/
+   eflObjectInit(&EFLD1);
+   EFLD1.flash = FLASH;
++#if defined(ATELIER65_G0B1CE_EFL)
++  /* RM0444 Table 12: on 512 KiB the mapping is always dual-bank. The
++     settings area is in physical bank 1 only. Never change option bytes. */
++  if (stm32_flash_get_size() != atelier_ce_flash.size ||
++      (FLASH->OPTR & FLASH_OPTR_nSWAP_BANK) == 0U) {
++    osalSysHalt("Atelier65 512K flash or bank mapping mismatch");
++  }
++  EFLD1.descriptor = &atelier_ce_flash;
++  return;
++#endif
+   /* Find the size of the flash and set descriptor reference. */
+   uint8_t i;
+   for (i = 0; i < (sizeof(efl_lld_flash_sizes) / sizeof(efl_lld_size_t)); i++) {
+@@ -326,6 +356,13 @@
+   osalDbgAssert((devp->state == FLASH_READY) || (devp->state == FLASH_ERASE),
+                 "invalid state");
+ 
++#if defined(ATELIER65_G0B1CE_EFL)
++  if (offset < ATELIER_EE_START || offset >= ATELIER_EE_END ||
++      n == 0U || n > (ATELIER_EE_END - offset) ||
++      ((offset | n) & STM32_FLASH_LINE_MASK) != 0U) {
++    return FLASH_ERROR_PROGRAM;
++  }
++#endif
+   /* No programming while erasing.*/
+   if (devp->state == FLASH_ERASE) {
+     return FLASH_BUSY_ERASING;
+@@ -459,6 +496,13 @@
+     return FLASH_BUSY_ERASING;
+   }
+ 
++#if defined(ATELIER65_G0B1CE_EFL)
++  if (sector < ATELIER_EE_FIRST_PAGE || sector > ATELIER_EE_LAST_PAGE) {
++    return FLASH_ERROR_ERASE;
++  }
++  /* PNB is local to a physical bank; settings always erase bank 1. */
++  devp->flash->CR &= ~FLASH_CR_BKER;
++#endif
+   /* FLASH_PGM state while the operation is performed.*/
+   devp->state = FLASH_ERASE;
+ 

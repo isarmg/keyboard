@@ -1,0 +1,569 @@
+{
+  "method": "Reopened known upper and aligned 14.2 STEP. Static rigid nominal placement, no insulator. For board thickness sweep, underside seat held at Z2.10, PCB top Z2.80/2.90/3.00; height tolerance, thickness and mounting axes are independent. No fixture insertion path recomputation, solder peaks or live presses.",
+  "mount_centres_mm": [
+    [
+      116.5,
+      84.5
+    ],
+    [
+      154.5,
+      84.0
+    ],
+    [
+      111.5,
+      40.5
+    ],
+    [
+      162.0,
+      40.5
+    ]
+  ],
+  "backplate_floor_faces": [
+    {
+      "x": 164.0,
+      "y": 31.0,
+      "area": 200.78159
+    },
+    {
+      "x": 145.0,
+      "y": 31.0,
+      "area": 200.78159
+    },
+    {
+      "x": 164.0,
+      "y": 50.0,
+      "area": 200.78159
+    },
+    {
+      "x": 145.0,
+      "y": 50.0,
+      "area": 200.78159
+    },
+    {
+      "x": 126.0,
+      "y": 31.0,
+      "area": 200.78159
+    },
+    {
+      "x": 107.0,
+      "y": 31.0,
+      "area": 200.78159
+    },
+    {
+      "x": 126.0,
+      "y": 50.0,
+      "area": 200.78159
+    },
+    {
+      "x": 107.0,
+      "y": 50.0,
+      "area": 200.78159
+    },
+    {
+      "x": 164.0,
+      "y": 69.0,
+      "area": 200.78159
+    },
+    {
+      "x": 145.0,
+      "y": 69.0,
+      "area": 200.78159
+    },
+    {
+      "x": 164.0,
+      "y": 88.0,
+      "area": 200.78159
+    },
+    {
+      "x": 145.0,
+      "y": 88.0,
+      "area": 200.78159
+    },
+    {
+      "x": 126.0,
+      "y": 69.0,
+      "area": 200.78159
+    },
+    {
+      "x": 107.0,
+      "y": 69.0,
+      "area": 200.78159
+    },
+    {
+      "x": 126.0,
+      "y": 88.0,
+      "area": 200.78159
+    },
+    {
+      "x": 107.0,
+      "y": 88.0,
+      "area": 200.78159
+    }
+  ],
+  "switch_wall": [
+    {
+      "ref": "SW49",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW49",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW35",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW35",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW9",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW9",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW48",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW48",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW21",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW21",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW37",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW37",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW7",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW7",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW51",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW51",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW20",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW20",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW8",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW8",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW23",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW23",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW22",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW22",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW50",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW50",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW34",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW34",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW6",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW6",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    },
+    {
+      "ref": "SW36",
+      "pin": "1",
+      "positive_center_to_wall_mm": 2.1,
+      "blade_nominal_gap_mm": 1.7,
+      "nominal_1p95_land_gap_mm": 1.125,
+      "solder_3p40_envelope_signed_gap_mm": 0.4,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 3.8
+    },
+    {
+      "ref": "SW36",
+      "pin": "2",
+      "positive_center_to_wall_mm": 1.2,
+      "blade_nominal_gap_mm": 1.1,
+      "nominal_1p95_land_gap_mm": 0.225,
+      "solder_3p40_envelope_signed_gap_mm": -0.5,
+      "maximum_measured_diameter_for_0p20_nominal_gap_mm": 2.0
+    }
+  ],
+  "negative_3p4_envelopes": 16,
+  "lens": {
+    "board_xy": [
+      116.5,
+      59.5
+    ],
+    "actual_upper_bore_xyz": [
+      116.5,
+      59.5,
+      0.75
+    ],
+    "old_board_xy": [
+      116.5,
+      56.6
+    ],
+    "old_offset_mm": 2.9,
+    "new_offset_mm": 0.0
+  },
+  "SMT_sweep": [
+    [
+      "D209",
+      [
+        [
+          2.8,
+          0.245,
+          0
+        ],
+        [
+          2.9,
+          0.245,
+          0
+        ],
+        [
+          3.0,
+          0.245,
+          0
+        ]
+      ]
+    ],
+    [
+      "LED1",
+      [
+        [
+          2.8,
+          0.4976,
+          0
+        ],
+        [
+          2.9,
+          0.4976,
+          0
+        ],
+        [
+          3.0,
+          0.4976,
+          0
+        ]
+      ]
+    ],
+    [
+      "LED120",
+      [
+        [
+          2.8,
+          1.12,
+          0
+        ],
+        [
+          2.9,
+          1.12,
+          0
+        ],
+        [
+          3.0,
+          1.12,
+          0
+        ]
+      ]
+    ],
+    [
+      "R120",
+      [
+        [
+          2.8,
+          1.595,
+          0
+        ],
+        [
+          2.9,
+          1.595,
+          0
+        ],
+        [
+          3.0,
+          1.595,
+          0
+        ]
+      ]
+    ],
+    [
+      "U1",
+      [
+        [
+          2.8,
+          1.09,
+          0
+        ],
+        [
+          2.9,
+          0.99,
+          0
+        ],
+        [
+          3.0,
+          0.89,
+          0
+        ]
+      ]
+    ]
+  ],
+  "SMT_bbox_collisions": [],
+  "usb_static_stack": [
+    {
+      "pcb_top_z_mm": 2.8,
+      "upper_gap_mm": 0.27,
+      "backplate_gap_mm": 0.535,
+      "upper_overlap_mm3": 0,
+      "backplate_overlap_mm3": 0
+    },
+    {
+      "pcb_top_z_mm": 2.9,
+      "upper_gap_mm": 0.17,
+      "backplate_gap_mm": 0.635,
+      "upper_overlap_mm3": 0,
+      "backplate_overlap_mm3": 0
+    },
+    {
+      "pcb_top_z_mm": 3.0,
+      "upper_gap_mm": 0.07,
+      "backplate_gap_mm": 0.735,
+      "upper_overlap_mm3": 0,
+      "backplate_overlap_mm3": 0
+    }
+  ],
+  "usb_switch_body_clearances": [
+    [
+      "SW7",
+      2.8,
+      0.83
+    ],
+    [
+      "SW8",
+      2.8,
+      0.83
+    ],
+    [
+      "SW7",
+      2.9,
+      0.73
+    ],
+    [
+      "SW8",
+      2.9,
+      0.73
+    ],
+    [
+      "SW7",
+      3.0,
+      0.63
+    ],
+    [
+      "SW8",
+      3.0,
+      0.63
+    ]
+  ]
+}

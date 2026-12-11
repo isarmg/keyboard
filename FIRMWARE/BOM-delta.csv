@@ -1,0 +1,6 @@
+Change,Designator,Quantity,Board value,Manufacturer,Orderable MPN or note,Primary or catalogue source
+Replace,U1,1,STM32G0B1CEU6,STMicroelectronics,STM32G0B1CEU6,https://item.szlcsc.com/2979251.html
+Replace,R5,1,6.8k 0402 1%,YAGEO,RC0402FR-076K8L,https://item.szlcsc.com/95138.html
+Add,D201-D270,70,1PS79SB30-Q SOD523,Nexperia,1PS79SB30-QX; recheck supply and packing,https://www.nexperia.com/product/1PS79SB30-Q
+Remove,"C4 C5 C27 C28 R4 Y1",6,not fitted,,removed from this mainboard,
+Keep,J1,1,PTCFW-H22A-132,YWF,C55338454; verify two PTH locators,https://item.szlcsc.com/59268379.html
