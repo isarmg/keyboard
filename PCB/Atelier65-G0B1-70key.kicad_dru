@@ -1,10 +1,12 @@
 (version 1)
 
-# Finished outline to J1 lands and shield anchors, including guide annuli.
+# Atelier65 G0B1, ordinary four-layer FR-4.
+# Outer copper reserves hand-solder clearance and M2 bearing faces.
+# Inner layers reserve only the actual drilled-hole and copper clearance.
+# Courtyard warnings remain visible; projected switch bodies sit above PCB.
+
 (rule "YWF USB-C footprint copper to board opening" (condition "A.Layer == 'Edge.Cuts' && B.memberOfFootprint('J1') && B.Type == 'Pad'") (constraint edge_clearance (min 0.20mm)))
 
-# Switch bodies are above the surface-mount parts in the verified mechanical
-# stack. Limit the 2D courtyard exceptions to the actual projected pairs.
 (rule "Elevated SW7 projection"
   (layer F.Cu)
   (condition "(A.Reference == 'SW7' && (B.Reference == 'J1' || B.Reference == 'R1' || B.Reference == 'R2' || B.Reference == 'U1')) || (B.Reference == 'SW7' && (A.Reference == 'J1' || A.Reference == 'R1' || A.Reference == 'R2' || A.Reference == 'U1'))")
@@ -15,31 +17,8 @@
   (condition "(A.Reference == 'SW8' && (B.Reference == 'C14' || B.Reference == 'C15' || B.Reference == 'J1' || B.Reference == 'R5' || B.Reference == 'R6' || B.Reference == 'U1')) || (B.Reference == 'SW8' && (A.Reference == 'C14' || A.Reference == 'C15' || A.Reference == 'J1' || A.Reference == 'R5' || A.Reference == 'R6' || A.Reference == 'U1'))")
   (constraint courtyard_clearance (min -1mm)))
 
-(rule "Elevated SW21 projection"
-  (layer F.Cu)
-  (condition "(A.Reference == 'SW21' && (B.Reference == 'C13' || B.Reference == 'C21' || B.Reference == 'C22' || B.Reference == 'C27' || B.Reference == 'U1' || B.Reference == 'Y1')) || (B.Reference == 'SW21' && (A.Reference == 'C13' || A.Reference == 'C21' || A.Reference == 'C22' || A.Reference == 'C27' || A.Reference == 'U1' || A.Reference == 'Y1'))")
-  (constraint courtyard_clearance (min -1mm)))
-
-(rule "Elevated SW22 projection"
-  (layer F.Cu)
-  (condition "(A.Reference == 'SW22' && (B.Reference == 'C8' || B.Reference == 'C9' || B.Reference == 'C10' || B.Reference == 'C17' || B.Reference == 'C18' || B.Reference == 'C20' || B.Reference == 'C26' || B.Reference == 'C28' || B.Reference == 'FB1' || B.Reference == 'U1')) || (B.Reference == 'SW22' && (A.Reference == 'C8' || A.Reference == 'C9' || A.Reference == 'C10' || A.Reference == 'C17' || A.Reference == 'C18' || A.Reference == 'C20' || A.Reference == 'C26' || A.Reference == 'C28' || A.Reference == 'FB1' || A.Reference == 'U1'))")
-  (constraint courtyard_clearance (min -1mm)))
-
-(rule "Elevated switch above debug contacts"
-  (layer F.Cu)
-  (condition "(A.Reference == 'SW33' && (B.Reference == 'TP5' || B.Reference == 'TP6' || B.Reference == 'TP9')) || (B.Reference == 'SW33' && (A.Reference == 'TP5' || A.Reference == 'TP6' || A.Reference == 'TP9')) || (A.Reference == 'SW34' && (B.Reference == 'TP1' || B.Reference == 'TP3')) || (B.Reference == 'SW34' && (A.Reference == 'TP1' || A.Reference == 'TP3'))")
-  (constraint courtyard_clearance (min -1mm)))
-
-# F446 validated placement pairs
-# The 3D assembly verifier checks real component envelopes, axes and USB stakes.
-# Dense passive courtyards remain warnings; copper, drill and mask constraints are unchanged.
 (rule "Installed 3D clearance C10 C26"
   (condition "((A.Reference == 'C10' && B.Reference == 'C26') || (A.Reference == 'C26' && B.Reference == 'C10'))")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-(rule "Installed 3D clearance C10 Y1"
-  (condition "((A.Reference == 'C10' && B.Reference == 'Y1') || (A.Reference == 'Y1' && B.Reference == 'C10'))")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
@@ -98,21 +77,6 @@
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-(rule "Installed 3D clearance C27 Y1"
-  (condition "((A.Reference == 'C27' && B.Reference == 'Y1') || (A.Reference == 'Y1' && B.Reference == 'C27'))")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-(rule "Installed 3D clearance C28 U1"
-  (condition "((A.Reference == 'C28' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'C28'))")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-(rule "Installed 3D clearance C28 Y1"
-  (condition "((A.Reference == 'C28' && B.Reference == 'Y1') || (A.Reference == 'Y1' && B.Reference == 'C28'))")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
 (rule "Installed 3D clearance C8 U1"
   (condition "((A.Reference == 'C8' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'C8'))")
   (severity warning)
@@ -128,80 +92,30 @@
 
   (constraint courtyard_clearance (min -1mm)))
 
-(rule "Installed 3D clearance U1 Y1"
-  (condition "((A.Reference == 'U1' && B.Reference == 'Y1') || (A.Reference == 'Y1' && B.Reference == 'U1'))")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# Installed F446 front-only assembly. Conservative body and insertion checks
-# validated these exact projected footprint pairs. Electrical rules are unchanged.
-
-# CAD nominal package or switch-body gap at least 0.832 mm.
-(rule "Front assembly clearance C4 C18"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C4' && B.Reference == 'C18') || (A.Reference == 'C18' && B.Reference == 'C4')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# CAD nominal package or switch-body gap at least 0.450 mm.
-(rule "Front assembly clearance C4 SW22"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C4' && B.Reference == 'SW22') || (A.Reference == 'SW22' && B.Reference == 'C4')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# CAD nominal package or switch-body gap at least 0.475 mm.
-(rule "Front assembly clearance C2 R4"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C2' && B.Reference == 'R4') || (A.Reference == 'R4' && B.Reference == 'C2')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# CAD nominal package or switch-body gap at least 0.915 mm.
 (rule "Front assembly clearance C7 SW21"
   (layer F.Cu)
   (condition "(A.Reference == 'C7' && B.Reference == 'SW21') || (A.Reference == 'SW21' && B.Reference == 'C7')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-# CAD nominal package or switch-body gap at least 0.150 mm.
 (rule "Front assembly clearance C7 C12"
   (layer F.Cu)
   (condition "(A.Reference == 'C7' && B.Reference == 'C12') || (A.Reference == 'C12' && B.Reference == 'C7')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-# CAD nominal package or switch-body gap at least 0.750 mm.
 (rule "Front assembly clearance C6 SW7"
   (layer F.Cu)
   (condition "(A.Reference == 'C6' && B.Reference == 'SW7') || (A.Reference == 'SW7' && B.Reference == 'C6')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-# CAD nominal package or switch-body gap at least 0.450 mm.
-(rule "Front assembly clearance C5 C15"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C5' && B.Reference == 'C15') || (A.Reference == 'C15' && B.Reference == 'C5')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# CAD nominal package or switch-body gap at least 0.525 mm.
 (rule "Front assembly clearance C6 U1"
   (layer F.Cu)
   (condition "(A.Reference == 'C6' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'C6')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-# CAD nominal package or switch-body gap at least 0.450 mm.
-(rule "Front assembly clearance C5 SW8"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C5' && B.Reference == 'SW8') || (A.Reference == 'SW8' && B.Reference == 'C5')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# Physical package clearance for the front-mounted light cells is checked
-# against exact switch housings and soldered part envelopes in the assembly.
-# Retain visible courtyard warnings; all copper, mask and drill rules apply.
 (rule "Projected switch and backlight placement"
   (layer F.Cu)
   (condition "(A.Reference == 'SW*' && (B.Reference == 'LED1??' || B.Reference == 'R1??')) || (B.Reference == 'SW*' && (A.Reference == 'LED1??' || A.Reference == 'R1??'))")
@@ -220,56 +134,30 @@
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-(rule "Verified SW8 optical parts above the USB notch"
-  (layer F.Cu)
-  (condition "(A.Reference == 'R108' && B.Reference == 'C5') || (B.Reference == 'R108' && A.Reference == 'C5') || (A.Reference == 'LED108' && B.Reference == 'J1') || (B.Reference == 'LED108' && A.Reference == 'J1')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
-# Distances are measured from the finished drill wall, and also drive zone fill.
-# The existing Ø4.40 mm exterior mounting keepouts still apply.
-(rule "M2 mount copper setback"
-  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')")
-  (constraint hole_clearance (min 1.00mm)))
-
-(rule "Kailh locating bore component land setback"
-  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('SW*') && B.Type == 'Pad'")
-  (constraint hole_clearance (min 1.00mm)))
-
-(rule "Kailh locating bore routing and fill setback"
-  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')")
-  (constraint hole_clearance (min 1.00mm)))
-
-# Apply only to copper attached to a different electrical net from the switch leg.
-(rule "Foreign routing at plated switch legs"
-  (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via')")
-  (constraint hole_clearance (min 0.30mm)))
-
-
-
-# Exact packaged bodies have clearance in all assembly phases.
-(rule "C10 C28 projected courtyard after reflow spacing"
-  (layer F.Cu)
-  (condition "(A.Reference == 'C10' && B.Reference == 'C28') || (B.Reference == 'C10' && A.Reference == 'C28')")
-  (severity warning)
-  (constraint courtyard_clearance (min 0mm)))
-
 (rule "C12 below the elevated SW21 housing"
   (layer F.Cu)
   (condition "(A.Reference == 'C12' && B.Reference == 'SW21') || (B.Reference == 'C12' && A.Reference == 'SW21')")
   (severity warning)
   (constraint courtyard_clearance (min 0mm)))
 
-# Direct L4 ground connections at the three plated lands whose geometry permits
-# only one resolved spoke on the new outer ground pour. L2 retains thermal reliefs.
-(rule "L4 direct ground at shield stakes and SW52"
-  (layer "B.Cu")
-  (condition "A.Type == 'Pad' && A.NetName == 'GND' && ((A.Reference == 'J1' && A.Pad_Number == 'SH') || (A.Reference == 'SW52' && A.Pad_Number == '2'))")
-  (constraint zone_connection solid))
+(rule "Elevated Kailh switch body above a front device" (condition "(A.Reference == 'SW*' && B.Type == 'Footprint' && B.Reference != 'SW*' && B.Reference != 'J1') || (B.Reference == 'SW*' && A.Type == 'Footprint' && A.Reference != 'SW*' && A.Reference != 'J1')") (severity warning) (constraint courtyard_clearance (min 0mm)))
 
-# Keep copper at least 3.50 mm from the screw axis: 1.10 mm bore radius + 2.40 mm.
-(rule "M2 finished bore to all copper" (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')") (constraint hole_clearance (min 2.40mm)))
-(rule "Kailh locator to routing and zones" (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via' || B.Type == 'Zone')") (constraint hole_clearance (min 1.75mm)))
-(rule "Kailh plated land to foreign copper" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName") (constraint clearance (min 1.80mm)))
-(rule "Kailh solder drill to foreign routing" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via') && A.NetName != B.NetName") (constraint hole_clearance (min 2.10mm)))
-(rule "Elevated Kailh switch body above a front device" (condition "(A.Reference == 'SW*' && B.Type == 'Footprint' && B.Reference != 'SW*' && B.Reference != 'J1' && B.Reference != 'J1' && B.Reference != 'J1' && B.Reference != 'J1') || (B.Reference == 'SW*' && A.Type == 'Footprint' && A.Reference != 'SW*' && A.Reference != 'J1' && A.Reference != 'J1' && A.Reference != 'J1' && A.Reference != 'J1')") (severity warning) (constraint courtyard_clearance (min 0mm)))
+(rule "NPTH fabrication clearance at switch locator and M2"
+  (condition "A.Pad_Type == 'NPTH, mechanical' && (A.memberOfFootprint('SW*') || A.memberOfFootprint('H*'))")
+  (constraint hole_clearance (min 0.50mm)))
+
+(rule "M2 external bearing face"
+  (layer outer)
+  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('H*')")
+  (constraint hole_clearance (min 2.40mm)))
+
+(rule "Switch through-hole copper separation"
+  (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName")
+  (constraint clearance (min 0.25mm))
+  (constraint hole_clearance (min 0.35mm)))
+
+(rule "Switch soldering area on outside copper"
+  (layer outer)
+  (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName")
+  (constraint clearance (min 0.50mm))
+  (constraint hole_clearance (min 0.90mm)))
