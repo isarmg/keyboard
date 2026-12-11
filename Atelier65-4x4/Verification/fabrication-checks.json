@@ -111,21 +111,8 @@
     ]
   ],
   "track_minimum_width_mm": 0.105,
-  "drill_paste_mask_overlaps": [
-    {
-      "x": 119.638,
-      "y": 21.3439,
-      "net": "GND",
-      "area_mm2": 0.07039551
-    },
-    {
-      "x": 128.72,
-      "y": 26.45,
-      "net": "3V3",
-      "area_mm2": 0.02849658
-    }
-  ],
-  "minimum_all_via_bore_to_exposed_paste_mm": 0.0,
+  "drill_paste_mask_overlaps": [],
+  "minimum_all_via_bore_to_exposed_paste_mm": 0.026636559156257796,
   "vias": [
     {
       "drill": 0.3,
@@ -140,7 +127,20 @@
     {
       "drill": 0.3,
       "pad": 0.55,
-      "count": 42
+      "count": 41
+    }
+  ],
+  "PCB_sha256": "7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0",
+  "moved_via_paste_clearance_mm": [
+    {
+      "x": 119.08,
+      "y": 21.344,
+      "nominal_bore_clearance": 0.11999999999999032
+    },
+    {
+      "x": 129.45,
+      "y": 26.84,
+      "nominal_bore_clearance": 0.2647999999999797
     }
   ]
 }

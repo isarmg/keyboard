@@ -1,7 +1,56 @@
 {
+  "PCB_sha256": "7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0",
   "usb_ground_and_tracks_exact": true,
-  "usb_sampler_count": 3387,
+  "usb_reference_total_samples": 6641,
+  "usb_reference_ground_covered_samples": 6127,
+  "usb_reference_newly_uncovered_samples": 0,
   "closed_outline_same": true,
   "housing_registration_same": true,
-  "changed_footprints": {}
+  "changed_footprints": {
+    "C8": [
+      [
+        139.7,
+        29.12,
+        180.0
+      ],
+      [
+        139.33,
+        29.12,
+        -90.0
+      ]
+    ]
+  },
+  "drill_moves": {
+    "GND": [
+      [
+        119.638,
+        21.3439
+      ],
+      [
+        119.08,
+        21.3439
+      ]
+    ],
+    "3V3": [
+      [
+        128.72,
+        26.45
+      ],
+      [
+        129.45,
+        26.84
+      ]
+    ]
+  },
+  "sample_matrix_netlist_verified": true,
+  "KiCad_DRC": {
+    "errors": 0,
+    "unconnected": 0,
+    "parity_differences": 0,
+    "warnings": 100,
+    "remaining_route_warnings": {
+      "track_dangling": 0,
+      "via_dangling": 0
+    }
+  }
 }

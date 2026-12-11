@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "rotation_deg": 0,
+      "PCB_top_mm": 2.8,
+      "upper_body_clearance_mm": 2.10956,
+      "intersection_mm3": 0.0
+    },
+    {
+      "rotation_deg": 0,
+      "PCB_top_mm": 2.9,
+      "upper_body_clearance_mm": 2.05724,
+      "intersection_mm3": 0.0
+    },
+    {
+      "rotation_deg": 0,
+      "PCB_top_mm": 3.0,
+      "upper_body_clearance_mm": 2.00854,
+      "intersection_mm3": 0.0
+    },
+    {
+      "rotation_deg": -90,
+      "PCB_top_mm": 2.8,
+      "upper_body_clearance_mm": 2.00963,
+      "intersection_mm3": 0.0
+    },
+    {
+      "rotation_deg": -90,
+      "PCB_top_mm": 2.9,
+      "upper_body_clearance_mm": 1.95464,
+      "intersection_mm3": 0.0
+    },
+    {
+      "rotation_deg": -90,
+      "PCB_top_mm": 3.0,
+      "upper_body_clearance_mm": 1.90332,
+      "intersection_mm3": 0.0
+    }
+  ],
+  "method": "Exact Git parent upper STEP, C8 nominal 0402 envelope 1.05 × 0.55 × 0.60 mm; center x=139.70→139.33, assembly Y=100−29.12 mm; PCB/case dimensions unchanged. Other component placements untouched. Static envelope check only; no insertion or tolerance certification."
+}

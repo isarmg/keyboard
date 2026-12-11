@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-10T21:18:24",
+    "date": "2026-12-11T08:30:50",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -33,171 +33,6 @@
     "source": "Atelier65-4x4.kicad_pcb",
     "unconnected_items": [],
     "violations": [
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [Net-(D234-A)] on F.Cu, length 6.1500 mm",
-                    "pos": {
-                        "x": 102.0,
-                        "y": 46.8
-                    },
-                    "uuid": "92bc5226-4b06-43ef-a31c-9b77679e8ac0"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [GND] on F.Cu, length 1.0607 mm",
-                    "pos": {
-                        "x": 113.93,
-                        "y": 31.3375
-                    },
-                    "uuid": "d2a3e729-5420-49a3-a9ad-d3ba8a9db024"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KCOL7] on B.Cu, length 3.9000 mm",
-                    "pos": {
-                        "x": 117.2,
-                        "y": 67.099999
-                    },
-                    "uuid": "b4d3b2a1-e967-461b-b267-50a523957a2b"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_LED_A_08] on B.Cu, length 2.1920 mm",
-                    "pos": {
-                        "x": 147.3575,
-                        "y": 21.5
-                    },
-                    "uuid": "45538fdf-d336-4b07-b688-1d7e38f55968"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [LED_5V_SW] on F.Cu, length 2.9698 mm",
-                    "pos": {
-                        "x": 118.75,
-                        "y": 73.79
-                    },
-                    "uuid": "af03388a-ee4a-4309-ace8-5b621a9c356f"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [LED_5V_SW] on F.Cu, length 0.1500 mm",
-                    "pos": {
-                        "x": 102.45,
-                        "y": 38.9645
-                    },
-                    "uuid": "f8f6bf07-8169-449a-a820-0505e7dd73f1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_LED_A_34] on F.Cu, length 1.6500 mm",
-                    "pos": {
-                        "x": 107.8375,
-                        "y": 54.94
-                    },
-                    "uuid": "a31a9804-4e62-473d-8d77-9efb349048f6"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KCOL6] on In2.Cu, length 5.2500 mm",
-                    "pos": {
-                        "x": 103.95,
-                        "y": 73.8
-                    },
-                    "uuid": "8c7f8e6c-e3dd-4c18-956a-b1feb71ad866"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [CAPS_LED] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 105.9,
-                        "y": 40.85
-                    },
-                    "uuid": "0589009b-90a3-40eb-8c7e-082661946bae"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_LED_A_09] on F.Cu, length 1.3500 mm",
-                    "pos": {
-                        "x": 163.0475,
-                        "y": 7.0
-                    },
-                    "uuid": "32398927-8b37-41d9-b681-b5c924418de8"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [KEY_LED_A_48] on F.Cu, length 1.2000 mm",
-                    "pos": {
-                        "x": 107.8375,
-                        "y": 73.98
-                    },
-                    "uuid": "0cc83014-9585-4498-a903-30993a6dce5a"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
         {
             "description": "Courtyards overlap",
             "items": [
@@ -549,7 +384,7 @@
                 {
                     "description": "Footprint C8",
                     "pos": {
-                        "x": 139.7,
+                        "x": 139.33,
                         "y": 29.12
                     },
                     "uuid": "11afb004-6157-4aac-ad6a-cb7e79a9def9"

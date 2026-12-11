@@ -3,7 +3,7 @@ C1,120.800000,-27.600000,top,90.0,2.2 µF,Capacitor_SMD:C_0603_1608Metric,KiCad 
 C2,122.730000,-24.500000,top,0.0,4.7 µF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
 C6,132.800000,-15.150000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 C7,127.750000,-23.000000,top,0.0,1uF,Atelier:C_0402_1005Metric_CompactSilk,KiCad footprint rotation; verify assembler library rules
-C8,139.700000,-29.120000,top,180.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C8,139.330000,-29.120000,top,-90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 C9,137.150000,-32.100000,top,270.0,1uF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 C10,134.650000,-33.100000,top,0.0,4.7uF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
 C11,128.700000,-20.750000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules

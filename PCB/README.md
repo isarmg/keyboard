@@ -1,6 +1,12 @@
-# Atelier65 · 70 键重新分层与排布 · 工程草稿（严禁打样）
+# Atelier65 · 70 键 G0B1 PCB
 
-当前验证与制造状态以 [开发状态](../TASK_PROGRESS.md) 为准。以下为早期重布局记录，其中的未连通数量不是当前值。
+当前电气检查以[开发状态](../TASK_PROGRESS.md)和[验证记录](../progress/verification/g0b1-current/README.md)为准。文末保留早期布线历史，其中的未连通数量及层分工不代表当前板。
+
+## 当前版本
+
+0.80 mm 普通四层。顶层供电，In1.Cu 键区行线并保留 USB 区的参考地，In2.Cu 列主干直走、小弯斜切，B.Cu 接地。70 键为 5×14 COL2ROW。主控 4/6 脚共接 `3V3`，5 脚保持磁珠后的 `3V3_A`；USB 四条数据网为 0.16 mm，背光铜线统一为 0.40 mm，In2.Cu VBUS 为 0.30 mm。首件装配、电气和制造公差仍未放行。
+
+## 早期记录（历史）
 
 基线：GitHub main `84df3676e8dc876cdc503500337e10528e93cfce`。本工程已替换 main 的旧 70 键默认工程，4×4 不变。用 KiCad 10 打开 [Atelier65-G0B1-70key.kicad_pro](Atelier65-G0B1-70key.kicad_pro)。不含制造文件或可刷固件；固件目录仅为同步后的源码。
 

@@ -7,4 +7,4 @@
 - [上壳和 14.2 mm 背板 STEP](Mechanical/README.md)：原验证模型，不含旧版整机装配体。
 - [装配评审](Assembly/README.md)：BOM、CPL、核验结果以及下单前必须解决的限制。
 
-**走线未验收，不是可下单版本。** 下半区已重排 31 条连续路径；主控密集区不是本轮重排范围。 保留两个 USB-C 定位孔铜环及公差问题、两处锡膏开窗内过孔、背板槽的焊点侧壁验收，以及首件实物验证。本目录不包含 Gerber/钻孔下单包或可刷写二进制。
+**工程审查完成，不是可下单版本。** 已整理 C8 支路、收掉悬空尾线、校正细线宽度，并移开两处焊膏开窗内的过孔。USB 定位孔、公差和背板焊点侧壁等限制仍须首件实物验证。参见 [本版校验](Verification/Engineering-review.md) 和 [仅评审 CAM 包](Verification/Engineering-review-NOT-ORDERABLE.zip)。
