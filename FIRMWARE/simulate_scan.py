@@ -36,7 +36,7 @@ def scan(pressed):
   u.reg_write(UC_ARM_REG_R0,mat);u.reg_write(UC_ARM_REG_R1,curr)
   u.emu_start(sym['matrix_read_cols_on_row']|1,stop|1,count=4000)
  assert strobes==[1,2,4,8,16]
- observed={(r,c) for r,word in enumerate(struct.unpack('<5H',u.mem_read(mat,10))) for c in range(15) if (word>>c)&1}
+ observed={(r,c) for r,word in enumerate(struct.unpack('<5H',u.mem_read(mat,10))) for c in range(len(cols)) if (word>>c)&1}
  assert observed==active,(pressed,observed)
 scan([])
 for k in keys:scan([k])

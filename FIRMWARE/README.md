@@ -1,18 +1,9 @@
-# Atelier65 70 键 STM32G0B1CEU6 固件和打样核对
+# Atelier65 70 键 G0B1 · 5×14 固件源码
 
-**首件候选源码，不是量产发布。** 适用本仓库 STM32G0B1 70 键 PCB 的同一矩阵映射；下方为已完成的固件构建检查，不等于当前 PCB 实物验证。有线 USB，4 层 0.8 mm 的 70 键完整版；没有改 4×4。
+适用于本仓库当前的 70 键 5×14 COL2ROW PCB。行是 PA0–PA4；14 个列脚按物理列顺序配置，PB4 未用。原理图、引脚表、QMK 与 Vial 坐标核对通过；**新版尚未编译或上板**。旧 5×15、旧 F446 和 4×4 固件不可用于本版。
 
-## 构建结果
-
-- 两次从干净构建目录编译，BIN 逐字节一致；严格 QMK lint 通过。BIN 31,828 字节，SHA-256 `6c7431c0bd41440292ba1786c606f559bcefda17675d09014d582e555389696c`。
-- 二进制读取确认 5×15 COL2ROW 的 PA0–PA4 行线、GPIOB 15 列，70 个物理位置与 Vial 定义一致。Cortex-M Thumb 指令模拟覆盖空键、70 个单键、同排/跨排组合、70 键同时闭合；GPIO 模拟跳过微秒等待，不能代替实板延迟测量。
-- G0B1 USB HSI48 使用 USB SOF 自动校准。USB 描述符 FEED:676D / 0x0060，声明 250 mA；四个中断端点均为 1 ms。Raw HID IN 0x82／OUT 0x03，NKRO 共享 IN 0x84，端点号不同于旧 F446。
-- 512 KiB G0B1CE 使用双 Bank；[ST RM0444 表 12](https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf#page=73)。项目补丁只允许在未换 Bank 的物理 Bank 1 第 56–63 页做设置写入/擦除。程序加载地址 0x08000000，链接边界 0x0801C000；设置区 0x0801C000–0x0801FFFF（16 KiB，逻辑 EEPROM 为 4 KiB）。不会自行写 Option Bytes，错误芯片容量或 Bank 映射时不运行写入。Flash 持久化和上电仍待实板。
-- 制造核对见 PCB-preflight.md；BOM-delta.csv 是与旧 F446 的差异清单，不是可直接上传的完整 BOM。
-
-## 重建
-
-使用 Vial-QMK `dd43959ae5c08d8a28d38a1acf7b04e86b14a344` 和其固定子模块（见 needed）、xPack GNU Arm 15.2.1-1.1、GNU Make 4.4.1。在独立工作树装 `requirements.txt`、QMK CLI 1.2.0；运行模拟另需 Unicorn 2.1.4。以下命令均在干净、未应用过该补丁的 QMK 根目录执行：
+## 构建和验证
+使用固定的 Vial-QMK 提交 `dd43959ae5c08d8a28d38a1acf7b04e86b14a344` 与子模块清单 [needed](needed)，以及此前的 GNU Arm 15.2.1-1.1 和 QMK CLI 1.2.0。以下命令在干净的 Vial-QMK 根目录运行；`STAGE` 指本目录。运行扫描模拟另需 Unicorn 2.1.4。
 
 ```sh
 cp -R "$STAGE/atelier65_g0b1" keyboards/
@@ -23,4 +14,4 @@ python3 "$STAGE/verify_firmware.py" .build/atelier65_g0b1_default.elf atelier65_
 python3 "$STAGE/simulate_scan.py" .build/atelier65_g0b1_default.elf atelier65_g0b1_default.bin keyboards/atelier65_g0b1/keyboard.json
 ```
 
-不要刷旧 F446 镜像。首块板用 SWD 调试，未确认芯片型号、选项字节和实测供电前不可直接投产。USB VID/PID 是项目调试配置，量产需合法 VID/PID。
+[旧 5×15 工程与构建记录](https://github.com/isarmg/keyboard/tree/84df3676e8dc876cdc503500337e10528e93cfce/FIRMWARE)仅供追溯。使用新矩阵前需要重新构建并验证；不要套用旧版模拟结果或迁移旧键位配置。

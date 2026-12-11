@@ -1,5 +1,5 @@
 # 当前开发状态
 
-- 两套当前源码为 70 键与 4×4 的 G0B1 方案。两套固件保持既有配置，1 ms 是 USB 端点间隔，不是实测按键延迟。
-- 走线未验收。完整版已完成前次东侧电源主干重排，但其余区域继续优化；4×4 的资料可用于工程评审，仍不可下单。
-- 记录与补丁见 [progress/fr4-checkpoints](progress/fr4-checkpoints/)。
+- 70 键默认工程已经切换为 G0B1 5×14。工程分层与走线尚未完成，当前 171 处未连通，未放行打样。见 [新版 PCB 工程](PCB/README.md)。
+- 4×4 试样不变，仍为工程评审版。1 ms 指 USB 端点间隔，不是实测按键延迟。
+- 旧版记录与补丁见 [progress/fr4-checkpoints](progress/fr4-checkpoints/)。

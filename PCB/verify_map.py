@@ -1,12 +1,12 @@
-import csv,json
+import csv,json,sys
 from pathlib import Path
 from xml.etree.ElementTree import parse
-r=Path(__file__).resolve().parent;f=r/'atelier65_g0b1'; rows=list(csv.DictReader((r/'PCB/key-pin-map.csv').open()))
+r=Path(__file__).resolve().parent.parent;f=r/'FIRMWARE/atelier65_g0b1'; rows=list(csv.DictReader((r/'PCB/key-pin-map.csv').open()))
 k=json.loads((f/'keyboard.json').read_text());vi=json.loads((f/'keymaps/default/vial.json').read_text())
 layout=list(next(iter(k['layouts'].values()))['layout'])
 fw={(int(x['y']),int(x['x'])):tuple(x['matrix']) for x in layout}
 ports=k['matrix_pins']['cols']; assert len(ports)==14 and len(layout)==70
-net={el.attrib['name']:{(p.attrib['ref'],p.attrib['pin'],p.attrib.get('pinfunction','')) for p in el.findall('node')} for el in parse(r/'matrix.xml').findall('./nets/net')}
+net={el.attrib['name']:{(p.attrib['ref'],p.attrib['pin'],p.attrib.get('pinfunction','')) for p in el.findall('node')} for el in parse(Path(sys.argv[1])).findall('./nets/net')}
 for x in rows:
  row=int(x['matrix_row']);col=int(x['matrix_col'])
  assert fw[row,col]==(row,col)

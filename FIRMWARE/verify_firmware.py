@@ -41,7 +41,9 @@ for fn,base,key in [('row_pins',0x50000000,'rows'),('col_pins',0x50000400,'cols'
 assert k['diode_direction']=='COL2ROW'
 coords=[f'{key["matrix"][0]},{key["matrix"][1]}' for key in k['layouts']['LAYOUT_ortho_70_ansi']['layout']]
 assert len(set(coords))==70 and coords==[y for row in v['layouts']['keymap'] for y in row]
-assert len(data('keymaps'))==2*5*15*2
+nr=len(k['matrix_pins']['rows']);nc=len(k['matrix_pins']['cols'])
+assert (nr,nc)==(5,14) and v['matrix']=={'rows':nr,'cols':nc}
+assert len(data('keymaps'))==2*nr*nc*2
 d=data('DeviceDescriptor');assert len(d)==18 and d[:2]==b'\x12\x01'
 assert struct.unpack_from('<HHH',d,8)==(0xfeed,0x676d,0x0060)
 c=data('ConfigurationDescriptor');assert len(c)==struct.unpack_from('<H',c,2)[0]
@@ -59,6 +61,6 @@ assert set(eps)=={'0x81','0x82','0x03','0x84'} and eps['0x81']['bytes']==8
 assert eps['0x82']['bytes']==eps['0x03']['bytes']==32
 assert interfaces=={0:'030101',1:'030000',2:'030000'}
 print(json.dumps({'flash_at':'0x08000000','bin_bytes':len(img),'bin_sha256':hashlib.sha256(img).hexdigest(),
- 'settings_reserved':['0x0801c000','0x08020000'],'matrix':'5x15 COL2ROW (70 distinct keys)',
+ 'settings_reserved':['0x0801c000','0x08020000'],'matrix':f'{nr}x{nc} COL2ROW (70 distinct keys)',
  'usb':'FEED:676D bcdDevice 0x0060, declared 250 mA','endpoints':eps,
  'physical_test':False},indent=2))

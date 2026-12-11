@@ -1,4 +1,0 @@
-(sym_lib_table
-  (version 7)
-  (lib (name "Atelier")(type "KiCad")(uri "${KIPRJMOD}/Atelier.kicad_sym")(options "")(descr "Atelier65 direct-solder keyboard"))
-)

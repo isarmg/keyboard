@@ -4244,7 +4244,7 @@
 			)
 		)
 	)
-	(global_label "KCOL1"
+	(global_label "KCOL2"
 		(shape bidirectional)
 		(at 71.12 276.86 180)
 		(effects
@@ -4420,7 +4420,7 @@
 			)
 		)
 	)
-	(global_label "KCOL14"
+	(global_label "KCOL13"
 		(shape bidirectional)
 		(at 212.09 238.76 180)
 		(effects
@@ -4508,7 +4508,7 @@
 			)
 		)
 	)
-	(global_label "KCOL12"
+	(global_label "KCOL11"
 		(shape bidirectional)
 		(at 494.03 200.66 180)
 		(effects
@@ -4552,7 +4552,7 @@
 			)
 		)
 	)
-	(global_label "KCOL5"
+	(global_label "KCOL4"
 		(shape bidirectional)
 		(at 353.06 353.06 180)
 		(effects
@@ -4574,7 +4574,7 @@
 			)
 		)
 	)
-	(global_label "KCOL6"
+	(global_label "KCOL5"
 		(shape bidirectional)
 		(at 212.09 162.56 180)
 		(effects
@@ -4665,7 +4665,7 @@
 	)
 	(global_label "KROW4" (shape bidirectional) (at 237.49 276.86 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "360dbe49-b123-57ef-a0a3-2e36127775a7"))
 	(global_label "KROW4" (shape bidirectional) (at 519.43 314.96 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "723ff9b8-0510-5d9f-ba1e-046ae6a2034e"))
-	(global_label "KCOL2"
+	(global_label "KCOL3"
 		(shape bidirectional)
 		(at 212.09 276.86 180)
 		(effects
@@ -4687,7 +4687,7 @@
 			)
 		)
 	)
-	(global_label "KCOL7"
+	(global_label "KCOL6"
 		(shape bidirectional)
 		(at 494.03 353.06 180)
 		(effects
@@ -4709,7 +4709,7 @@
 			)
 		)
 	)
-	(global_label "KCOL3"
+	(global_label "KCOL1"
 		(shape bidirectional)
 		(at 494.03 238.76 180)
 		(effects
@@ -4797,7 +4797,7 @@
 			)
 		)
 	)
-	(global_label "KCOL8"
+	(global_label "KCOL7"
 		(shape bidirectional)
 		(at 494.03 162.56 180)
 		(effects
@@ -4819,7 +4819,7 @@
 			)
 		)
 	)
-	(global_label "KCOL13"
+	(global_label "KCOL12"
 		(shape bidirectional)
 		(at 353.06 314.96 180)
 		(effects
@@ -4841,7 +4841,7 @@
 			)
 		)
 	)
-	(global_label "KCOL12"
+	(global_label "KCOL11"
 		(shape bidirectional)
 		(at 212.09 314.96 180)
 		(effects
@@ -4907,7 +4907,7 @@
 			)
 		)
 	)
-	(global_label "KCOL4"
+	(global_label "KCOL7"
 		(shape bidirectional)
 		(at 71.12 353.06 180)
 		(effects
@@ -4995,7 +4995,7 @@
 			)
 		)
 	)
-	(global_label "KCOL6"
+	(global_label "KCOL5"
 		(shape bidirectional)
 		(at 353.06 276.86 180)
 		(effects
@@ -5240,7 +5240,7 @@
 			)
 		)
 	)
-	(global_label "KCOL14"
+	(global_label "KCOL13"
 		(shape bidirectional)
 		(at 494.03 314.96 180)
 		(effects
@@ -5399,7 +5399,7 @@
 			)
 		)
 	)
-	(global_label "KCOL10"
+	(global_label "KCOL9"
 		(shape bidirectional)
 		(at 494.03 276.86 180)
 		(effects
@@ -5556,7 +5556,7 @@
 	)
 	(global_label "KROW2" (shape bidirectional) (at 96.52 86.36 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "91f95ae4-36bd-52ea-b87d-eb18763bd643"))
 	(global_label "KROW4" (shape bidirectional) (at 237.49 353.06 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "016d3ed5-dca8-5c6a-a0bc-946bbfec1bda"))
-	(global_label "KCOL12"
+	(global_label "KCOL11"
 		(shape bidirectional)
 		(at 212.09 86.36 180)
 		(effects
@@ -5623,7 +5623,7 @@
 			)
 		)
 	)
-	(global_label "KCOL10"
+	(global_label "KCOL9"
 		(shape bidirectional)
 		(at 212.09 200.66 180)
 		(effects
@@ -5961,7 +5961,7 @@
 			)
 		)
 	)
-	(global_label "KCOL4"
+	(global_label "KCOL3"
 		(shape bidirectional)
 		(at 494.03 124.46 180)
 		(effects
@@ -6027,7 +6027,7 @@
 			)
 		)
 	)
-	(global_label "KCOL11"
+	(global_label "KCOL10"
 		(shape bidirectional)
 		(at 353.06 200.66 180)
 		(effects
@@ -6071,7 +6071,7 @@
 			)
 		)
 	)
-	(global_label "KCOL14"
+	(global_label "KCOL12"
 		(shape bidirectional)
 		(at 353.06 86.36 180)
 		(effects
@@ -6093,7 +6093,7 @@
 			)
 		)
 	)
-	(global_label "KCOL11"
+	(global_label "KCOL10"
 		(shape bidirectional)
 		(at 71.12 314.96 180)
 		(effects
@@ -6137,7 +6137,7 @@
 			)
 		)
 	)
-	(global_label "KCOL5"
+	(global_label "KCOL4"
 		(shape bidirectional)
 		(at 71.12 162.56 180)
 		(effects
@@ -6205,7 +6205,7 @@
 			)
 		)
 	)
-	(global_label "KCOL3"
+	(global_label "KCOL2"
 		(shape bidirectional)
 		(at 353.06 124.46 180)
 		(effects
@@ -6360,7 +6360,7 @@
 			)
 		)
 	)
-	(global_label "KCOL9"
+	(global_label "KCOL8"
 		(shape bidirectional)
 		(at 353.06 48.26 180)
 		(effects
@@ -6382,7 +6382,7 @@
 			)
 		)
 	)
-	(global_label "KCOL13"
+	(global_label "KCOL12"
 		(shape bidirectional)
 		(at 71.12 238.76 180)
 		(effects
@@ -6426,7 +6426,7 @@
 			)
 		)
 	)
-	(global_label "KCOL2"
+	(global_label "KCOL1"
 		(shape bidirectional)
 		(at 212.09 124.46 180)
 		(effects
@@ -6470,7 +6470,7 @@
 			)
 		)
 	)
-	(global_label "KCOL7"
+	(global_label "KCOL6"
 		(shape bidirectional)
 		(at 71.12 48.26 180)
 		(effects
@@ -6536,7 +6536,7 @@
 			)
 		)
 	)
-	(global_label "KCOL10"
+	(global_label "KCOL9"
 		(shape bidirectional)
 		(at 494.03 48.26 180)
 		(effects
@@ -6957,7 +6957,7 @@
 			)
 		)
 	)
-	(global_label "KCOL8"
+	(global_label "KCOL7"
 		(shape bidirectional)
 		(at 212.09 48.26 180)
 		(effects
@@ -6980,7 +6980,7 @@
 		)
 	)
 	(global_label "KROW4" (shape bidirectional) (at 237.49 314.96 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "52d56373-b74e-5cfb-abc3-c18660c0cab4"))
-	(global_label "KCOL7"
+	(global_label "KCOL6"
 		(shape bidirectional)
 		(at 353.06 162.56 180)
 		(effects
@@ -7047,7 +7047,7 @@
 		)
 	)
 	(global_label "KROW4" (shape bidirectional) (at 378.46 314.96 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "78939324-7eef-5fa9-913d-ad49a9619d0f"))
-	(global_label "KCOL9"
+	(global_label "KCOL8"
 		(shape bidirectional)
 		(at 71.12 200.66 180)
 		(effects
@@ -7158,7 +7158,7 @@
 		)
 	)
 	(global_label "KROW2" (shape bidirectional) (at 96.52 48.26 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "60c1a9b1-7c1b-5580-95a7-99d10486c792"))
-	(global_label "KCOL11"
+	(global_label "KCOL10"
 		(shape bidirectional)
 		(at 71.12 86.36 180)
 		(effects
