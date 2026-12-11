@@ -1,0 +1,20 @@
+{
+  "KCOL1": {
+    "existing_grid_can_reach_column": false,
+    "tested_locations": 374,
+    "candidate_locations": 0,
+    "trials": []
+  },
+  "KCOL2": {
+    "existing_grid_can_reach_column": false,
+    "tested_locations": 374,
+    "candidate_locations": 0,
+    "trials": []
+  },
+  "KCOL3": {
+    "existing_grid_can_reach_column": false,
+    "tested_locations": 374,
+    "candidate_locations": 0,
+    "trials": []
+  }
+}
