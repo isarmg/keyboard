@@ -1,5 +1,7 @@
 # Atelier65 · 70 键重新分层与排布 · 工程草稿（严禁打样）
 
+当前验证与制造状态以 [开发状态](../TASK_PROGRESS.md) 为准。以下为早期重布局记录，其中的未连通数量不是当前值。
+
 基线：GitHub main `84df3676e8dc876cdc503500337e10528e93cfce`。本工程已替换 main 的旧 70 键默认工程，4×4 不变。用 KiCad 10 打开 [Atelier65-G0B1-70key.kicad_pro](Atelier65-G0B1-70key.kicad_pro)。不含制造文件或可刷固件；固件目录仅为同步后的源码。
 
 ## 板级结构
