@@ -18,7 +18,7 @@ VARIANTS = {
         "firmware": "Atelier65-4x4/Firmware",
     },
 }
-BASE = "bfe96be34ecd8341a91221527664bc1074dc2831"
+BASE = "3bd1d45161d836359e7058c28f1cf6f3fc8c1f0c"
 FAB = ROOT / "FAB" / "First-Article"
 FIRMWARE_SOURCE = "Firmware-source/"
 KICAD_SOURCE = "Source/KiCad/"

@@ -1,0 +1,23 @@
+{
+  "70-key": {
+    "changed_footprints": [
+      "C101",
+      "C102"
+    ],
+    "changed_track_nets": [
+      "GND",
+      "LED_5V_SW",
+      "VBUS"
+    ],
+    "USB_copper_tracks_unchanged": true,
+    "holes_and_switch_geometry_unchanged": true,
+    "changed_edge_items": 9
+  },
+  "4x4": {
+    "changed_footprints": [],
+    "changed_track_nets": [],
+    "USB_copper_tracks_unchanged": true,
+    "holes_and_switch_geometry_unchanged": true,
+    "changed_edge_items": 9
+  }
+}

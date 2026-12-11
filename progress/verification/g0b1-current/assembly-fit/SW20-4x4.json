@@ -1,0 +1,104 @@
+{
+  "baseline_sha256": "3d79a072d6dc62da6fae0c6f998ea26276cd21f64a8f14484bf793bdd110eb44",
+  "corrected_sha256": "46657a220bb6fae22ea113525f211790f7d76f35130061918a0cf4b56e14e9f1",
+  "switch": "SW20",
+  "center_case_mm": [
+    107.0,
+    69.0
+  ],
+  "pcb_switch_rotation_deg": 90.0,
+  "clip_rotation_ccw_deg": 90,
+  "source_collision_mm3": 0.3882857142857408,
+  "roundtrip_collision_mm3": 0,
+  "old_upper_volume_mm3": 13481.62096420779,
+  "new_upper_volume_mm3": 13481.620964207845,
+  "added": {
+    "volume_mm3": 9.202627944160362,
+    "limiting_box_mm": [
+      102.383974596,
+      111.616025404,
+      61.4,
+      76.6,
+      5.0,
+      6.1
+    ]
+  },
+  "removed": {
+    "volume_mm3": 9.202627944160572,
+    "limiting_box_mm": [
+      99.4,
+      114.6,
+      64.383974596,
+      73.616025404,
+      5.0,
+      6.1
+    ]
+  },
+  "scope_assertion": "Added and removed material is strictly within union of original and rotated clip relief cutting tools; all circular edges and external bounds same; no sidewall or underlying geometry edited.",
+  "all_16_switches": {
+    "SW20": [
+      0.3882857142857408,
+      0
+    ],
+    "SW21": [
+      0,
+      0
+    ],
+    "SW22": [
+      0,
+      0
+    ],
+    "SW23": [
+      0,
+      0
+    ],
+    "SW34": [
+      0,
+      0
+    ],
+    "SW35": [
+      0,
+      0
+    ],
+    "SW36": [
+      0,
+      0
+    ],
+    "SW37": [
+      0,
+      0
+    ],
+    "SW48": [
+      0,
+      0
+    ],
+    "SW49": [
+      0,
+      0
+    ],
+    "SW50": [
+      0,
+      0
+    ],
+    "SW51": [
+      0,
+      0
+    ],
+    "SW6": [
+      0,
+      0
+    ],
+    "SW7": [
+      0,
+      0
+    ],
+    "SW8": [
+      0,
+      0
+    ],
+    "SW9": [
+      0,
+      0
+    ]
+  }
+}

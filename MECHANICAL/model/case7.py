@@ -19,6 +19,7 @@ BASE_POCKET_RADIUS = design.SWITCH.corner_radius
 BASE_POCKET_DEPTH = design.BASE_RELIEFS.depth
 USB_RELIEF_RADIUS = .50
 USB_WALL = 2.
+SOLDER_SIDE_RELIEF_RADIUS = 1.95
 
 
 def rect(bounds, z0, z1):
@@ -93,6 +94,32 @@ def pocket_centres():
     return sorted(centres)
 
 
+def solder_side_tools(board_path=None):
+    """Same-depth circular relief at each switch pin 2, by native PCB position."""
+    import pcbnew
+    import re
+
+    if board_path is None:
+        board_path = design.ROOT / "PCB/Atelier65-G0B1-70key.kicad_pcb"
+    board = pcbnew.LoadBoard(str(board_path))
+    floor = MATING_Z - BASE_POCKET_DEPTH
+    sites = []
+    for footprint in board.GetFootprints():
+        if not re.fullmatch(r"SW[0-9]+", footprint.GetReference()):
+            continue
+        pad, = [p for p in footprint.Pads() if p.GetNumber() == "2"
+                and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+        sx, sy = design.pcb_to_case(*(pcbnew.ToMM(v) for v in footprint.GetPosition()))
+        x, y = design.pcb_to_case(*(pcbnew.ToMM(v) for v in pad.GetPosition()))
+        if abs(max(abs(x-sx), abs(y-sy)) - 5.90) > 1e-5:
+            raise ValueError(f"Unexpected pin 2 position at {footprint.GetReference()}")
+        sites.append((x, y))
+    if len(sites) not in (16, design.KEY_COUNT) or len(sites) != len(set(sites)):
+        raise ValueError("Unexpected number of unique switch solder sites")
+    return [cq.Solid.makeCylinder(SOLDER_SIDE_RELIEF_RADIUS, BASE_POCKET_DEPTH + .05, (x, y, floor))
+            for x, y in sorted(sites)]
+
+
 def build_review_base():
     profile = corner_wire(PLATE_LEFT, PLATE_RIGHT, PLATE_FRONT, design.USB.base_edge_y, POLES, KNOTS)
     stock = cq.Solid.extrudeLinear(profile, [], (0, 0, MATING_Z - BOTTOM_Z)).translate((0, 0, BOTTOM_Z))
@@ -100,6 +127,6 @@ def build_review_base():
     half = BASE_POCKET_SIDE / 2
     pocket = rounded_block((-half, half, -half, half), BASE_POCKET_RADIUS, floor, MATING_Z + .1)
     cuts = [pocket.translate((x, y, 0)) for x, y in pocket_centres()]
-    solid, = stock.cut(*mounting_tools(BOTTOM_Z, MATING_Z), *cuts).clean().Solids()
+    solid, = stock.cut(*mounting_tools(BOTTOM_Z, MATING_Z), *cuts, *solder_side_tools()).clean().Solids()
     return solid
 

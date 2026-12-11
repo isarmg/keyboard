@@ -1,5 +1,7 @@
 # Atelier65 4×4 试样：电气模型与线宽审查
 
+> 以下为本轮装配修订前的工程记录。当前文件、更新后的 CAM 和模型结果见[装配修订复核](../../../progress/verification/g0b1-current/assembly-fit/README.md)。
+
 源 PCB SHA-256：`7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0`。此为板内等效电路、几何长度及 RC 敏感性扫描，不代表实板、制造或 USB 合规放行。
 
 复现：KiCad 10 Python 绑定及 NumPy；在此目录执行 `/usr/bin/python3 electrical.py <board.kicad_pcb> > results.json`，再执行 `/usr/bin/python3 usb_path.py <board.kicad_pcb> > usb_lengths.json`。

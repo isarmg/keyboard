@@ -1,0 +1,22 @@
+{
+  "0": {
+    "volume_mm3": {
+      "J1_shell": 0,
+      "J1_outer_shell": 0,
+      "J1_midplate": 0,
+      "J1_emi": 0,
+      "J1_housing": 0
+    },
+    "closest_distance_mm": 0.034999999999999455
+  },
+  "0.1": {
+    "volume_mm3": {
+      "J1_shell": 0,
+      "J1_outer_shell": 0,
+      "J1_midplate": 0,
+      "J1_emi": 0,
+      "J1_housing": 0
+    },
+    "closest_distance_mm": 0.012389748753453852
+  }
+}

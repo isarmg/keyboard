@@ -1,0 +1,170 @@
+{
+  "side_gap_min_mm": 0.2499509453219313,
+  "removed_volume_mm3": 12.863393442661618,
+  "pockets": 16,
+  "edge_min_mm": 6.449999999999991,
+  "adjacent_slot_min_mm": 4.049999999999997,
+  "screw_min_mm": 1.9709635658201137,
+  "items": [
+    {
+      "ref": "SW49",
+      "pin2_xy": [
+        120.1,
+        31.0
+      ],
+      "edge_web_mm": 6.45,
+      "screw_web_mm": 9.764445747169479,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW35",
+      "pin2_xy": [
+        120.1,
+        50.0
+      ],
+      "edge_web_mm": 19.549999999999986,
+      "screw_web_mm": 9.764445747169484,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW9",
+      "pin2_xy": [
+        164.0,
+        82.1
+      ],
+      "edge_web_mm": 6.450000000000065,
+      "screw_web_mm": 6.638189126398498,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW48",
+      "pin2_xy": [
+        107.0,
+        36.9
+      ],
+      "edge_web_mm": 6.449999999999991,
+      "screw_web_mm": 2.712911441951406,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW21",
+      "pin2_xy": [
+        126.0,
+        63.1
+      ],
+      "edge_web_mm": 25.449999999999996,
+      "screw_web_mm": 20.363910355621346,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW37",
+      "pin2_xy": [
+        158.1,
+        50.0
+      ],
+      "edge_web_mm": 12.350000000000042,
+      "screw_web_mm": 7.219434616096631,
+      "adjacent_slot_web_mm": 4.050000000000011
+    },
+    {
+      "ref": "SW7",
+      "pin2_xy": [
+        126.0,
+        82.1
+      ],
+      "edge_web_mm": 12.35,
+      "screw_web_mm": 6.748491896804844,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW51",
+      "pin2_xy": [
+        158.1,
+        31.0
+      ],
+      "edge_web_mm": 6.450000000000002,
+      "screw_web_mm": 7.2194346160966205,
+      "adjacent_slot_web_mm": 4.050000000000011
+    },
+    {
+      "ref": "SW20",
+      "pin2_xy": [
+        107.0,
+        63.1
+      ],
+      "edge_web_mm": 6.449999999999997,
+      "screw_web_mm": 19.993743880850236,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW8",
+      "pin2_xy": [
+        150.9,
+        88.0
+      ],
+      "edge_web_mm": 6.45,
+      "screw_web_mm": 2.3315407368531176,
+      "adjacent_slot_web_mm": 4.050000000000011
+    },
+    {
+      "ref": "SW23",
+      "pin2_xy": [
+        158.1,
+        69.0
+      ],
+      "edge_web_mm": 12.35000000000006,
+      "screw_web_mm": 12.376058436744819,
+      "adjacent_slot_web_mm": 4.050000000000011
+    },
+    {
+      "ref": "SW22",
+      "pin2_xy": [
+        145.0,
+        63.1
+      ],
+      "edge_web_mm": 25.45000000000005,
+      "screw_web_mm": 19.907797788054786,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW50",
+      "pin2_xy": [
+        139.1,
+        31.0
+      ],
+      "edge_web_mm": 6.450000000000001,
+      "screw_web_mm": 21.742340818691986,
+      "adjacent_slot_web_mm": 4.050000000000011
+    },
+    {
+      "ref": "SW34",
+      "pin2_xy": [
+        107.0,
+        55.9
+      ],
+      "edge_web_mm": 6.449999999999995,
+      "screw_web_mm": 12.994023463375665,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW6",
+      "pin2_xy": [
+        112.9,
+        88.0
+      ],
+      "edge_web_mm": 6.449999999999991,
+      "screw_web_mm": 1.9709635658201137,
+      "adjacent_slot_web_mm": 4.049999999999997
+    },
+    {
+      "ref": "SW36",
+      "pin2_xy": [
+        139.1,
+        50.0
+      ],
+      "edge_web_mm": 25.45,
+      "screw_web_mm": 21.74234081869201,
+      "adjacent_slot_web_mm": 4.050000000000011
+    }
+  ]
+}

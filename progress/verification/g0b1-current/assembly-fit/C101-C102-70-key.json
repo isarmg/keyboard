@@ -1,0 +1,161 @@
+{
+  "boards": {
+    "before": "4138299cead582f701a423fa147ae03d594e822eb638acb24a4baba7d4aa1be8",
+    "after": "b596700838aeb4dd2409ce999385c9c1c98789a6277b80ab1e97508315bff838"
+  },
+  "upper_sha": "0a9644ec154d7852c4bce5e399b408b58944945b314c76615ff4d623ff410edf",
+  "cases": {
+    "C101": [
+      {
+        "stage": "before",
+        "xy": [
+          118.7,
+          23.3
+        ],
+        "degrees": 90.0,
+        "body_max": [
+          1.1,
+          0.6,
+          0.6
+        ],
+        "clearance": [
+          {
+            "board_top_mm": 2.9,
+            "max_xy_margin_each_mm": 0.0,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.0,
+            "upper_overlap_mm3": 0.35749999999999826,
+            "nearest_switch": [
+              "SW21",
+              1.6409466058094977
+            ]
+          },
+          {
+            "board_top_mm": 3.0,
+            "max_xy_margin_each_mm": 0.05,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.0,
+            "upper_overlap_mm3": 0.4289999999999939,
+            "nearest_switch": [
+              "SW21",
+              1.5237117920723273
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "after",
+        "xy": [
+          119.6,
+          20.3
+        ],
+        "degrees": -90.0,
+        "body_max": [
+          1.1,
+          0.6,
+          0.6
+        ],
+        "clearance": [
+          {
+            "board_top_mm": 2.9,
+            "max_xy_margin_each_mm": 0.0,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.3999999999999915,
+            "upper_overlap_mm3": 0,
+            "nearest_switch": [
+              "SW7",
+              1.7336821036545023
+            ]
+          },
+          {
+            "board_top_mm": 3.0,
+            "max_xy_margin_each_mm": 0.05,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.3499999999999943,
+            "upper_overlap_mm3": 0,
+            "nearest_switch": [
+              "SW7",
+              1.6212327230004067
+            ]
+          }
+        ]
+      }
+    ],
+    "C102": [
+      {
+        "stage": "before",
+        "xy": [
+          111.0,
+          23.6
+        ],
+        "degrees": 90.0,
+        "body_max": [
+          1.05,
+          0.55,
+          0.55
+        ],
+        "clearance": [
+          {
+            "board_top_mm": 2.9,
+            "max_xy_margin_each_mm": 0.0,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.0,
+            "upper_overlap_mm3": 0.1434525368473171,
+            "nearest_switch": [
+              "SW20",
+              1.5999999999999996
+            ]
+          },
+          {
+            "board_top_mm": 3.0,
+            "max_xy_margin_each_mm": 0.05,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.0,
+            "upper_overlap_mm3": 0.1940629738846166,
+            "nearest_switch": [
+              "SW20",
+              1.5
+            ]
+          }
+        ]
+      },
+      {
+        "stage": "after",
+        "xy": [
+          110.25,
+          24.1
+        ],
+        "degrees": 180.0,
+        "body_max": [
+          1.05,
+          0.55,
+          0.55
+        ],
+        "clearance": [
+          {
+            "board_top_mm": 2.9,
+            "max_xy_margin_each_mm": 0.0,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.42094305849578023,
+            "upper_overlap_mm3": 0,
+            "nearest_switch": [
+              "SW20",
+              1.5999999999999996
+            ]
+          },
+          {
+            "board_top_mm": 3.0,
+            "max_xy_margin_each_mm": 0.05,
+            "solder_bump_mm": 0.05,
+            "upper_gap_mm": 0.3542262026288561,
+            "upper_overlap_mm3": 0,
+            "nearest_switch": [
+              "SW20",
+              1.5
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Atelier65 70 键：电气模型与线宽审查
 
+> 以下为本轮装配修订前的工程记录。当前文件、更新后的 CAM 和模型结果见[装配修订复核](assembly-fit/README.md)。
+
 - 输入 PCB SHA-256：`4138299cead582f701a423fa147ae03d594e822eb638acb24a4baba7d4aa1be8`。
 - 复现：KiCad 10 Python 绑定、NumPy；运行 `/usr/bin/python3 electrical.py <board.kicad_pcb> > results.json`，再运行 `/usr/bin/python3 usb_path.py <board.kicad_pcb> > usb_lengths.json`。
 - 板内铜路模型，不是 USB 合规测试、场求解器、热仿真或制板放行。阻值从铜线几何、设计标称外层 35 µm/内层 15 µm、纯铜 20 °C 电阻率 1.724×10⁻⁸ Ω·m 和温度系数 0.00393/°C 计算。转接桶壁暂取 20 µm，实际制板工艺待确认；铜线/焊盘接触、电源地参考和重叠连接理想化。模型不含线材、接插件接触、焊锡、真实地回路电阻或稳压器动态响应。

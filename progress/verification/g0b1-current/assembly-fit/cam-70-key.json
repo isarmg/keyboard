@@ -1,0 +1,86 @@
+{
+  "resolution_mm": 0.025,
+  "ipc_tests": 1014,
+  "plated_hits": 369,
+  "unplated_hits": 79,
+  "plated_slots": 4,
+  "net_count": 198,
+  "missing": [],
+  "shorts": [],
+  "opens": {},
+  "layers": [
+    {
+      "layer": "F_Cu",
+      "copper_components": 399,
+      "testpoint_contacts": 935
+    },
+    {
+      "layer": "In1_Cu",
+      "copper_components": 199,
+      "testpoint_contacts": 369
+    },
+    {
+      "layer": "In2_Cu",
+      "copper_components": 194,
+      "testpoint_contacts": 369
+    },
+    {
+      "layer": "B_Cu",
+      "copper_components": 289,
+      "testpoint_contacts": 369
+    }
+  ],
+  "max_ipc_drill_center_mismatch_mm": 0.001888,
+  "via_to_paste_sample_mm": [
+    [
+      0.1326,
+      138.18,
+      16.42
+    ],
+    [
+      0.1378,
+      112.25,
+      23.1
+    ],
+    [
+      0.1378,
+      138.65,
+      17.15
+    ],
+    [
+      0.1378,
+      139.65,
+      18.95
+    ],
+    [
+      0.1442,
+      139.65,
+      20.6
+    ],
+    [
+      0.1757,
+      139.688,
+      23.5
+    ],
+    [
+      0.1877,
+      113.625,
+      25.625
+    ],
+    [
+      0.1877,
+      129.825,
+      32.025
+    ],
+    [
+      0.1877,
+      141.25,
+      27.125
+    ],
+    [
+      0.1877,
+      148.8,
+      32.025
+    ]
+  ]
+}
