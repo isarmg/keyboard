@@ -43,3 +43,5 @@ python3 FAB/first_articles.py verify
 4×4 完整包已按新版重新生成；验收记录见 [4×4 重设计](../../Atelier65-4x4/Verification/4x4-Redesign.md)。70 键包不变。
 
 4×4 首件包现采用四层同尺寸圆形避空，走线、贴装坐标及钻孔不变。70 键包不变。
+
+4×4 包含 USB 入口 R901 串联阻尼（1.5 Ω）。70 键包未变。详见 [4×4 技术说明](../../Atelier65-4x4/Verification/USB-VBUS-Damping.md)。

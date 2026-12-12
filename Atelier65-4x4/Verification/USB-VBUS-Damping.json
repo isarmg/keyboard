@@ -1,0 +1,89 @@
+{
+  "baseline_commit": "fefdd22a1a2120558c3454c3268a1a6bb3614c34",
+  "board_sha256": "80dac83b4c4023356c086fafdad9126abb4db8166d55f48903877ff469a00db3",
+  "unchanged_existing_footprints_and_nonpower_routing": true,
+  "added_passive": "R901 1.5R",
+  "VBUS_RAW": [
+    [
+      "J1",
+      "A4_B9"
+    ],
+    [
+      "J1",
+      "A9_B4"
+    ],
+    [
+      "R901",
+      "1"
+    ]
+  ],
+  "VBUS": [
+    [
+      "C1",
+      "1"
+    ],
+    [
+      "C101",
+      "1"
+    ],
+    [
+      "R5",
+      "1"
+    ],
+    [
+      "R901",
+      "2"
+    ],
+    [
+      "TP7",
+      "1"
+    ],
+    [
+      "U3",
+      "1"
+    ],
+    [
+      "U3",
+      "3"
+    ],
+    [
+      "U4",
+      "5"
+    ],
+    [
+      "U5",
+      "1"
+    ]
+  ],
+  "vias_before": 74,
+  "vias_after": 75,
+  "drc_errors": 0,
+  "drc_warnings": 106,
+  "new_resistor_warnings": [
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint SW7",
+          "pos": {
+            "x": 126.0,
+            "y": 12.0
+          },
+          "uuid": "67145e6d-69a5-4710-ad4a-cfc9f3d8e6e1"
+        },
+        {
+          "description": "Footprint R901",
+          "pos": {
+            "x": 121.75,
+            "y": 20.15
+          },
+          "uuid": "c1b7e373-ab34-42fa-ae28-63cf47120f81"
+        }
+      ],
+      "severity": "warning",
+      "type": "courtyards_overlap"
+    }
+  ],
+  "erc_violations": 0,
+  "ipc_sites": 377
+}

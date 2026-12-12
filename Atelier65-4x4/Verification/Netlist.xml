@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/tmp/sample-main-promotion/Atelier65-4x4/KiCad/Atelier65-4x4.kicad_sch</source>
-    <date>2026-12-10T21:15:41</date>
+    <source>/workspace/scratch/66d123dbfe70/pcb-rin/stage/Source/KiCad/Atelier65-4x4.kicad_sch</source>
+    <date>2026-12-11T21:29:58</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -851,6 +851,30 @@
       <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>746691d7-5200-579b-a4e0-c2d5d9f35103</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R901">
+      <value>1.5R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">CRCW08051R50FKEAHP</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Atelier" part="R" description=""/>
+      <property name="MPN" value="CRCW08051R50FKEAHP"/>
+      <property name="Sheetname" value="Atelier65-4x4"/>
+      <property name="Sheetfile" value="Atelier65-4x4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>316330df-de73-4b26-ac1d-32d2ddb86736</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -3252,109 +3276,113 @@
     <net code="58" name="VBUS" class="Default">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="C101" pin="1" pintype="passive"/>
-      <node ref="J1" pin="A4_B9" pinfunction="VBUS_A4_B9" pintype="passive"/>
-      <node ref="J1" pin="A9_B4" pinfunction="VBUS_A9_B4" pintype="passive"/>
       <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="R901" pin="2" pintype="passive"/>
       <node ref="TP7" pin="1" pintype="passive"/>
       <node ref="U3" pin="1" pinfunction="IN_1" pintype="power_in"/>
       <node ref="U3" pin="3" pinfunction="EN_3" pintype="input"/>
       <node ref="U4" pin="5" pinfunction="VBUS_5" pintype="power_in"/>
       <node ref="U5" pin="1" pinfunction="VIN_1" pintype="power_in"/>
     </net>
-    <net code="59" name="unconnected-(J1-SBU1-PadA8)" class="Default">
+    <net code="59" name="VBUS_RAW" class="Default">
+      <node ref="J1" pin="A4_B9" pinfunction="VBUS_A4_B9" pintype="passive"/>
+      <node ref="J1" pin="A9_B4" pinfunction="VBUS_A9_B4" pintype="passive"/>
+      <node ref="R901" pin="1" pintype="passive"/>
+    </net>
+    <net code="60" name="unconnected-(J1-SBU1-PadA8)" class="Default">
       <node ref="J1" pin="A8" pinfunction="SBU1_A8" pintype="passive+no_connect"/>
     </net>
-    <net code="60" name="unconnected-(J1-SBU2-PadB8)" class="Default">
+    <net code="61" name="unconnected-(J1-SBU2-PadB8)" class="Default">
       <node ref="J1" pin="B8" pinfunction="SBU2_B8" pintype="passive+no_connect"/>
     </net>
-    <net code="61" name="unconnected-(U1-PA4-Pad15)" class="Default">
+    <net code="62" name="unconnected-(U1-PA4-Pad15)" class="Default">
       <node ref="U1" pin="15" pinfunction="PA4_15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="62" name="unconnected-(U1-PA7-Pad18)" class="Default">
+    <net code="63" name="unconnected-(U1-PA7-Pad18)" class="Default">
       <node ref="U1" pin="18" pinfunction="PA7_18" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="63" name="unconnected-(U1-PA9/UCPD1_DBCC1-Pad29)" class="Default">
+    <net code="64" name="unconnected-(U1-PA9/UCPD1_DBCC1-Pad29)" class="Default">
       <node ref="U1" pin="29" pinfunction="PA9/UCPD1_DBCC1_29" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="64" name="unconnected-(U1-PA10/UCPD1_DBCC2-Pad32)" class="Default">
+    <net code="65" name="unconnected-(U1-PA10/UCPD1_DBCC2-Pad32)" class="Default">
       <node ref="U1" pin="32" pinfunction="PA10/UCPD1_DBCC2_32" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="65" name="unconnected-(U1-PA15-Pad37)" class="Default">
+    <net code="66" name="unconnected-(U1-PA15-Pad37)" class="Default">
       <node ref="U1" pin="37" pinfunction="PA15_37" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="66" name="unconnected-(U1-PB3-Pad42)" class="Default">
+    <net code="67" name="unconnected-(U1-PB3-Pad42)" class="Default">
       <node ref="U1" pin="42" pinfunction="PB3_42" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="67" name="unconnected-(U1-PB4-Pad43)" class="Default">
+    <net code="68" name="unconnected-(U1-PB4-Pad43)" class="Default">
       <node ref="U1" pin="43" pinfunction="PB4_43" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="68" name="unconnected-(U1-PB5-Pad44)" class="Default">
+    <net code="69" name="unconnected-(U1-PB5-Pad44)" class="Default">
       <node ref="U1" pin="44" pinfunction="PB5_44" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="69" name="unconnected-(U1-PB6-Pad45)" class="Default">
+    <net code="70" name="unconnected-(U1-PB6-Pad45)" class="Default">
       <node ref="U1" pin="45" pinfunction="PB6_45" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="70" name="unconnected-(U1-PB7-Pad46)" class="Default">
+    <net code="71" name="unconnected-(U1-PB7-Pad46)" class="Default">
       <node ref="U1" pin="46" pinfunction="PB7_46" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="71" name="unconnected-(U1-PB8-Pad47)" class="Default">
+    <net code="72" name="unconnected-(U1-PB8-Pad47)" class="Default">
       <node ref="U1" pin="47" pinfunction="PB8_47" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="72" name="unconnected-(U1-PB10-Pad22)" class="Default">
+    <net code="73" name="unconnected-(U1-PB10-Pad22)" class="Default">
       <node ref="U1" pin="22" pinfunction="PB10_22" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="73" name="unconnected-(U1-PB11-Pad23)" class="Default">
+    <net code="74" name="unconnected-(U1-PB11-Pad23)" class="Default">
       <node ref="U1" pin="23" pinfunction="PB11_23" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="74" name="unconnected-(U1-PB12-Pad24)" class="Default">
+    <net code="75" name="unconnected-(U1-PB12-Pad24)" class="Default">
       <node ref="U1" pin="24" pinfunction="PB12_24" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="75" name="unconnected-(U1-PB13-Pad25)" class="Default">
+    <net code="76" name="unconnected-(U1-PB13-Pad25)" class="Default">
       <node ref="U1" pin="25" pinfunction="PB13_25" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="76" name="unconnected-(U1-PB14-Pad26)" class="Default">
+    <net code="77" name="unconnected-(U1-PB14-Pad26)" class="Default">
       <node ref="U1" pin="26" pinfunction="PB14_26" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="77" name="unconnected-(U1-PB15-Pad27)" class="Default">
+    <net code="78" name="unconnected-(U1-PB15-Pad27)" class="Default">
       <node ref="U1" pin="27" pinfunction="PB15_27" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="78" name="unconnected-(U1-PC6-Pad30)" class="Default">
+    <net code="79" name="unconnected-(U1-PC6-Pad30)" class="Default">
       <node ref="U1" pin="30" pinfunction="PC6_30" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="79" name="unconnected-(U1-PC7-Pad31)" class="Default">
+    <net code="80" name="unconnected-(U1-PC7-Pad31)" class="Default">
       <node ref="U1" pin="31" pinfunction="PC7_31" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="80" name="unconnected-(U1-PC13-Pad1)" class="Default">
+    <net code="81" name="unconnected-(U1-PC13-Pad1)" class="Default">
       <node ref="U1" pin="1" pinfunction="PC13_1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="81" name="unconnected-(U1-PC14-Pad2)" class="Default">
+    <net code="82" name="unconnected-(U1-PC14-Pad2)" class="Default">
       <node ref="U1" pin="2" pinfunction="PC14_2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="82" name="unconnected-(U1-PC15-Pad3)" class="Default">
+    <net code="83" name="unconnected-(U1-PC15-Pad3)" class="Default">
       <node ref="U1" pin="3" pinfunction="PC15_3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="83" name="unconnected-(U1-PD0-Pad38)" class="Default">
+    <net code="84" name="unconnected-(U1-PD0-Pad38)" class="Default">
       <node ref="U1" pin="38" pinfunction="PD0_38" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="84" name="unconnected-(U1-PD1-Pad39)" class="Default">
+    <net code="85" name="unconnected-(U1-PD1-Pad39)" class="Default">
       <node ref="U1" pin="39" pinfunction="PD1_39" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="85" name="unconnected-(U1-PD2-Pad40)" class="Default">
+    <net code="86" name="unconnected-(U1-PD2-Pad40)" class="Default">
       <node ref="U1" pin="40" pinfunction="PD2_40" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="86" name="unconnected-(U1-PD3-Pad41)" class="Default">
+    <net code="87" name="unconnected-(U1-PD3-Pad41)" class="Default">
       <node ref="U1" pin="41" pinfunction="PD3_41" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="87" name="unconnected-(U1-PF0-Pad8)" class="Default">
+    <net code="88" name="unconnected-(U1-PF0-Pad8)" class="Default">
       <node ref="U1" pin="8" pinfunction="PF0_8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="88" name="unconnected-(U1-PF1-Pad9)" class="Default">
+    <net code="89" name="unconnected-(U1-PF1-Pad9)" class="Default">
       <node ref="U1" pin="9" pinfunction="PF1_9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="89" name="unconnected-(U3-NC-Pad4)" class="Default">
+    <net code="90" name="unconnected-(U3-NC-Pad4)" class="Default">
       <node ref="U3" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="90" name="unconnected-(U5-NC-Pad4)" class="Default">
+    <net code="91" name="unconnected-(U5-NC-Pad4)" class="Default">
       <node ref="U5" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
   </nets>

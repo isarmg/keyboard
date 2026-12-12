@@ -11,5 +11,6 @@
     "1": 2.47235,
     "2": 2.47235
   },
-  "track_via_drill_and_screw_rules_unchanged": true
+  "track_via_drill_and_screw_rules_unchanged": true,
+  "scope_note": "Pre-damping reference report. Latest electrical and physical delta: USB-VBUS-Damping.json; original relief rules and original hole locations unchanged."
 }

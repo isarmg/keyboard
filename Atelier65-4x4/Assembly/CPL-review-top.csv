@@ -82,3 +82,4 @@ U1,135.500000,-20.700000,top,90.0,STM32G0B1CEU6,Atelier:QFN-48-1EP_7x7mm_P0.5mm_
 U3,121.800000,-23.100000,top,180.0,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,KiCad footprint rotation; verify assembler library rules
 U4,135.500000,-13.100000,top,90.0,USBLC6-2P6,Package_TO_SOT_SMD:SOT-666,KiCad footprint rotation; verify assembler library rules
 U5,113.100000,-22.000000,top,0.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules
+R901,121.750000,-20.150000,top,180.0,1.5R,Resistor_SMD:R_0805_2012Metric,Non-polar pulse resistor; verify assembler library preview

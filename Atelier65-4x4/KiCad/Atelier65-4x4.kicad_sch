@@ -4626,7 +4626,7 @@
 			)
 		)
 	)
-	(global_label "VBUS"
+	(global_label "VBUS_RAW"
 		(shape bidirectional)
 		(at 43.18 58.42 180)
 		(effects
@@ -4692,7 +4692,7 @@
 			)
 		)
 	)
-	(global_label "VBUS"
+	(global_label "VBUS_RAW"
 		(shape bidirectional)
 		(at 43.18 63.5 180)
 		(effects
@@ -9472,4 +9472,86 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Atelier:R")
+		(at 101.60000 43.18000 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "316330df-de73-4b26-ac1d-32d2ddb86736")
+		(property "Reference" "R901"
+			(at 101.60000 38.10000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "1.5R"
+			(at 101.60000 40.00500 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 101.60000 43.18000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.60000 43.18000 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.60000 43.18000 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2" (uuid "af5b4d01-b187-482f-a007-493c0847a748")
+		)
+		(pin "1" (uuid "049d97da-b1fa-4e7d-b2fe-58ac7e081932")
+		)
+		(instances
+			(project "Atelier65-4x4"
+				(path "/8afd44a8-8f28-5474-a124-7e74d07f5444"
+					(reference "R901")
+					(unit 1)
+				)
+			)
+		)
+
+		(property "MPN" "CRCW08051R50FKEAHP" (at 101.6 43.18 0) (effects (font (size 1 1)) (hide yes)))
+	)
+	(global_label "VBUS_RAW" (shape bidirectional) (at 88.9 43.18 180) (effects (font (size 0.92 0.92)) (justify right)) (uuid "be049ea4-58bd-44ed-84bb-1410b85d5e50"))
+	(wire (pts (xy 88.9 43.18) (xy 96.52 43.18)) (stroke (width 0) (type default)) (uuid "e1707e90-8c02-4817-9f7d-3150e24985e3"))
+	(wire (pts (xy 106.68 43.18) (xy 114.3 43.18)) (stroke (width 0) (type default)) (uuid "8c2edd1b-573a-4209-9e7d-a7230ffcb71e"))
+	(global_label "VBUS" (shape bidirectional) (at 114.3 43.18 0) (effects (font (size 0.92 0.92)) (justify left)) (uuid "80a0778e-7ae8-4e07-bd23-f299204964dd"))
 )

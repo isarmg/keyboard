@@ -390,5 +390,6 @@
     "manually_drawn_outer_shapes": 0
   },
   "matrix_corner_exceptions": [],
-  "pcb_sha256": "c4808ad708a8519b48432eb134a923cb118f89776e807b49eca2ae44053bfbdb"
+  "pcb_sha256": "c4808ad708a8519b48432eb134a923cb118f89776e807b49eca2ae44053bfbdb",
+  "scope_note": "Pre-damping reference report. Latest electrical and physical delta: USB-VBUS-Damping.json; original relief rules and original hole locations unchanged."
 }

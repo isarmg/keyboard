@@ -410,6 +410,12 @@
       "ref": "U5",
       "nearest_upper_face_mm": 0.1,
       "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R901",
+      "nearest_upper_face_mm": 0.89,
+      "upper_intersection_mm3": 0.0,
+      "outside_SW7_nominal_14p2_slot_projection_mm": 0.3
     }
   ],
   "SMT_interference": []
