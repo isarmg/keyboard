@@ -47,3 +47,5 @@ python3 FAB/first_articles.py verify
 4×4 当前版含 USB 入口阻尼和持续短路锁断；70 键包未变。[电气及核验](../../Atelier65-4x4/Verification/USB-Short-Protection.md)。
 
 4×4 已同步 U902 3.3 V 延时使能，R907 为对照位默认 DNP。70 键不变。[工程核验](../../Atelier65-4x4/Verification/U902-Sequencing.md)。
+
+4×4 首件包内的[上壳 STEP](../../Atelier65-4x4/Mechanical/Atelier65-4x4-Upper.stp)已同步 U902 的 0.50 mm 内侧避让（去右凸边）。PCB、背板、贴装制造文件和 70 键包均不变。

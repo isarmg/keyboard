@@ -105,6 +105,11 @@ def check(path, key):
                        for f in file_paths(fw)}
         require(expected_fw == {k:v for k,v in meta["members"].items() if k.startswith(FIRMWARE_SOURCE)},
                 f"{path}: firmware source differs")
+        if key == "4x4":
+            mechanical = ROOT / "Atelier65-4x4" / "Mechanical"
+            for name in ("Atelier65-4x4-Upper.stp", "Atelier65-4x4-Base-14p2-Review.stp", "SHA256SUMS"):
+                require(z.read("Case-Review-Only/" + name) == (mechanical / name).read_bytes(),
+                        f"{path}: mechanical source differs: {name}")
         gbr = [n for n in names if n.endswith("-仅供厂审.zip")]
         require(len(gbr)==1, f"{path}: expect one CAM-only ZIP")
         import io

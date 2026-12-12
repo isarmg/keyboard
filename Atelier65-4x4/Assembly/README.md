@@ -30,3 +30,5 @@
 当前 BOM / CPL 已更新 R901 并加入 U901/C901/R902。U901 必须使用 -1 锁断型号；确认 WSON 焊盘和贴装角度。[核验](../Verification/USB-Short-Protection.md)。
 
 当前 4×4 接线、装配和模拟结果以 [U902 延时使能核验](../Verification/U902-Sequencing.md) 为准。贴 R906、不贴 R907；两者不得同时装配。现行 CAM 419 个点。
+
+现行 [4×4 上壳 STEP 与剖面](../Mechanical/README.md) 已去掉 U902 槽右侧余边。使用同一首件包内的上壳，勿混用旧上壳。
