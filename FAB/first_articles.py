@@ -19,7 +19,7 @@ VARIANTS = {
     },
 }
 BASE = "c4b5d902ef46ed26e20303e51a1af633c3063def"
-VARIANT_BASES = {"4x4": "848851cd12e2e4e6a9f3422b00bc9aa63f91ae37"}
+VARIANT_BASES = {"4x4": "510e78cd009149635a88924a6fbb414cd870e45f"}
 FAB = ROOT / "FAB" / "First-Article"
 FIRMWARE_SOURCE = "Firmware-source/"
 KICAD_SOURCE = "Source/KiCad/"

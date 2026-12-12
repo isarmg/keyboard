@@ -1,0 +1,7 @@
+{
+  "same_footprints_tracks_vias_and_outline": true,
+  "unchanged_inner_circular_zone_definitions": 48,
+  "restored_original_B_Cu_zone_definitions": 16,
+  "custom_outer_triangle_zone_definitions": 0,
+  "pcb_sha256": "9877e422a7a42124f83dd817d6965133892f54a5a331c2c8828f6f03ab466a00"
+}
