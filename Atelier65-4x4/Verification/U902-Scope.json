@@ -1,0 +1,28 @@
+{
+  "unchanged_existing_footprint_locations": 115,
+  "original_tracks_removed": 4,
+  "removed_exclusively": "legacy U3 EN spur on VBUS",
+  "new_footprints": [
+    "C902",
+    "C903",
+    "R903",
+    "R904",
+    "R905",
+    "R906",
+    "R907",
+    "U902"
+  ],
+  "vias_before": 78,
+  "vias_after": 86,
+  "add_mm": {
+    "GND:F.Cu": 3.867,
+    "VBUS:F.Cu": 14.416,
+    "VBUS:In2.Cu": 22.014,
+    "VBUS_DAMPED:F.Cu": 7.186,
+    "VBUS_DAMPED:In2.Cu": 21.762,
+    "SUP_PGOOD:F.Cu": 2.613,
+    "LDO_EN:F.Cu": 4.302,
+    "LDO_EN:In1.Cu": 19.428,
+    "SUP_SENSE:F.Cu": 5.796
+  }
+}

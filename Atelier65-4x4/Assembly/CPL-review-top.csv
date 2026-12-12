@@ -86,3 +86,10 @@ U3,121.800000,-23.100000,top,180.0,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,KiC
 U4,135.500000,-13.100000,top,90.0,USBLC6-2P6,Package_TO_SOT_SMD:SOT-666,KiCad footprint rotation; verify assembler library rules
 U5,113.100000,-22.000000,top,0.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules
 U901,129.650000,-21.000000,top,90.0,TPS2553DRVR-1,Atelier:TI_DRV0006D,Pin 1 and split exposed-pad paste; check assembler preview against TI DRV0006D
+R903,135.700000,-29.820000,top,180.0,82.5k 0.1%,Resistor_SMD:R_0402_1005Metric,KiCad origin; confirm orientation; R907 must remain DNP
+R904,136.900000,-28.850000,top,0.0,10k 0.1%,Resistor_SMD:R_0402_1005Metric,KiCad origin; confirm orientation; R907 must remain DNP
+R905,132.900000,-35.220000,top,0.0,100k,Resistor_SMD:R_0402_1005Metric,KiCad origin; confirm orientation; R907 must remain DNP
+R906,134.880000,-35.320000,top,0.0,0R,Resistor_SMD:R_0402_1005Metric,KiCad origin; confirm orientation; R907 must remain DNP
+C902,132.580000,-29.780000,top,180.0,100nF,Atelier:C_0402_1005Metric_CompactSilk,KiCad origin; confirm orientation; R907 must remain DNP
+C903,134.120000,-29.470000,top,-90.0,1nF,Atelier:C_0402_1005Metric_CompactSilk,KiCad origin; confirm orientation; R907 must remain DNP
+U902,134.550000,-32.550000,top,90.0,TPS3808G01DBVR,Package_TO_SOT_SMD:SOT-23-6,KiCad origin; confirm orientation; R907 must remain DNP

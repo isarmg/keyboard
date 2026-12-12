@@ -7,7 +7,7 @@
 - 此目录不含可下单的 Gerber/钻孔文件。现行制板、BOM 和贴装坐标见[完整试样包](../../FAB/First-Article/README.md)；上一轮工程回读文件见 [仅评审包（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip)。数字回读的工程尺寸：单一闭合外形 **70.94 × 70.20 mm**，普通四层 **0.80 mm FR‑4**，ENIG；KiCad 名义层间介质 0.10/0.48/0.10 mm、铜厚 35/15/15/35 µm。工厂默认叠层及实测阻抗未确认。PTH、NPTH 分离，两份钻孔均为 mm 绝对坐标。
 - 试样上壳 SW20 卡扣槽已转 90°，背板保留 14.2×14.2 mm、R1 主槽并局部避让。不要将旧 F446 整机 STEP 当作新版器件就位证据。
 - 元器件逐位号与当前 PCB/原理图核对：STM32G0B1CEU6、16 颗 1PS79SB30-Q，R5 是 **6.8 kΩ**（旧 4.7 kΩ 采购行不能沿用）。无外部晶振或 VCAP。料号是设计身份，不代表有库存。
-- CPL 为 KiCad 原生中心、Y 向上及原生角度，**83 行含特殊 J1**。J1 几何原点不是吸嘴中心，须以实物确认吸取、夹持、焊壳脚工序或手工装配。8 个 TP、4 个 M2 孔不贴装；16 个凯华轴用户自备后焊。不得直接沿用工厂库的归零旋转，核对 U1 1 脚、逐键二极管阴极及 USB 连接器实物槽位。
+- CPL 为 KiCad 原生中心、Y 向上及原生角度，**94 行含特殊 J1（93 SMT + J1）**。J1 几何原点不是吸嘴中心，须以实物确认吸取、夹持、焊壳脚工序或手工装配。8 个 TP、4 个 M2 孔不贴装；16 个凯华轴用户自备后焊。不得直接沿用工厂库的归零旋转，核对 U1 1 脚、逐键二极管阴极及 USB 连接器实物槽位。
 
 ## 不放行的原因
 
@@ -18,7 +18,7 @@
 
 资料：[嘉立创大陆工艺能力](https://www.jlc.com/portal/vtechnology.html)、[嘉立创制造工艺要求](https://www.jlc.com/portal/1/serviceGuide)、[嘉立创贴片标准尺寸](https://www.jlc.com/portal/server_guide_26.html)、[YWF 原厂图纸](https://www.szywf.com.cn/digikey-lib/drawing/PTCFW-H22A-132.pdf)、[立创商城 C55338454](https://item.szlcsc.com/59268379.html)、[ST STM32G0B1 数据手册](https://www.st.com/resource/en/datasheet/stm32g0b1ce.pdf)、[Nexperia 1PS79SB30-Q](https://www.nexperia.com/product/1PS79SB30-Q)、[YAGEO RC0402FR-076K8L](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-076K8L)。
 
-## 本版数字校验（非实物试验）
+## 历史数字校验（非现版验收口径）
 - 主电源及 USB 走线按试样几何核验，不照搬 70 键版。调整 C8 方向和局部连线、将两处盘中/贴近焊膏的过孔移至开窗外；没有改变原理图、键轴、板框、USB 接口位置或差分路径。矩阵线全部统一 0.15 mm，3V3 最窄段已增至 0.18 mm，3V3_A 统一 0.18 mm，LED_5V_SW 最窄 0.25 mm；电源主干和支路的合理宽度差异保留。
 - KiCad 10.0.8：0 条 DRC 错误、0 未连接、0 原理图差异、0 ERC 违规；去除悬空段与一处冗余过孔后，剩 100 条原有装配外框/丝印警告，不再报走线或过孔悬空。
 - 四层 Gerber + Excellon 与 IPC-D-356A 几何回读：480 个站点、58 个命名网络，0 开/短。USB 参考地对原版 6641 个样点逐点相同，覆盖 6127 点，不是阻抗或眼图实测。
@@ -28,3 +28,5 @@
 - 现行装配与最新制板指纹见 [装配验证](../../progress/verification/g0b1-current/assembly-fit/README.md)。CAM 文件只供工程评审。
 
 当前 BOM / CPL 已更新 R901 并加入 U901/C901/R902。U901 必须使用 -1 锁断型号；确认 WSON 焊盘和贴装角度。[核验](../Verification/USB-Short-Protection.md)。
+
+当前 4×4 接线、装配和模拟结果以 [U902 延时使能核验](../Verification/U902-Sequencing.md) 为准。贴 R906、不贴 R907；两者不得同时装配。现行 CAM 419 个点。
