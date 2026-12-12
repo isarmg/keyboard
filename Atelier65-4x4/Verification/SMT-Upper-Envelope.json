@@ -1,0 +1,416 @@
+{
+  "method": "Fixed mechanical STEP, maximum SMT body envelopes from BOM; PCB top z=3.00 mm, component oversize allowance ±0.05 mm XY and +0.05 mm Z; nominal positions. Excludes solder meniscus and insertion path.",
+  "checked": [
+    {
+      "ref": "C1",
+      "nearest_upper_face_mm": 1.4,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C10",
+      "nearest_upper_face_mm": 2.208977,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C101",
+      "nearest_upper_face_mm": 0.35,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C102",
+      "nearest_upper_face_mm": 0.354226,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C11",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C12",
+      "nearest_upper_face_mm": 1.031613,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C13",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C14",
+      "nearest_upper_face_mm": 1.90279,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C15",
+      "nearest_upper_face_mm": 1.01204,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C16",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C17",
+      "nearest_upper_face_mm": 1.157249,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C18",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C19",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C2",
+      "nearest_upper_face_mm": 0.545183,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C20",
+      "nearest_upper_face_mm": 1.504734,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C21",
+      "nearest_upper_face_mm": 2.470794,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C22",
+      "nearest_upper_face_mm": 1.231107,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C26",
+      "nearest_upper_face_mm": 1.040012,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C6",
+      "nearest_upper_face_mm": 0.94,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C7",
+      "nearest_upper_face_mm": 0.89,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C8",
+      "nearest_upper_face_mm": 1.584053,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "C9",
+      "nearest_upper_face_mm": 0.89,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D206",
+      "nearest_upper_face_mm": 0.125,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D207",
+      "nearest_upper_face_mm": 0.84,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D208",
+      "nearest_upper_face_mm": 0.125,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D209",
+      "nearest_upper_face_mm": 0.225,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D220",
+      "nearest_upper_face_mm": 2.125,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D221",
+      "nearest_upper_face_mm": 0.1,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D222",
+      "nearest_upper_face_mm": 0.1,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D223",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D234",
+      "nearest_upper_face_mm": 1.0,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D235",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D236",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D237",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D248",
+      "nearest_upper_face_mm": 1.742391,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D249",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D250",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "D251",
+      "nearest_upper_face_mm": 0.725,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "FB1",
+      "nearest_upper_face_mm": 1.092698,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED1",
+      "nearest_upper_face_mm": 0.470437,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED106",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED107",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED108",
+      "nearest_upper_face_mm": 1.28316,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED109",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED120",
+      "nearest_upper_face_mm": 1.42,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED121",
+      "nearest_upper_face_mm": 1.923148,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED122",
+      "nearest_upper_face_mm": 1.78059,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED123",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED134",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED135",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED136",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED137",
+      "nearest_upper_face_mm": 1.47,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED148",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED149",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED150",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "LED151",
+      "nearest_upper_face_mm": 1.67,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R1",
+      "nearest_upper_face_mm": 1.09,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R10",
+      "nearest_upper_face_mm": 0.562679,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R106",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R107",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R108",
+      "nearest_upper_face_mm": 2.574618,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R109",
+      "nearest_upper_face_mm": 1.925,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R120",
+      "nearest_upper_face_mm": 1.595,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R121",
+      "nearest_upper_face_mm": 2.432843,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R122",
+      "nearest_upper_face_mm": 2.175,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R123",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R134",
+      "nearest_upper_face_mm": 2.185,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R135",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R136",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R137",
+      "nearest_upper_face_mm": 1.645,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R148",
+      "nearest_upper_face_mm": 2.185,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R149",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R150",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R151",
+      "nearest_upper_face_mm": 1.845,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R2",
+      "nearest_upper_face_mm": 1.530923,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R5",
+      "nearest_upper_face_mm": 1.530923,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R6",
+      "nearest_upper_face_mm": 1.092577,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "R9",
+      "nearest_upper_face_mm": 1.35,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "U1",
+      "nearest_upper_face_mm": 0.89,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "U3",
+      "nearest_upper_face_mm": 0.04,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "U4",
+      "nearest_upper_face_mm": 0.87,
+      "upper_intersection_mm3": 0
+    },
+    {
+      "ref": "U5",
+      "nearest_upper_face_mm": 0.1,
+      "upper_intersection_mm3": 0
+    }
+  ],
+  "SMT_interference": []
+}
