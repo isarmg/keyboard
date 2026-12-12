@@ -1,0 +1,107 @@
+{
+  "before": {
+    "width_by_net": {
+      "3V3": {
+        "0.2": [
+          18,
+          20.762
+        ],
+        "0.23": [
+          39,
+          44.032
+        ]
+      },
+      "3V3_A": {
+        "0.18": [
+          8,
+          6.155
+        ]
+      },
+      "LED_5V_SW": {
+        "0.4": [
+          246,
+          1804.03
+        ]
+      },
+      "VBUS": {
+        "0.23": [
+          10,
+          10.832
+        ],
+        "0.3": [
+          32,
+          48.953
+        ]
+      }
+    },
+    "layer4_non_ground_mm": 0,
+    "vias": 223,
+    "overlapping_tracks": []
+  },
+  "after": {
+    "width_by_net": {
+      "3V3": {
+        "0.23": [
+          56,
+          64.756
+        ]
+      },
+      "3V3_A": {
+        "0.18": [
+          8,
+          6.155
+        ]
+      },
+      "LED_5V_SW": {
+        "0.4": [
+          246,
+          1804.03
+        ]
+      },
+      "VBUS": {
+        "0.3": [
+          40,
+          59.697
+        ]
+      }
+    },
+    "layer4_non_ground_mm": 0,
+    "vias": 224,
+    "overlapping_tracks": []
+  },
+  "unchanged_footprints_and_pads": true,
+  "modified_non_power_tracks": [
+    [
+      "03c9d5cc-0b11-41b4-8ac4-fe3723c33bb2",
+      "GND",
+      "F.Cu",
+      [
+        137860000,
+        26250000
+      ],
+      [
+        137985000,
+        26250000
+      ],
+      180000
+    ],
+    [
+      "03c9d5cc-0b11-41b4-8ac4-fe3723c33bb2",
+      "GND",
+      "F.Cu",
+      [
+        137860000,
+        26250000
+      ],
+      [
+        138050000,
+        26250000
+      ],
+      180000
+    ]
+  ],
+  "vias_added": 1,
+  "usb_geometry_unchanged": true,
+  "ground_samples": 2184,
+  "lost_ground_samples": 0
+}
