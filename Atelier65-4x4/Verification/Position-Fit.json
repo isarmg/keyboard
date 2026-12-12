@@ -1,0 +1,66 @@
+{
+  "modeled_SMT": 86,
+  "all_nominal_screen_collisions": 0,
+  "all_nominal_screen_intersection_mm3": 0,
+  "nominal_screen_z_mm": 3.0,
+  "moved": {
+    "U5": {
+      "xy_pcb_mm": [
+        110.6,
+        25.75
+      ],
+      "rotation_deg": 180.0,
+      "shell_gap_mm": 0.7249999999999943,
+      "shell_intersection_mm3": 0,
+      "solid_contains_center": false,
+      "nearest_switch": [
+        0.8500000000000005,
+        0,
+        "SW20"
+      ],
+      "max_switch_collision_mm3": 0,
+      "nearest_smt": [
+        0.20000000000000284,
+        0,
+        "C102"
+      ],
+      "max_smt_collision_mm3": 0
+    },
+    "D222": {
+      "xy_pcb_mm": [
+        148.5,
+        36.55
+      ],
+      "rotation_deg": 90.0,
+      "shell_gap_mm": 0.6500000000000057,
+      "shell_intersection_mm3": 0,
+      "solid_contains_center": false,
+      "nearest_switch": [
+        1.2999999999999998,
+        0,
+        "SW22"
+      ],
+      "max_switch_collision_mm3": 0,
+      "nearest_smt": null,
+      "max_smt_collision_mm3": 0
+    },
+    "D221": {
+      "xy_pcb_mm": [
+        129.5,
+        36.55
+      ],
+      "rotation_deg": 90.0,
+      "shell_gap_mm": 0.6500000000000057,
+      "shell_intersection_mm3": 0,
+      "solid_contains_center": false,
+      "nearest_switch": [
+        1.2999999999999998,
+        0,
+        "SW21"
+      ],
+      "max_switch_collision_mm3": 0,
+      "nearest_smt": null,
+      "max_smt_collision_mm3": 0
+    }
+  }
+}

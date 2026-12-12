@@ -21,7 +21,7 @@ VARIANTS = {
 BASE = "c4b5d902ef46ed26e20303e51a1af633c3063def"
 VARIANT_BASES = {
     "70-key": "e175fb20579713b4bb861d4488e46735ac1282dd",
-    "4x4": "a13b70f25ba4870b739e9dbdd14fecf2fa08f9c4",
+    "4x4": "910b4a45775d778e3b5c3c924af9eafe81edfb10",
 }
 FAB = ROOT / "FAB" / "First-Article"
 FIRMWARE_SOURCE = "Firmware-source/"

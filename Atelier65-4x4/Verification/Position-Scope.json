@@ -1,0 +1,68 @@
+{
+  "changed_footprints": {
+    "D221": {
+      "before": [
+        [
+          126.0,
+          39.449999
+        ],
+        90.0
+      ],
+      "after": [
+        [
+          129.5,
+          36.55
+        ],
+        90.0
+      ]
+    },
+    "D222": {
+      "before": [
+        [
+          145.0,
+          39.449999
+        ],
+        90.0
+      ],
+      "after": [
+        [
+          148.5,
+          36.55
+        ],
+        90.0
+      ]
+    },
+    "U5": {
+      "before": [
+        [
+          113.1,
+          22.0
+        ],
+        0.0
+      ],
+      "after": [
+        [
+          110.6,
+          25.75
+        ],
+        180.0
+      ]
+    }
+  },
+  "tracks": {
+    "added": 75,
+    "removed": 20,
+    "changed_nets": [
+      "BL_EN",
+      "GND",
+      "KROW1",
+      "LED_5V_SW",
+      "Net-(D221-A)",
+      "Net-(D222-A)",
+      "VBUS"
+    ],
+    "via_count": 78
+  },
+  "board_outline_unchanged": true,
+  "footprint_net_assignments_unchanged": true
+}

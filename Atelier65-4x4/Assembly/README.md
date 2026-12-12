@@ -2,6 +2,8 @@
 
 没有提交厂家、未下单、未做实物装配。本工程现统一以 Atelier65-4x4 命名；该板为 G0B1，不得复用旧 F446 制造文件或固件。
 
+本版 CPL 已同步 U5、D221、D222，仍为 86 个常规贴装位号＋J1。见[当前空间净空及 CAM 复核](../Verification/CURRENT-POSITION-REVIEW.md)。
+
 ## 工程核对资料
 
 - 此目录不含可下单的 Gerber/钻孔文件。现行制板、BOM 和贴装坐标见[完整试样包](../../FAB/First-Article/README.md)；上一轮工程回读文件见 [仅评审包（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip)。数字回读的工程尺寸：单一闭合外形 **70.94 × 70.20 mm**，普通四层 **0.80 mm FR‑4**，ENIG；KiCad 名义层间介质 0.10/0.48/0.10 mm、铜厚 35/15/15/35 µm。工厂默认叠层及实测阻抗未确认。PTH、NPTH 分离，两份钻孔均为 mm 绝对坐标。
@@ -18,7 +20,7 @@
 
 资料：[嘉立创大陆工艺能力](https://www.jlc.com/portal/vtechnology.html)、[嘉立创制造工艺要求](https://www.jlc.com/portal/1/serviceGuide)、[嘉立创贴片标准尺寸](https://www.jlc.com/portal/server_guide_26.html)、[YWF 原厂图纸](https://www.szywf.com.cn/digikey-lib/drawing/PTCFW-H22A-132.pdf)、[立创商城 C55338454](https://item.szlcsc.com/59268379.html)、[ST STM32G0B1 数据手册](https://www.st.com/resource/en/datasheet/stm32g0b1ce.pdf)、[Nexperia 1PS79SB30-Q](https://www.nexperia.com/product/1PS79SB30-Q)、[YAGEO RC0402FR-076K8L](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-076K8L)。
 
-## 本版数字校验（非实物试验）
+## 早期布线数字校验（历史，非实物试验）
 - 主电源及 USB 走线按试样几何核验，不照搬 70 键版。调整 C8 方向和局部连线、将两处盘中/贴近焊膏的过孔移至开窗外；没有改变原理图、键轴、板框、USB 接口位置或差分路径。矩阵线全部统一 0.15 mm，3V3 最窄段已增至 0.18 mm，3V3_A 统一 0.18 mm，LED_5V_SW 最窄 0.25 mm；电源主干和支路的合理宽度差异保留。
 - KiCad 10.0.8：0 条 DRC 错误、0 未连接、0 原理图差异、0 ERC 违规；去除悬空段与一处冗余过孔后，剩 110 条既有装配外框/丝印警告，不再报走线或过孔悬空。
 - 四层 Gerber + Excellon 与 IPC-D-356A 几何回读：391 个站点、94 个网络，0 开/短。并非 USB 阻抗或眼图实测。

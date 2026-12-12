@@ -27,8 +27,8 @@ D207,126.000000,-20.450000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad
 D208,151.500000,-9.450000,top,-90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D209,166.800000,-24.100000,top,0.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D220,102.500000,-28.000000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
-D221,126.000000,-39.449999,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
-D222,145.000000,-39.449999,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D221,129.500000,-36.550000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
+D222,148.500000,-36.550000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D223,158.100000,-33.549999,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D234,102.350000,-44.800000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D235,120.100000,-52.550000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
@@ -84,5 +84,5 @@ R902,130.000000,-22.930000,top,0.0,150k,Resistor_SMD:R_0402_1005Metric,KiCad foo
 U1,135.500000,-20.700000,top,90.0,STM32G0B1CEU6,Atelier:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,KiCad footprint rotation; verify assembler library rules
 U3,121.800000,-23.100000,top,180.0,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,KiCad footprint rotation; verify assembler library rules
 U4,135.500000,-13.100000,top,90.0,USBLC6-2P6,Package_TO_SOT_SMD:SOT-666,KiCad footprint rotation; verify assembler library rules
-U5,113.100000,-22.000000,top,0.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules
+U5,110.600000,-25.750000,top,180.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules
 U901,129.650000,-21.000000,top,90.0,TPS2553DRVR-1,Atelier:TI_DRV0006D,Pin 1 and split exposed-pad paste; check assembler preview against TI DRV0006D

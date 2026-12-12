@@ -11,7 +11,7 @@
   "layers": [
     {
       "layer": "F_Cu",
-      "copper_components": 152,
+      "copper_components": 153,
       "testpoint_contacts": 371
     },
     {

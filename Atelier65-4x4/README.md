@@ -7,7 +7,9 @@
 - [上壳和 14.2 mm 背板 STEP](Mechanical/README.md)：原验证模型，不含旧版整机装配体。
 - [装配评审](Assembly/README.md)：BOM、CPL、核验结果以及下单前必须解决的限制。
 
-**工程审查完成，不是可下单版本。** 已整理 C8 支路、收掉悬空尾线、校正细线宽度，并移开两处焊膏开窗内的过孔。USB 定位孔、公差和背板焊点侧壁等限制仍须首件实物验证。参见 [本版校验](Verification/Engineering-review.md) 和 [仅评审 CAM 包（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip)。
+**当前首件评审，未放行。** U5、D221、D222 已移位避让上壳，外壳不变。见[当前三处移位与复核](Verification/CURRENT-POSITION-REVIEW.md)。U3 装配净空和 USB‑C 加工公差仍须首件确认。
+
+此前工程审查： 已整理 C8 支路、收掉悬空尾线、校正细线宽度，并移开两处焊膏开窗内的过孔。USB 定位孔、公差和背板焊点侧壁等限制仍须首件实物验证。参见 [本版校验](Verification/Engineering-review.md) 和 [仅评审 CAM 包（历史）](https://github.com/isarmg/keyboard/blob/bfe96be34ecd8341a91221527664bc1074dc2831/Atelier65-4x4/Verification/Engineering-review-NOT-ORDERABLE.zip)。
 
 
 4×4 最新重设计及验收口径见 [4×4 重设计](Verification/4x4-Redesign.md)。70 键版本未改。
