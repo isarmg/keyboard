@@ -1,7 +1,15 @@
 {
-  "same_footprints_tracks_vias_and_outline": true,
-  "unchanged_inner_circular_zone_definitions": 48,
-  "restored_original_B_Cu_zone_definitions": 16,
-  "custom_outer_triangle_zone_definitions": 0,
-  "pcb_sha256": "9877e422a7a42124f83dd817d6965133892f54a5a331c2c8828f6f03ab466a00"
+  "base_commit": "3df33df7140b4b73442b8f46553e6dc9f8fde78e",
+  "pcb_sha256": "c4808ad708a8519b48432eb134a923cb118f89776e807b49eca2ae44053bfbdb",
+  "all_placement_tracks_drills_unchanged": true,
+  "cu_layers": 4,
+  "independent_round_regions_per_layer": 48,
+  "identical_circular_footprint_and_diameter_on_four_layers": true,
+  "inner_actual_refilled_polygons_unchanged": true,
+  "opening_diameters_mm": {
+    "locator": 6.02574,
+    "1": 2.47235,
+    "2": 2.47235
+  },
+  "track_via_drill_and_screw_rules_unchanged": true
 }

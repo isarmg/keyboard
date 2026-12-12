@@ -385,8 +385,10 @@
     }
   },
   "round_relief": {
-    "outer": 16,
-    "inner": 48
+    "common_four_layer_definitions": 48,
+    "per_layer": 48,
+    "manually_drawn_outer_shapes": 0
   },
-  "matrix_corner_exceptions": []
+  "matrix_corner_exceptions": [],
+  "pcb_sha256": "c4808ad708a8519b48432eb134a923cb118f89776e807b49eca2ae44053bfbdb"
 }

@@ -1,0 +1,15 @@
+{
+  "base_commit": "3df33df7140b4b73442b8f46553e6dc9f8fde78e",
+  "pcb_sha256": "c4808ad708a8519b48432eb134a923cb118f89776e807b49eca2ae44053bfbdb",
+  "all_placement_tracks_drills_unchanged": true,
+  "cu_layers": 4,
+  "independent_round_regions_per_layer": 48,
+  "identical_circular_footprint_and_diameter_on_four_layers": true,
+  "inner_actual_refilled_polygons_unchanged": true,
+  "opening_diameters_mm": {
+    "locator": 6.02574,
+    "1": 2.47235,
+    "2": 2.47235
+  },
+  "track_via_drill_and_screw_rules_unchanged": true
+}
