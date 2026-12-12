@@ -34,3 +34,5 @@ python3 FAB/first_articles.py verify
 两版最新供电线宽和未统一之处见[供电线宽逐网复核](../../progress/verification/g0b1-current/power-width-review/README.md)。
 
 最新供电改路和各网线宽见[供电改路复核](../../progress/verification/g0b1-current/power-reroute/README.md)。
+
+4×4 顶层背光两侧改线见[复核记录](../../progress/verification/g0b1-current/4x4-backlight-side-reroute/README.md)。70 键审核包不变。
