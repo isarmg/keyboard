@@ -36,3 +36,5 @@ python3 FAB/first_articles.py verify
 最新供电改路和各网线宽见[供电改路复核](../../progress/verification/g0b1-current/power-reroute/README.md)。
 
 4×4 顶层背光两侧改线见[复核记录](../../progress/verification/g0b1-current/4x4-backlight-side-reroute/README.md)。70 键审核包不变。
+
+70 键完整版移除指定右侧 GND 过孔，见[核查记录](../../progress/verification/g0b1-current/right-ground-via/README.md)。4×4 包不变。
