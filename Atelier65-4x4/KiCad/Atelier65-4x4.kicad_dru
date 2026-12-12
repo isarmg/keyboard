@@ -273,3 +273,16 @@
 (rule "Kailh plated land to foreign copper" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName") (constraint clearance (min 1.80mm)))
 (rule "Kailh solder drill to foreign routing" (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && (B.Type == 'Track' || B.Type == 'Via') && A.NetName != B.NetName") (constraint hole_clearance (min 2.10mm)))
 (rule "Elevated Kailh switch body above a front device" (condition "(A.Reference == 'SW*' && B.Type == 'Footprint' && B.Reference != 'SW*' && B.Reference != 'J1' && B.Reference != 'J1' && B.Reference != 'J1' && B.Reference != 'J1') || (B.Reference == 'SW*' && A.Type == 'Footprint' && A.Reference != 'SW*' && A.Reference != 'J1' && A.Reference != 'J1' && A.Reference != 'J1' && A.Reference != 'J1')") (severity warning) (constraint courtyard_clearance (min 0mm)))
+
+# Match the proven 70-key inner-layer pour relief. This does not relax
+# the original restrictions for tracks, vias, outer copper or M2 hardware.
+(rule "Inner pour at switch locating bore"
+  (layer inner)
+  (condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('SW*') && B.Type == 'Zone'")
+  (constraint hole_clearance (min 0.50mm)))
+
+(rule "Inner pour at plated switch pins"
+  (layer inner)
+  (condition "A.Pad_Type == 'Through-hole' && A.memberOfFootprint('SW*') && A.NetName != B.NetName && B.Type == 'Zone'")
+  (constraint clearance (min 0.25mm))
+  (constraint hole_clearance (min 0.35mm)))

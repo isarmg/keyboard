@@ -26,3 +26,5 @@ python3 FAB/first_articles.py verify
 两版随后更新了[轴孔、锡膏净距及分层](../../progress/verification/g0b1-current/solder-and-layer-review/README.md)。贴装位置、板框和 USB‑C 槽不变。
 
 当前版本基于用户手改，详见[两版最新线宽、过孔与分层复查](../../progress/verification/g0b1-current/manual-routing-review/README.md)。
+
+最新内层轴孔避空和整段线宽核验见[圆形避空复查](../../progress/verification/g0b1-current/round-hole-clearance/README.md)。

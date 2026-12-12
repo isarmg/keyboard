@@ -18,7 +18,7 @@ VARIANTS = {
         "firmware": "Atelier65-4x4/Firmware",
     },
 }
-BASE = "0dac859102987b6b892f0d815962f7316de38061"
+BASE = "a832e5d29b210f5cf8117ac12ce3417dd19fb145"
 VARIANT_BASES = {}
 FAB = ROOT / "FAB" / "First-Article"
 FIRMWARE_SOURCE = "Firmware-source/"
