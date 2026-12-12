@@ -14,3 +14,5 @@
 最新 4×4 PCB SHA-256：`d22326e2f562a59215f971f691ae4e442fcd0f2c045806f59763bc1d683a62df`。矩阵主干已重新布线，前序报告仅作为历史记录；装配几何没有改动。
 
 本轮 4×4 源 PCB SHA-256：`97d6dace2fe1865fce4aaee9fc7f38cf497c389facf06400e1a8936ec9b3a03b`。USB‑C 入口按完整版复用，图纸及贴装坐标已更新。
+
+最新 PCB SHA-256：`6afa0dccc9cca4a7fc90ee9208adfd6fed0d33d335eb0350e3458fa2c5f99886`，见[轴孔、锡膏及分层复查](../../progress/verification/g0b1-current/solder-and-layer-review/README.md)。

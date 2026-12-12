@@ -11,32 +11,27 @@
   "layers": [
     {
       "layer": "F_Cu",
-      "copper_components": 238,
+      "copper_components": 236,
       "testpoint_contacts": 472
     },
     {
       "layer": "In1_Cu",
-      "copper_components": 162,
+      "copper_components": 158,
       "testpoint_contacts": 230
     },
     {
       "layer": "In2_Cu",
-      "copper_components": 142,
+      "copper_components": 140,
       "testpoint_contacts": 230
     },
     {
       "layer": "B_Cu",
-      "copper_components": 150,
+      "copper_components": 161,
       "testpoint_contacts": 230
     }
   ],
   "max_ipc_drill_center_mismatch_mm": 0.001925,
   "via_to_paste_sample_mm": [
-    [
-      0.0343,
-      143.912,
-      26.57
-    ],
     [
       0.1176,
       139.37,
@@ -80,6 +75,11 @@
     [
       0.1496,
       149.93,
+      70.487
+    ],
+    [
+      0.1496,
+      168.93,
       70.487
     ]
   ]

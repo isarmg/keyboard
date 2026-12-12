@@ -1,0 +1,40 @@
+{
+  "4x4": {
+    "old": {
+      "bottom_nonground_mm": 293.686,
+      "bottom_matrix_mm": 3.701,
+      "vbus_pour_area_mm2": {
+        "B.Cu": 246.1339
+      },
+      "sha256": "97d6dace2fe1865fce4aaee9fc7f38cf497c389facf06400e1a8936ec9b3a03b"
+    },
+    "new": {
+      "bottom_nonground_mm": 199.343,
+      "bottom_matrix_mm": 3.701,
+      "vbus_pour_area_mm2": {
+        "F.Cu": 135.2957
+      },
+      "sha256": "6afa0dccc9cca4a7fc90ee9208adfd6fed0d33d335eb0350e3458fa2c5f99886"
+    },
+    "usb_sample_count": 2543,
+    "usb_covered_before": 2543,
+    "usb_covered_after": 2543
+  },
+  "70-key": {
+    "old": {
+      "bottom_nonground_mm": 0,
+      "bottom_matrix_mm": 0,
+      "vbus_pour_area_mm2": {},
+      "sha256": "7e029db31200ad663184e153dd59d9b180a5ef3abc1cd0cb2701dff898c51f97"
+    },
+    "new": {
+      "bottom_nonground_mm": 0,
+      "bottom_matrix_mm": 0,
+      "vbus_pour_area_mm2": {},
+      "sha256": "656f058d9eee00d75bd87358e76d04eaa11041bb6921d5de86ab17e532c55d3a"
+    },
+    "usb_sample_count": 1963,
+    "usb_covered_before": 1963,
+    "usb_covered_after": 1963
+  }
+}

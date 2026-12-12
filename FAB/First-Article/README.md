@@ -22,3 +22,5 @@ python3 FAB/first_articles.py verify
 4×4 随后更新为[矩阵主干重布版](../../progress/verification/g0b1-current/4x4-matrix-reroute/README.md)；70 键包保持原版。
 
 4×4 最新为[完整版 USB‑C 入口复用版](../../progress/verification/g0b1-current/4x4-usb-template/README.md)；应使用同包更新后的 Gerber、钻孔及 CPL。
+
+两版随后更新了[轴孔、锡膏净距及分层](../../progress/verification/g0b1-current/solder-and-layer-review/README.md)。贴装位置、板框和 USB‑C 槽不变。
