@@ -30,3 +30,5 @@ python3 FAB/first_articles.py verify
 最新内层轴孔避空和整段线宽核验见[圆形避空复查](../../progress/verification/g0b1-current/round-hole-clearance/README.md)。
 
 70 键完整版外层已改为[三个独立圆形避空](../../progress/verification/g0b1-current/full-board-circular-clearance/README.md)，4×4 包不变。
+
+两版最新供电线宽和未统一之处见[供电线宽逐网复核](../../progress/verification/g0b1-current/power-width-review/README.md)。
