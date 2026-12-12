@@ -11,7 +11,7 @@
 
 本包不是生产放行。两版 J1 的报审项目包括两个 Ø0.52±0.02 mm 成品定位 PTH、0.12 mm 铜环、局部板厚 0.80±0.05 mm、四个成品镀槽目标 ±0.05 mm；这些条件不能用嘉立创的默认公差直接替代。J1 料号为宇文发 PTCFW‑H22A‑132（立创 C55338454），半沉板座与穿孔钢脚需独立核查模板、夹持和贴装角度。BOM 严禁默认换料，工厂要核对料号和库存；CPL 是 KiCad 原坐标，厂方须确认角度。14.2 mm 背板主槽保留，已补 2 号脚侧向圆弧避让；真实焊点仍须试装量测。
 
-本版修订从 `3bd1d45161d836359e7058c28f1cf6f3fc8c1f0c` 开始，见[装配核验](../../progress/verification/g0b1-current/assembly-fit/README.md)。完整包内有逐项校验清单。复核包与 Git 中现行 KiCad、固件源码是否一致：
+本版清理两版布线，见[逐层检查与 CAM 回读](../../progress/verification/g0b1-current/routing-cleanup/README.md)。器件位置和板框未动，仍沿用[已核验的装配几何](../../progress/verification/g0b1-current/assembly-fit/README.md)。完整包内有逐项校验清单。复核包与 Git 中现行 KiCad、固件源码是否一致：
 
 ```sh
 python3 FAB/first_articles.py verify

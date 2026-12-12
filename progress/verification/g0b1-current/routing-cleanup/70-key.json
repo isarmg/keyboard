@@ -1,0 +1,73 @@
+{
+  "board_sha256": "7e029db31200ad663184e153dd59d9b180a5ef3abc1cd0cb2701dff898c51f97",
+  "baseline_sha256": "cf4052376dbd84f1c3532db6a53413db752a2e10232027f78e11d426352fc6a0",
+  "library_and_edge_drawings_unchanged": true,
+  "usb_signals_unchanged": true,
+  "inner1_ground_polygon_vertices_identical": false,
+  "vias": {
+    "before": 223,
+    "after": 223,
+    "removed": []
+  },
+  "layers": {
+    "F.Cu": {
+      "before": {
+        "tracks": 733,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.4
+      },
+      "after": {
+        "tracks": 722,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.4
+      }
+    },
+    "In1.Cu": {
+      "before": {
+        "tracks": 142,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.16
+      },
+      "after": {
+        "tracks": 138,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.16
+      }
+    },
+    "In2.Cu": {
+      "before": {
+        "tracks": 290,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.3
+      },
+      "after": {
+        "tracks": 283,
+        "min_width_mm": 0.12,
+        "max_width_mm": 0.3
+      }
+    },
+    "B.Cu": {
+      "before": {
+        "tracks": 10,
+        "min_width_mm": 0.18,
+        "max_width_mm": 0.18
+      },
+      "after": {
+        "tracks": 10,
+        "min_width_mm": 0.18,
+        "max_width_mm": 0.18
+      }
+    }
+  },
+  "drc_warning_types": {
+    "courtyards_overlap": 199,
+    "silk_overlap": 4,
+    "silk_over_copper": 16
+  },
+  "cam_ipc_sites": 1014,
+  "usb_centerline_adjacent_ground_sample_spacing_mm_max": 0.01,
+  "usb_centerline_ground_samples": 1963,
+  "usb_centerline_covered_before": 1963,
+  "usb_centerline_covered_after": 1963,
+  "usb_centerline_newly_uncovered_samples": 0
+}

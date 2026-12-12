@@ -1,8 +1,6 @@
 # Atelier65 4×4 试样：电气模型与线宽审查
 
-> 以下为本轮装配修订前的工程记录。当前文件、更新后的 CAM 和模型结果见[装配修订复核](../../../progress/verification/g0b1-current/assembly-fit/README.md)。
-
-源 PCB SHA-256：`7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0`。此为板内等效电路、几何长度及 RC 敏感性扫描，不代表实板、制造或 USB 合规放行。
+旧轮次模型说明（非当前数值）。旧输入 PCB SHA-256：`7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0`。此为板内等效电路、几何长度及 RC 敏感性扫描，不代表实板、制造或 USB 合规放行。
 
 复现：KiCad 10 Python 绑定及 NumPy；在此目录执行 `/usr/bin/python3 electrical.py <board.kicad_pcb> > results.json`，再执行 `/usr/bin/python3 usb_path.py <board.kicad_pcb> > usb_lengths.json`。
 
@@ -29,3 +27,5 @@
 - 未模拟传输线、阻抗、USB 眼图、EMI 或 ESD；必须实物测试两种插向及不同线材。
 
 参考：[TI TPS22919 数据表](https://www.ti.com/lit/ds/symlink/tps22919.pdf)；[ST STM32G0B1 DS13560 数据表](https://www.st.com/resource/en/datasheet/stm32g0b1ce.pdf)。
+
+本轮已重算，当前值见 [results.json](results.json) 与 [usb_lengths.json](usb_lengths.json)。
