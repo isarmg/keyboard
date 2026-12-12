@@ -47,3 +47,5 @@ python3 FAB/first_articles.py verify
 4×4 当前版含 USB 入口阻尼和持续短路锁断；70 键包未变。[电气及核验](../../Atelier65-4x4/Verification/USB-Short-Protection.md)。
 
 4×4 现已移除 U902、恢复受保护 VBUS 直接使能，并同步更新上壳 STEP、PCB、Gerber、钻孔、贴装与钢网。[本次复核](../../Atelier65-4x4/Verification/Direct-Enable.md)。70 键首件包与两版固件不变。
+
+70 键首件包已同步 U5、D214、D221、D222、D257 的位置和相关制造资料，上壳、背板、固件及 4×4 版本不变。见 [五处移位与复核](../../PCB/Verification/CURRENT-POSITION-REVIEW.md)。
