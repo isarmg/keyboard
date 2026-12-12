@@ -1,0 +1,119 @@
+{
+  "baseline": "719dbd2bfad85d444fa6afbedef42d29fbafcdfd",
+  "matrix_copper_counts_before": {
+    "all F.Cu": 778,
+    "KROW F.Cu": 37,
+    "all B.Cu": 351,
+    "KROW B.Cu": 107,
+    "all In2.Cu": 182,
+    "KROW In2.Cu": 18,
+    "all In1.Cu": 33,
+    "KCOL F.Cu": 100,
+    "KCOL B.Cu": 54,
+    "KCOL In2.Cu": 9
+  },
+  "matrix_copper_counts_after": {
+    "all F.Cu": 761,
+    "KROW F.Cu": 36,
+    "all B.Cu": 234,
+    "KROW B.Cu": 17,
+    "all In1.Cu": 150,
+    "KROW In1.Cu": 117,
+    "all In2.Cu": 195,
+    "KCOL F.Cu": 84,
+    "KCOL B.Cu": 27,
+    "KCOL In2.Cu": 40
+  },
+  "vias_before": 199,
+  "vias_after": 187,
+  "via_removals": [
+    {
+      "net": "KROW2",
+      "pos_iu": [
+        118100000,
+        54400000
+      ]
+    },
+    {
+      "net": "KCOL7",
+      "pos_iu": [
+        117199999,
+        58000000
+      ]
+    },
+    {
+      "net": "KCOL7",
+      "pos_iu": [
+        117199999,
+        53900000
+      ]
+    },
+    {
+      "net": "KCOL9",
+      "pos_iu": [
+        155299999,
+        48000000
+      ]
+    },
+    {
+      "net": "KCOL9",
+      "pos_iu": [
+        159799999,
+        54000000
+      ]
+    },
+    {
+      "net": "KROW0",
+      "pos_iu": [
+        148899999,
+        9219999
+      ]
+    },
+    {
+      "net": "KROW0",
+      "pos_iu": [
+        150199999,
+        7919999
+      ]
+    },
+    {
+      "net": "KROW0",
+      "pos_iu": [
+        118700000,
+        20300000
+      ]
+    },
+    {
+      "net": "KCOL8",
+      "pos_iu": [
+        135799999,
+        55500000
+      ]
+    },
+    {
+      "net": "KCOL8",
+      "pos_iu": [
+        138899999,
+        58600000
+      ]
+    },
+    {
+      "net": "KCOL8",
+      "pos_iu": [
+        135799999,
+        53900000
+      ]
+    },
+    {
+      "net": "KCOL8",
+      "pos_iu": [
+        141099999,
+        60800000
+      ]
+    }
+  ],
+  "usb_adjacent_ground_samples": 2221,
+  "usb_adjacent_ground_covered_before": 2037,
+  "usb_adjacent_ground_covered_after": 2037,
+  "pcb_outline_component_and_nonmatrix_routes_identical": true
+}

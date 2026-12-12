@@ -10,3 +10,5 @@
 - 旧轮次 PCB SHA-256 `7f52e6ed8b5968f62a5a6b15418ca1e9c8e96add32a7d145e8816acf0cf134b0`。CAM 文件用于评审，不可下单。USB 定位孔铜环、公差、贴片夹持及背板焊点侧壁限制仍未放行。
 
 当前试样见 [两版布线复核](../../progress/verification/g0b1-current/routing-cleanup/README.md)和 [首件完整包](../../FAB/First-Article/README.md)。
+
+最新 4×4 PCB SHA-256：`d22326e2f562a59215f971f691ae4e442fcd0f2c045806f59763bc1d683a62df`。矩阵主干已重新布线，前序报告仅作为历史记录；装配几何没有改动。

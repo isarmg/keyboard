@@ -19,6 +19,7 @@ VARIANTS = {
     },
 }
 BASE = "f2c89115a707e2c051462c7fb8b03fc0e6ee10c5"
+VARIANT_BASES = {"4x4": "719dbd2bfad85d444fa6afbedef42d29fbafcdfd"}
 FAB = ROOT / "FAB" / "First-Article"
 FIRMWARE_SOURCE = "Firmware-source/"
 KICAD_SOURCE = "Source/KiCad/"
@@ -54,7 +55,7 @@ def package(key, stage, out):
             f"{key}: staged PCB differs from repository")
     meta = {
         "variant": key,
-        "source_commit": BASE,
+        "source_commit": VARIANT_BASES.get(key, BASE),
         "board_path": cfg["pcb"],
         "board_sha256": hash_data(members[member_board]),
         "release_status": "engineering-review-only",
@@ -84,7 +85,7 @@ def check(path, key):
                     and "\\" not in p for p in names), f"{path}: unsafe archive name")
         meta = json.loads(z.read("MANIFEST.json"))
         require(meta["variant"] == key and meta["board_path"] == cfg["pcb"]
-                and meta["release_status"] == "engineering-review-only" and meta["source_commit"] == BASE,
+                and meta["release_status"] == "engineering-review-only" and meta["source_commit"] == VARIANT_BASES.get(key, BASE),
                 f"{path}: incorrect revision or variant")
         require(set(meta["members"]) == set(names) - {"MANIFEST.json"}, f"{path}: unexpected members")
         for name, digest in meta["members"].items():

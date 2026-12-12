@@ -18,3 +18,5 @@ python3 FAB/first_articles.py verify
 ```
 
 源文件几何/模型核对见 [联合验证报告](../../progress/verification/g0b1-current/README.md)。旧测试和工程归档只留在[历史提交](https://github.com/isarmg/keyboard/tree/bfe96be34ecd8341a91221527664bc1074dc2831/progress)，不得用于当前制板或贴装。
+
+4×4 随后更新为[矩阵主干重布版](../../progress/verification/g0b1-current/4x4-matrix-reroute/README.md)；70 键包保持原版。
