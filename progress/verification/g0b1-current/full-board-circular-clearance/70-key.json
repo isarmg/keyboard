@@ -1,0 +1,11 @@
+{
+  "pcb_sha256": "ee6fabae8581eea79774276e9035b95185683f23ff5769f2cc26f45cda7edf29",
+  "switch_sites": 70,
+  "combined_outer_keepouts_before": 70,
+  "separate_outer_keepouts_after": 210,
+  "inner_layer_fills_unchanged": true,
+  "tracks_and_vias_unchanged": true,
+  "footprint_pad_drill_and_edge_geometry_unchanged": true,
+  "nominal_location_bore_clearance_mm": 0.63,
+  "nominal_plated_pad_clearance_mm": 0.585
+}
