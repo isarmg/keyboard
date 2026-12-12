@@ -12,3 +12,5 @@
 当前试样见 [两版布线复核](../../progress/verification/g0b1-current/routing-cleanup/README.md)和 [首件完整包](../../FAB/First-Article/README.md)。
 
 最新 4×4 PCB SHA-256：`d22326e2f562a59215f971f691ae4e442fcd0f2c045806f59763bc1d683a62df`。矩阵主干已重新布线，前序报告仅作为历史记录；装配几何没有改动。
+
+本轮 4×4 源 PCB SHA-256：`97d6dace2fe1865fce4aaee9fc7f38cf497c389facf06400e1a8936ec9b3a03b`。USB‑C 入口按完整版复用，图纸及贴装坐标已更新。

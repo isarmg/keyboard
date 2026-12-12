@@ -1,0 +1,41 @@
+{
+  "R1": {
+    "native_xy_mm": [
+      137.7,
+      12.35
+    ],
+    "screening_envelope_mm": [
+      0.95,
+      2.0,
+      0.6
+    ],
+    "upper_case_clearance_mm": 0.89,
+    "intersection_mm3": 0.0
+  },
+  "R2": {
+    "native_xy_mm": [
+      132.2,
+      12.35
+    ],
+    "screening_envelope_mm": [
+      0.95,
+      2.0,
+      0.6
+    ],
+    "upper_case_clearance_mm": 1.2836,
+    "intersection_mm3": 0.0
+  },
+  "U4": {
+    "native_xy_mm": [
+      135.5,
+      13.1
+    ],
+    "screening_envelope_mm": [
+      2.45,
+      2.35,
+      1.0
+    ],
+    "upper_case_clearance_mm": 0.49,
+    "intersection_mm3": 0.0
+  }
+}

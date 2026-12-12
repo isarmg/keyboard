@@ -1,0 +1,176 @@
+{
+  "copied_exactly_from_full": [
+    "CC1",
+    "CC2",
+    "PORT_DP",
+    "PORT_DN"
+  ],
+  "j1_unchanged": true,
+  "footprint_moves": {
+    "R1": {
+      "before": [
+        [
+          131000000,
+          16350000
+        ],
+        180.0
+      ],
+      "after": [
+        [
+          137700000,
+          12350000
+        ],
+        90.0
+      ]
+    },
+    "R2": {
+      "before": [
+        [
+          131000000,
+          14200000
+        ],
+        180.0
+      ],
+      "after": [
+        [
+          132200000,
+          12350000
+        ],
+        90.0
+      ]
+    },
+    "U4": {
+      "before": [
+        [
+          135500000,
+          15270000
+        ],
+        90.0
+      ],
+      "after": [
+        [
+          135500000,
+          13100000
+        ],
+        90.0
+      ]
+    }
+  },
+  "before": {
+    "nets": {
+      "USB_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 4.504683438038544
+        },
+        "top_ground_sample_count": 454,
+        "top_ground_covered": 454
+      },
+      "USB_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 4.742855943509927
+        },
+        "top_ground_sample_count": 478,
+        "top_ground_covered": 478
+      },
+      "PORT_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 5.499746570962086
+        },
+        "top_ground_sample_count": 562,
+        "top_ground_covered": 562
+      },
+      "PORT_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 5.673178028467162,
+          "B.Cu": 1.5
+        },
+        "top_ground_sample_count": 576,
+        "top_ground_covered": 464
+      }
+    },
+    "matrix_bottom_segments": 44,
+    "matrix_bottom_length_mm": 119.29911293641563,
+    "via_count": 187,
+    "matrix_uses_bottom": [
+      "KCOL6",
+      "KCOL7",
+      "KCOL9",
+      "KROW2",
+      "KROW3"
+    ]
+  },
+  "after": {
+    "nets": {
+      "USB_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 6.674683438038545
+        },
+        "top_ground_sample_count": 674,
+        "top_ground_covered": 674
+      },
+      "USB_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 6.9098232278140825
+        },
+        "top_ground_sample_count": 702,
+        "top_ground_covered": 702
+      },
+      "PORT_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 2.6410533905932736
+        },
+        "top_ground_sample_count": 270,
+        "top_ground_covered": 270
+      },
+      "PORT_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 8.825457249080742
+        },
+        "top_ground_sample_count": 897,
+        "top_ground_covered": 897
+      }
+    },
+    "matrix_bottom_segments": 3,
+    "matrix_bottom_length_mm": 3.7006644161025535,
+    "via_count": 192,
+    "matrix_uses_bottom": [
+      "KROW3"
+    ]
+  },
+  "full": {
+    "nets": {
+      "USB_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 3.814733944377378
+        },
+        "top_ground_sample_count": 384,
+        "top_ground_covered": 384
+      },
+      "USB_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 4.049873734152917
+        },
+        "top_ground_sample_count": 412,
+        "top_ground_covered": 412
+      },
+      "PORT_DP": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 2.641053390593274
+        },
+        "top_ground_sample_count": 270,
+        "top_ground_covered": 270
+      },
+      "PORT_DN": {
+        "track_total_by_layer_mm": {
+          "F.Cu": 8.825457249080742
+        },
+        "top_ground_sample_count": 897,
+        "top_ground_covered": 897
+      }
+    },
+    "matrix_bottom_segments": 0,
+    "matrix_bottom_length_mm": 0,
+    "via_count": 223,
+    "matrix_uses_bottom": []
+  }
+}
