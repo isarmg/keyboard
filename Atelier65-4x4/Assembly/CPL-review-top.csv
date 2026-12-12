@@ -21,6 +21,7 @@ C22,139.020000,-25.800000,top,-90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad 
 C26,129.000000,-24.920000,top,90.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 C101,119.600000,-20.300000,top,-90.0,1uF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 C102,110.250000,-24.100000,top,180.0,100nF,Capacitor_SMD:C_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+C901,127.650000,-22.280000,top,-90.0,4.7 µF,Capacitor_SMD:C_0603_1608Metric,KiCad footprint rotation; verify assembler library rules
 D206,113.500000,-9.450000,top,-90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D207,126.000000,-20.450000,top,90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
 D208,151.500000,-9.450000,top,-90.0,1PS79SB30-Q,Atelier:D_SOD523_1PS79SB30,KiCad footprint rotation; verify assembler library rules
@@ -78,8 +79,10 @@ R148,103.160000,-73.590000,top,180.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad f
 R149,130.930000,-71.362500,top,-90.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 R150,149.930000,-71.362500,top,-90.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 R151,168.930000,-71.362500,top,-90.0,2.7k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
+R901,130.150000,-17.900000,top,-90.0,2.2R,Resistor_SMD:R_0805_2012Metric,Non-polar pulse resistor; verify assembler library preview
+R902,130.000000,-22.930000,top,0.0,150k,Resistor_SMD:R_0402_1005Metric,KiCad footprint rotation; verify assembler library rules
 U1,135.500000,-20.700000,top,90.0,STM32G0B1CEU6,Atelier:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm,KiCad footprint rotation; verify assembler library rules
 U3,121.800000,-23.100000,top,180.0,TLV75533PDBVR,Package_TO_SOT_SMD:SOT-23-5,KiCad footprint rotation; verify assembler library rules
 U4,135.500000,-13.100000,top,90.0,USBLC6-2P6,Package_TO_SOT_SMD:SOT-666,KiCad footprint rotation; verify assembler library rules
 U5,113.100000,-22.000000,top,0.0,TPS22919DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,KiCad footprint rotation; verify assembler library rules
-R901,121.750000,-20.150000,top,180.0,1.5R,Resistor_SMD:R_0805_2012Metric,Non-polar pulse resistor; verify assembler library preview
+U901,129.650000,-21.000000,top,90.0,TPS2553DRVR-1,Atelier:TI_DRV0006D,Pin 1 and split exposed-pad paste; check assembler preview against TI DRV0006D

@@ -27,4 +27,4 @@
 - 已核对 16 键矩阵和布局源文件，并用理想开关与二极管的电气连接模型穷举 65,536 种按键状态（不含延迟、抖动或噪声）；固件、原理图及其引脚均未改。未重新执行实机或 USB 信号完整性仿真。
 - 现行装配与最新制板指纹见 [装配验证](../../progress/verification/g0b1-current/assembly-fit/README.md)。CAM 文件只供工程评审。
 
-当前 BOM / CPL 已加入 R901，必须按脉冲型料号核对；详见 [阻尼变更](../Verification/USB-VBUS-Damping.md)。
+当前 BOM / CPL 已更新 R901 并加入 U901/C901/R902。U901 必须使用 -1 锁断型号；确认 WSON 焊盘和贴装角度。[核验](../Verification/USB-Short-Protection.md)。

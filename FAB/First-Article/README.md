@@ -3,7 +3,7 @@
 | 版本 | 当前完整包 | 每板贴装 |
 | --- | --- | --- |
 | 70 键完整版 | [Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip](Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip) | 顶面 244 个常规贴装位号＋需要专项审核的 J1 |
-| 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 82 个常规贴装位号＋需要专项审核的 J1 |
+| 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 86 个常规贴装位号＋需要专项审核的 J1 |
 
 两版均为四层普通 FR‑4、0.80 mm、ENIG。每一包独立包含 PCB Gerber/钻孔、BOM、CPL、锡膏、KiCad 工程、固件源码、核验记录和装配参考 STEP。**不能将两版混用，也不能把外层总包直接当成 Gerber 上传。** 用内层单独的 Gerber/钻孔 ZIP 做制板审核。凯华轴用户自购，不是代贴件；`.bin` 已单独构建并放在 [刷写固件与说明](Firmware/README.md)，两个外层 ZIP 仍保留源码。
 
@@ -44,4 +44,4 @@ python3 FAB/first_articles.py verify
 
 4×4 首件包现采用四层同尺寸圆形避空，走线、贴装坐标及钻孔不变。70 键包不变。
 
-4×4 包含 USB 入口 R901 串联阻尼（1.5 Ω）。70 键包未变。详见 [4×4 技术说明](../../Atelier65-4x4/Verification/USB-VBUS-Damping.md)。
+4×4 当前版含 USB 入口阻尼和持续短路锁断；70 键包未变。[电气及核验](../../Atelier65-4x4/Verification/USB-Short-Protection.md)。

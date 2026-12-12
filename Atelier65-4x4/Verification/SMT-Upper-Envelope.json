@@ -112,6 +112,11 @@
       "upper_intersection_mm3": 0
     },
     {
+      "ref": "C901",
+      "nearest_upper_face_mm": 0.54,
+      "upper_intersection_mm3": 0.0
+    },
+    {
       "ref": "D206",
       "nearest_upper_face_mm": 0.125,
       "upper_intersection_mm3": 0
@@ -392,6 +397,16 @@
       "upper_intersection_mm3": 0
     },
     {
+      "ref": "R901",
+      "nearest_upper_face_mm": 0.8956,
+      "upper_intersection_mm3": 0.0
+    },
+    {
+      "ref": "R902",
+      "nearest_upper_face_mm": 1.09,
+      "upper_intersection_mm3": 0.0
+    },
+    {
       "ref": "U1",
       "nearest_upper_face_mm": 0.89,
       "upper_intersection_mm3": 0
@@ -412,11 +427,11 @@
       "upper_intersection_mm3": 0
     },
     {
-      "ref": "R901",
-      "nearest_upper_face_mm": 0.89,
-      "upper_intersection_mm3": 0.0,
-      "outside_SW7_nominal_14p2_slot_projection_mm": 0.3
+      "ref": "U901",
+      "nearest_upper_face_mm": 0.69,
+      "upper_intersection_mm3": 0.0
     }
   ],
-  "SMT_interference": []
+  "SMT_interference": [],
+  "effective_scope_note": "Unchanged part geometry uses baseline STEP check; added parts and relocated R901 were independently rechecked on identical STEP."
 }

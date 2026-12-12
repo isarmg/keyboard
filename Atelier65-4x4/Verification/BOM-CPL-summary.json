@@ -1,13 +1,13 @@
 {
-  "total_references": 112,
+  "total_references": 115,
   "population": {
-    "SMT": 83,
+    "SMT": 86,
     "NPTH mounting bore": 4,
     "J1 special half-shield + through tabs": 1,
-    "Test land only": 8,
-    "Manual switch, supplied separately": 16
+    "Manual switch, supplied separately": 16,
+    "Test land only": 8
   },
-  "placed_rows": 84,
-  "model": "KiCad absolute mm, y up and CCW rotation; at native footprint origin. Do not inherit factory orientation corrections without checking approved component import/placement preview. For J1, origin is ahead of the exposed tongue; it is NOT a vacuum pickup point.",
-  "vendor_confirmation": "No vendor stock or order was confirmed. J1 and SW are unresolved PROCESS fit approvals, not unknown part identities."
+  "placed_rows": 87,
+  "model": "KiCad native footprint origin, mm, y up, CCW positive. Check U901 pin 1 / exposed pad; J1 needs process review.",
+  "vendor_confirmation": "Exact catalog identities, not stock or assembly approval."
 }

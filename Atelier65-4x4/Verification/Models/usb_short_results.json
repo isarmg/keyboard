@@ -1,0 +1,70 @@
+{
+  "hotplug_dt_40ns": {
+    "cases": 2304,
+    "max_V": 5.249999999999983,
+    "count_gt_5p5": 0,
+    "worst": {
+      "source_V": 5.25,
+      "host_cap_uF": 10,
+      "cable_ohm": 0.15,
+      "cable_uH": 2,
+      "effective_input_cap_uF": 1.15,
+      "host_limit_A": 0.5,
+      "pulse_resistor_ohm": 2.178,
+      "added_input_load_mA": 0
+    },
+    "host_peak_A": 2.0792113665458745,
+    "charge20us_uC": 22.18753625919229
+  },
+  "hotplug_dt_20ns": {
+    "cases": 2304,
+    "max_V": 5.249999999999966,
+    "count_gt_5p5": 0,
+    "worst": {
+      "source_V": 5.25,
+      "host_cap_uF": 10,
+      "cable_ohm": 0.15,
+      "cable_uH": 2,
+      "effective_input_cap_uF": 1.15,
+      "host_limit_A": 3,
+      "pulse_resistor_ohm": 2.178,
+      "added_input_load_mA": 0
+    },
+    "host_peak_A": 2.0792397779318654,
+    "charge20us_uC": 22.18780258336302
+  },
+  "hotplug_extreme_0p9uF": {
+    "cases": 2304,
+    "max_V": 5.329303010650365,
+    "count_gt_5p5": 0,
+    "worst": {
+      "source_V": 5.25,
+      "host_cap_uF": 150,
+      "cable_ohm": 0.15,
+      "cable_uH": 2,
+      "effective_input_cap_uF": 0.9,
+      "host_limit_A": 0.5,
+      "pulse_resistor_ohm": 2.178,
+      "added_input_load_mA": 0
+    },
+    "host_peak_A": 2.0792397779318654,
+    "charge20us_uC": 22.18780258336302
+  },
+  "dc": {
+    "limit_A": [
+      0.15368023485797996,
+      0.17916961383445745,
+      0.20889457328551433
+    ],
+    "startup_demand_A": 0.15892,
+    "weak_source_V": 4.1087050000000005,
+    "weak_source_fast_ramp_V": 3.8553811600000003,
+    "cases": 3240,
+    "hard_all_locked": true,
+    "hard_switch_mJ": 10.941406713641861,
+    "hard_resistor_mJ": 1.0665741546499674,
+    "leak_33ohm_not_locked": 192,
+    "leak_33ohm_cases": 324,
+    "leak_max_persistent_W": 0.722423532174516
+  }
+}
