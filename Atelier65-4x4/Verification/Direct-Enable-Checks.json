@@ -1,0 +1,57 @@
+{
+  "prior_revision": "057fb1ac3e43b3f5bd875a5adcc034e13f7e7dfe",
+  "electrical_geometry_source": "a13b70f25ba4870b739e9dbdd14fecf2fa08f9c4",
+  "scope": {
+    "removed_components": [
+      "C902",
+      "C903",
+      "R903",
+      "R904",
+      "R905",
+      "R906",
+      "R907",
+      "U902"
+    ],
+    "retained_footprints": 115,
+    "before_vias": 86,
+    "after_vias": 78,
+    "restored_net": "U3.EN → protected VBUS from U901.OUT",
+    "added_or_restored_segments": 4,
+    "usb_data_and_matrix_tracks_unchanged": true
+  },
+  "upper_shell": {
+    "valid_single_solid": true,
+    "external_bounds_unchanged": true,
+    "added_back_material_mm3": 8.17,
+    "other_removed_material_mm3": 0,
+    "restored_material_bbox_mm": [
+      [
+        133.6,
+        137.4
+      ],
+      [
+        65.3,
+        69.6
+      ],
+      [
+        4.54,
+        5.04
+      ]
+    ]
+  },
+  "checks": {
+    "erc": 0,
+    "drc_errors": 0,
+    "drc_warnings": 110,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "cam_points": 391,
+    "cam_nets": 94,
+    "cam_missing": 0,
+    "cam_opens": 0,
+    "cam_shorts": 0,
+    "physical_test_performed": false
+  },
+  "upper_sha256": "46657a220bb6fae22ea113525f211790f7d76f35130061918a0cf4b56e14e9f1",
+  "pcb_sha256": "007b75bcb39ee02975f17e5c47427fcbcad0edd44e94270785c8e241972c1778"
+}

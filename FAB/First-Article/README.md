@@ -3,7 +3,7 @@
 | 版本 | 当前完整包 | 每板贴装 |
 | --- | --- | --- |
 | 70 键完整版 | [Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip](Atelier65-70-key-FIRST-ARTICLE-REVIEW.zip) | 顶面 244 个常规贴装位号＋需要专项审核的 J1 |
-| 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 93 个常规贴装位号＋需要专项审核的 J1 |
+| 4×4 试样 | [Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip](Atelier65-4x4-FIRST-ARTICLE-REVIEW.zip) | 顶面 86 个常规贴装位号＋需要专项审核的 J1 |
 
 两版均为四层普通 FR‑4、0.80 mm、ENIG。每一包独立包含 PCB Gerber/钻孔、BOM、CPL、锡膏、KiCad 工程、固件源码、核验记录和装配参考 STEP。**不能将两版混用，也不能把外层总包直接当成 Gerber 上传。** 用内层单独的 Gerber/钻孔 ZIP 做制板审核。凯华轴用户自购，不是代贴件；`.bin` 已单独构建并放在 [刷写固件与说明](Firmware/README.md)，两个外层 ZIP 仍保留源码。
 
@@ -46,6 +46,4 @@ python3 FAB/first_articles.py verify
 
 4×4 当前版含 USB 入口阻尼和持续短路锁断；70 键包未变。[电气及核验](../../Atelier65-4x4/Verification/USB-Short-Protection.md)。
 
-4×4 已同步 U902 3.3 V 延时使能，R907 为对照位默认 DNP。70 键不变。[工程核验](../../Atelier65-4x4/Verification/U902-Sequencing.md)。
-
-4×4 首件包内的[上壳 STEP](../../Atelier65-4x4/Mechanical/Atelier65-4x4-Upper.stp)已同步 U902 的 0.50 mm 内侧避让（去右凸边）。PCB、背板、贴装制造文件和 70 键包均不变。
+4×4 现已移除 U902、恢复受保护 VBUS 直接使能，并同步更新上壳 STEP、PCB、Gerber、钻孔、贴装与钢网。[本次复核](../../Atelier65-4x4/Verification/Direct-Enable.md)。70 键首件包与两版固件不变。

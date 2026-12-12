@@ -1,14 +1,13 @@
 {
-  "total_references": 123,
+  "total_references": 115,
   "population": {
-    "SMT": 93,
+    "SMT": 86,
     "NPTH mounting bore": 4,
     "J1 special half-shield + through tabs": 1,
     "Manual switch, supplied separately": 16,
-    "Test land only": 8,
-    "DNP control option": 1
+    "Test land only": 8
   },
-  "placed_rows": 94,
-  "model": "KiCad native footprint origin, mm, y up, CCW positive.",
-  "vendor_confirmation": "Availability and assembly review not confirmed."
+  "placed_rows": 87,
+  "model": "KiCad native footprint origin, mm, y up, CCW positive. Check U901 pin 1 / exposed pad; J1 needs process review.",
+  "vendor_confirmation": "Exact catalog identities, not stock or assembly approval."
 }

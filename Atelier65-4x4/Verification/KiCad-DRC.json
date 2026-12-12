@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-12T02:04:18",
+    "date": "2026-12-12T02:32:48",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -26,7 +26,8 @@
     ],
     "included_severities": [
         "error",
-        "warning"
+        "warning",
+        "exclusion"
     ],
     "kicad_version": "10.0.8",
     "schematic_parity": [],
@@ -1287,29 +1288,6 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "Footprint C902",
-                    "pos": {
-                        "x": 132.58,
-                        "y": 29.78
-                    },
-                    "uuid": "8b70a5bb-f08b-4123-9e31-40cb284468a0"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint SW21",
-                    "pos": {
-                        "x": 126.0,
-                        "y": 31.0
-                    },
-                    "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
-                },
-                {
                     "description": "Footprint U3",
                     "pos": {
                         "x": 121.8,
@@ -1333,58 +1311,12 @@
                     "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
                 },
                 {
-                    "description": "Footprint R905",
-                    "pos": {
-                        "x": 132.9,
-                        "y": 35.22
-                    },
-                    "uuid": "b4b2f44a-a74e-4337-9d0b-c5d0689f6bb6"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint SW21",
-                    "pos": {
-                        "x": 126.0,
-                        "y": 31.0
-                    },
-                    "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
-                },
-                {
                     "description": "Footprint U1",
                     "pos": {
                         "x": 135.5,
                         "y": 20.7
                     },
                     "uuid": "baaa8a0d-ecf7-482b-9ef0-a9a49cc1d005"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
-                    "description": "Footprint SW21",
-                    "pos": {
-                        "x": 126.0,
-                        "y": 31.0
-                    },
-                    "uuid": "4fc6db52-3210-4430-83fe-f9f18ba58c6f"
-                },
-                {
-                    "description": "Footprint U902",
-                    "pos": {
-                        "x": 134.55,
-                        "y": 32.55
-                    },
-                    "uuid": "e064f1f1-37bf-4205-ae09-03adbcb08a33"
                 }
             ],
             "severity": "warning",
@@ -2360,29 +2292,6 @@
             "description": "Courtyards overlap",
             "items": [
                 {
-                    "description": "Footprint SW22",
-                    "pos": {
-                        "x": 145.0,
-                        "y": 31.0
-                    },
-                    "uuid": "ca87398a-e6b9-4e50-a0ec-652823f6ad2f"
-                },
-                {
-                    "description": "Footprint R904",
-                    "pos": {
-                        "x": 136.9,
-                        "y": 28.85
-                    },
-                    "uuid": "fdefe69c-02a2-4190-bc70-80c51653edea"
-                }
-            ],
-            "severity": "warning",
-            "type": "courtyards_overlap"
-        },
-        {
-            "description": "Courtyards overlap",
-            "items": [
-                {
                     "description": "Footprint LED134",
                     "pos": {
                         "x": 107.0,
@@ -2590,20 +2499,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of TP1",
+                    "description": "Reference field of U1",
                     "pos": {
-                        "x": 122.4,
-                        "y": 21.799999
+                        "x": 135.5,
+                        "y": 20.7
                     },
-                    "uuid": "d4b266e4-cd1d-4857-bc35-a564cee0aa33"
+                    "uuid": "1bca1327-3d21-4fd5-b3e3-f27a9941ea29"
                 },
                 {
-                    "description": "Pad 3 [LDO_EN] of U3 on F.Cu",
+                    "description": "Pad 49 [GND] of U1 on F.Cu",
                     "pos": {
-                        "x": 122.9375,
-                        "y": 22.15
+                        "x": 135.5,
+                        "y": 20.7
                     },
-                    "uuid": "4173b1c3-fa45-434e-b84d-338b2d693634"
+                    "uuid": "f08e2bb4-eb02-465c-9af8-8cd209f070a8"
                 }
             ],
             "severity": "warning",
@@ -2636,20 +2545,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of U1",
+                    "description": "Reference field of TP1",
                     "pos": {
-                        "x": 135.5,
-                        "y": 20.7
+                        "x": 122.4,
+                        "y": 21.799999
                     },
-                    "uuid": "1bca1327-3d21-4fd5-b3e3-f27a9941ea29"
+                    "uuid": "d4b266e4-cd1d-4857-bc35-a564cee0aa33"
                 },
                 {
-                    "description": "Pad 49 [GND] of U1 on F.Cu",
+                    "description": "Pad 3 [VBUS] of U3 on F.Cu",
                     "pos": {
-                        "x": 135.5,
-                        "y": 20.7
+                        "x": 122.9375,
+                        "y": 22.15
                     },
-                    "uuid": "f08e2bb4-eb02-465c-9af8-8cd209f070a8"
+                    "uuid": "4173b1c3-fa45-434e-b84d-338b2d693634"
                 }
             ],
             "severity": "warning",

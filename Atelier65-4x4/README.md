@@ -15,3 +15,5 @@
 4×4 最新更正：顶层和底层与内层的圆形铜皮避空尺寸完全一致，走线、贴装坐标和钻孔不变。
 
 当前修订：4×4 新增 USB 供电短路锁断，R901 更新为 2.2 Ω；70 键不变。[电气及首件复核](Verification/USB-Short-Protection.md)。
+
+4×4 移除 U902 并恢复对应上壳，保留 U901 短路保护。[本次核验](Verification/Direct-Enable.md)。
